@@ -533,6 +533,7 @@ mark.search-hl{background:#f2d98b;color:inherit;padding:0 .08em;border-radius:2p
 .nav-btn .kbd-hint{margin-left:6px;opacity:.72;}
 .study-btn .kbd-hint{margin-left:8px;opacity:.72;}
 .mini-btn .kbd-hint{margin-left:3px;font-size:8.5px;opacity:.66;}
+.mark-btn .kbd-hint{margin-left:6px;font-size:8.5px;opacity:.66;}
 .reveal-btn .kbd-hint{margin-left:6px;font-size:9px;opacity:.7;}
 .quiz-btn .kbd-hint{opacity:.72;}
 @media (max-width:640px){
@@ -833,7 +834,7 @@ body{padding-top:46px;}
     </nav>
 
     <div class="hint-row">
-      <p>← → 翻页 · 空格显示答案 · 学习模式下点击单词看语法</p>
+      <p>← → 翻页 · 空格显示答案 · M 已掌握 · R 需复习 · 学习模式下点击单词看语法</p>
       <p class="legend"><span class="legend-accent">а́</span> 重音 · <span class="legend-rule"></span> 逐词语法</p>
     </div>
   </main>
@@ -4861,7 +4862,7 @@ window.RU_ZH_LESSON8 = {
       ]
     },
     {
-      "ru": "ср[е]дства масс[о]вой информ[а]ции",
+      "ru": "ср[е]дства масс[а]вой информ[а]ции",
       "zh": "大众媒体",
       "tag": "课文 1",
       "grammar": [
@@ -4903,7 +4904,7 @@ window.RU_ZH_LESSON8 = {
       ]
     },
     {
-      "ru": "включ[а]ть в себя",
+      "ru": "включ[а]ть в себя (кого-что)",
       "zh": "包括……",
       "tag": "课文 1",
       "grammar": [
@@ -4911,7 +4912,6 @@ window.RU_ZH_LESSON8 = {
         "前置词",
         "代词 · 宾格"
       ],
-      "note": "включать в себя принимает винительный падеж (кого-что)."
     },
     {
       "ru": "ср[е]дства коммуник[а]ции",
@@ -6265,8 +6265,8 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     var status = statusOf(card);
     return '<div class="card-actions">' +
       '<span class="actions-label">学习进度</span>' +
-      '<button type="button" class="mark-btn' + (status === 'mastered' ? ' active' : '') + '" data-mark="mastered" aria-pressed="' + (status === 'mastered' ? 'true' : 'false') + '" title="再次点击取消标记">✓ 已掌握</button>' +
-      '<button type="button" class="mark-btn' + (status === 'review' ? ' active' : '') + '" data-mark="review" aria-pressed="' + (status === 'review' ? 'true' : 'false') + '" title="再次点击取消标记">↻ 需复习</button>' +
+      '<button type="button" class="mark-btn' + (status === 'mastered' ? ' active' : '') + '" data-mark="mastered" aria-pressed="' + (status === 'mastered' ? 'true' : 'false') + '" title="再次点击取消标记">✓ 已掌握 <kbd class="kbd-hint">M</kbd></button>' +
+      '<button type="button" class="mark-btn' + (status === 'review' ? ' active' : '') + '" data-mark="review" aria-pressed="' + (status === 'review' ? 'true' : 'false') + '" title="再次点击取消标记">↻ 需复习 <kbd class="kbd-hint">R</kbd></button>' +
       (dueLabel(card) ? '<span class="due-label">' + escapeHtml(dueLabel(card)) + '</span>' : '') +
     '</div>';
   }
@@ -6424,7 +6424,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     if (Array.isArray(card.ruVariants) && card.ruVariants.length) {
       block += '<div class="ru-variants">' + card.ruVariants.map(function (variant) {
         return '<div class="ru-variant"><span class="ru-variant-label">同义</span>' +
-          ruHtml({ words: variant.words }, false, false) +
+          ruHtml({ words: variant.words }, false, true) +
           (variant.zh && variant.zh !== card.zh ? '<span class="ru-variant-zh">' + escapeHtml(variant.zh) + '</span>' : '') +
         '</div>';
       }).join('') + '</div>';
@@ -6534,7 +6534,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     var gapBtn = $('#gapBtn');
     if (gapBtn) {
       gapBtn.setAttribute('aria-pressed', state.gapMode ? 'true' : 'false');
-      gapBtn.textContent = state.gapMode ? '挖空 · 标记中' : '挖空';
+      gapBtn.innerHTML = (state.gapMode ? '挖空 · 标记中' : '挖空') + ' <kbd class="kbd-hint">G</kbd>';
       gapBtn.title = state.gapMode ? '退出标记模式' : '点击单词标记不记得的词，复习时挖空';
     }
     var cardEl = $('#card');
@@ -7947,6 +7947,18 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       }
       return;
     }
+    // 学习进度快捷键：M 已掌握、R 需复习（输入框中除外）
+    if (event.key === "m" || event.key === "M") {
+      event.preventDefault();
+      markCard("mastered");
+      return;
+    }
+    if (event.key === "r" || event.key === "R") {
+      event.preventDefault();
+      markCard("review");
+      return;
+    }
+
     // 标记按钮保留默认行为（空格激活），其余按钮上按空格仍然显示/隐藏原文
     if (event.target.closest('[data-mark]')) return;
     if (event.target.closest('button, a, [role="button"]') && event.key !== ' ' && event.key !== 'Spacebar') return;

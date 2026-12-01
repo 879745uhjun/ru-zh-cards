@@ -979,8 +979,8 @@
     var status = statusOf(card);
     return '<div class="card-actions">' +
       '<span class="actions-label">学习进度</span>' +
-      '<button type="button" class="mark-btn' + (status === 'mastered' ? ' active' : '') + '" data-mark="mastered" aria-pressed="' + (status === 'mastered' ? 'true' : 'false') + '" title="再次点击取消标记">✓ 已掌握</button>' +
-      '<button type="button" class="mark-btn' + (status === 'review' ? ' active' : '') + '" data-mark="review" aria-pressed="' + (status === 'review' ? 'true' : 'false') + '" title="再次点击取消标记">↻ 需复习</button>' +
+      '<button type="button" class="mark-btn' + (status === 'mastered' ? ' active' : '') + '" data-mark="mastered" aria-pressed="' + (status === 'mastered' ? 'true' : 'false') + '" title="再次点击取消标记">✓ 已掌握 <kbd class="kbd-hint">M</kbd></button>' +
+      '<button type="button" class="mark-btn' + (status === 'review' ? ' active' : '') + '" data-mark="review" aria-pressed="' + (status === 'review' ? 'true' : 'false') + '" title="再次点击取消标记">↻ 需复习 <kbd class="kbd-hint">R</kbd></button>' +
       (dueLabel(card) ? '<span class="due-label">' + escapeHtml(dueLabel(card)) + '</span>' : '') +
     '</div>';
   }
@@ -1138,7 +1138,7 @@
     if (Array.isArray(card.ruVariants) && card.ruVariants.length) {
       block += '<div class="ru-variants">' + card.ruVariants.map(function (variant) {
         return '<div class="ru-variant"><span class="ru-variant-label">同义</span>' +
-          ruHtml({ words: variant.words }, false, false) +
+          ruHtml({ words: variant.words }, false, true) +
           (variant.zh && variant.zh !== card.zh ? '<span class="ru-variant-zh">' + escapeHtml(variant.zh) + '</span>' : '') +
         '</div>';
       }).join('') + '</div>';
@@ -1248,7 +1248,7 @@
     var gapBtn = $('#gapBtn');
     if (gapBtn) {
       gapBtn.setAttribute('aria-pressed', state.gapMode ? 'true' : 'false');
-      gapBtn.textContent = state.gapMode ? '挖空 · 标记中' : '挖空';
+      gapBtn.innerHTML = (state.gapMode ? '挖空 · 标记中' : '挖空') + ' <kbd class="kbd-hint">G</kbd>';
       gapBtn.title = state.gapMode ? '退出标记模式' : '点击单词标记不记得的词，复习时挖空';
     }
     var cardEl = $('#card');
@@ -2661,6 +2661,18 @@
       }
       return;
     }
+    // 学习进度快捷键：M 已掌握、R 需复习（输入框中除外）
+    if (event.key === "m" || event.key === "M") {
+      event.preventDefault();
+      markCard("mastered");
+      return;
+    }
+    if (event.key === "r" || event.key === "R") {
+      event.preventDefault();
+      markCard("review");
+      return;
+    }
+
     // 标记按钮保留默认行为（空格激活），其余按钮上按空格仍然显示/隐藏原文
     if (event.target.closest('[data-mark]')) return;
     if (event.target.closest('button, a, [role="button"]') && event.key !== ' ' && event.key !== 'Spacebar') return;
