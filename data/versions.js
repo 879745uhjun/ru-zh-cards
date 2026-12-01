@@ -1,6 +1,15 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.5",
+  "current": "2.6",
   "versions": [
+    {
+      "version": "2.6",
+      "label": "Beta v2.6",
+      "date": "2026-12-01",
+      "items": [
+        "新增第 8 课（Урок 8）43 张卡：媒体与互联网主题，含逐词重音与语法标签。",
+        "第 8 课词组覆盖电视、出版、大众媒体、互联网等话题，部分条目含同义形式。"
+      ]
+    },
     {
       "version": "2.5",
       "label": "Beta v2.5",
