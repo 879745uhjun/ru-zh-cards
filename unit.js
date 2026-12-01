@@ -2,7 +2,13 @@
   'use strict';
 
   var VOWELS = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ';
-  var CASE_RE = /(主格|宾格|与格|属格|工具格|前置格|第一格|第二格|第三格|第四格|第五格|第六格)/;
+  var CASE_RE = /(主格|宾格|与格|属格|工具格|前置格|第一格|第二格|第三格|第四格|第五格|第六格)/g;
+  // 格名双写：显示时同时给出「中文本名」与「第X格」，如 属格（第二格）。只影响显示。
+  var CASE_NAME = {
+    '主格': '主格', '属格': '属格', '与格': '与格', '宾格': '宾格', '工具格': '工具格', '前置格': '前置格',
+    '第一格': '主格', '第二格': '属格', '第三格': '与格', '第四格': '宾格', '第五格': '工具格', '第六格': '前置格'
+  };
+  var CASE_ORDINAL = { '主格': '第一格', '属格': '第二格', '与格': '第三格', '宾格': '第四格', '工具格': '第五格', '前置格': '第六格' };
   var WORD_RE = /(?:[А-Яа-яЁёA-Za-z0-9]|\[[А-Яа-яЁё]\])+(?:[-–—](?:[А-Яа-яЁёA-Za-z0-9]|\[[А-Яа-яЁё]\])+)*/g;
 
   var DECKS = window.RU_ZH_DECKS_SOURCE ? window.RU_ZH_DECKS_SOURCE.load() : [];
@@ -127,7 +133,19 @@
     if (!labels.length) return '<span class="unit-grammar">—</span>';
     var html = labels.map(function (label) {
       var parts = String(label).split(/\s*·\s*/).map(function (part) {
-        var safe = escapeHtml(part).replace(CASE_RE, '<span class="unit-g-case">$1</span>');
+        var text = String(part);
+        // 已带括号注释时合并成一个括号，避免套括号
+        var trail = /^(.*?)（([^）]*)）$/.exec(text);
+        var core = trail ? trail[1] : text;
+        var tail = trail ? trail[2] : '';
+        var ordinal = null;
+        var safe = escapeHtml(core).replace(CASE_RE, function (hit) {
+          var name = CASE_NAME[hit] || hit;
+          ordinal = CASE_ORDINAL[name] || null;
+          return '<span class="unit-g-case">' + escapeHtml(name) + '</span>';
+        });
+        if (ordinal) safe += '<span class="unit-g-case-alt">（' + escapeHtml(tail ? tail + '；' + ordinal : ordinal) + '）</span>';
+        else if (tail) safe += '（' + escapeHtml(tail) + '）';
         return safe;
       });
       return '<span class="unit-g-line">' + parts.join(' · ') + '</span>';
