@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.6</title>
+<title>俄汉记忆卡 · Beta v2.6.1</title>
 
 <style>
 :root{
@@ -712,7 +712,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.6</span>
+          <span class="alpha-badge">BETA v2.6.1</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -969,7 +969,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.0">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.1">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -8317,8 +8317,19 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 </script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.6",
+  "current": "2.6.1",
   "versions": [
+    {
+      "version": "2.6.1",
+      "label": "Beta v2.6.1",
+      "date": "2026-12-01",
+      "items": [
+        "修复第 8 课语法标注仍显示俄语术语的问题，统一为中文标签。",
+        "修复第 8 课部分词组重音标记未正确渲染的问题。",
+        "Service Worker 安装时自动激活，避免缓存旧版本内容。",
+        "为 lesson8.js 添加版本号查询参数，强制浏览器获取最新文件。"
+      ]
+    },
     {
       "version": "2.6",
       "label": "Beta v2.6",

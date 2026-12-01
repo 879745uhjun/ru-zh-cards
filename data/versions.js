@@ -1,6 +1,17 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.6",
+  "current": "2.6.1",
   "versions": [
+    {
+      "version": "2.6.1",
+      "label": "Beta v2.6.1",
+      "date": "2026-12-01",
+      "items": [
+        "修复第 8 课语法标注仍显示俄语术语的问题，统一为中文标签。",
+        "修复第 8 课部分词组重音标记未正确渲染的问题。",
+        "Service Worker 安装时自动激活，避免缓存旧版本内容。",
+        "为 lesson8.js 添加版本号查询参数，强制浏览器获取最新文件。"
+      ]
+    },
     {
       "version": "2.6",
       "label": "Beta v2.6",

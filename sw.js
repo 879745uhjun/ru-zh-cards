@@ -1,4 +1,4 @@
-const CACHE = 'ru-zh-cards-v2.6.1';
+const CACHE = 'ru-zh-cards-v2.6.2';
 const ASSETS = [
   './', './index.html', './book.html', './unit.html', './plan.html', './sources.html', './texts.html',
   './styles.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
@@ -12,6 +12,7 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', function (event) {
+  self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(ASSETS); }));
 });
 
