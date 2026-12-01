@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.6.1</title>
+<title>俄汉记忆卡 · Beta v2.6.2</title>
 <script>
 try {
   if (!location.search && localStorage.getItem('ru-zh-cards-book-default-v1') !== '0') {
@@ -12,10 +12,10 @@ try {
   }
 } catch (e) {}
 </script>
-<link rel="stylesheet" href="styles.css?v=2.6.1">
+<link rel="stylesheet" href="styles.css?v=2.6.2">
 <link rel="stylesheet" href="global-search.css">
 <link rel="stylesheet" href="sidebar.css">
-<link rel="stylesheet" href="version-update.css?v=2.6.1">
+<link rel="stylesheet" href="version-update.css?v=2.6.2">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -29,7 +29,7 @@ try {
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.6.1</span>
+          <span class="alpha-badge">BETA v2.6.2</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -45,6 +45,7 @@ try {
       <button type="button" class="btn study-btn" id="studyToggle" aria-pressed="false" title="默认显示语法；开启后点击单词才显示该词语法">
         <span class="switch" aria-hidden="true"><span></span></span>
         <span class="study-label">学习模式</span>
+        <kbd class="kbd-hint">S</kbd>
       </button>
 
       <button type="button" class="btn primary" id="importBtn">
@@ -111,9 +112,9 @@ try {
         <span class="card-source" id="cardSource" hidden></span>
         <div class="card-top-right">
           <button type="button" class="mini-btn" id="sourceBtn">来源</button>
-          <button type="button" class="mini-btn" id="gapBtn" aria-pressed="false">挖空</button>
+          <button type="button" class="mini-btn" id="gapBtn" aria-pressed="false">挖空 <kbd class="kbd-hint">G</kbd></button>
           <button type="button" class="mini-btn" id="editCardBtn">编辑</button>
-          <button type="button" class="mini-btn" id="rehideBtn" hidden>隐藏答案</button>
+          <button type="button" class="mini-btn" id="rehideBtn" hidden>隐藏答案 <kbd class="kbd-hint">空格</kbd></button>
           <span class="card-index" id="cardIndex">CARD 01</span>
         </div>
       </div>
@@ -122,13 +123,13 @@ try {
     </article>
 
     <nav class="pager" aria-label="翻页">
-      <button type="button" class="nav-btn" id="prevBtn"><span class="arrow">←</span><span class="nav-label">上一页</span></button>
+      <button type="button" class="nav-btn" id="prevBtn"><span class="arrow">←</span><span class="nav-label">上一页</span><kbd class="kbd-hint nav-kbd">←</kbd></button>
       <div class="page-jump">
         <label for="jumpInput" class="sr-only">跳到第几张</label>
         <input id="jumpInput" type="number" min="1" max="50" value="1" inputmode="numeric">
         <span class="page-total">/ <span id="jumpTotal">50</span></span>
       </div>
-      <button type="button" class="nav-btn" id="nextBtn"><span class="nav-label">下一页</span><span class="arrow">→</span></button>
+      <button type="button" class="nav-btn" id="nextBtn"><span class="nav-label">下一页</span><span class="arrow">→</span><kbd class="kbd-hint nav-kbd">→</kbd></button>
     </nav>
 
     <div class="hint-row">
@@ -286,7 +287,7 @@ try {
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.1">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.2">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -302,16 +303,16 @@ try {
 <script src="data/lesson5.js"></script>
 <script src="data/lesson6.js"></script>
 <script src="data/lesson7.js"></script>
-<script src="data/lesson8.js?v=2.6.1"></script>
+<script src="data/lesson8.js?v=2.6.2"></script>
 <script src="data/decks-source.js"></script>
-<script src="data/sources.js?v=2.6.1"></script>
-<script src="data/lemmas.js?v=2.6.1"></script>
-<script src="app.js?v=2.6.1"></script>
+<script src="data/sources.js?v=2.6.2"></script>
+<script src="data/lemmas.js?v=2.6.2"></script>
+<script src="app.js?v=2.6.2"></script>
 <script src="global-search.js"></script>
-<script src="sidebar.js?v=2.6.1"></script>
-<script src="data/versions.js?v=2.6.1"></script>
-<script src="version-update.js?v=2.6.1"></script>
-<script src="pwa.js?v=2.6.1"></script>
+<script src="sidebar.js?v=2.6.2"></script>
+<script src="data/versions.js?v=2.6.2"></script>
+<script src="version-update.js?v=2.6.2"></script>
+<script src="pwa.js?v=2.6.2"></script>
 <script src="shelf.js"></script>
 </body>
 </html>

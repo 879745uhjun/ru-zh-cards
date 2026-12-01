@@ -1,6 +1,15 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.6.1",
+  "current": "2.6.2",
   "versions": [
+    {
+      "version": "2.6.2",
+      "label": "Beta v2.6.2",
+      "date": "2026-12-01",
+      "items": [
+        "为支持键盘快捷键的按钮加上按键提示：上一页/下一页（←/→）、显示答案（空格）、学习模式（S）、挖空（G）。",
+        "quiz 评分按钮已有的按键提示保持不变。"
+      ]
+    },
     {
       "version": "2.6.1",
       "label": "Beta v2.6.1",

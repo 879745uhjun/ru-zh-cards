@@ -1167,7 +1167,7 @@
     return '<div class="hide-slot ' + (isRu ? 'ru-hidden' : 'zh-hidden') + '">' +
       '<span class="hide-icon">' + icon + '</span>' +
       '<div class="hide-copy"><strong class="hide-title">' + title + '</strong><p class="hide-sub">' + sub + '</p></div>' +
-      '<button type="button" class="reveal-btn" data-reveal="' + kind + '">' + btn + '</button>' +
+      '<button type="button" class="reveal-btn" data-reveal="' + kind + '">' + btn + ' <kbd class="kbd-hint">空格</kbd></button>' +
     '</div>';
   }
 

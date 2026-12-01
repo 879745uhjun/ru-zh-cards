@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.6.1</title>
+<title>俄汉记忆卡 · Beta v2.6.2</title>
 
 <style>
 :root{
@@ -522,6 +522,23 @@ mark.search-hl{background:#f2d98b;color:inherit;padding:0 .08em;border-radius:2p
 .review-btn.is-empty{opacity:.62}
 .review-btn.is-empty .review-count{background:#efe7da;color:#9a8c7b}
 
+/* 键盘快捷键提示 */
+.kbd-hint{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:18px;height:16px;padding:0 4px;margin-left:4px;
+  border:1px solid rgba(0,0,0,.12);border-bottom-width:2px;border-radius:4px;
+  background:#fbf6ec;color:#7d7367;font-family:var(--mono);font-size:9px;font-weight:600;
+  line-height:1;vertical-align:middle;pointer-events:none;
+}
+.nav-btn .kbd-hint{margin-left:6px;opacity:.72;}
+.study-btn .kbd-hint{margin-left:8px;opacity:.72;}
+.mini-btn .kbd-hint{margin-left:3px;font-size:8.5px;opacity:.66;}
+.reveal-btn .kbd-hint{margin-left:6px;font-size:9px;opacity:.7;}
+.quiz-btn .kbd-hint{opacity:.72;}
+@media (max-width:640px){
+  .study-btn .kbd-hint,.nav-btn .kbd-hint{display:none;}
+}
+
 /* 随机抽查 */
 body.quiz-mode .mode-switch,
 body.quiz-mode #studyToggle,
@@ -712,7 +729,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.6.1</span>
+          <span class="alpha-badge">BETA v2.6.2</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -728,6 +745,7 @@ body{padding-top:46px;}
       <button type="button" class="btn study-btn" id="studyToggle" aria-pressed="false" title="默认显示语法；开启后点击单词才显示该词语法">
         <span class="switch" aria-hidden="true"><span></span></span>
         <span class="study-label">学习模式</span>
+        <kbd class="kbd-hint">S</kbd>
       </button>
 
       <button type="button" class="btn primary" id="importBtn">
@@ -794,9 +812,9 @@ body{padding-top:46px;}
         <span class="card-source" id="cardSource" hidden></span>
         <div class="card-top-right">
           <button type="button" class="mini-btn" id="sourceBtn">来源</button>
-          <button type="button" class="mini-btn" id="gapBtn" aria-pressed="false">挖空</button>
+          <button type="button" class="mini-btn" id="gapBtn" aria-pressed="false">挖空 <kbd class="kbd-hint">G</kbd></button>
           <button type="button" class="mini-btn" id="editCardBtn">编辑</button>
-          <button type="button" class="mini-btn" id="rehideBtn" hidden>隐藏答案</button>
+          <button type="button" class="mini-btn" id="rehideBtn" hidden>隐藏答案 <kbd class="kbd-hint">空格</kbd></button>
           <span class="card-index" id="cardIndex">CARD 01</span>
         </div>
       </div>
@@ -805,13 +823,13 @@ body{padding-top:46px;}
     </article>
 
     <nav class="pager" aria-label="翻页">
-      <button type="button" class="nav-btn" id="prevBtn"><span class="arrow">←</span><span class="nav-label">上一页</span></button>
+      <button type="button" class="nav-btn" id="prevBtn"><span class="arrow">←</span><span class="nav-label">上一页</span><kbd class="kbd-hint nav-kbd">←</kbd></button>
       <div class="page-jump">
         <label for="jumpInput" class="sr-only">跳到第几张</label>
         <input id="jumpInput" type="number" min="1" max="50" value="1" inputmode="numeric">
         <span class="page-total">/ <span id="jumpTotal">50</span></span>
       </div>
-      <button type="button" class="nav-btn" id="nextBtn"><span class="nav-label">下一页</span><span class="arrow">→</span></button>
+      <button type="button" class="nav-btn" id="nextBtn"><span class="nav-label">下一页</span><span class="arrow">→</span><kbd class="kbd-hint nav-kbd">→</kbd></button>
     </nav>
 
     <div class="hint-row">
@@ -969,7 +987,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.1">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.2">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -4670,7 +4688,7 @@ window.RU_ZH_LESSON8 = {
   "tag": "第 8 课",
   "cards": [
     {
-      "ru": "коммерч[е]ский кан[а]л",
+      "ru": "комм[е]рческий кан[а]л",
       "zh": "商业频道",
       "tag": "课文 1",
       "grammar": [
@@ -6435,7 +6453,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     return '<div class="hide-slot ' + (isRu ? 'ru-hidden' : 'zh-hidden') + '">' +
       '<span class="hide-icon">' + icon + '</span>' +
       '<div class="hide-copy"><strong class="hide-title">' + title + '</strong><p class="hide-sub">' + sub + '</p></div>' +
-      '<button type="button" class="reveal-btn" data-reveal="' + kind + '">' + btn + '</button>' +
+      '<button type="button" class="reveal-btn" data-reveal="' + kind + '">' + btn + ' <kbd class="kbd-hint">空格</kbd></button>' +
     '</div>';
   }
 
@@ -8317,8 +8335,17 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 </script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.6.1",
+  "current": "2.6.2",
   "versions": [
+    {
+      "version": "2.6.2",
+      "label": "Beta v2.6.2",
+      "date": "2026-12-01",
+      "items": [
+        "为支持键盘快捷键的按钮加上按键提示：上一页/下一页（←/→）、显示答案（空格）、学习模式（S）、挖空（G）。",
+        "quiz 评分按钮已有的按键提示保持不变。"
+      ]
+    },
     {
       "version": "2.6.1",
       "label": "Beta v2.6.1",
