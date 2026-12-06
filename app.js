@@ -966,7 +966,7 @@
   function emptyStateHtml() {
     var message = state.onlyReview
       ? '还没有标记为“需复习”的卡片。先退出“只练复习”，或在卡片底部标记“需复习”。'
-      : '没有符合当前筛选条件的卡片。可以换个分类、清空搜索，或恢复全部卡片。';
+      : '没有符合当前筛选条件的卡片。可以清空搜索，或恢复全部卡片。';
     return '<div class="empty-state">' +
       '<div class="empty-icon" aria-hidden="true">Я</div>' +
       '<h3>没有找到卡片</h3>' +
@@ -2434,7 +2434,8 @@
       if (field) field.hidden = this.value !== 'new';
     });
   });
-  $('#categorySelect').addEventListener('change', function () {
+  var categorySelect = $('#categorySelect');
+  if (categorySelect) categorySelect.addEventListener('change', function () {
     state.filter = this.value;
     refreshVisible({ fallbackIndex: 0 });
     render();

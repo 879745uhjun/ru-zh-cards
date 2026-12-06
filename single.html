@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.6.3</title>
+<title>俄汉记忆卡 · Beta v2.6.4</title>
 
 <style>
 :root{
@@ -730,7 +730,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.6.3</span>
+          <span class="alpha-badge">BETA v2.6.4</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -789,10 +789,6 @@ body{padding-top:46px;}
 
     <div class="toolbar" id="toolbar">
       <div class="filter-left">
-        <label class="select-wrap">
-          <span class="sr-only">按分类筛选</span>
-          <select id="categorySelect"></select>
-        </label>
         <label class="search-wrap">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <input id="searchInput" type="search" placeholder="搜索俄语 / 中文" autocomplete="off" spellcheck="false">
@@ -988,7 +984,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.3">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.4">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -6238,7 +6234,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   function emptyStateHtml() {
     var message = state.onlyReview
       ? '还没有标记为“需复习”的卡片。先退出“只练复习”，或在卡片底部标记“需复习”。'
-      : '没有符合当前筛选条件的卡片。可以换个分类、清空搜索，或恢复全部卡片。';
+      : '没有符合当前筛选条件的卡片。可以清空搜索，或恢复全部卡片。';
     return '<div class="empty-state">' +
       '<div class="empty-icon" aria-hidden="true">Я</div>' +
       '<h3>没有找到卡片</h3>' +
@@ -7706,7 +7702,8 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       if (field) field.hidden = this.value !== 'new';
     });
   });
-  $('#categorySelect').addEventListener('change', function () {
+  var categorySelect = $('#categorySelect');
+  if (categorySelect) categorySelect.addEventListener('change', function () {
     state.filter = this.value;
     refreshVisible({ fallbackIndex: 0 });
     render();
@@ -8333,8 +8330,16 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 </script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.6.3",
+  "current": "2.6.4",
   "versions": [
+    {
+      "version": "2.6.4",
+      "label": "Beta v2.6.4",
+      "date": "2026-12-03",
+      "items": [
+        "去掉卡片学习页工具栏里的“全部分类”筛选下拉，界面更简洁。"
+      ]
+    },
     {
       "version": "2.6.3",
       "label": "Beta v2.6.3",
