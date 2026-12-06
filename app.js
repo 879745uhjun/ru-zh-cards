@@ -59,11 +59,13 @@
   };
 
   var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
   var cardBody = $('#cardBody');
   var toastEl = $('#toast');
   var modal = $('#importModal');
   var editModal = $('#editModal');
   var sourceModal = $('#sourceModal');
+  var modeButtons = $$('.mode-switch button');
   var toastTimer = null;
   var lastFocus = null;
 
@@ -1176,14 +1178,6 @@
     return '<div class="note"><span class="note-label">语法提示</span><p>' + escapeHtml(card.note) + '</p></div>';
   }
 
-  function tagForDisplay(card) {
-    var tag = card.tag || '未分类';
-    if (state.mode === 'zh' && !state.revealed) {
-      return tag.split(' · ')[0] + ' · 回忆模式';
-    }
-    return tag;
-  }
-
   function render() {
     if (state.quiz) { renderQuiz(); return; }
     var deck = state.deck;
@@ -1208,12 +1202,13 @@
     $('#currentNum').textContent = total ? pad(state.index + 1) : '—';
     $('#totalNum').textContent = pad(total);
     $('#jumpTotal').textContent = total;
-    $('#jumpInput').max = Math.max(1, total);
-    $('#jumpInput').value = total ? state.index + 1 : '';
-    $('#jumpInput').placeholder = total ? '' : '–';
-    $('#jumpInput').disabled = total === 0;
+    var jumpInput = $('#jumpInput');
+    jumpInput.max = Math.max(1, total);
+    jumpInput.value = total ? state.index + 1 : '';
+    jumpInput.placeholder = total ? '' : '–';
+    jumpInput.disabled = total === 0;
     var cardTag = $('#cardTag');
-    if (cardTag) cardTag.textContent = card ? tagForDisplay(card) : '无结果';
+    if (cardTag) cardTag.textContent = (card && card.tag) || '未分类';
     var cardSource = $('#cardSource');
     if (cardSource) {
       var firstSource = card && Array.isArray(card.sources) && card.sources.length ? card.sources[0] : null;
@@ -1229,7 +1224,7 @@
     $('#cardIndex').textContent = card ? 'CARD ' + pad(state.index + 1) : '—';
     $('#progressBar').style.width = (total ? ((state.index + 1) / total * 100) : 0) + '%';
 
-    document.querySelectorAll('.mode-switch button').forEach(function (btn) {
+    modeButtons.forEach(function (btn) {
       var active = btn.dataset.mode === state.mode;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');

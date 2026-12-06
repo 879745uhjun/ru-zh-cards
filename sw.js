@@ -35,19 +35,8 @@ self.addEventListener('fetch', function (event) {
       var copy = response.clone();
       caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
       return response;
-    }).catch(function () { return caches.match(event.request).then(function (hit) { return hit || caches.match('./index.html'); }); }));
-    return;
-  }
-  if (/\.pdf$/i.test(url.pathname)) {
-    event.respondWith(caches.match(event.request).then(function (hit) {
-      if (hit) return hit;
-      return fetch(event.request).then(function (response) {
-        if (response.ok) {
-          var copy = response.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
-        }
-        return response;
-      });
+    }).catch(function () {
+      return caches.match(event.request).then(function (hit) { return hit || caches.match('./index.html'); });
     }));
     return;
   }
