@@ -1212,7 +1212,8 @@
     $('#jumpInput').value = total ? state.index + 1 : '';
     $('#jumpInput').placeholder = total ? '' : '–';
     $('#jumpInput').disabled = total === 0;
-    $('#cardTag').textContent = card ? tagForDisplay(card) : '无结果';
+    var cardTag = $('#cardTag');
+    if (cardTag) cardTag.textContent = card ? tagForDisplay(card) : '无结果';
     var cardSource = $('#cardSource');
     if (cardSource) {
       var firstSource = card && Array.isArray(card.sources) && card.sources.length ? card.sources[0] : null;
@@ -2290,7 +2291,8 @@
     $('#deckTitle').textContent = state.deck.title;
 
     if (q.finished) {
-      $('#cardTag').textContent = '抽查结果';
+      var qTag = $('#cardTag');
+      if (qTag) qTag.textContent = '抽查结果';
       $('#cardIndex').textContent = 'DONE';
       var srcEl = $('#cardSource');
       if (srcEl) srcEl.hidden = true;
@@ -2306,7 +2308,8 @@
 
     var item = q.items[q.index];
     var card = item.card;
-    $('#cardTag').textContent = (item.deckTag && item.deckTag !== item.deckName ? item.deckTag + ' · ' : '') + item.deckName;
+    var qTag2 = $('#cardTag');
+    if (qTag2) qTag2.textContent = (item.deckTag && item.deckTag !== item.deckName ? item.deckTag + ' · ' : '') + item.deckName;
     $('#cardIndex').textContent = 'Q ' + pad(q.index + 1);
     var srcEl2 = $('#cardSource');
     if (srcEl2) srcEl2.hidden = true;

@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.6.4",
+  "current": "2.6.5",
   "versions": [
+    {
+      "version": "2.6.5",
+      "label": "Beta v2.6.5",
+      "date": "2026-12-03",
+      "items": [
+        "去掉卡片正文上方的分类标签（如“课文 1”）显示。"
+      ]
+    },
     {
       "version": "2.6.4",
       "label": "Beta v2.6.4",
