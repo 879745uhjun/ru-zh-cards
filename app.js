@@ -1260,7 +1260,7 @@
   }
 
   function render() {
-    if (state.quiz) { renderCardSide(null); renderQuiz(); return; }
+    if (state.quiz) { renderRail(); renderCardSide(null); renderQuiz(); return; }
     var deck = state.deck;
     var total = state.visible.length;
     var card = total ? state.visible[state.index] : null;
