@@ -161,7 +161,8 @@ a{color:inherit}
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
 (function () {
-  var app = location.hostname === 'app.local' || location.search.indexOf('ui=v3') !== -1;
+  var app = location.hostname === 'app.local' || location.hostname === 'ruzh' ||
+    location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
   var files = ['app-v3.css?v=2.8.0'];
@@ -220,7 +221,7 @@ a{color:inherit}
         <a class="ghost-btn review-btn" id="reviewBtn" href="index.html?review=1">错题本 <span class="review-count" id="reviewCount">0</span></a>
         <button class="ghost-btn" id="quizBtn" type="button" title="从全部课程随机抽词组/句子自测">随机抽查</button>
         <button class="default-toggle" id="defaultToggle" type="button" aria-pressed="true" onclick="toggleDefault()"><span class="switch"></span>默认打开本书</button>
-        <a class="ghost-btn download-btn" id="downloadAppBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest" target="_blank" rel="noopener" title="下载 Windows 桌面版（安装包在 GitHub Releases）">⬇ 下载桌面版</a>
+        <a class="ghost-btn download-btn" id="downloadAppBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-Setup.exe" target="_blank" rel="noopener" title="下载 Windows 桌面版（安装包在 GitHub Releases）">⬇ 下载桌面版</a>
       </div>
     </div>
   </section>
@@ -244,7 +245,7 @@ a{color:inherit}
 
   <footer class="foot">
     <span>新东方大学俄语（3） · Beta v2.8.0</span>
-    <span class="foot-links"><a href="changelog.html">更新日志</a> · <a class="download-btn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest" target="_blank" rel="noopener">桌面版下载（Windows）</a></span>
+    <span class="foot-links"><a href="changelog.html">更新日志</a> · <a class="download-btn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-Setup.exe" target="_blank" rel="noopener">桌面版下载（Windows）</a></span>
   </footer>
 </main>
 

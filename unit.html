@@ -12,7 +12,8 @@
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
 (function () {
-  var app = location.hostname === 'app.local' || location.search.indexOf('ui=v3') !== -1;
+  var app = location.hostname === 'app.local' || location.hostname === 'ruzh' ||
+    location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
   var files = ['app-v3.css?v=2.8.0'];

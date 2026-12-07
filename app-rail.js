@@ -6,7 +6,7 @@
 
   // 注意：页面脚本可能会用 history.replaceState 改写地址栏（例如整课页切课程），
   // 那时 ?ui=v3 会被清掉，所以优先看 <head> 引导脚本已经打好的 app-ui 标记。
-  var isApp = location.hostname === 'app.local' ||
+  var isApp = location.hostname === 'app.local' || location.hostname === 'ruzh' ||
     document.documentElement.className.indexOf('app-ui') !== -1 ||
     location.search.indexOf('ui=v3') !== -1;
   if (!isApp) return;

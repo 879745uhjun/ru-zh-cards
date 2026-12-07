@@ -21,7 +21,9 @@
   var BUILTIN_LESSON9 = window.RU_ZH_LESSON9;
   // 桌面应用（WebView2 里的 app.local）才启用 v3 界面；浏览器端保持原来的版式。
   // 调试：任意地址后加 ?ui=v3 也能强制启用。
-  var IS_APP = (location.hostname === 'app.local') || location.search.indexOf('ui=v3') !== -1;
+  var IS_APP = (location.hostname === 'app.local') || (location.hostname === 'ruzh') ||
+    document.documentElement.className.indexOf('app-ui') !== -1 ||
+    location.search.indexOf('ui=v3') !== -1;
   // ---------- 全屏（由桌面端宿主执行，页面只负责发指令与同步状态） ----------
   var hostFullscreen = false;
 
