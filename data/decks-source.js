@@ -21,6 +21,7 @@
     if (window.RU_ZH_LESSON6) list.push(Object.assign({ id: 'lesson6' }, window.RU_ZH_LESSON6));
     if (window.RU_ZH_LESSON7) list.push(Object.assign({ id: 'lesson7' }, window.RU_ZH_LESSON7));
     if (window.RU_ZH_LESSON8) list.push(Object.assign({ id: 'lesson8' }, window.RU_ZH_LESSON8));
+    if (window.RU_ZH_LESSON9) list.push(Object.assign({ id: 'lesson9' }, window.RU_ZH_LESSON9));
     return list;
   }
 

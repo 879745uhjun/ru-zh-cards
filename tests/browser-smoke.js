@@ -85,7 +85,7 @@ function watch(target, label) {
       const select = document.getElementById('deckSelect');
       return { options: select ? Array.from(select.options).length : 0 };
     });
-    check('课程选择器有 8 课', deckInfo.options === 8, String(deckInfo.options));
+    check('课程选择器有 9 课', deckInfo.options === 9, String(deckInfo.options));
 
 
     // 第 6 课卡片
@@ -110,6 +110,12 @@ function watch(target, label) {
     await page.waitForSelector('.card .word', { timeout: 15000 });
     const lesson8Total = (await page.textContent('#totalNum')).trim();
     check('第 8 课共 43 张', Number(lesson8Total) === 43, lesson8Total);
+
+    await page.goto(base + 'index.html?deck=lesson9&card=1', { waitUntil: 'load' });
+    if (await page.locator('#versionOk').count()) await page.click('#versionOk');
+    await page.waitForSelector('.card .word', { timeout: 15000 });
+    const lesson9Total = (await page.textContent('#totalNum')).trim();
+    check('第 9 课共 8 张', Number(lesson9Total) === 8, lesson9Total);
 
     await page.goto(base + 'index.html?deck=lesson1', { waitUntil: 'load' });
     if (await page.locator('#versionOk').count()) await page.click('#versionOk');

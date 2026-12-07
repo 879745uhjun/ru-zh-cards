@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.7.0</title>
+<title>俄汉记忆卡 · Beta v2.8.0</title>
 
 <style>
 :root{
@@ -600,6 +600,16 @@ body.quiz-mode .quiz-hud{display:block !important;}
   .quiz-btn{padding:9px 16px;font-size:12.5px;}
 }
 
+/* ---- 应用端专属结构（app.local 或 ?ui=v3 时才启用，见 index.html 的引导脚本）----
+   浏览器端保持 v2.6.5 的版式：不显示课程栏、侧栏面板、专注按钮，学习进度按钮留在卡片内。 */
+.course-rail,
+.card-side,
+#railToggle,
+#focusToggle,
+#fullscreenToggle{display:none;}
+
+/* 专注模式里的显示方式切换：只有应用端专注模式下才出现 */
+.focus-modes{display:none;}
 
 </style>
 <style>
@@ -715,323 +725,29 @@ body{padding-top:46px;}
 }
 @media(prefers-reduced-motion:reduce){.version-panel{animation:none}}
 
-</style>
-<style>
-/* ===================================================================
-   俄汉记忆卡 · v2.6.6 界面层
-   把三个 UI 方案合成一套：
-     A 三栏工作台 —— 宽窗口下带左侧课程栏（≥1180px 自动出现）
-     C 纸质卡片   —— 默认主界面，卡片叠层 + NO.xx 编号 + 右侧进度/按钮
-     B 专注模式   —— 按 F 或点「专注」进入：深色满屏、单个词放到最大
-   只覆盖样式与布局，不改现有交互逻辑；styles.css 里没有的规则才写在这里。
-   =================================================================== */
-
-:root{
-  --stack-1:#f6efe2;
-  --stack-2:#e4d9c5;
-  --focus-bg:#11161d;
-  --focus-panel:#161c25;
-  --focus-ink:#f3ebe0;
-  --focus-muted:#9aa0a8;
-  --focus-line:rgba(255,255,255,.14);
-  --focus-accent:#e0725d;
+/* 双端状态行（本端 / 另一端 各在什么版本） */
+.version-ends{
+  margin:8px 0 0;color:#7d7367;font-size:11.5px;line-height:1.7;
 }
-
-/* ============ A · 左侧课程栏 ============ */
-
-.course-rail{display:none;}
-
-.rail-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:2px 6px 12px;
-}
-.rail-title{
-  color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
-}
-.rail-hint{color:#a89b89;font-family:var(--mono);font-size:9px;}
-.rail-list{display:flex;flex-direction:column;gap:2px;}
-.rail-item{
-  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;
-  width:100%;padding:9px 10px;border:0;border-radius:12px;background:transparent;
-  color:var(--ink-soft);font-size:12.5px;line-height:1.3;text-align:left;
-  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
-}
-.rail-item:hover{background:rgba(255,255,255,.72);color:var(--ink);}
-.rail-item.active{
-  background:var(--paper);color:var(--ink);font-weight:650;
-  box-shadow:0 2px 10px rgba(31,42,56,.08),inset 0 0 0 1px rgba(216,205,187,.75);
-}
-.rail-num{color:#a39786;font-family:var(--mono);font-size:10px;letter-spacing:.04em;}
-.rail-item.active .rail-num{color:var(--accent);}
-.rail-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.rail-count{color:#b0a291;font-family:var(--mono);font-size:9.5px;}
-.rail-item.active .rail-count{color:#8d7a62;}
-.rail-foot{
-  margin-top:10px;padding:10px 8px 0;border-top:1px solid rgba(216,205,187,.6);
-  color:var(--muted);font-size:10.5px;line-height:1.6;
-}
-.rail-foot b{color:var(--accent-deep);font-family:var(--mono);}
-
-/* 展开/收起课程栏的按钮，只在能显示左栏的宽度下出现 */
-#railToggle{display:none;}
-
-@media (min-width:1180px){
-  .page{
-    width:min(1320px, calc(100% - 64px));
-    display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:26px;align-items:start;
-  }
-  .topbar{grid-column:1 / -1;}
-  .stage{grid-column:2;min-width:0;}
-  .course-rail{
-    grid-column:1;grid-row:2;display:flex;flex-direction:column;
-    position:sticky;top:16px;margin-top:32px;padding:15px 11px 16px;
-    max-height:calc(100vh - 48px);overflow:auto;
-    border:1px solid rgba(216,205,187,.8);border-radius:20px;
-    background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(246,239,228,.9));
-    box-shadow:0 12px 30px rgba(31,42,56,.06);
-  }
-  #railToggle{display:inline-flex;}
-  body.rail-hidden .page{display:block;width:min(1180px, calc(100% - 64px));}
-  body.rail-hidden .course-rail{display:none;}
-}
-
-/* ============ C · 纸质卡片主界面 ============ */
-
-.card{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 188px;
-  grid-template-rows:auto minmax(0,1fr);
-  height:clamp(520px, calc(100vh - 336px), 660px);
-  margin-top:22px;
-  border-radius:20px;
-  border-color:rgba(216,205,187,.9);
-  background:linear-gradient(180deg,#fffdf8,#fdf7ec);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.9) inset,
-    0 12px 0 -8px var(--stack-1), 0 13px 0 -8px var(--stack-2),
-    0 24px 0 -16px var(--stack-1), 0 25px 0 -16px var(--stack-2),
-    0 40px 60px -30px rgba(31,42,56,.32);
-  overflow:hidden;
-}
-.card::before{display:none;}
-.card-top{grid-column:1 / -1;grid-row:1;padding:20px 26px 0;align-items:flex-start;}
-.card-body{grid-column:1;grid-row:2;padding:10px 30px 30px;}
-.card-index{
-  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
-  background:var(--ink);color:#f6efe2;font-family:var(--mono);font-size:10px;
-  font-weight:700;letter-spacing:.08em;
-}
-
-/* 右侧：进度 + 三个按钮 */
-.card-side{
-  grid-column:2;grid-row:2;
-  display:flex;flex-direction:column;gap:10px;
-  padding:8px 20px 24px 0;min-width:0;
-}
-.side-stats{display:flex;flex-direction:column;gap:8px;}
-.side-stat{
-  padding:12px 14px;border-radius:14px;
-  border:1px solid rgba(216,205,187,.65);
-  background:rgba(238,231,219,.55);
-}
-.side-stat b{
-  display:block;color:var(--ink);font-family:var(--mono);
-  font-size:23px;line-height:1.05;letter-spacing:-.02em;
-}
-.side-stat span{display:block;margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:.06em;}
-.side-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;}
-.card-actions{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;}
-.card-actions .actions-label{display:none;}
-.card-side .mark-btn{
-  justify-content:center;width:100%;padding:11px 10px;border-radius:12px;
-  background:rgba(255,255,255,.66);border-color:rgba(216,205,187,.9);
-  color:var(--ink-soft);font-size:12.5px;font-weight:650;
-}
-.card-side .mark-btn:hover{transform:none;background:#fff;border-color:#c9b79f;color:var(--ink);}
-.card-side .mark-btn .kbd-hint{display:none;}
-.card-side .mark-btn[data-mark="mastered"]{background:var(--accent-soft);border-color:#e4bcb4;color:var(--accent-deep);}
-.card-side .mark-btn[data-mark="mastered"].active{
-  background:var(--accent);border-color:var(--accent);color:#fff;
-  box-shadow:0 8px 18px rgba(178,58,47,.24);
-}
-.card-side .mark-btn[data-mark="review"].active{background:var(--accent-soft);border-color:#d9a89f;color:var(--accent-deep);}
-.card-side .due-label{margin:0;text-align:center;font-size:10px;}
-.side-gap{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
-  padding:11px 10px;border:1px solid rgba(216,205,187,.9);border-radius:12px;
-  background:rgba(255,255,255,.66);color:var(--ink-soft);font-size:12.5px;font-weight:650;
-  transition:background .16s ease,border-color .16s ease,color .16s ease;
-}
-.side-gap:hover{background:#fff;border-color:#c9b79f;color:var(--ink);}
-.side-gap[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
-.side-gap .kbd-hint{margin-left:2px;font-size:8.5px;opacity:.7;}
-
-/* 纸质版正文留白更松、字号略大 */
-.card-body .word{font-size:clamp(34px,3.35vw,50px);}
-.card-body .lead,.card-body .punct{font-size:clamp(34px,3.35vw,50px);}
-.card-body .zh-text{font-size:clamp(22px,2.15vw,29px);}
-.card-body .ru-block{gap:30px 18px;}
-
-.card-side.is-hidden{display:none;}
-#cardActions{display:block;}
-/* 抽查模式下横跨整行 */
-.card .quiz-footer{grid-column:1 / -1;}
-
-/* ============ B · 专注模式 ============ */
-
-#focusToggle{white-space:nowrap;}
-#focusToggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
-
-body.mode-focus{background:var(--focus-bg);}
-body.mode-focus .page{
-  display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:none;
-  height:100vh;min-height:0;overflow:hidden;padding:0;
-}
-body.mode-focus .global-sidebar{display:none!important;}
-body.mode-focus .topbar,
-body.mode-focus .course-rail,
-body.mode-focus .meta-row,
-body.mode-focus .progress,
-body.mode-focus .toolbar,
-body.mode-focus .hint-row,
-body.mode-focus .quiz-hud{display:none!important;}
-body.mode-focus .stage{
-  flex:1 1 auto;display:flex;flex-direction:column;gap:14px;
-  padding:18px 22px 84px;min-width:0;min-height:0;
-}
-body.mode-focus .card{
-  flex:1 1 0;display:flex;flex-direction:column;
-  height:auto;min-height:0;margin:0;padding:0;
-  border:1px solid rgba(255,255,255,.07);border-radius:22px;
-  background:linear-gradient(180deg,var(--focus-panel),var(--focus-bg));
-  box-shadow:0 30px 70px -40px #000;color:var(--focus-ink);overflow:hidden;
-}
-body.mode-focus .card-top{padding:16px 22px 0;color:var(--focus-muted);}
-body.mode-focus .card-source{
-  border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#cbb79c;
-}
-body.mode-focus .mini-btn{color:var(--focus-muted);}
-body.mode-focus .mini-btn:hover{color:var(--focus-ink);}
-body.mode-focus .card-index{background:#f3ebe0;color:#11161d;}
-body.mode-focus .card-body{
-  flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;
-  padding:22px 28px;overflow-y:auto;
-}
-body.mode-focus .card-body .word,
-body.mode-focus .card-body .lead,
-body.mode-focus .card-body .punct{font-size:clamp(38px,5.6vw,76px);color:var(--focus-ink);}
-body.mode-focus .card-body .word::after{background:var(--focus-ink);opacity:.5;}
-body.mode-focus .card-body .word .vowel{color:var(--focus-accent);}
-body.mode-focus .card-body .grammar{color:var(--focus-muted);font-size:11px;}
-body.mode-focus .card-body .grammar .g-case{color:var(--focus-accent);}
-body.mode-focus .card-body .zh-wrap{border-top-color:var(--focus-line);}
-body.mode-focus .card-body .zh-label{background:rgba(224,114,93,.16);color:var(--focus-accent);}
-body.mode-focus .card-body .zh-text{color:var(--focus-ink);font-size:clamp(23px,2.4vw,32px);}
-body.mode-focus .card-body .note{
-  background:rgba(255,255,255,.05);border-left-color:var(--focus-accent);
-}
-body.mode-focus .card-body .note p{color:#d9d2c7;}
-body.mode-focus .card-body .note-label{color:var(--focus-accent);}
-body.mode-focus .hide-slot{
-  border-color:var(--focus-line);background:rgba(255,255,255,.04);margin-top:24px;
-}
-body.mode-focus .hide-icon{background:rgba(255,255,255,.06);border-color:var(--focus-line);color:var(--focus-accent);}
-body.mode-focus .hide-title{color:var(--focus-ink);}
-body.mode-focus .hide-sub{color:var(--focus-muted);}
-body.mode-focus .reveal-btn{
-  border-color:rgba(255,255,255,.2);background:#f3ebe0;color:#11161d;
-}
-body.mode-focus .study-banner{
-  background:rgba(224,114,93,.12);border-color:rgba(224,114,93,.35);color:var(--focus-accent);
-  align-self:center;
-}
-body.mode-focus .card-side{
-  flex-direction:row;align-items:center;gap:10px;
-  padding:0 20px 18px;
-}
-body.mode-focus .side-stats{display:none;}
-body.mode-focus .side-actions{flex:1 1 auto;flex-direction:row;margin:0;gap:10px;}
-body.mode-focus #cardActions{flex:1 1 auto;display:flex;min-width:0;}
-body.mode-focus .card-actions{flex:1 1 auto;flex-direction:row;gap:10px;}
-body.mode-focus .card-side .mark-btn{
-  flex:1 1 0;padding:13px 12px;border-radius:13px;
-  background:rgba(255,255,255,.06);border-color:var(--focus-line);color:var(--focus-ink);
-}
-body.mode-focus .card-side .mark-btn:hover{background:rgba(255,255,255,.12);color:#fff;}
-body.mode-focus .card-side .mark-btn[data-mark="mastered"]{background:#f3ebe0;border-color:#f3ebe0;color:#11161d;}
-body.mode-focus .card-side .mark-btn[data-mark="mastered"].active{
-  background:var(--focus-accent);border-color:var(--focus-accent);color:#fff;box-shadow:none;
-}
-body.mode-focus .card-side .mark-btn[data-mark="review"].active{
-  background:rgba(224,114,93,.22);border-color:rgba(224,114,93,.5);color:#f3ebe0;
-}
-body.mode-focus .side-gap{
-  flex:0 0 auto;width:auto;padding:13px 18px;border-radius:13px;
-  background:rgba(255,255,255,.06);border-color:var(--focus-line);color:var(--focus-ink);
-}
-body.mode-focus .side-gap:hover{background:rgba(255,255,255,.12);color:#fff;}
-body.mode-focus .side-gap[aria-pressed="true"]{background:#f3ebe0;border-color:#f3ebe0;color:#11161d;}
-body.mode-focus .side-actions .due-label{display:none;}
-body.mode-focus .pager{
-  position:fixed;left:0;right:0;bottom:14px;z-index:20;
-  margin:0;padding:0 22px;justify-content:space-between;
-}
-body.mode-focus .page-jump{display:none;}
-body.mode-focus .nav-btn{
-  background:rgba(255,255,255,.05);border-color:var(--focus-line);color:var(--focus-ink);
-}
-body.mode-focus .nav-btn:hover:not(:disabled){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);}
-body.mode-focus .nav-btn:disabled{opacity:.28;}
-body.mode-focus .pager{margin-top:2px;}
-body.mode-focus #prevBtn,body.mode-focus #nextBtn{min-width:150px;justify-content:center;}
-body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
-
-/* ============ 中等宽度：右栏改到底部 ============ */
-
-@media (max-width:980px){
-  .card{
-    display:flex;flex-direction:column;
-    height:auto;min-height:clamp(440px, calc(100vh - 330px), 620px);
-  }
-  .card-top{padding:18px 22px 0;}
-  .card-body{padding:10px 22px 22px;flex:1 1 auto;}
-  .card-side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:0 22px 20px;gap:8px;}
-  .side-stats{flex-direction:row;width:100%;gap:8px;}
-  .side-stat{flex:1 1 0;padding:9px 12px;}
-  .side-stat b{font-size:18px;}
-  .side-actions{flex:1 1 100%;flex-direction:row;margin:0;gap:8px;}
-  #cardActions{flex:1 1 auto;display:flex;min-width:0;}
-  .card-actions{flex:1 1 auto;flex-direction:row;gap:8px;}
-  .card-side .mark-btn{flex:1 1 0;width:auto;padding:10px 6px;font-size:11.5px;white-space:nowrap;}
-  .side-gap{flex:0 0 auto;width:auto;padding:10px 12px;white-space:nowrap;}
-  .side-gap .kbd-hint{display:none;}
-}
-
-@media (max-width:680px){
-  /* 手机上：对照切换占一行，学习模式 + 专注一行，导入按钮独占一行 */
-  .top-actions{grid-template-columns:minmax(0,1fr) auto;gap:7px;}
-  .mode-switch{grid-row:2;grid-column:1 / -1;justify-self:stretch;}
-  .study-btn{grid-row:3;grid-column:1;justify-self:start;}
-  #focusToggle{grid-row:3;grid-column:2;justify-self:end;}
-  .top-actions .btn.primary{grid-row:4;grid-column:1 / -1;justify-self:stretch;}
-  .card-side{padding:0 14px 16px;}
-  .side-stats{gap:6px;}
-  .side-stat{padding:8px 10px;}
-  .side-stat b{font-size:16px;}
-  .side-stat span{font-size:9px;}
-  body.mode-focus .stage{padding:10px 10px 12px;}
-  body.mode-focus .card-body .word,
-  body.mode-focus .card-body .lead,
-  body.mode-focus .card-body .punct{font-size:clamp(28px,9vw,44px);}
-  body.mode-focus .card-side{padding:0 10px 12px;flex-wrap:wrap;}
-  body.mode-focus #prevBtn,body.mode-focus #nextBtn{min-width:0;flex:1 1 0;}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .rail-item,.side-gap,.card-side .mark-btn{transition:none;}
-}
+.version-ends b{color:#1f2a38;font-weight:650;}
 
 </style>
+<script>
+/* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
+   调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
+(function () {
+  var app = location.hostname === 'app.local' || location.search.indexOf('ui=v3') !== -1;
+  if (!app) return;
+  document.documentElement.className += ' app-ui';
+  var files = ['study-v3.css?v=2.8.0'];
+  files.forEach(function (href) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  });
+})();
+</script>
 
 
 
@@ -1046,7 +762,7 @@ body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.7.0</span>
+          <span class="alpha-badge">BETA v2.8.0</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1074,6 +790,12 @@ body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         专注
         <kbd class="kbd-hint">F</kbd>
+      </button>
+
+      <button type="button" class="btn" id="fullscreenToggle" aria-pressed="false" title="全屏（F11）：隐藏菜单栏、铺满屏幕">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="fs-label">全屏</span>
+        <kbd class="kbd-hint">F11</kbd>
       </button>
 
       <button type="button" class="btn primary" id="importBtn">
@@ -1142,6 +864,11 @@ body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
     <article class="card" id="card" aria-live="polite">
       <div class="card-top">
         <span class="card-source" id="cardSource" hidden></span>
+        <div class="focus-modes" id="focusModes" role="tablist" aria-label="显示方式">
+          <button type="button" data-mode="both" role="tab" aria-selected="true">对照</button>
+          <button type="button" data-mode="ru" role="tab" aria-selected="false">俄 → 汉</button>
+          <button type="button" data-mode="zh" role="tab" aria-selected="false">汉 → 俄</button>
+        </div>
         <div class="card-top-right">
           <button type="button" class="mini-btn" id="sourceBtn">来源</button>
           <button type="button" class="mini-btn" id="editCardBtn">编辑</button>
@@ -1325,7 +1052,7 @@ body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.7.0">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.0">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -5497,6 +5224,116 @@ window.RU_ZH_LESSON8 = {
 
 </script>
 <script>
+window.RU_ZH_LESSON9 = {
+  "title": "第 9 课 · 民俗与节日",
+  "subtitle": "Урок 9 · 词汇（部分）",
+  "tag": "第 9 课",
+  "cards": [
+    {
+      "ru": "нар[о]дное гул[я]нье",
+      "zh": "民间游园会",
+      "tag": "民俗节日",
+      "grammar": [
+        "形容词 · 中性 · 主格",
+        "名词 · 中性 · 主格"
+      ]
+    },
+    {
+      "ru": "М[а]сленица",
+      "zh": "送冬节（谢肉节）",
+      "tag": "民俗节日",
+      "note": "多神教遗留的送冬节日，一整个星期吃薄饼、烧稻草人；也叫 Проводы зимы（重音在第二个 о）。",
+      "grammar": [
+        "名词 · 阴性 · 主格"
+      ],
+      "ruVariants": [
+        {
+          "ru": "Пров[о]ды зим[ы]",
+          "zh": "送冬节（送别冬天）",
+          "grammar": [
+            "名词 · 复数 · 主格",
+            "名词 · 阴性 · 属格"
+          ]
+        }
+      ]
+    },
+    {
+      "ru": "кат[а]ться на с[а]нках",
+      "zh": "滑小雪橇",
+      "tag": "民俗节日",
+      "grammar": [
+        "动词 · 未完成体 · 不定式",
+        "前置词",
+        "名词 · 复数 · 前置格"
+      ]
+    },
+    {
+      "ru": "провож[а]ть дл[и]нную з[и]му",
+      "zh": "送别漫长的冬天",
+      "tag": "民俗节日",
+      "grammar": [
+        "动词 · 未完成体 · 不定式",
+        "形容词 · 阴性 · 宾格",
+        "名词 · 阴性 · 宾格"
+      ]
+    },
+    {
+      "ru": "отмеч[а]ть традици[о]нный пр[а]здник",
+      "zh": "庆祝传统节日",
+      "tag": "民俗节日",
+      "grammar": [
+        "动词 · 未完成体 · 不定式",
+        "形容词 · 阳性 · 宾格",
+        "名词 · 阳性 · 宾格"
+      ],
+      "ruVariants": [
+        {
+          "ru": "пр[а]здновать традици[о]нный пр[а]здник",
+          "zh": "庆祝传统节日",
+          "grammar": [
+            "动词 · 未完成体 · 不定式",
+            "形容词 · 阳性 · 宾格",
+            "名词 · 阳性 · 宾格"
+          ]
+        }
+      ]
+    },
+    {
+      "ru": "прощ[а]ться с зим[о]й",
+      "zh": "与冬天告别",
+      "tag": "民俗节日",
+      "grammar": [
+        "动词 · 未完成体 · 不定式",
+        "前置词",
+        "名词 · 阴性 · 工具格"
+      ]
+    },
+    {
+      "ru": "посмотр[е]ть сво[и]ми глаз[а]ми",
+      "zh": "亲眼看看",
+      "tag": "民俗节日",
+      "note": "直译「用自己的眼睛看一看」。просмотреть 是「浏览、过一遍」，不能表示「亲眼看到」；表示「亲眼看看」用 посмотреть（完成体）。",
+      "grammar": [
+        "动词 · 完成体 · 不定式",
+        "代词 · 复数 · 工具格",
+        "名词 · 复数 · 工具格"
+      ]
+    },
+    {
+      "ru": "кан[у]н н[о]вого г[о]да",
+      "zh": "除夕",
+      "tag": "民俗节日",
+      "grammar": [
+        "名词 · 阳性 · 主格",
+        "形容词 · 阳性 · 属格",
+        "名词 · 阳性 · 属格"
+      ]
+    }
+  ]
+};
+
+</script>
+<script>
 (function () {
   'use strict';
 
@@ -5520,6 +5357,7 @@ window.RU_ZH_LESSON8 = {
     if (window.RU_ZH_LESSON6) list.push(Object.assign({ id: 'lesson6' }, window.RU_ZH_LESSON6));
     if (window.RU_ZH_LESSON7) list.push(Object.assign({ id: 'lesson7' }, window.RU_ZH_LESSON7));
     if (window.RU_ZH_LESSON8) list.push(Object.assign({ id: 'lesson8' }, window.RU_ZH_LESSON8));
+    if (window.RU_ZH_LESSON9) list.push(Object.assign({ id: 'lesson9' }, window.RU_ZH_LESSON9));
     return list;
   }
 
@@ -5627,6 +5465,157 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   var BUILTIN_LESSON6 = window.RU_ZH_LESSON6;
   var BUILTIN_LESSON7 = window.RU_ZH_LESSON7;
   var BUILTIN_LESSON8 = window.RU_ZH_LESSON8;
+  var BUILTIN_LESSON9 = window.RU_ZH_LESSON9;
+  // 桌面应用（WebView2 里的 app.local）才启用 v3 界面；浏览器端保持原来的版式。
+  // 调试：任意地址后加 ?ui=v3 也能强制启用。
+  var IS_APP = (location.hostname === 'app.local') || location.search.indexOf('ui=v3') !== -1;
+  // ---------- 全屏（由桌面端宿主执行，页面只负责发指令与同步状态） ----------
+  var hostFullscreen = false;
+
+  function hostBridge() {
+    return (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
+  }
+
+  function postToHost(payload) {
+    var bridge = hostBridge();
+    if (!bridge) return false;
+    try { bridge.postMessage(payload); return true; } catch (err) { return false; }
+  }
+
+  function updateFullscreenButton() {
+    var btn = $('#fullscreenToggle');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', hostFullscreen ? 'true' : 'false');
+    btn.title = hostFullscreen ? '退出全屏（F11 或 Esc）' : '全屏（F11）：隐藏菜单栏、铺满屏幕';
+    var label = btn.querySelector('.fs-label');
+    if (label) label.textContent = hostFullscreen ? '退出全屏' : '全屏';
+  }
+
+  function toggleFullscreen() {
+    if (!IS_APP) return;
+    if (!hostBridge()) {
+      showToast('全屏只在桌面版可用');
+      return;
+    }
+    postToHost({ type: 'fullscreen', on: !hostFullscreen });
+  }
+
+  function initHostBridge() {
+    if (!IS_APP) return;
+    var bridge = hostBridge();
+    if (!bridge || !bridge.addEventListener) return;
+    bridge.addEventListener('message', function (event) {
+      var data = event.data;
+      if (!data || data.type !== 'fullscreen') return;
+      hostFullscreen = !!data.on;
+      document.body.classList.toggle('host-fullscreen', hostFullscreen);
+      updateFullscreenButton();
+    });
+    // 调试：?fs=1 启动即请求全屏
+    if (/[?&]fs=1/.test(location.search)) {
+      setTimeout(function () { postToHost({ type: 'fullscreen', on: true }); }, 400);
+    }
+  }
+
+  // ---------- 应用端弹窗（浏览器端继续用原生 confirm / prompt，保持原样） ----------
+  function uiDialog(opts) {
+    opts = opts || {};
+    var text = opts.text || '';
+    var kind = opts.kind || 'confirm';
+
+    if (!IS_APP) {
+      if (kind === 'prompt') {
+        var value = window.prompt(text, opts.value || '');
+        return Promise.resolve(value);
+      }
+      if (kind === 'alert') {
+        window.alert(text);
+        return Promise.resolve(true);
+      }
+      return Promise.resolve(window.confirm(text));
+    }
+
+    return new Promise(function (resolve) {
+      var wrap = document.createElement('div');
+      wrap.className = 'ui-dialog' + (opts.danger ? ' is-danger' : '');
+      wrap.setAttribute('role', 'dialog');
+      wrap.setAttribute('aria-modal', 'true');
+
+      var inputHtml = kind === 'prompt'
+        ? '<input class="ui-dialog-input" type="text" value="' + escapeHtml(opts.value || '') + '">'
+        : '';
+      var cancelHtml = kind === 'alert' ? '' :
+        '<button type="button" class="ui-dialog-btn ghost" data-ui-cancel>' + escapeHtml(opts.cancelText || '取消') + '</button>';
+
+      wrap.innerHTML =
+        '<div class="ui-dialog-backdrop" data-ui-cancel></div>' +
+        '<section class="ui-dialog-panel">' +
+          (opts.title ? '<h3 class="ui-dialog-title">' + escapeHtml(opts.title) + '</h3>' : '') +
+          '<p class="ui-dialog-text">' + escapeHtml(text) + '</p>' +
+          inputHtml +
+          '<footer class="ui-dialog-foot">' +
+            cancelHtml +
+            '<button type="button" class="ui-dialog-btn primary" data-ui-ok>' + escapeHtml(opts.okText || '确定') + '</button>' +
+          '</footer>' +
+        '</section>';
+
+      document.body.appendChild(wrap);
+      var input = wrap.querySelector('.ui-dialog-input');
+      var okBtn = wrap.querySelector('[data-ui-ok]');
+      var closed = false;
+
+      function close(result) {
+        if (closed) return;
+        closed = true;
+        document.removeEventListener('keydown', onKey, true);
+        wrap.classList.add('is-closing');
+        setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 120);
+        resolve(result);
+      }
+      function onKey(event) {
+        if (event.key === 'Escape') { event.preventDefault(); close(kind === 'prompt' ? null : false); return; }
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          close(kind === 'prompt' ? (input ? input.value : '') : true);
+        }
+      }
+
+      wrap.addEventListener('click', function (event) {
+        if (event.target.closest('[data-ui-ok]')) {
+          close(kind === 'prompt' ? (input ? input.value : '') : true);
+          return;
+        }
+        if (event.target.closest('[data-ui-cancel]')) {
+          close(kind === 'prompt' ? null : false);
+        }
+      });
+      document.addEventListener('keydown', onKey, true);
+      setTimeout(function () { (input || okBtn).focus(); if (input) input.select(); }, 30);
+    });
+  }
+
+  function uiConfirm(text, opts) {
+    var options = opts || {};
+    options.text = text;
+    options.kind = 'confirm';
+    return uiDialog(options);
+  }
+
+  function uiAlert(text, opts) {
+    var options = opts || {};
+    options.text = text;
+    options.kind = 'alert';
+    return uiDialog(options);
+  }
+
+  function uiPrompt(text, value, opts) {
+    var options = opts || {};
+    options.text = text;
+    options.value = value;
+    options.kind = 'prompt';
+    return uiDialog(options);
+  }
+
   var VOWELS = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ';
   var WORD_RE = /(?:[А-Яа-яЁёA-Za-z0-9]|\[[А-Яа-яЁё]\])+(?:[-–—](?:[А-Яа-яЁёA-Za-z0-9]|\[[А-Яа-яЁё]\])+)*/g;
   var CASE_RE = /(主格|宾格|与格|属格|工具格|前置格|第一格|第二格|第三格|第四格|第五格|第六格)/g;
@@ -5655,6 +5644,8 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     filter: 'all',
     query: '',
     random: false,
+    randomOrder: null,
+    randomSig: '',
     onlyReview: false,
     dueOnly: false,
     progress: {},
@@ -5988,6 +5979,19 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     if (!cards.length) {
       throw new Error('没有有效卡片。' + warnings.slice(0, 3).join('；'));
     }
+    // 去重：同一张卡（俄语 + 中文相同）只保留第一次出现的，避免历史导入/追加留下的重复条目
+    var seenCards = {};
+    var uniqueCards = [];
+    cards.forEach(function (card) {
+      var key = cardKey(card);
+      if (seenCards[key]) return;
+      seenCards[key] = true;
+      uniqueCards.push(card);
+    });
+    if (uniqueCards.length !== cards.length) {
+      warnings.push('已合并 ' + (cards.length - uniqueCards.length) + ' 张重复卡片');
+      cards = uniqueCards;
+    }
     return { id: deckId, title: title, subtitle: subtitle, tag: tag, cards: cards, warnings: warnings };
   }
 
@@ -6066,6 +6070,11 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       var lesson8 = Object.assign({}, BUILTIN_LESSON8);
       lesson8.id = 'lesson8';
       list.push(lesson8);
+    }
+    if (BUILTIN_LESSON9) {
+      var lesson9 = Object.assign({}, BUILTIN_LESSON9);
+      lesson9.id = 'lesson9';
+      list.push(lesson9);
     }
     return list;
   }
@@ -6511,13 +6520,60 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     return list;
   }
 
+  // 随机顺序的“签名”：换课 / 换筛选 / 改搜索 / 词数变化时才重新抽一次
+  function randomSignature(count) {
+    return [
+      state.deckId,
+      state.filter,
+      state.query,
+      state.onlyReview ? 1 : 0,
+      state.dueOnly ? 1 : 0,
+      count
+    ].join('|');
+  }
+
+  // 按缓存的随机顺序排列；还没有缓存（或条件变了）就抽一次并记住
+  function applyRandomOrder(cards) {
+    var sig = randomSignature(cards.length);
+    var order = state.randomOrder;
+    if (!Array.isArray(order) || state.randomSig !== sig || !order.length) {
+      var keys = cards.map(cardKey);
+      shuffle(keys);
+      state.randomOrder = keys;
+      state.randomSig = sig;
+      order = keys;
+    }
+    var rank = {};
+    order.forEach(function (key, i) { rank[key] = i; });
+    return cards.slice().sort(function (a, b) {
+      var ra = rank[cardKey(a)];
+      var rb = rank[cardKey(b)];
+      if (ra == null) ra = Number.MAX_SAFE_INTEGER;
+      if (rb == null) rb = Number.MAX_SAFE_INTEGER;
+      return ra - rb;
+    });
+  }
+
+  function resetRandomOrder() {
+    state.randomOrder = null;
+    state.randomSig = '';
+  }
+
   function refreshVisible(options) {
     options = options || {};
     var previous = currentCard();
     var preferred = options.preferredKey != null ? options.preferredKey : (previous ? cardKey(previous) : '');
     var fallback = typeof options.fallbackIndex === 'number' ? options.fallbackIndex : state.index;
     var cards = state.deck.cards.filter(matchesFilter);
-    if (state.random) shuffle(cards);
+    // 同一张卡只保留一次（文件里的重复 / 历史导入的重复）
+    var seenVisible = {};
+    cards = cards.filter(function (card) {
+      var key = cardKey(card);
+      if (seenVisible[key]) return false;
+      seenVisible[key] = true;
+      return true;
+    });
+    if (state.random) cards = applyRandomOrder(cards);
     state.visible = cards;
     if (!cards.length) {
       state.index = 0;
@@ -6607,7 +6663,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   // 左栏课程列表（方案 A）：只在宽窗口显示，窄屏幕全靠 #deckSelect
   function renderRail() {
     var list = $('#railList');
-    if (!list) return;
+    if (!list || !IS_APP) return;
     var decks = state.decks.filter(function (deck) { return deck.id !== 'plan' && deck.id !== 'review'; });
     list.innerHTML = decks.map(function (deck, i) {
       var active = deck.id === state.deckId;
@@ -6626,7 +6682,8 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     var stats = $('#sideStats');
     var actions = $('#cardActions');
     var side = $('#cardSide');
-    if (side) side.classList.toggle('is-hidden', !!state.quiz);
+    if (side) side.classList.toggle('is-hidden', !IS_APP || !!state.quiz);
+    if (!IS_APP) return;
     if (stats) {
       var cards = (state.deck && state.deck.cards) || [];
       stats.innerHTML =
@@ -6643,6 +6700,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   }
 
   function setRail(on) {
+    if (!IS_APP) return;
     state.rail = !!on;
     applyRailState();
     saveUI();
@@ -6650,6 +6708,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 
   // 专注模式（方案 B）：深色满屏 + 只看俄语，空格看中文；退出时恢复原来的对照模式
   function setFocus(on) {
+    if (!IS_APP) return;
     on = !!on;
     if (on === state.focus) return;
     if (on) {
@@ -6868,6 +6927,178 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     return '<div class="note"><span class="note-label">语法提示</span><p>' + escapeHtml(card.note) + '</p></div>';
   }
 
+  // 当前卡片的正文 HTML（render 与「测量探针」共用，保证测量结果一致）
+  function buildCardBodyHtml(card) {
+    var body = '';
+    var ruVisible = state.mode !== 'zh' || state.revealed;
+    if (state.study && ruVisible) {
+      body += '<div class="study-banner">学习模式：点击单词查看该词语法' + (card.note ? ' · 语法提示已隐藏' : '') + '</div>';
+    }
+    if (state.mode === 'zh') {
+      body += zhHtml(card, true);
+      if (state.revealed) body += ruHtml(card, false);
+      else body += hideHtml('ru', card);
+    } else {
+      body += ruHtml(card, true);
+      if (state.mode === 'ru' && !state.revealed) body += hideHtml('zh', card);
+      else body += zhHtml(card, false);
+    }
+    if ((state.mode === 'both' || state.revealed) && !state.study) {
+      body += noteHtml(card);
+    }
+    if (!IS_APP) body += cardActionsHtml(card);
+    return body;
+  }
+
+  // ---------- 整课统一字号：同一课里所有卡片用同一个缩放比例，长短句不会一大一小 ----------
+  var _fitCache = { sig: '', scale: 1 };
+
+  function fitSignature() {
+    var body = $('#cardBody');
+    var width = body ? Math.round(body.clientWidth) : 0;
+    var height = body ? Math.round(body.clientHeight) : 0;
+    return [
+      state.deckId, state.filter, state.query,
+      state.onlyReview ? 1 : 0, state.dueOnly ? 1 : 0,
+      state.mode, state.study ? 1 : 0, state.revealed ? 1 : 0,
+      state.gapMode ? 1 : 0, state.visible.length, width + 'x' + height
+    ].join('|');
+  }
+
+  function ensureFitProbe(width, height) {
+    var probe = $('#fitProbe');
+    if (!probe) {
+      probe = document.createElement('div');
+      probe.id = 'fitProbe';
+      probe.className = 'card-body fit-probe';
+      probe.setAttribute('aria-hidden', 'true');
+      var host = $('#card') || document.body;
+      host.appendChild(probe);
+    }
+    probe.style.width = width + 'px';
+    probe.style.height = height + 'px';
+    return probe;
+  }
+
+  function scaleNeededFor(probe, card, availHeight) {
+    probe.innerHTML = buildCardBodyHtml(card);
+    var low = 0.55;
+    var high = 1;
+    var best = 0.55;
+    for (var i = 0; i < 7; i++) {
+      var mid = (low + high) / 2;
+      probe.style.setProperty('--fit', mid.toFixed(2));
+      if (probe.scrollHeight <= availHeight + 2) {
+        best = mid;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    probe.innerHTML = '';
+    return best;
+  }
+
+  // 等到卡片主体真的有尺寸再测量（刚渲染时 clientHeight 可能是 0，会得出错误比例）
+  function whenMeasurable(callback, tries) {
+    var attempt = tries || 0;
+    var body = $('#cardBody');
+    if (body && body.clientWidth > 120 && body.clientHeight > 120) {
+      callback();
+      return;
+    }
+    if (attempt > 60) return;
+    window.requestAnimationFrame(function () { whenMeasurable(callback, attempt + 1); });
+  }
+
+  // 取整课里「最长几张」来量，得到能容纳它们的最小比例，所有卡片共用这个比例
+  function deckFitScale() {
+    if (!IS_APP) return 1;
+    var body = $('#cardBody');
+    if (!body || !body.clientWidth || !body.clientHeight) return 1;
+    if (houseFullscreenSkip()) return 1;
+
+    var sig = fitSignature();
+    if (_fitCache.sig === sig) return _fitCache.scale;
+
+    var cards = state.visible.slice(0).sort(function (a, b) {
+      var la = (a.ru || '').length + (a.zh || '').length;
+      var lb = (b.ru || '').length + (b.zh || '').length;
+      return lb - la;
+    });
+    var probe = ensureFitProbe(body.clientWidth, body.clientHeight);
+    var scale = 1;
+    var _fitNeeded = [];
+    var sample = cards.slice(0, 8);
+    for (var i = 0; i < sample.length; i++) {
+      var need = scaleNeededFor(probe, sample[i], body.clientHeight);
+      _fitNeeded.push({ ru: (sample[i].ru || '').slice(0, 12), need: Math.round(need * 100) / 100 });
+      if (need < scale) scale = need;
+    }
+    probe.innerHTML = '';
+    _fitCache = { sig: sig, scale: scale };
+    window.__fitInfo = { scale: scale, sig: sig, sample: sample.length, bodyH: body.clientHeight, bodyW: body.clientWidth, needed: _fitNeeded };
+    return scale;
+  }
+
+  function houseFullscreenSkip() {
+    return document.body.classList.contains('mode-focus');
+  }
+
+  function invalidateFit() {
+    _fitCache = { sig: '', scale: 1 };
+  }
+
+  // 应用整课统一的缩放；算不出来就先按 1 显示，等布局稳定后再算并套用
+  var _deckFitTimer = null;
+
+  function renderFit() {
+    if (!IS_APP) return;
+    var card = $('#card');
+    if (!card) return;
+    if (houseFullscreenSkip()) {
+      card.style.removeProperty('--fit');
+      return;
+    }
+    if (_fitCache.sig === fitSignature()) {
+      card.style.setProperty('--fit', _fitCache.scale.toFixed(2));
+      return;
+    }
+    card.style.setProperty('--fit', '1');
+    whenMeasurable(function () {
+      var scale = deckFitScale();
+      var el = $('#card');
+      if (el) el.style.setProperty('--fit', scale.toFixed(2));
+      scheduleFit();
+    });
+  }
+
+  // 应用端：内容放不下时按比例缩小字号与间距，做到一屏显示不用滚动
+  var _fitTimer = null;
+  function fitCard() {
+    var card = $('#card');
+    var body = $('#cardBody');
+    if (!card || !body) return;
+    if (document.body.classList.contains('mode-focus')) {
+      card.style.removeProperty('--fit');
+      return;
+    }
+    var scale = deckFitScale();
+    card.style.setProperty('--fit', scale.toFixed(2));
+    var guard = 0;
+    while (body.scrollHeight > body.clientHeight + 2 && scale > 0.5 && guard < 10) {
+      scale -= 0.02;
+      card.style.setProperty('--fit', scale.toFixed(2));
+      guard++;
+    }
+  }
+
+  function scheduleFit() {
+    if (!IS_APP) return;
+    if (_fitTimer) clearTimeout(_fitTimer);
+    _fitTimer = setTimeout(fitCard, 30);
+  }
+
   function render() {
     if (state.quiz) { renderRail(); renderCardSide(null); renderQuiz(); return; }
     var deck = state.deck;
@@ -6911,14 +7142,16 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
         cardSource.hidden = true;
       }
     }
-    $('#cardIndex').textContent = card ? 'NO.' + pad(state.index + 1) : '—';
+    $('#cardIndex').textContent = card ? (IS_APP ? 'NO.' : 'CARD ') + pad(state.index + 1) : '—';
     $('#progressBar').style.width = (total ? ((state.index + 1) / total * 100) : 0) + '%';
 
-    modeButtons.forEach(function (btn) {
-      var active = btn.dataset.mode === state.mode;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.mode-switch button, #focusModes button'),
+      function (btn) {
+        var active = btn.dataset.mode === state.mode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
 
     var studyBtn = $('#studyToggle');
     studyBtn.setAttribute('aria-pressed', state.study ? 'true' : 'false');
@@ -6958,28 +7191,9 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       return;
     }
 
-    var body = '';
-    var ruVisible = state.mode !== 'zh' || state.revealed;
-    if (state.study && ruVisible) {
-      body += '<div class="study-banner">学习模式：点击单词查看该词语法' + (card.note ? ' · 语法提示已隐藏' : '') + '</div>';
-    }
-
-    if (state.mode === 'zh') {
-      body += zhHtml(card, true);
-      if (state.revealed) body += ruHtml(card, false);
-      else body += hideHtml('ru', card);
-    } else {
-      body += ruHtml(card, true);
-      if (state.mode === 'ru' && !state.revealed) body += hideHtml('zh', card);
-      else body += zhHtml(card, false);
-    }
-
-    if ((state.mode === 'both' || state.revealed) && !state.study) {
-      body += noteHtml(card);
-    }
-
-    cardBody.innerHTML = body;
+    cardBody.innerHTML = buildCardBodyHtml(card);
     cardBody.classList.toggle('study-mode', state.study);
+    renderFit();
     saveUI();
   }
 
@@ -7008,13 +7222,18 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       showToast('已经是最后一个单元');
       return;
     }
-    var message = '「' + state.deck.title + '」已结束。\n\n是否继续到下一课：\n「' + next.title + '」？';
-    if (window.confirm(message)) {
+    var message = '「' + state.deck.title + '」已结束，要接着背「' + next.title + '」吗？';
+    uiConfirm(message, {
+      title: '下一课',
+      okText: '继续到「' + shortDeckTitle(next.title) + '」',
+      cancelText: '留在本课'
+    }).then(function (ok) {
+      if (!ok) return;
       switchDeck(next.id);
       state.index = 0;
       state.revealed = false;
       render();
-    }
+    });
   }
 
   function goTo(index) {
@@ -7029,6 +7248,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     if (!['both', 'ru', 'zh'].includes(mode)) return;
     state.mode = mode;
     state.revealed = false;
+    if (state.focus) state.focusPrevMode = mode;
     render();
   }
 
@@ -7646,15 +7866,22 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     reader.onload = function () {
       try {
         var data = JSON.parse(String(reader.result || ''));
-        if (!window.confirm('恢复备份会覆盖当前全部课程和学习进度，继续？')) {
-          var cancelInput = $('#backupFileInput');
-          if (cancelInput) cancelInput.value = '';
-          return;
-        }
-        restoreBackupData(data);
-        var restoredInput = $('#backupFileInput');
-        if (restoredInput) restoredInput.value = '';
-        closeModal();
+        uiConfirm('恢复备份会覆盖当前全部课程和学习进度，继续？', {
+          title: '恢复备份',
+          okText: '覆盖并恢复',
+          cancelText: '取消',
+          danger: true
+        }).then(function (ok) {
+          if (!ok) {
+            var cancelInput = $('#backupFileInput');
+            if (cancelInput) cancelInput.value = '';
+            return;
+          }
+          restoreBackupData(data);
+          var restoredInput = $('#backupFileInput');
+          if (restoredInput) restoredInput.value = '';
+          closeModal();
+        });
       } catch (err) {
         showImportError(err && err.message ? err.message : '备份文件读取失败。');
       }
@@ -7682,7 +7909,18 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       showToast('当前课程是导入课程，没有内置版本可恢复');
       return;
     }
-    if (!window.confirm('恢复当前课程的内置词表？导入的卡片会被替换。')) return;
+    uiConfirm('恢复当前课程的内置词表？导入的卡片会被替换。', {
+      title: '恢复内置词表',
+      okText: '恢复',
+      cancelText: '取消',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      doResetDeck(builtin);
+    });
+  }
+
+  function doResetDeck(builtin) {
     for (var i = 0; i < state.decks.length; i++) {
       if (state.decks[i].id === state.deckId) state.decks[i] = builtin;
     }
@@ -7707,15 +7945,20 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   }
 
   function renameDeck() {
-    var name = window.prompt('新的课程名称：', state.deck.title);
-    if (name === null) return;
-    name = name.trim();
-    if (!name) return;
-    state.deck.title = name;
-    saveDeck();
-    renderDeckOptions();
-    render();
-    showToast('课程已重命名');
+    uiPrompt('新的课程名称', state.deck.title, {
+      title: '重命名课程',
+      okText: '保存',
+      cancelText: '取消'
+    }).then(function (name) {
+      if (name === null) return;
+      name = String(name).trim();
+      if (!name) return;
+      state.deck.title = name;
+      saveDeck();
+      renderDeckOptions();
+      render();
+      showToast('课程已重命名');
+    });
   }
 
   function deleteDeck() {
@@ -7723,7 +7966,18 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       showToast('至少保留一个课程，不能删除');
       return;
     }
-    if (!window.confirm('删除当前课程“' + state.deck.title + '”？此操作不会删除学习进度记录。')) return;
+    uiConfirm('删除当前课程「' + state.deck.title + '」？学习进度记录会保留。', {
+      title: '删除课程',
+      okText: '删除',
+      cancelText: '取消',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      doDeleteDeck();
+    });
+  }
+
+  function doDeleteDeck() {
     if (builtinDeckById(state.deckId)) rememberDeleted(state.deckId);
     state.decks = state.decks.filter(function (deck) { return deck.id !== state.deckId; });
     state.deckId = state.decks[0].id;
@@ -7746,7 +8000,18 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   }
 
   function clearAllProgress() {
-    if (!window.confirm('清除全部“已掌握 / 需复习”标记？此操作不可撤销。')) return;
+    uiConfirm('清除全部「已掌握 / 需复习」标记？此操作不可撤销。', {
+      title: '清除学习进度',
+      okText: '清除',
+      cancelText: '取消',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      doClearAllProgress();
+    });
+  }
+
+  function doClearAllProgress() {
     state.progress = {};
     state.schedule = {};
     saveProgress();
@@ -8062,7 +8327,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     handleQuizAction(hit.dataset.quiz);
   });
 
-  document.querySelectorAll('.mode-switch button').forEach(function (btn) {
+  document.querySelectorAll('.mode-switch button, #focusModes button').forEach(function (btn) {
     btn.addEventListener('click', function () { setMode(btn.dataset.mode); });
   });
 
@@ -8080,6 +8345,15 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   }
   $('#editCardBtn').addEventListener('click', openEditModal);
   $('#sourceBtn').addEventListener('click', openSourceModal);
+  // 浏览器端：挖空按钮回到底部卡片顶栏（应用端在右侧栏）
+  if (!IS_APP) {
+    var webGap = $('#gapBtn');
+    var topRight = document.querySelector('.card-top-right');
+    if (webGap && topRight) {
+      webGap.className = 'mini-btn';
+      topRight.insertBefore(webGap, document.getElementById('editCardBtn'));
+    }
+  }
   var gapBtn = $('#gapBtn');
   if (gapBtn) {
     gapBtn.addEventListener('click', function () {
@@ -8129,6 +8403,8 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   if (railToggle) railToggle.addEventListener('click', function () { setRail(!state.rail); });
   var focusToggle = $('#focusToggle');
   if (focusToggle) focusToggle.addEventListener('click', function () { setFocus(!state.focus); });
+  var fullscreenToggle = $('#fullscreenToggle');
+  if (fullscreenToggle) fullscreenToggle.addEventListener('click', toggleFullscreen);
 
   document.querySelectorAll('input[name="importMode"]').forEach(function (radio) {
     radio.addEventListener('change', function () {
@@ -8157,6 +8433,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   $('#randomBtn').addEventListener('click', function () {
     var key = currentCard() ? cardKey(currentCard()) : '';
     state.random = !state.random;
+    resetRandomOrder();
     refreshVisible({ preferredKey: key, fallbackIndex: state.index });
     render();
     showToast(state.random ? '已开启随机顺序' : '已恢复原有顺序');
@@ -8349,10 +8626,17 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     var tag = (event.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target.isContentEditable) return;
 
-    if (event.key === 'Escape' && state.focus) {
-      event.preventDefault();
-      setFocus(false);
-      return;
+    if (event.key === 'Escape') {
+      if (state.focus) {
+        event.preventDefault();
+        setFocus(false);
+        return;
+      }
+      if (hostFullscreen) {
+        event.preventDefault();
+        postToHost({ type: 'fullscreen', on: false });
+        return;
+      }
     }
 
     if (state.quiz) {
@@ -8477,7 +8761,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       state.onlyReview = !!ui.onlyReview;
       state.dueOnly = !!ui.dueOnly;
       if (typeof ui.rail === 'boolean') state.rail = ui.rail;
-      applyRailState();
+      if (IS_APP) applyRailState();
 
       var mode = params.get('mode');
       if (['both', 'ru', 'zh'].includes(mode)) state.mode = mode;
@@ -8563,6 +8847,9 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     }
   }
 
+  window.addEventListener('resize', function () { invalidateFit(); scheduleFit(); });
+
+  initHostBridge();
   init();
 })();
 
@@ -8776,8 +9063,100 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 </script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.7.0",
+  "current": "2.8.0",
   "versions": [
+    {
+      "version": "2.8.0",
+      "label": "Beta v2.8.0",
+      "date": "2026-12-08",
+      "items": [
+        "桌面应用可以打包成安装程序：一个 RuZhCards-Setup-<版本>.exe，装到别的电脑上直接能用（自带网页资源，装完有桌面和开始菜单快捷方式，可从「添加/删除程序」卸载）。",
+        "应用端支持自动更新：启动后按 update.json 清单比对，只下载变化的文件；菜单「文件 → 检查更新」可手动触发，更新完自动刷新界面。",
+        "应用端新增菜单栏：检查更新、打开数据目录、打开网页资源目录、关于（显示当前版本与安装路径）。",
+        "新增 update.json（自动更新清单，含每个文件的 sha1）与 app-desktop/installer 打包脚本。",
+        "应用端字号按「整课统一」：同一课里所有卡片用同一个缩放比例（取最长几张算出来），词组和句子的字不再一大一小；换课/换筛选/改窗口大小时重算。",
+        "应用端新增「全屏」入口（顶部按钮 / F11）：隐藏菜单栏、去掉窗口边框、铺满屏幕；再按一次或 Esc 退出并恢复原窗口大小与菜单位置。",
+        "浏览器端书首页新增「下载桌面版」入口（按钮 + 页脚链接），指向 GitHub Releases 的最新安装包；应用端隐藏该入口。",
+        "修应用端菜单栏被网页盖住（顶部遮挡）：网页控件改为沉到最底层，菜单栏独占一行。",
+        "专注模式里加上「对照 / 俄→汉 / 汉→俄」切换（卡片顶部中间），在专注模式下也能换显示方式；退出专注后沿用你最后选的方式。",
+        "应用端改成高 DPI 感知（PerMonitorV2）：150% 缩放下整个界面不再被系统位图放大，字变清楚了；窗口尺寸改为按屏幕工作区比例计算。",
+        "应用端卡片自动缩放字号：内容多的长句（连语法标注一起）会自动缩到一屏显示，不用滚动；短卡片保持原字号。浏览器端不变。",
+        "应用端的系统弹窗（下一课提示、删除课程、清除进度、恢复词表、重命名、恢复备份）全部换成页面内弹窗，和界面同一套样式；浏览器端仍用系统弹窗。"
+      ]
+    },
+    {
+      "version": "2.7.7",
+      "label": "Beta v2.7.7",
+      "date": "2026-12-08",
+      "items": [
+        "应用端所有页面统一成「左快捷栏 + 右内容」：首页、本课全部、学习计划、来源查询、文本库、更新日志左侧都有快捷导航（书首页 / 背卡片 / 本课全部 / 学习计划 / 来源查询 / 文本库 / 更新日志），有课程数据的页面再加课程列表，当前页与本课高亮。",
+        "整课页的左栏改为通用快捷栏（原先是只在整课页出现的课程列表）。",
+        "修：本课全部 / 学习计划 / 来源查询 三页之前没引入第 8、9 课的数据，课程只到第 7 课；现在补上，整课页能选到第 9 课。",
+        "浏览器端仍然不加左栏，保持原来的单栏版式。"
+      ]
+    },
+    {
+      "version": "2.7.6",
+      "label": "Beta v2.7.6",
+      "date": "2026-12-08",
+      "items": [
+        "新增第 9 课「民俗与节日」8 张词组：民间游园会、送冬节、滑小雪橇、送别漫长的冬天、庆祝传统节日、与冬天告别、亲眼看看、除夕。",
+        "第 9 课补全逐词重音与语法：нар[о]дное гул[я]нье、М[а]сленица（同义 Пр[о]воды зим[ы]）、кат[а]ться на с[а]нках、провож[а]ть дл[и]нную з[и]му、отмеч[а]ть традици[о]нный пр[а]здник、прощ[а]ться с зим[о]й、посмотр[е]ть сво[и]ми глаз[а]ми、кан[у]н н[о]вого г[о]да。",
+        "学习计划页补齐第 6–9 课（之前只列到第 5 课）。"
+      ]
+    },
+    {
+      "version": "2.7.5",
+      "label": "Beta v2.7.5",
+      "date": "2026-12-08",
+      "items": [
+        "更新日志两端同步，并标出「本端是否有这一版」：每条版本后面加两个小标（本端·应用 / 浏览器，✓ 已包含、✗ 还没有），本端落后时还会显示「本端待更新」。",
+        "更新日志顶部新增一行状态：本端是哪一端、本端版本、另一端版本、以及最新版本；落后会写明落后几版。",
+        "首次打开的「新版本已更新」弹窗也带上同样的双端状态行。",
+        "新增 data/deploy.js 记录双端发布状态：应用端版本随构建自动更新，浏览器端版本在真正上线后才改。"
+      ]
+    },
+    {
+      "version": "2.7.4",
+      "label": "Beta v2.7.4",
+      "date": "2026-12-08",
+      "items": [
+        "界面分双端：桌面应用（app.local）使用新版卡片样式；浏览器端恢复原来的 v2.6.5 版式（无课程栏、无专注模式，学习进度按钮回到卡片内）。",
+        "应用端所有页面统一到学习页风格：整课页新增左侧课程栏（点课程切换）、卡片编号改成 NO.xx 深色胶囊、卡片去掉顶部彩条改为纸质底；首页 / 学习计划 / 来源查询 / 文本库 / 更新日志共用同一套头部、按钮、输入框与卡片。",
+        "样式按环境加载：应用端才请求 study-v3.css / app-v3.css，浏览器端不加载、不多一次请求。"
+      ]
+    },
+    {
+      "version": "2.7.3",
+      "label": "Beta v2.7.3",
+      "date": "2026-12-08",
+      "items": [
+        "修「随机顺序」会重复：以前每标记一张（或任何一次刷新）都会把整课重新洗牌，刚看过的词很快就会再出现；现在抽一次就记住顺序，标记、翻页、重绘都不再重排，只有关掉再打开「随机」才重新洗牌。",
+        "加载课程时自动合并完全相同的重复卡片（俄语 + 中文都相同），历史导入/追加留下的重复条目不会再出现两次。"
+      ]
+    },
+    {
+      "version": "2.7.2",
+      "label": "Beta v2.7.2",
+      "date": "2026-12-08",
+      "items": [
+        "学习页固定一屏：窗口够大时整页不再滚动，卡片自动填满剩余高度，翻页条与快捷键提示始终可见。",
+        "卡片过高时改为卡片内部滚动，并隐藏滚动条，右侧不再出现灰条。",
+        "窗口偏矮时自动隐藏最下面一行快捷键提示、压缩标题区，保证翻页条完整显示。",
+        "窄屏 / 手机仍保持整页滚动，不受影响。"
+      ]
+    },
+    {
+      "version": "2.7.1",
+      "label": "Beta v2.7.1",
+      "date": "2026-12-08",
+      "items": [
+        "学习页卡片进一步压紧：高度 660→530px、右栏收窄、中文与语法间距减半，一屏就能看到翻页条。",
+        "全站统一：首页、本课、学习计划、来源查询、文本库、更新日志改为同一套头部、按钮、输入框和卡片样式。",
+        "首页课程列表改成卡片行，鼠标移上去有浮起反馈；整课页卡片改为等高对齐。",
+        "学习计划的分段按钮与学习页保持一致（选中为深色胶囊）。"
+      ]
+    },
     {
       "version": "2.7.0",
       "label": "Beta v2.7.0",
@@ -8984,6 +9363,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
+<script src="data/deploy.js?v=2.8.0"></script>
 <script>
 (function () {
   'use strict';
@@ -9020,6 +9400,23 @@ window.RU_ZH_VERSIONS = {
     });
   }
 
+  // 双端状态：本端是应用还是浏览器，两端各在什么版本（数据来自 data/deploy.js）
+  function endVersions() {
+    var D = window.RU_ZH_DEPLOY || {};
+    return { app: D.app || '', web: D.web || '' };
+  }
+  function endsLine() {
+    var ends = endVersions();
+    var isApp = document.documentElement.className.indexOf('app-ui') !== -1;
+    var mine = isApp ? ends.app : ends.web;
+    var other = isApp ? ends.web : ends.app;
+    var mineLabel = isApp ? '应用端' : '浏览器端';
+    var otherLabel = isApp ? '浏览器端' : '应用端';
+    return '<p class="version-ends">本端：<b>' + esc(mineLabel) + (mine ? ' v' + esc(mine) : ' 未记录') + '</b>' +
+      ' · ' + esc(otherLabel) + (other ? ' v' + esc(other) : ' 未记录') +
+      ' · 本端' + (isApp ? '打包版本即最新' : '线上版本见更新日志') + '。</p>';
+  }
+
   var seen = read(SEEN_KEY) || DEFAULT_SEEN;
   var muted = read(MUTE_KEY) === '1';
   if (muted || compareVersion(seen, CURRENT) >= 0) return;
@@ -9038,6 +9435,7 @@ window.RU_ZH_VERSIONS = {
         '<span class="version-badge">新版本已更新</span>' +
         '<h2 id="versionUpdateTitle">' + esc(missed[0].label) + '</h2>' +
         '<p>本次共更新 ' + missed.length + ' 个版本，最近一次 ' + esc(missed[0].date) + '。</p>' +
+        endsLine() +
       '</header>' +
       '<div class="version-scroll">' +
         missed.map(function (item, index) {

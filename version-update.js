@@ -33,6 +33,23 @@
     });
   }
 
+  // 双端状态：本端是应用还是浏览器，两端各在什么版本（数据来自 data/deploy.js）
+  function endVersions() {
+    var D = window.RU_ZH_DEPLOY || {};
+    return { app: D.app || '', web: D.web || '' };
+  }
+  function endsLine() {
+    var ends = endVersions();
+    var isApp = document.documentElement.className.indexOf('app-ui') !== -1;
+    var mine = isApp ? ends.app : ends.web;
+    var other = isApp ? ends.web : ends.app;
+    var mineLabel = isApp ? '应用端' : '浏览器端';
+    var otherLabel = isApp ? '浏览器端' : '应用端';
+    return '<p class="version-ends">本端：<b>' + esc(mineLabel) + (mine ? ' v' + esc(mine) : ' 未记录') + '</b>' +
+      ' · ' + esc(otherLabel) + (other ? ' v' + esc(other) : ' 未记录') +
+      ' · 本端' + (isApp ? '打包版本即最新' : '线上版本见更新日志') + '。</p>';
+  }
+
   var seen = read(SEEN_KEY) || DEFAULT_SEEN;
   var muted = read(MUTE_KEY) === '1';
   if (muted || compareVersion(seen, CURRENT) >= 0) return;
@@ -51,6 +68,7 @@
         '<span class="version-badge">新版本已更新</span>' +
         '<h2 id="versionUpdateTitle">' + esc(missed[0].label) + '</h2>' +
         '<p>本次共更新 ' + missed.length + ' 个版本，最近一次 ' + esc(missed[0].date) + '。</p>' +
+        endsLine() +
       '</header>' +
       '<div class="version-scroll">' +
         missed.map(function (item, index) {

@@ -207,6 +207,7 @@
     return DECKS[0];
   }
 
+
   function render() {
     var deck = getDeckFromUrl();
     if (!deck) {

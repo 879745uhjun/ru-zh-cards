@@ -1,0 +1,41 @@
+{
+  "name": "ruzhcards-mac",
+  "productName": "俄汉记忆卡",
+  "version": "2.8.0",
+  "private": true,
+  "description": "俄汉记忆卡 · macOS 桌面版（Electron 外壳，网页资源与网页版同一份）",
+  "main": "main.js",
+  "scripts": {
+    "prepare:www": "node prepare.mjs",
+    "start": "npm run prepare:www && electron .",
+    "dist": "npm run prepare:www && electron-builder --mac dmg zip --publish never"
+  },
+  "devDependencies": {
+    "electron": "^30.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.apaos.ruzhcards",
+    "productName": "俄汉记忆卡",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "www/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "俄汉记忆卡 ${version}"
+    }
+  }
+}

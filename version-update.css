@@ -50,3 +50,9 @@
  .version-item ul{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.version-panel{animation:none}}
+
+/* 双端状态行（本端 / 另一端 各在什么版本） */
+.version-ends{
+  margin:8px 0 0;color:#7d7367;font-size:11.5px;line-height:1.7;
+}
+.version-ends b{color:#1f2a38;font-weight:650;}

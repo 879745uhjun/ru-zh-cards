@@ -18,6 +18,157 @@
   var BUILTIN_LESSON6 = window.RU_ZH_LESSON6;
   var BUILTIN_LESSON7 = window.RU_ZH_LESSON7;
   var BUILTIN_LESSON8 = window.RU_ZH_LESSON8;
+  var BUILTIN_LESSON9 = window.RU_ZH_LESSON9;
+  // 桌面应用（WebView2 里的 app.local）才启用 v3 界面；浏览器端保持原来的版式。
+  // 调试：任意地址后加 ?ui=v3 也能强制启用。
+  var IS_APP = (location.hostname === 'app.local') || location.search.indexOf('ui=v3') !== -1;
+  // ---------- 全屏（由桌面端宿主执行，页面只负责发指令与同步状态） ----------
+  var hostFullscreen = false;
+
+  function hostBridge() {
+    return (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
+  }
+
+  function postToHost(payload) {
+    var bridge = hostBridge();
+    if (!bridge) return false;
+    try { bridge.postMessage(payload); return true; } catch (err) { return false; }
+  }
+
+  function updateFullscreenButton() {
+    var btn = $('#fullscreenToggle');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', hostFullscreen ? 'true' : 'false');
+    btn.title = hostFullscreen ? '退出全屏（F11 或 Esc）' : '全屏（F11）：隐藏菜单栏、铺满屏幕';
+    var label = btn.querySelector('.fs-label');
+    if (label) label.textContent = hostFullscreen ? '退出全屏' : '全屏';
+  }
+
+  function toggleFullscreen() {
+    if (!IS_APP) return;
+    if (!hostBridge()) {
+      showToast('全屏只在桌面版可用');
+      return;
+    }
+    postToHost({ type: 'fullscreen', on: !hostFullscreen });
+  }
+
+  function initHostBridge() {
+    if (!IS_APP) return;
+    var bridge = hostBridge();
+    if (!bridge || !bridge.addEventListener) return;
+    bridge.addEventListener('message', function (event) {
+      var data = event.data;
+      if (!data || data.type !== 'fullscreen') return;
+      hostFullscreen = !!data.on;
+      document.body.classList.toggle('host-fullscreen', hostFullscreen);
+      updateFullscreenButton();
+    });
+    // 调试：?fs=1 启动即请求全屏
+    if (/[?&]fs=1/.test(location.search)) {
+      setTimeout(function () { postToHost({ type: 'fullscreen', on: true }); }, 400);
+    }
+  }
+
+  // ---------- 应用端弹窗（浏览器端继续用原生 confirm / prompt，保持原样） ----------
+  function uiDialog(opts) {
+    opts = opts || {};
+    var text = opts.text || '';
+    var kind = opts.kind || 'confirm';
+
+    if (!IS_APP) {
+      if (kind === 'prompt') {
+        var value = window.prompt(text, opts.value || '');
+        return Promise.resolve(value);
+      }
+      if (kind === 'alert') {
+        window.alert(text);
+        return Promise.resolve(true);
+      }
+      return Promise.resolve(window.confirm(text));
+    }
+
+    return new Promise(function (resolve) {
+      var wrap = document.createElement('div');
+      wrap.className = 'ui-dialog' + (opts.danger ? ' is-danger' : '');
+      wrap.setAttribute('role', 'dialog');
+      wrap.setAttribute('aria-modal', 'true');
+
+      var inputHtml = kind === 'prompt'
+        ? '<input class="ui-dialog-input" type="text" value="' + escapeHtml(opts.value || '') + '">'
+        : '';
+      var cancelHtml = kind === 'alert' ? '' :
+        '<button type="button" class="ui-dialog-btn ghost" data-ui-cancel>' + escapeHtml(opts.cancelText || '取消') + '</button>';
+
+      wrap.innerHTML =
+        '<div class="ui-dialog-backdrop" data-ui-cancel></div>' +
+        '<section class="ui-dialog-panel">' +
+          (opts.title ? '<h3 class="ui-dialog-title">' + escapeHtml(opts.title) + '</h3>' : '') +
+          '<p class="ui-dialog-text">' + escapeHtml(text) + '</p>' +
+          inputHtml +
+          '<footer class="ui-dialog-foot">' +
+            cancelHtml +
+            '<button type="button" class="ui-dialog-btn primary" data-ui-ok>' + escapeHtml(opts.okText || '确定') + '</button>' +
+          '</footer>' +
+        '</section>';
+
+      document.body.appendChild(wrap);
+      var input = wrap.querySelector('.ui-dialog-input');
+      var okBtn = wrap.querySelector('[data-ui-ok]');
+      var closed = false;
+
+      function close(result) {
+        if (closed) return;
+        closed = true;
+        document.removeEventListener('keydown', onKey, true);
+        wrap.classList.add('is-closing');
+        setTimeout(function () { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 120);
+        resolve(result);
+      }
+      function onKey(event) {
+        if (event.key === 'Escape') { event.preventDefault(); close(kind === 'prompt' ? null : false); return; }
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          close(kind === 'prompt' ? (input ? input.value : '') : true);
+        }
+      }
+
+      wrap.addEventListener('click', function (event) {
+        if (event.target.closest('[data-ui-ok]')) {
+          close(kind === 'prompt' ? (input ? input.value : '') : true);
+          return;
+        }
+        if (event.target.closest('[data-ui-cancel]')) {
+          close(kind === 'prompt' ? null : false);
+        }
+      });
+      document.addEventListener('keydown', onKey, true);
+      setTimeout(function () { (input || okBtn).focus(); if (input) input.select(); }, 30);
+    });
+  }
+
+  function uiConfirm(text, opts) {
+    var options = opts || {};
+    options.text = text;
+    options.kind = 'confirm';
+    return uiDialog(options);
+  }
+
+  function uiAlert(text, opts) {
+    var options = opts || {};
+    options.text = text;
+    options.kind = 'alert';
+    return uiDialog(options);
+  }
+
+  function uiPrompt(text, value, opts) {
+    var options = opts || {};
+    options.text = text;
+    options.value = value;
+    options.kind = 'prompt';
+    return uiDialog(options);
+  }
+
   var VOWELS = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ';
   var WORD_RE = /(?:[А-Яа-яЁёA-Za-z0-9]|\[[А-Яа-яЁё]\])+(?:[-–—](?:[А-Яа-яЁёA-Za-z0-9]|\[[А-Яа-яЁё]\])+)*/g;
   var CASE_RE = /(主格|宾格|与格|属格|工具格|前置格|第一格|第二格|第三格|第四格|第五格|第六格)/g;
@@ -46,6 +197,8 @@
     filter: 'all',
     query: '',
     random: false,
+    randomOrder: null,
+    randomSig: '',
     onlyReview: false,
     dueOnly: false,
     progress: {},
@@ -379,6 +532,19 @@
     if (!cards.length) {
       throw new Error('没有有效卡片。' + warnings.slice(0, 3).join('；'));
     }
+    // 去重：同一张卡（俄语 + 中文相同）只保留第一次出现的，避免历史导入/追加留下的重复条目
+    var seenCards = {};
+    var uniqueCards = [];
+    cards.forEach(function (card) {
+      var key = cardKey(card);
+      if (seenCards[key]) return;
+      seenCards[key] = true;
+      uniqueCards.push(card);
+    });
+    if (uniqueCards.length !== cards.length) {
+      warnings.push('已合并 ' + (cards.length - uniqueCards.length) + ' 张重复卡片');
+      cards = uniqueCards;
+    }
     return { id: deckId, title: title, subtitle: subtitle, tag: tag, cards: cards, warnings: warnings };
   }
 
@@ -457,6 +623,11 @@
       var lesson8 = Object.assign({}, BUILTIN_LESSON8);
       lesson8.id = 'lesson8';
       list.push(lesson8);
+    }
+    if (BUILTIN_LESSON9) {
+      var lesson9 = Object.assign({}, BUILTIN_LESSON9);
+      lesson9.id = 'lesson9';
+      list.push(lesson9);
     }
     return list;
   }
@@ -902,13 +1073,60 @@
     return list;
   }
 
+  // 随机顺序的“签名”：换课 / 换筛选 / 改搜索 / 词数变化时才重新抽一次
+  function randomSignature(count) {
+    return [
+      state.deckId,
+      state.filter,
+      state.query,
+      state.onlyReview ? 1 : 0,
+      state.dueOnly ? 1 : 0,
+      count
+    ].join('|');
+  }
+
+  // 按缓存的随机顺序排列；还没有缓存（或条件变了）就抽一次并记住
+  function applyRandomOrder(cards) {
+    var sig = randomSignature(cards.length);
+    var order = state.randomOrder;
+    if (!Array.isArray(order) || state.randomSig !== sig || !order.length) {
+      var keys = cards.map(cardKey);
+      shuffle(keys);
+      state.randomOrder = keys;
+      state.randomSig = sig;
+      order = keys;
+    }
+    var rank = {};
+    order.forEach(function (key, i) { rank[key] = i; });
+    return cards.slice().sort(function (a, b) {
+      var ra = rank[cardKey(a)];
+      var rb = rank[cardKey(b)];
+      if (ra == null) ra = Number.MAX_SAFE_INTEGER;
+      if (rb == null) rb = Number.MAX_SAFE_INTEGER;
+      return ra - rb;
+    });
+  }
+
+  function resetRandomOrder() {
+    state.randomOrder = null;
+    state.randomSig = '';
+  }
+
   function refreshVisible(options) {
     options = options || {};
     var previous = currentCard();
     var preferred = options.preferredKey != null ? options.preferredKey : (previous ? cardKey(previous) : '');
     var fallback = typeof options.fallbackIndex === 'number' ? options.fallbackIndex : state.index;
     var cards = state.deck.cards.filter(matchesFilter);
-    if (state.random) shuffle(cards);
+    // 同一张卡只保留一次（文件里的重复 / 历史导入的重复）
+    var seenVisible = {};
+    cards = cards.filter(function (card) {
+      var key = cardKey(card);
+      if (seenVisible[key]) return false;
+      seenVisible[key] = true;
+      return true;
+    });
+    if (state.random) cards = applyRandomOrder(cards);
     state.visible = cards;
     if (!cards.length) {
       state.index = 0;
@@ -998,7 +1216,7 @@
   // 左栏课程列表（方案 A）：只在宽窗口显示，窄屏幕全靠 #deckSelect
   function renderRail() {
     var list = $('#railList');
-    if (!list) return;
+    if (!list || !IS_APP) return;
     var decks = state.decks.filter(function (deck) { return deck.id !== 'plan' && deck.id !== 'review'; });
     list.innerHTML = decks.map(function (deck, i) {
       var active = deck.id === state.deckId;
@@ -1017,7 +1235,8 @@
     var stats = $('#sideStats');
     var actions = $('#cardActions');
     var side = $('#cardSide');
-    if (side) side.classList.toggle('is-hidden', !!state.quiz);
+    if (side) side.classList.toggle('is-hidden', !IS_APP || !!state.quiz);
+    if (!IS_APP) return;
     if (stats) {
       var cards = (state.deck && state.deck.cards) || [];
       stats.innerHTML =
@@ -1034,6 +1253,7 @@
   }
 
   function setRail(on) {
+    if (!IS_APP) return;
     state.rail = !!on;
     applyRailState();
     saveUI();
@@ -1041,6 +1261,7 @@
 
   // 专注模式（方案 B）：深色满屏 + 只看俄语，空格看中文；退出时恢复原来的对照模式
   function setFocus(on) {
+    if (!IS_APP) return;
     on = !!on;
     if (on === state.focus) return;
     if (on) {
@@ -1259,6 +1480,178 @@
     return '<div class="note"><span class="note-label">语法提示</span><p>' + escapeHtml(card.note) + '</p></div>';
   }
 
+  // 当前卡片的正文 HTML（render 与「测量探针」共用，保证测量结果一致）
+  function buildCardBodyHtml(card) {
+    var body = '';
+    var ruVisible = state.mode !== 'zh' || state.revealed;
+    if (state.study && ruVisible) {
+      body += '<div class="study-banner">学习模式：点击单词查看该词语法' + (card.note ? ' · 语法提示已隐藏' : '') + '</div>';
+    }
+    if (state.mode === 'zh') {
+      body += zhHtml(card, true);
+      if (state.revealed) body += ruHtml(card, false);
+      else body += hideHtml('ru', card);
+    } else {
+      body += ruHtml(card, true);
+      if (state.mode === 'ru' && !state.revealed) body += hideHtml('zh', card);
+      else body += zhHtml(card, false);
+    }
+    if ((state.mode === 'both' || state.revealed) && !state.study) {
+      body += noteHtml(card);
+    }
+    if (!IS_APP) body += cardActionsHtml(card);
+    return body;
+  }
+
+  // ---------- 整课统一字号：同一课里所有卡片用同一个缩放比例，长短句不会一大一小 ----------
+  var _fitCache = { sig: '', scale: 1 };
+
+  function fitSignature() {
+    var body = $('#cardBody');
+    var width = body ? Math.round(body.clientWidth) : 0;
+    var height = body ? Math.round(body.clientHeight) : 0;
+    return [
+      state.deckId, state.filter, state.query,
+      state.onlyReview ? 1 : 0, state.dueOnly ? 1 : 0,
+      state.mode, state.study ? 1 : 0, state.revealed ? 1 : 0,
+      state.gapMode ? 1 : 0, state.visible.length, width + 'x' + height
+    ].join('|');
+  }
+
+  function ensureFitProbe(width, height) {
+    var probe = $('#fitProbe');
+    if (!probe) {
+      probe = document.createElement('div');
+      probe.id = 'fitProbe';
+      probe.className = 'card-body fit-probe';
+      probe.setAttribute('aria-hidden', 'true');
+      var host = $('#card') || document.body;
+      host.appendChild(probe);
+    }
+    probe.style.width = width + 'px';
+    probe.style.height = height + 'px';
+    return probe;
+  }
+
+  function scaleNeededFor(probe, card, availHeight) {
+    probe.innerHTML = buildCardBodyHtml(card);
+    var low = 0.55;
+    var high = 1;
+    var best = 0.55;
+    for (var i = 0; i < 7; i++) {
+      var mid = (low + high) / 2;
+      probe.style.setProperty('--fit', mid.toFixed(2));
+      if (probe.scrollHeight <= availHeight + 2) {
+        best = mid;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    probe.innerHTML = '';
+    return best;
+  }
+
+  // 等到卡片主体真的有尺寸再测量（刚渲染时 clientHeight 可能是 0，会得出错误比例）
+  function whenMeasurable(callback, tries) {
+    var attempt = tries || 0;
+    var body = $('#cardBody');
+    if (body && body.clientWidth > 120 && body.clientHeight > 120) {
+      callback();
+      return;
+    }
+    if (attempt > 60) return;
+    window.requestAnimationFrame(function () { whenMeasurable(callback, attempt + 1); });
+  }
+
+  // 取整课里「最长几张」来量，得到能容纳它们的最小比例，所有卡片共用这个比例
+  function deckFitScale() {
+    if (!IS_APP) return 1;
+    var body = $('#cardBody');
+    if (!body || !body.clientWidth || !body.clientHeight) return 1;
+    if (houseFullscreenSkip()) return 1;
+
+    var sig = fitSignature();
+    if (_fitCache.sig === sig) return _fitCache.scale;
+
+    var cards = state.visible.slice(0).sort(function (a, b) {
+      var la = (a.ru || '').length + (a.zh || '').length;
+      var lb = (b.ru || '').length + (b.zh || '').length;
+      return lb - la;
+    });
+    var probe = ensureFitProbe(body.clientWidth, body.clientHeight);
+    var scale = 1;
+    var _fitNeeded = [];
+    var sample = cards.slice(0, 8);
+    for (var i = 0; i < sample.length; i++) {
+      var need = scaleNeededFor(probe, sample[i], body.clientHeight);
+      _fitNeeded.push({ ru: (sample[i].ru || '').slice(0, 12), need: Math.round(need * 100) / 100 });
+      if (need < scale) scale = need;
+    }
+    probe.innerHTML = '';
+    _fitCache = { sig: sig, scale: scale };
+    window.__fitInfo = { scale: scale, sig: sig, sample: sample.length, bodyH: body.clientHeight, bodyW: body.clientWidth, needed: _fitNeeded };
+    return scale;
+  }
+
+  function houseFullscreenSkip() {
+    return document.body.classList.contains('mode-focus');
+  }
+
+  function invalidateFit() {
+    _fitCache = { sig: '', scale: 1 };
+  }
+
+  // 应用整课统一的缩放；算不出来就先按 1 显示，等布局稳定后再算并套用
+  var _deckFitTimer = null;
+
+  function renderFit() {
+    if (!IS_APP) return;
+    var card = $('#card');
+    if (!card) return;
+    if (houseFullscreenSkip()) {
+      card.style.removeProperty('--fit');
+      return;
+    }
+    if (_fitCache.sig === fitSignature()) {
+      card.style.setProperty('--fit', _fitCache.scale.toFixed(2));
+      return;
+    }
+    card.style.setProperty('--fit', '1');
+    whenMeasurable(function () {
+      var scale = deckFitScale();
+      var el = $('#card');
+      if (el) el.style.setProperty('--fit', scale.toFixed(2));
+      scheduleFit();
+    });
+  }
+
+  // 应用端：内容放不下时按比例缩小字号与间距，做到一屏显示不用滚动
+  var _fitTimer = null;
+  function fitCard() {
+    var card = $('#card');
+    var body = $('#cardBody');
+    if (!card || !body) return;
+    if (document.body.classList.contains('mode-focus')) {
+      card.style.removeProperty('--fit');
+      return;
+    }
+    var scale = deckFitScale();
+    card.style.setProperty('--fit', scale.toFixed(2));
+    var guard = 0;
+    while (body.scrollHeight > body.clientHeight + 2 && scale > 0.5 && guard < 10) {
+      scale -= 0.02;
+      card.style.setProperty('--fit', scale.toFixed(2));
+      guard++;
+    }
+  }
+
+  function scheduleFit() {
+    if (!IS_APP) return;
+    if (_fitTimer) clearTimeout(_fitTimer);
+    _fitTimer = setTimeout(fitCard, 30);
+  }
+
   function render() {
     if (state.quiz) { renderRail(); renderCardSide(null); renderQuiz(); return; }
     var deck = state.deck;
@@ -1302,14 +1695,16 @@
         cardSource.hidden = true;
       }
     }
-    $('#cardIndex').textContent = card ? 'NO.' + pad(state.index + 1) : '—';
+    $('#cardIndex').textContent = card ? (IS_APP ? 'NO.' : 'CARD ') + pad(state.index + 1) : '—';
     $('#progressBar').style.width = (total ? ((state.index + 1) / total * 100) : 0) + '%';
 
-    modeButtons.forEach(function (btn) {
-      var active = btn.dataset.mode === state.mode;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.mode-switch button, #focusModes button'),
+      function (btn) {
+        var active = btn.dataset.mode === state.mode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
 
     var studyBtn = $('#studyToggle');
     studyBtn.setAttribute('aria-pressed', state.study ? 'true' : 'false');
@@ -1349,28 +1744,9 @@
       return;
     }
 
-    var body = '';
-    var ruVisible = state.mode !== 'zh' || state.revealed;
-    if (state.study && ruVisible) {
-      body += '<div class="study-banner">学习模式：点击单词查看该词语法' + (card.note ? ' · 语法提示已隐藏' : '') + '</div>';
-    }
-
-    if (state.mode === 'zh') {
-      body += zhHtml(card, true);
-      if (state.revealed) body += ruHtml(card, false);
-      else body += hideHtml('ru', card);
-    } else {
-      body += ruHtml(card, true);
-      if (state.mode === 'ru' && !state.revealed) body += hideHtml('zh', card);
-      else body += zhHtml(card, false);
-    }
-
-    if ((state.mode === 'both' || state.revealed) && !state.study) {
-      body += noteHtml(card);
-    }
-
-    cardBody.innerHTML = body;
+    cardBody.innerHTML = buildCardBodyHtml(card);
     cardBody.classList.toggle('study-mode', state.study);
+    renderFit();
     saveUI();
   }
 
@@ -1399,13 +1775,18 @@
       showToast('已经是最后一个单元');
       return;
     }
-    var message = '「' + state.deck.title + '」已结束。\n\n是否继续到下一课：\n「' + next.title + '」？';
-    if (window.confirm(message)) {
+    var message = '「' + state.deck.title + '」已结束，要接着背「' + next.title + '」吗？';
+    uiConfirm(message, {
+      title: '下一课',
+      okText: '继续到「' + shortDeckTitle(next.title) + '」',
+      cancelText: '留在本课'
+    }).then(function (ok) {
+      if (!ok) return;
       switchDeck(next.id);
       state.index = 0;
       state.revealed = false;
       render();
-    }
+    });
   }
 
   function goTo(index) {
@@ -1420,6 +1801,7 @@
     if (!['both', 'ru', 'zh'].includes(mode)) return;
     state.mode = mode;
     state.revealed = false;
+    if (state.focus) state.focusPrevMode = mode;
     render();
   }
 
@@ -2037,15 +2419,22 @@
     reader.onload = function () {
       try {
         var data = JSON.parse(String(reader.result || ''));
-        if (!window.confirm('恢复备份会覆盖当前全部课程和学习进度，继续？')) {
-          var cancelInput = $('#backupFileInput');
-          if (cancelInput) cancelInput.value = '';
-          return;
-        }
-        restoreBackupData(data);
-        var restoredInput = $('#backupFileInput');
-        if (restoredInput) restoredInput.value = '';
-        closeModal();
+        uiConfirm('恢复备份会覆盖当前全部课程和学习进度，继续？', {
+          title: '恢复备份',
+          okText: '覆盖并恢复',
+          cancelText: '取消',
+          danger: true
+        }).then(function (ok) {
+          if (!ok) {
+            var cancelInput = $('#backupFileInput');
+            if (cancelInput) cancelInput.value = '';
+            return;
+          }
+          restoreBackupData(data);
+          var restoredInput = $('#backupFileInput');
+          if (restoredInput) restoredInput.value = '';
+          closeModal();
+        });
       } catch (err) {
         showImportError(err && err.message ? err.message : '备份文件读取失败。');
       }
@@ -2073,7 +2462,18 @@
       showToast('当前课程是导入课程，没有内置版本可恢复');
       return;
     }
-    if (!window.confirm('恢复当前课程的内置词表？导入的卡片会被替换。')) return;
+    uiConfirm('恢复当前课程的内置词表？导入的卡片会被替换。', {
+      title: '恢复内置词表',
+      okText: '恢复',
+      cancelText: '取消',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      doResetDeck(builtin);
+    });
+  }
+
+  function doResetDeck(builtin) {
     for (var i = 0; i < state.decks.length; i++) {
       if (state.decks[i].id === state.deckId) state.decks[i] = builtin;
     }
@@ -2098,15 +2498,20 @@
   }
 
   function renameDeck() {
-    var name = window.prompt('新的课程名称：', state.deck.title);
-    if (name === null) return;
-    name = name.trim();
-    if (!name) return;
-    state.deck.title = name;
-    saveDeck();
-    renderDeckOptions();
-    render();
-    showToast('课程已重命名');
+    uiPrompt('新的课程名称', state.deck.title, {
+      title: '重命名课程',
+      okText: '保存',
+      cancelText: '取消'
+    }).then(function (name) {
+      if (name === null) return;
+      name = String(name).trim();
+      if (!name) return;
+      state.deck.title = name;
+      saveDeck();
+      renderDeckOptions();
+      render();
+      showToast('课程已重命名');
+    });
   }
 
   function deleteDeck() {
@@ -2114,7 +2519,18 @@
       showToast('至少保留一个课程，不能删除');
       return;
     }
-    if (!window.confirm('删除当前课程“' + state.deck.title + '”？此操作不会删除学习进度记录。')) return;
+    uiConfirm('删除当前课程「' + state.deck.title + '」？学习进度记录会保留。', {
+      title: '删除课程',
+      okText: '删除',
+      cancelText: '取消',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      doDeleteDeck();
+    });
+  }
+
+  function doDeleteDeck() {
     if (builtinDeckById(state.deckId)) rememberDeleted(state.deckId);
     state.decks = state.decks.filter(function (deck) { return deck.id !== state.deckId; });
     state.deckId = state.decks[0].id;
@@ -2137,7 +2553,18 @@
   }
 
   function clearAllProgress() {
-    if (!window.confirm('清除全部“已掌握 / 需复习”标记？此操作不可撤销。')) return;
+    uiConfirm('清除全部「已掌握 / 需复习」标记？此操作不可撤销。', {
+      title: '清除学习进度',
+      okText: '清除',
+      cancelText: '取消',
+      danger: true
+    }).then(function (ok) {
+      if (!ok) return;
+      doClearAllProgress();
+    });
+  }
+
+  function doClearAllProgress() {
     state.progress = {};
     state.schedule = {};
     saveProgress();
@@ -2453,7 +2880,7 @@
     handleQuizAction(hit.dataset.quiz);
   });
 
-  document.querySelectorAll('.mode-switch button').forEach(function (btn) {
+  document.querySelectorAll('.mode-switch button, #focusModes button').forEach(function (btn) {
     btn.addEventListener('click', function () { setMode(btn.dataset.mode); });
   });
 
@@ -2471,6 +2898,15 @@
   }
   $('#editCardBtn').addEventListener('click', openEditModal);
   $('#sourceBtn').addEventListener('click', openSourceModal);
+  // 浏览器端：挖空按钮回到底部卡片顶栏（应用端在右侧栏）
+  if (!IS_APP) {
+    var webGap = $('#gapBtn');
+    var topRight = document.querySelector('.card-top-right');
+    if (webGap && topRight) {
+      webGap.className = 'mini-btn';
+      topRight.insertBefore(webGap, document.getElementById('editCardBtn'));
+    }
+  }
   var gapBtn = $('#gapBtn');
   if (gapBtn) {
     gapBtn.addEventListener('click', function () {
@@ -2520,6 +2956,8 @@
   if (railToggle) railToggle.addEventListener('click', function () { setRail(!state.rail); });
   var focusToggle = $('#focusToggle');
   if (focusToggle) focusToggle.addEventListener('click', function () { setFocus(!state.focus); });
+  var fullscreenToggle = $('#fullscreenToggle');
+  if (fullscreenToggle) fullscreenToggle.addEventListener('click', toggleFullscreen);
 
   document.querySelectorAll('input[name="importMode"]').forEach(function (radio) {
     radio.addEventListener('change', function () {
@@ -2548,6 +2986,7 @@
   $('#randomBtn').addEventListener('click', function () {
     var key = currentCard() ? cardKey(currentCard()) : '';
     state.random = !state.random;
+    resetRandomOrder();
     refreshVisible({ preferredKey: key, fallbackIndex: state.index });
     render();
     showToast(state.random ? '已开启随机顺序' : '已恢复原有顺序');
@@ -2740,10 +3179,17 @@
     var tag = (event.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target.isContentEditable) return;
 
-    if (event.key === 'Escape' && state.focus) {
-      event.preventDefault();
-      setFocus(false);
-      return;
+    if (event.key === 'Escape') {
+      if (state.focus) {
+        event.preventDefault();
+        setFocus(false);
+        return;
+      }
+      if (hostFullscreen) {
+        event.preventDefault();
+        postToHost({ type: 'fullscreen', on: false });
+        return;
+      }
     }
 
     if (state.quiz) {
@@ -2868,7 +3314,7 @@
       state.onlyReview = !!ui.onlyReview;
       state.dueOnly = !!ui.dueOnly;
       if (typeof ui.rail === 'boolean') state.rail = ui.rail;
-      applyRailState();
+      if (IS_APP) applyRailState();
 
       var mode = params.get('mode');
       if (['both', 'ru', 'zh'].includes(mode)) state.mode = mode;
@@ -2954,5 +3400,8 @@
     }
   }
 
+  window.addEventListener('resize', function () { invalidateFit(); scheduleFit(); });
+
+  initHostBridge();
   init();
 })();

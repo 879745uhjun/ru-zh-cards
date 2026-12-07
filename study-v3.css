@@ -80,10 +80,10 @@
 
 .card{
   display:grid;
-  grid-template-columns:minmax(0,1fr) 188px;
+  grid-template-columns:minmax(0,1fr) 168px;
   grid-template-rows:auto minmax(0,1fr);
-  height:clamp(520px, calc(100vh - 336px), 660px);
-  margin-top:22px;
+  height:clamp(400px, calc(100vh - 376px), 530px);
+  margin-top:16px;
   border-radius:20px;
   border-color:rgba(216,205,187,.9);
   background:linear-gradient(180deg,#fffdf8,#fdf7ec);
@@ -95,8 +95,8 @@
   overflow:hidden;
 }
 .card::before{display:none;}
-.card-top{grid-column:1 / -1;grid-row:1;padding:20px 26px 0;align-items:flex-start;}
-.card-body{grid-column:1;grid-row:2;padding:10px 30px 30px;}
+.card-top{grid-column:1 / -1;grid-row:1;padding:14px 22px 0;align-items:center;}
+.card-body{grid-column:1;grid-row:2;padding:6px 26px 20px;}
 .card-index{
   display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
   background:var(--ink);color:#f6efe2;font-family:var(--mono);font-size:10px;
@@ -106,27 +106,27 @@
 /* 右侧：进度 + 三个按钮 */
 .card-side{
   grid-column:2;grid-row:2;
-  display:flex;flex-direction:column;gap:10px;
-  padding:8px 20px 24px 0;min-width:0;
+  display:flex;flex-direction:column;gap:7px;
+  padding:2px 16px 16px 0;min-width:0;
 }
-.side-stats{display:flex;flex-direction:column;gap:8px;}
+.side-stats{display:flex;flex-direction:column;gap:6px;}
 .side-stat{
-  padding:12px 14px;border-radius:14px;
+  padding:8px 11px;border-radius:11px;
   border:1px solid rgba(216,205,187,.65);
   background:rgba(238,231,219,.55);
 }
 .side-stat b{
   display:block;color:var(--ink);font-family:var(--mono);
-  font-size:23px;line-height:1.05;letter-spacing:-.02em;
+  font-size:19px;line-height:1.05;letter-spacing:-.02em;
 }
-.side-stat span{display:block;margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:.06em;}
-.side-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;}
-.card-actions{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;}
+.side-stat span{display:block;margin-top:2px;color:var(--muted);font-size:9.5px;letter-spacing:.06em;}
+.side-actions{display:flex;flex-direction:column;gap:6px;margin-top:auto;}
+.card-actions{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;border:0;}
 .card-actions .actions-label{display:none;}
 .card-side .mark-btn{
-  justify-content:center;width:100%;padding:11px 10px;border-radius:12px;
+  justify-content:center;width:100%;padding:8px 8px;border-radius:10px;
   background:rgba(255,255,255,.66);border-color:rgba(216,205,187,.9);
-  color:var(--ink-soft);font-size:12.5px;font-weight:650;
+  color:var(--ink-soft);font-size:12px;font-weight:650;
 }
 .card-side .mark-btn:hover{transform:none;background:#fff;border-color:#c9b79f;color:var(--ink);}
 .card-side .mark-btn .kbd-hint{display:none;}
@@ -139,8 +139,8 @@
 .card-side .due-label{margin:0;text-align:center;font-size:10px;}
 .side-gap{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
-  padding:11px 10px;border:1px solid rgba(216,205,187,.9);border-radius:12px;
-  background:rgba(255,255,255,.66);color:var(--ink-soft);font-size:12.5px;font-weight:650;
+  padding:8px 8px;border:1px solid rgba(216,205,187,.9);border-radius:10px;
+  background:rgba(255,255,255,.66);color:var(--ink-soft);font-size:12px;font-weight:650;
   transition:background .16s ease,border-color .16s ease,color .16s ease;
 }
 .side-gap:hover{background:#fff;border-color:#c9b79f;color:var(--ink);}
@@ -151,7 +151,13 @@
 .card-body .word{font-size:clamp(34px,3.35vw,50px);}
 .card-body .lead,.card-body .punct{font-size:clamp(34px,3.35vw,50px);}
 .card-body .zh-text{font-size:clamp(22px,2.15vw,29px);}
-.card-body .ru-block{gap:30px 18px;}
+.card-body .ru-block{gap:14px 16px;}
+.card-body .ru-block:not(.first){margin-top:16px;padding-top:14px;}
+.card-body .grammar-wrap{margin-top:6px;}
+.card-body .zh-wrap{margin-top:16px;padding-top:14px;}
+.card-body .note{margin-top:14px;padding:11px 14px;}
+.card-body .hide-slot{margin-top:16px;padding:16px 18px;min-height:92px;}
+.card-body .hide-slot.ru-hidden{min-height:132px;}
 
 .card-side.is-hidden{display:none;}
 #cardActions{display:block;}
@@ -160,7 +166,7 @@
 
 /* ============ B · 专注模式 ============ */
 
-#focusToggle{white-space:nowrap;}
+#focusToggle,#fullscreenToggle{display:inline-flex;white-space:nowrap;}
 #focusToggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
 
 body.mode-focus{background:var(--focus-bg);}
@@ -310,4 +316,231 @@ body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
 
 @media (prefers-reduced-motion:reduce){
   .rail-item,.side-gap,.card-side .mark-btn{transition:none;}
+}
+
+/* ============ 固定一屏：学习页不再整页滚动 ============ */
+/* 只在足够大的窗口启用；窄屏 / 矮窗口仍允许整页滚动，避免卡片被压没 */
+@media (min-width: 981px) and (min-height: 640px) {
+  html, body { height: 100%; }
+  /* body 变成竖排容器：顶部的快捷条按实际高度占位，剩下的全给页面，
+     这样「快捷条 + 页面」正好等于一屏，不会把翻页条挤出屏幕外 */
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  body > .global-sidebar { flex: 0 0 auto; }
+
+  .page {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    padding-bottom: 16px;
+  }
+  .topbar { grid-column: 1 / -1; grid-row: 1; }
+
+  .course-rail {
+    grid-column: 1; grid-row: 2;
+    align-self: stretch;
+    margin-top: 22px;
+    max-height: none;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+
+  /* 用 grid 的 1fr 给卡片，保证翻页条、提示行永远有位置 */
+  .stage {
+    grid-column: 2; grid-row: 2;
+    display: grid;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+    align-content: stretch;
+    row-gap: 12px;
+    padding-top: 16px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .stage > .meta-row,
+  .stage > .progress,
+  .stage > .quiz-hud,
+  .stage > .toolbar,
+  .stage > .pager,
+  .stage > .hint-row { min-height: 0; }
+
+  .card {
+    height: auto;
+    min-height: 0;
+    margin-top: 0;
+  }
+  .pager { margin-top: 0; }
+  .hint-row { margin-top: 0; }
+  .card-body { min-height: 0; }
+
+  /* 卡片内部还有内容时允许滚动，但不显示滚动条 */
+  .card-body { scrollbar-width: none; -ms-overflow-style: none; }
+  .card-body::-webkit-scrollbar { width: 0; height: 0; }
+
+  /* 关掉左栏时回到单栏，同样固定一屏 */
+  body.rail-hidden .page {
+    display: flex;
+    flex-direction: column;
+  }
+  body.rail-hidden .stage { padding-top: 22px; }
+}
+
+/* 窗口偏矮时，把最下面那行快捷键提示让出来给卡片 */
+@media (min-width: 981px) and (min-height: 640px) and (max-height: 830px) {
+  .hint-row { display: none; }
+}
+@media (min-width: 981px) and (min-height: 640px) and (max-height: 720px) {
+  .stage { padding-top: 10px; row-gap: 8px; }
+}
+
+/* 窗口再矮一点：把顶部信息区压薄，保证翻页条完整可见 */
+@media (min-width: 981px) and (min-height: 640px) and (max-height: 800px) {
+  .stage { padding-top: 10px; }
+  .meta-row { margin-bottom: 0; }
+  .meta-row h2 { font-size: 19px; }
+  .meta-row .counter { font-size: 17px; }
+  .stage { row-gap: 9px; }
+}
+
+/* ============ 应用端弹窗（代替原生 confirm / prompt） ============ */
+.ui-dialog{
+  position:fixed;inset:0;z-index:1200;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;
+}
+.ui-dialog-backdrop{
+  position:absolute;inset:0;
+  background:rgba(24,20,16,.42);
+  backdrop-filter:blur(3px);
+  animation:uiFadeIn .16s ease both;
+}
+.ui-dialog-panel{
+  position:relative;
+  width:min(460px,100%);
+  padding:22px 24px 18px;
+  border-radius:20px;
+  border:1px solid rgba(216,205,187,.9);
+  background:linear-gradient(180deg,#fffdf8,#fdf7ec);
+  box-shadow:0 30px 70px -30px rgba(31,42,56,.5);
+  animation:uiPop .18s ease both;
+}
+.ui-dialog-title{
+  margin:0 0 10px;
+  font-size:16px;font-weight:650;color:var(--ink);letter-spacing:.01em;
+}
+.ui-dialog-text{
+  margin:0;
+  color:var(--ink-soft);
+  font-size:13.5px;line-height:1.75;
+  white-space:pre-line;
+}
+.ui-dialog-input{
+  margin-top:14px;width:100%;
+  padding:10px 12px;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);color:var(--ink);
+  font-size:13.5px;outline:none;
+}
+.ui-dialog-input:focus{border-color:#c9978d;box-shadow:0 0 0 3px rgba(178,58,47,.1);}
+.ui-dialog-foot{
+  display:flex;justify-content:flex-end;gap:10px;
+  margin-top:20px;
+}
+.ui-dialog-btn{
+  height:36px;padding:0 18px;
+  border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,253,248,.8);color:var(--ink);
+  font-size:13px;font-weight:650;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.ui-dialog-btn:hover{background:var(--paper);border-color:#c9b79f;transform:translateY(-1px);}
+.ui-dialog-btn.primary{
+  border-color:var(--accent);background:var(--accent);color:#fff;
+  box-shadow:0 8px 18px rgba(178,58,47,.22);
+}
+.ui-dialog-btn.primary:hover{background:var(--accent-deep);border-color:var(--accent-deep);}
+.ui-dialog.is-danger .ui-dialog-btn.primary{background:#a8322a;border-color:#a8322a;}
+.ui-dialog.is-closing{opacity:0;transition:opacity .12s ease;}
+@keyframes uiFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes uiPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ============ 自动缩放：长卡片按 --fit 缩到一屏放得下 ============ */
+.card-body .word,
+.card-body .lead,
+.card-body .punct{
+  font-size:calc(clamp(34px,3.35vw,50px) * var(--fit,1));
+}
+.card-body .grammar{
+  font-size:calc(11.5px * var(--fit,1));
+}
+.card-body .grammar .g-case-alt{
+  font-size:calc(10.5px * var(--fit,1));
+}
+.card-body .zh-text{
+  font-size:calc(clamp(22px,2.15vw,29px) * var(--fit,1));
+}
+.card-body .ru-block{
+  gap:calc(14px * var(--fit,1)) 16px;
+}
+.card-body .ru-block:not(.first){
+  margin-top:calc(16px * var(--fit,1));
+  padding-top:calc(14px * var(--fit,1));
+}
+.card-body .grammar-wrap{
+  margin-top:calc(6px * var(--fit,1));
+  min-height:calc(33px * var(--fit,1));
+}
+.card-body .zh-wrap{
+  margin-top:calc(16px * var(--fit,1));
+  padding-top:calc(14px * var(--fit,1));
+}
+.card-body .note{
+  margin-top:calc(14px * var(--fit,1));
+  padding:calc(11px * var(--fit,1)) calc(14px * var(--fit,1));
+  font-size:calc(13px * var(--fit,1));
+}
+.card-body .note p{font-size:calc(13px * var(--fit,1));}
+.card-body .ru-variants{
+  margin-top:calc(18px * var(--fit,1));
+  padding-top:calc(14px * var(--fit,1));
+}
+.card-body .zh-label{
+  font-size:calc(11.5px * var(--fit,1));
+}
+
+/* 专注模式里的「对照 / 俄→汉 / 汉→俄」切换 */
+body.mode-focus .focus-modes{
+  display:inline-flex;
+  align-items:center;gap:2px;
+  padding:4px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+}
+body.mode-focus .focus-modes button{
+  border:0;background:transparent;
+  color:var(--focus-muted);
+  padding:7px 14px;border-radius:999px;
+  font-size:12px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+  transition:background .16s ease,color .16s ease;
+}
+body.mode-focus .focus-modes button:hover{color:var(--focus-ink);}
+body.mode-focus .focus-modes button.active{
+  background:#f3ebe0;color:#11161d;font-weight:700;
+}
+body.mode-focus .card-top{position:relative;gap:12px;}
+
+/* 测量探针：离屏渲染一张卡片，用来算整课统一的缩放比例 */
+.fit-probe{
+  position:absolute !important;
+  left:-10000px;top:0;
+  visibility:hidden;
+  pointer-events:none;
+  overflow:hidden;
 }

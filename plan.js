@@ -12,6 +12,10 @@
   if (window.RU_ZH_LESSON3) BUILTINS.push(Object.assign({ id: 'lesson3' }, window.RU_ZH_LESSON3));
   if (window.RU_ZH_DECK) BUILTINS.push(Object.assign({ id: 'lesson4' }, window.RU_ZH_DECK));
   if (window.RU_ZH_LESSON5) BUILTINS.push(Object.assign({ id: 'lesson5' }, window.RU_ZH_LESSON5));
+  if (window.RU_ZH_LESSON6) BUILTINS.push(Object.assign({ id: 'lesson6' }, window.RU_ZH_LESSON6));
+  if (window.RU_ZH_LESSON7) BUILTINS.push(Object.assign({ id: 'lesson7' }, window.RU_ZH_LESSON7));
+  if (window.RU_ZH_LESSON8) BUILTINS.push(Object.assign({ id: 'lesson8' }, window.RU_ZH_LESSON8));
+  if (window.RU_ZH_LESSON9) BUILTINS.push(Object.assign({ id: 'lesson9' }, window.RU_ZH_LESSON9));
 
   var unitList = document.getElementById('unitList');
   var planCount = document.getElementById('planCount');

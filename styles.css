@@ -591,3 +591,13 @@ body.quiz-mode .quiz-hud{display:block !important;}
   .quiz-btn{padding:9px 16px;font-size:12.5px;}
 }
 
+/* ---- 应用端专属结构（app.local 或 ?ui=v3 时才启用，见 index.html 的引导脚本）----
+   浏览器端保持 v2.6.5 的版式：不显示课程栏、侧栏面板、专注按钮，学习进度按钮留在卡片内。 */
+.course-rail,
+.card-side,
+#railToggle,
+#focusToggle,
+#fullscreenToggle{display:none;}
+
+/* 专注模式里的显示方式切换：只有应用端专注模式下才出现 */
+.focus-modes{display:none;}

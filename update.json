@@ -1,0 +1,299 @@
+{
+  "version": "2.8.0",
+  "generatedAt": "2026-12-07T14:35:58.449Z",
+  "base": "https://879745uhjun.github.io/ru-zh-cards/",
+  "fileCount": 58,
+  "totalSize": 10979741,
+  "files": [
+    {
+      "path": "app-rail.js",
+      "size": 4503,
+      "sha1": "ea5c29fbe989014ae897d5764c949a3c92c649eb"
+    },
+    {
+      "path": "app-v3.css",
+      "size": 12085,
+      "sha1": "d813eae491e34f05bc75da07e4445c2ab1b32f8e"
+    },
+    {
+      "path": "app.js",
+      "size": 126082,
+      "sha1": "a47bebd633ff75c971523d5a45c14b58e3600f41"
+    },
+    {
+      "path": "book.html",
+      "size": 38469,
+      "sha1": "08cfabfcad0daf9f7b5d7cb4b00fcf2d98c97302"
+    },
+    {
+      "path": "changelog-ends.js",
+      "size": 3498,
+      "sha1": "252a8c951ae422c868ab7dd6e5671ed20d5b739f"
+    },
+    {
+      "path": "changelog.css",
+      "size": 1169,
+      "sha1": "20e1e1bd5930673df2b0c452aba02c8a770b8a67"
+    },
+    {
+      "path": "changelog.html",
+      "size": 28173,
+      "sha1": "6a10d2e242e518510bb5e3e39e3ada5145bc2c54"
+    },
+    {
+      "path": "data/deck.js",
+      "size": 16360,
+      "sha1": "93e845e18d203f47984b43d385b5ca0f96d29cb7"
+    },
+    {
+      "path": "data/decks-source.js",
+      "size": 4023,
+      "sha1": "57044d00d1c0212b21c477b2e0f76fa9c99f522b"
+    },
+    {
+      "path": "data/deploy.js",
+      "size": 413,
+      "sha1": "438ffe923b92e82a7e4b48e0be5b34d64bd0c57b"
+    },
+    {
+      "path": "data/extra-texts.js",
+      "size": 64618,
+      "sha1": "3533a17c0d3917add26d06028466d26bb8044c81"
+    },
+    {
+      "path": "data/lemmas.js",
+      "size": 57054,
+      "sha1": "38a362a67ecbe59ed7e7edcf676c4c0f008ba4b4"
+    },
+    {
+      "path": "data/lesson1.js",
+      "size": 24739,
+      "sha1": "567dbe0ffed81748f4cfd0941d2fe06e77d94706"
+    },
+    {
+      "path": "data/lesson2.js",
+      "size": 11513,
+      "sha1": "883e6a8177b10b0d1db5c554704c580ea9bd3970"
+    },
+    {
+      "path": "data/lesson3.js",
+      "size": 21254,
+      "sha1": "6250ae6839be8b326edc4912025541b9d57d5ba9"
+    },
+    {
+      "path": "data/lesson5.js",
+      "size": 15723,
+      "sha1": "1c0f87ed8a06e9425db2aefa351c531a03933f7f"
+    },
+    {
+      "path": "data/lesson6.js",
+      "size": 14025,
+      "sha1": "16035c70ea2a4473f7eed18c147ee0ed3502f034"
+    },
+    {
+      "path": "data/lesson7.js",
+      "size": 12978,
+      "sha1": "3ba1212de1b947ff1bd32f45cd636126d4fecd4d"
+    },
+    {
+      "path": "data/lesson8.js",
+      "size": 13763,
+      "sha1": "130e9f17b6b7efd4a5e622e3c95f9a3fb106b682"
+    },
+    {
+      "path": "data/lesson9.js",
+      "size": 3331,
+      "sha1": "49798fb8f08cc64bad0dfbe160ed8c3eacecdbd9"
+    },
+    {
+      "path": "data/manual-texts.json",
+      "size": 38432,
+      "sha1": "9d0434fd187b83ae1e2bbf1dd12cd6b26a1d668f"
+    },
+    {
+      "path": "data/sources.js",
+      "size": 124964,
+      "sha1": "e0f7431255f6011f2c8a387b2f85b2f3002783bc"
+    },
+    {
+      "path": "data/text-search.js",
+      "size": 96823,
+      "sha1": "3a10fd5240c67a6f20b2f599d57259277a353f20"
+    },
+    {
+      "path": "data/versions.js",
+      "size": 19627,
+      "sha1": "040a3b135ed3868287b8d84a7bb84ef612e7400c"
+    },
+    {
+      "path": "favicon.ico",
+      "size": 6592,
+      "sha1": "7f2f6fe08287b8158081482ff0f46592aa19ee34"
+    },
+    {
+      "path": "favicon.svg",
+      "size": 227,
+      "sha1": "906c6f4ec90ed6e05b7ada0aabe827a5255a151e"
+    },
+    {
+      "path": "global-search.css",
+      "size": 1797,
+      "sha1": "d8a08c783540f0ec40ac0252d0ee9d83c2d7c4e7"
+    },
+    {
+      "path": "global-search.js",
+      "size": 4232,
+      "sha1": "d70644675e52597f1541d4dc4916d27314d66505"
+    },
+    {
+      "path": "icons/icon-192.png",
+      "size": 4179,
+      "sha1": "6fa3e834e2fad5c0c56c49302159e998025d9660"
+    },
+    {
+      "path": "icons/icon-512.png",
+      "size": 7713,
+      "sha1": "58052dacaadb2c33e650a482ce6d1e1fefc53176"
+    },
+    {
+      "path": "index.html",
+      "size": 19311,
+      "sha1": "2c0e1827aa519508d31395d57cefe627dfa6ae59"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 551,
+      "sha1": "78e366774ad3d466fcf8ea46d282f936ba0760ac"
+    },
+    {
+      "path": "plan.css",
+      "size": 4386,
+      "sha1": "827676e3e74e8714d03cebd3286db7c1080790a5"
+    },
+    {
+      "path": "plan.html",
+      "size": 3614,
+      "sha1": "70877be5bde74e46e523b03341cbad8ef46b00c4"
+    },
+    {
+      "path": "plan.js",
+      "size": 11848,
+      "sha1": "45023313f6fe5b9903a66b53e8f05ce5d0c41bd8"
+    },
+    {
+      "path": "pwa.js",
+      "size": 3617,
+      "sha1": "deec974789f3490221031d62b5d6ce2da2127b2a"
+    },
+    {
+      "path": "shelf.js",
+      "size": 1768,
+      "sha1": "02278e2e8d67e095a852ae2ab76257c45ce0035a"
+    },
+    {
+      "path": "sidebar.css",
+      "size": 2413,
+      "sha1": "37277e4c4ac4a59fc49e410dca48712ad2890614"
+    },
+    {
+      "path": "sidebar.js",
+      "size": 4203,
+      "sha1": "843dfe207f7905eddec4d8e5489a913fa270a4e5"
+    },
+    {
+      "path": "sources.css",
+      "size": 3299,
+      "sha1": "50c31c84a537dc1bbe723bd5dd1e2a382f24ad05"
+    },
+    {
+      "path": "sources.html",
+      "size": 3269,
+      "sha1": "9bbac7ed522c7e747c9470d99e2cd92e112deda7"
+    },
+    {
+      "path": "sources.js",
+      "size": 10566,
+      "sha1": "ffd0b3f44b68bb8186c9d2a9ee1651aa2aec3a25"
+    },
+    {
+      "path": "sources/lesson1.pdf",
+      "size": 1506444,
+      "sha1": "f81d79a4076d74d0d74fd95234e447bd3a40e3c4"
+    },
+    {
+      "path": "sources/lesson2.pdf",
+      "size": 1816376,
+      "sha1": "68753b2ed59a533f525ad7f8362d473b18129a50"
+    },
+    {
+      "path": "sources/lesson3.pdf",
+      "size": 2116229,
+      "sha1": "9a7203e251d00ecab89b64b30277ec9e2c9e5221"
+    },
+    {
+      "path": "sources/lesson4.pdf",
+      "size": 2452924,
+      "sha1": "1c5fb2dae9628976f279b37075c2b2c5b445c5a2"
+    },
+    {
+      "path": "sources/lesson5.pdf",
+      "size": 2120415,
+      "sha1": "0c87b6f8e499654cc26ffc3557ffef0bf7b4f441"
+    },
+    {
+      "path": "study-v3.css",
+      "size": 22063,
+      "sha1": "657050640077b98759c97870f4bd10e24c2fb200"
+    },
+    {
+      "path": "styles.css",
+      "size": 42425,
+      "sha1": "eb592f24fb0b3a6c4d52e1e25a0962b5f8979ec7"
+    },
+    {
+      "path": "sw.js",
+      "size": 2617,
+      "sha1": "7f8a2d1dda772462a5186d6d8765e21828ca7a4f"
+    },
+    {
+      "path": "texts.css",
+      "size": 4639,
+      "sha1": "7b7ee1335281eb2b45ee6c9597327f6486ba5727"
+    },
+    {
+      "path": "texts.html",
+      "size": 3191,
+      "sha1": "89e4d2265d4c389206e32d656e8354e50288baec"
+    },
+    {
+      "path": "texts.js",
+      "size": 12686,
+      "sha1": "a9acf6a788b44df27385ecd12e9ef3314cddc103"
+    },
+    {
+      "path": "unit.css",
+      "size": 7118,
+      "sha1": "f9b8246a4c90c5ede19c419b0ff2cda7d488e693"
+    },
+    {
+      "path": "unit.html",
+      "size": 3358,
+      "sha1": "437c514199df75537d4b2df68c9188d2514ba77a"
+    },
+    {
+      "path": "unit.js",
+      "size": 11749,
+      "sha1": "c70831b7dfe5e424bdabbc758c0b03d88fd8c4dd"
+    },
+    {
+      "path": "version-update.css",
+      "size": 4909,
+      "sha1": "dab23673713b45ea825ca7d96515bf64b4a118b3"
+    },
+    {
+      "path": "version-update.js",
+      "size": 5394,
+      "sha1": "212438056972588f244c2a58843d26a3165f5140"
+    }
+  ]
+}
