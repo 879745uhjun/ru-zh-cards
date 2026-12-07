@@ -2,10 +2,10 @@
 /* ===================================================================
    自动发布脚本 · 俄汉记忆卡
 
-   发布节奏（用户 2026-12-08 定的规则）：
-   - 小改动先攒着，不逐条发小版本；
-   - 攒够 --min-items 条（默认 3 条更新）才发一版；
-   - 用户明确说「推 / 发布」时用 --force 立刻发。
+   发布节奏（用户 2026-12-08 更新：不用卡太死）：
+   - 有改动就可以发，小的也单独发一个 patch 版本；
+   - --min-items 默认 1（想批量发可以自己调高，例如 --min-items 3）；
+   - --force 无视门槛立刻发。
 
    用法：
      node scripts/publish.mjs --check          # 只读：待发几条、够不够发布门槛
@@ -34,7 +34,7 @@ const value = (flag, fallback) => {
 const CHECK_ONLY = has('--check');
 const DRY_RUN = has('--dry-run');
 const FORCE = has('--force');
-const MIN_ITEMS = Math.max(1, parseInt(value('--min-items', '3'), 10) || 3);
+const MIN_ITEMS = Math.max(1, parseInt(value('--min-items', '1'), 10) || 1);
 
 function out(obj, code = 0) {
   console.log(JSON.stringify(obj));

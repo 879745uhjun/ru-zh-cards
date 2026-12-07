@@ -57,28 +57,17 @@
 2. `node check-site.js` 会逐课检查 `single.html` 是否含该课内容，缺课直接 FAIL。
 3. 发布后两端都要能查到新内容：应用端 `index.html?deck=lessonN`，浏览器端线上同一地址 + `single.html`。
 
-## 发布节奏（用户 2026-12-08 定的规则）
-
-**小改动先攒着，攒够几条再发一个小版本；不要一条一版。**
+## 发布节奏（2026-12-08 更新：不用卡太死）
 
 | 项 | 规则 |
 |---|---|
-| 门槛 | 自线上版本（`data/deploy.js` 的 `web`）之后，`changelog.html` 里累计 **≥ 3 条**更新才发 |
-| 立刻发 | 用户说「推 / 发布」，或改动影响使用（热修）→ 用 `--force` 立刻发 |
-| 未到门槛 | 只记录「待发 N 条」，不构建不推送；继续攒 |
-| 版本号 | 攒起来的小改动统一递增 patch（2.7.x）；成组的功能改动才用 minor（2.8.0） |
-| 内容 | 不论攒多少条，**内容（词组/句子）必须双端同步**，见上一节 |
-
-机器判定（`scripts/publish.mjs`，不需要 `.git` 也能跑 `--check`）：
-
-```bash
-node scripts/publish.mjs --check        # {"pendingItems":24,"minItems":3,"status":"ready","shouldPublish":true}
-node scripts/publish.mjs --min-items 5  # 改门槛
-node scripts/publish.mjs --force        # 无视门槛立刻发
-node scripts/publish.mjs                # 到门槛才发，否则 {"status":"deferred"}
-```
-
-`pendingItems` = `changelog.html` 里版本号大于 `deploy.js.web` 的所有 `<li>` 条数，所以「攒了几条」是可直接算出来的，不靠感觉。
+| 默认 | **有改动就发**，小的也单独发一个 patch 版本（`--min-items` 默认 1） |
+| 想批量 | 自己把门槛调高：`node scripts/publish.mjs --min-items 3` |
+| 立刻发 | `--force` |
+| 版本号 | 小修/小调整 → 递增 patch（2.8.x）；成组功能 → minor（2.9.0） |
+| 发布前 | 仍然必须跑 `build-version-data` / `build-single` / `build-update-manifest` / `check-site`，FAIL 不许发 |
+| 每次发布 | Release 里放 `RuZhCards-Setup.exe`（固定名）+ 带版本号的副本；`update.json` 必须在站点根目录 |
+| 内容 | 词组/句子永远双端同步，不受节奏影响 |
 
 ## 发布申请记录
 
