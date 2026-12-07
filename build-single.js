@@ -11,7 +11,7 @@ if (redirectStart !== -1) {
 }
 
 // Inline stylesheets.
-for (const file of ['styles.css', 'global-search.css', 'sidebar.css', 'version-update.css']) {
+for (const file of ['styles.css', 'global-search.css', 'sidebar.css', 'version-update.css', 'study-v3.css']) {
   const start = html.indexOf('<link rel="stylesheet" href="' + file);
   if (start === -1) continue;
   const end = html.indexOf('>', start) + 1;

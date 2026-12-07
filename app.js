@@ -55,15 +55,20 @@
     fileName: '',
     fileType: 'auto',
     quiz: null,
+    rail: true,
+    focus: false,
+    focusPrevMode: 'both',
     quizSettings: { n: 20, dir: 'ru', scope: 'all', deck: '' }
   };
 
   var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
   var cardBody = $('#cardBody');
   var toastEl = $('#toast');
   var modal = $('#importModal');
   var editModal = $('#editModal');
   var sourceModal = $('#sourceModal');
+  var modeButtons = $$('.mode-switch button');
   var toastTimer = null;
   var lastFocus = null;
 
@@ -787,6 +792,7 @@
         onlyReview: state.onlyReview,
         dueOnly: state.dueOnly,
         deckId: state.deckId,
+        rail: state.rail,
         lastCards: state.lastCards,
         lastCard: card ? cardKey(card) : ''
       }));
@@ -973,6 +979,83 @@
       '<p>' + message + '</p>' +
       '<button type="button" class="btn ghost" data-clear-filters>清除筛选，显示全部</button>' +
     '</div>';
+  }
+
+  function masteredIn(cards) {
+    var n = 0;
+    (cards || []).forEach(function (card) {
+      if (state.progress[cardKey(card)] === 'mastered') n++;
+    });
+    return n;
+  }
+
+  function shortDeckTitle(title) {
+    var text = String(title || '').trim();
+    var cut = text.lastIndexOf('\u00b7');
+    return cut >= 0 ? text.slice(cut + 1).trim() : text;
+  }
+
+  // 左栏课程列表（方案 A）：只在宽窗口显示，窄屏幕全靠 #deckSelect
+  function renderRail() {
+    var list = $('#railList');
+    if (!list) return;
+    var decks = state.decks.filter(function (deck) { return deck.id !== 'plan' && deck.id !== 'review'; });
+    list.innerHTML = decks.map(function (deck, i) {
+      var active = deck.id === state.deckId;
+      return '<button type="button" class="rail-item' + (active ? ' active' : '') + '"' +
+        ' data-deck="' + escapeHtml(deck.id) + '" aria-current="' + (active ? 'true' : 'false') + '"' +
+        ' title="' + escapeHtml(deck.title) + ' · ' + deck.cards.length + ' 张">' +
+        '<span class="rail-num">' + pad(i + 1) + '</span>' +
+        '<span class="rail-name">' + escapeHtml(shortDeckTitle(deck.title)) + '</span>' +
+        '<span class="rail-count">' + masteredIn(deck.cards) + '/' + deck.cards.length + '</span>' +
+        '</button>';
+    }).join('');
+  }
+
+  // 右侧进度 + 学习进度按钮（方案 C 的右栏，专注模式下变成底部一排）
+  function renderCardSide(card) {
+    var stats = $('#sideStats');
+    var actions = $('#cardActions');
+    var side = $('#cardSide');
+    if (side) side.classList.toggle('is-hidden', !!state.quiz);
+    if (stats) {
+      var cards = (state.deck && state.deck.cards) || [];
+      stats.innerHTML =
+        '<div class="side-stat"><b>' + cards.length + '</b><span>本课词条</span></div>' +
+        '<div class="side-stat"><b>' + masteredIn(cards) + '</b><span>已掌握</span></div>';
+    }
+    if (actions) actions.innerHTML = card ? cardActionsHtml(card) : '';
+  }
+
+  function applyRailState() {
+    document.body.classList.toggle('rail-hidden', !state.rail);
+    var btn = $('#railToggle');
+    if (btn) btn.setAttribute('aria-pressed', state.rail ? 'true' : 'false');
+  }
+
+  function setRail(on) {
+    state.rail = !!on;
+    applyRailState();
+    saveUI();
+  }
+
+  // 专注模式（方案 B）：深色满屏 + 只看俄语，空格看中文；退出时恢复原来的对照模式
+  function setFocus(on) {
+    on = !!on;
+    if (on === state.focus) return;
+    if (on) {
+      state.focusPrevMode = state.mode;
+      state.mode = 'ru';
+      state.revealed = false;
+      state.focus = true;
+    } else {
+      state.mode = state.focusPrevMode || 'both';
+      state.focus = false;
+    }
+    document.body.classList.toggle('mode-focus', state.focus);
+    var btn = $('#focusToggle');
+    if (btn) btn.setAttribute('aria-pressed', state.focus ? 'true' : 'false');
+    render();
   }
 
   function cardActionsHtml(card) {
@@ -1176,16 +1259,8 @@
     return '<div class="note"><span class="note-label">语法提示</span><p>' + escapeHtml(card.note) + '</p></div>';
   }
 
-  function tagForDisplay(card) {
-    var tag = card.tag || '未分类';
-    if (state.mode === 'zh' && !state.revealed) {
-      return tag.split(' · ')[0] + ' · 回忆模式';
-    }
-    return tag;
-  }
-
   function render() {
-    if (state.quiz) { renderQuiz(); return; }
+    if (state.quiz) { renderCardSide(null); renderQuiz(); return; }
     var deck = state.deck;
     var total = state.visible.length;
     var card = total ? state.visible[state.index] : null;
@@ -1208,12 +1283,13 @@
     $('#currentNum').textContent = total ? pad(state.index + 1) : '—';
     $('#totalNum').textContent = pad(total);
     $('#jumpTotal').textContent = total;
-    $('#jumpInput').max = Math.max(1, total);
-    $('#jumpInput').value = total ? state.index + 1 : '';
-    $('#jumpInput').placeholder = total ? '' : '–';
-    $('#jumpInput').disabled = total === 0;
+    var jumpInput = $('#jumpInput');
+    jumpInput.max = Math.max(1, total);
+    jumpInput.value = total ? state.index + 1 : '';
+    jumpInput.placeholder = total ? '' : '–';
+    jumpInput.disabled = total === 0;
     var cardTag = $('#cardTag');
-    if (cardTag) cardTag.textContent = card ? tagForDisplay(card) : '无结果';
+    if (cardTag) cardTag.textContent = (card && card.tag) || '未分类';
     var cardSource = $('#cardSource');
     if (cardSource) {
       var firstSource = card && Array.isArray(card.sources) && card.sources.length ? card.sources[0] : null;
@@ -1226,10 +1302,10 @@
         cardSource.hidden = true;
       }
     }
-    $('#cardIndex').textContent = card ? 'CARD ' + pad(state.index + 1) : '—';
+    $('#cardIndex').textContent = card ? 'NO.' + pad(state.index + 1) : '—';
     $('#progressBar').style.width = (total ? ((state.index + 1) / total * 100) : 0) + '%';
 
-    document.querySelectorAll('.mode-switch button').forEach(function (btn) {
+    modeButtons.forEach(function (btn) {
       var active = btn.dataset.mode === state.mode;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -1263,6 +1339,8 @@
     if (nextLabel) nextLabel.textContent = atLast && nextLesson ? '下一课' : '下一页';
 
     renderFilterUI();
+    renderRail();
+    renderCardSide(card);
 
     if (!card) {
       cardBody.innerHTML = emptyStateHtml();
@@ -1290,7 +1368,6 @@
     if ((state.mode === 'both' || state.revealed) && !state.study) {
       body += noteHtml(card);
     }
-    body += cardActionsHtml(card);
 
     cardBody.innerHTML = body;
     cardBody.classList.toggle('study-mode', state.study);
@@ -2431,6 +2508,19 @@
     switchDeck(this.value);
   });
 
+  var railList = $('#railList');
+  if (railList) {
+    railList.addEventListener('click', function (event) {
+      var item = event.target.closest('.rail-item');
+      if (!item) return;
+      switchDeck(item.dataset.deck);
+    });
+  }
+  var railToggle = $('#railToggle');
+  if (railToggle) railToggle.addEventListener('click', function () { setRail(!state.rail); });
+  var focusToggle = $('#focusToggle');
+  if (focusToggle) focusToggle.addEventListener('click', function () { setFocus(!state.focus); });
+
   document.querySelectorAll('input[name="importMode"]').forEach(function (radio) {
     radio.addEventListener('change', function () {
       var field = $('#newDeckField');
@@ -2650,6 +2740,12 @@
     var tag = (event.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target.isContentEditable) return;
 
+    if (event.key === 'Escape' && state.focus) {
+      event.preventDefault();
+      setFocus(false);
+      return;
+    }
+
     if (state.quiz) {
       var quiz = state.quiz;
       var quizKey = event.key;
@@ -2699,6 +2795,9 @@
     } else if (event.key === 's' || event.key === 'S') {
       event.preventDefault();
       toggleStudy();
+    } else if (event.key === 'f' || event.key === 'F') {
+      event.preventDefault();
+      setFocus(!state.focus);
     }
   });
 
@@ -2768,6 +2867,8 @@
       state.random = !!ui.random;
       state.onlyReview = !!ui.onlyReview;
       state.dueOnly = !!ui.dueOnly;
+      if (typeof ui.rail === 'boolean') state.rail = ui.rail;
+      applyRailState();
 
       var mode = params.get('mode');
       if (['both', 'ru', 'zh'].includes(mode)) state.mode = mode;
@@ -2830,6 +2931,7 @@
           token.setAttribute('aria-expanded', 'true');
         }
       }
+      if (params.get('focus') === '1') setFocus(true);
       if (params.get('import') === '1') openModal();
       if (params.get('edit') === '1') openEditModal();
       if (params.get('source') === '1') openSourceModal();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.6.5</title>
+<title>俄汉记忆卡 · Beta v2.7.0</title>
 <script>
 try {
   if (!location.search && localStorage.getItem('ru-zh-cards-book-default-v1') !== '0') {
@@ -12,10 +12,11 @@ try {
   }
 } catch (e) {}
 </script>
-<link rel="stylesheet" href="styles.css?v=2.6.5">
+<link rel="stylesheet" href="styles.css?v=2.7.0">
 <link rel="stylesheet" href="global-search.css">
 <link rel="stylesheet" href="sidebar.css">
-<link rel="stylesheet" href="version-update.css?v=2.6.5">
+<link rel="stylesheet" href="version-update.css?v=2.7.0">
+<link rel="stylesheet" href="study-v3.css?v=2.7.0">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -29,7 +30,7 @@ try {
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.6.5</span>
+          <span class="alpha-badge">BETA v2.7.0</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -48,12 +49,32 @@ try {
         <kbd class="kbd-hint">S</kbd>
       </button>
 
+      <button type="button" class="btn" id="railToggle" aria-pressed="true" title="显示 / 隐藏左侧课程栏">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h9M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        课程栏
+      </button>
+
+      <button type="button" class="btn" id="focusToggle" aria-pressed="false" title="专注背词：深色满屏，一次只看一个词（F）">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        专注
+        <kbd class="kbd-hint">F</kbd>
+      </button>
+
       <button type="button" class="btn primary" id="importBtn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         导入内容
       </button>
     </div>
   </header>
+
+  <aside class="course-rail" id="courseRail" aria-label="课程列表">
+    <div class="rail-head">
+      <span class="rail-title">课程</span>
+      <span class="rail-hint">掌握 / 全部</span>
+    </div>
+    <nav class="rail-list" id="railList"></nav>
+    <p class="rail-foot">按 <b>F</b> 进入专注模式<br>← → 翻页 · 空格看答案</p>
+  </aside>
 
   <main class="stage">
     <div class="meta-row">
@@ -107,13 +128,19 @@ try {
         <span class="card-source" id="cardSource" hidden></span>
         <div class="card-top-right">
           <button type="button" class="mini-btn" id="sourceBtn">来源</button>
-          <button type="button" class="mini-btn" id="gapBtn" aria-pressed="false">挖空 <kbd class="kbd-hint">G</kbd></button>
           <button type="button" class="mini-btn" id="editCardBtn">编辑</button>
           <button type="button" class="mini-btn" id="rehideBtn" hidden>隐藏答案 <kbd class="kbd-hint">空格</kbd></button>
-          <span class="card-index" id="cardIndex">CARD 01</span>
+          <span class="card-index" id="cardIndex">NO.01</span>
         </div>
       </div>
       <div class="card-body" id="cardBody"></div>
+      <aside class="card-side" id="cardSide" aria-label="学习进度">
+        <div class="side-stats" id="sideStats"></div>
+        <div class="side-actions">
+          <div id="cardActions"></div>
+          <button type="button" class="side-gap" id="gapBtn" aria-pressed="false" title="点击单词标记不记得的词，复习时挖空">挖空 <kbd class="kbd-hint">G</kbd></button>
+        </div>
+      </aside>
       <div class="quiz-footer" id="quizFooter" hidden></div>
     </article>
 
@@ -128,7 +155,7 @@ try {
     </nav>
 
     <div class="hint-row">
-      <p>← → 翻页 · 空格显示答案 · M 已掌握 · R 需复习 · 学习模式下点击单词看语法</p>
+      <p>← → 翻页 · 空格显示答案 · M 已掌握 · R 需复习 · F 专注模式 · 学习模式下点击单词看语法</p>
       <p class="legend"><span class="legend-accent">а́</span> 重音 · <span class="legend-rule"></span> 逐词语法</p>
     </div>
   </main>
@@ -282,7 +309,7 @@ try {
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.5">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.7.0">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -298,16 +325,16 @@ try {
 <script src="data/lesson5.js"></script>
 <script src="data/lesson6.js"></script>
 <script src="data/lesson7.js"></script>
-<script src="data/lesson8.js?v=2.6.5"></script>
+<script src="data/lesson8.js?v=2.7.0"></script>
 <script src="data/decks-source.js"></script>
-<script src="data/sources.js?v=2.6.5"></script>
-<script src="data/lemmas.js?v=2.6.5"></script>
-<script src="app.js?v=2.6.5"></script>
+<script src="data/sources.js?v=2.7.0"></script>
+<script src="data/lemmas.js?v=2.7.0"></script>
+<script src="app.js?v=2.7.0"></script>
 <script src="global-search.js"></script>
-<script src="sidebar.js?v=2.6.5"></script>
-<script src="data/versions.js?v=2.6.5"></script>
-<script src="version-update.js?v=2.6.5"></script>
-<script src="pwa.js?v=2.6.5"></script>
+<script src="sidebar.js?v=2.7.0"></script>
+<script src="data/versions.js?v=2.7.0"></script>
+<script src="version-update.js?v=2.7.0"></script>
+<script src="pwa.js?v=2.7.0"></script>
 <script src="shelf.js"></script>
 </body>
 </html>

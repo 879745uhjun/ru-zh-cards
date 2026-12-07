@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.6.5</title>
+<title>俄汉记忆卡 · Beta v2.7.0</title>
 
 <style>
 :root{
@@ -716,6 +716,320 @@ body{padding-top:46px;}
 @media(prefers-reduced-motion:reduce){.version-panel{animation:none}}
 
 </style>
+<style>
+/* ===================================================================
+   俄汉记忆卡 · v2.6.6 界面层
+   把三个 UI 方案合成一套：
+     A 三栏工作台 —— 宽窗口下带左侧课程栏（≥1180px 自动出现）
+     C 纸质卡片   —— 默认主界面，卡片叠层 + NO.xx 编号 + 右侧进度/按钮
+     B 专注模式   —— 按 F 或点「专注」进入：深色满屏、单个词放到最大
+   只覆盖样式与布局，不改现有交互逻辑；styles.css 里没有的规则才写在这里。
+   =================================================================== */
+
+:root{
+  --stack-1:#f6efe2;
+  --stack-2:#e4d9c5;
+  --focus-bg:#11161d;
+  --focus-panel:#161c25;
+  --focus-ink:#f3ebe0;
+  --focus-muted:#9aa0a8;
+  --focus-line:rgba(255,255,255,.14);
+  --focus-accent:#e0725d;
+}
+
+/* ============ A · 左侧课程栏 ============ */
+
+.course-rail{display:none;}
+
+.rail-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:2px 6px 12px;
+}
+.rail-title{
+  color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+}
+.rail-hint{color:#a89b89;font-family:var(--mono);font-size:9px;}
+.rail-list{display:flex;flex-direction:column;gap:2px;}
+.rail-item{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;
+  width:100%;padding:9px 10px;border:0;border-radius:12px;background:transparent;
+  color:var(--ink-soft);font-size:12.5px;line-height:1.3;text-align:left;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.rail-item:hover{background:rgba(255,255,255,.72);color:var(--ink);}
+.rail-item.active{
+  background:var(--paper);color:var(--ink);font-weight:650;
+  box-shadow:0 2px 10px rgba(31,42,56,.08),inset 0 0 0 1px rgba(216,205,187,.75);
+}
+.rail-num{color:#a39786;font-family:var(--mono);font-size:10px;letter-spacing:.04em;}
+.rail-item.active .rail-num{color:var(--accent);}
+.rail-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rail-count{color:#b0a291;font-family:var(--mono);font-size:9.5px;}
+.rail-item.active .rail-count{color:#8d7a62;}
+.rail-foot{
+  margin-top:10px;padding:10px 8px 0;border-top:1px solid rgba(216,205,187,.6);
+  color:var(--muted);font-size:10.5px;line-height:1.6;
+}
+.rail-foot b{color:var(--accent-deep);font-family:var(--mono);}
+
+/* 展开/收起课程栏的按钮，只在能显示左栏的宽度下出现 */
+#railToggle{display:none;}
+
+@media (min-width:1180px){
+  .page{
+    width:min(1320px, calc(100% - 64px));
+    display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:26px;align-items:start;
+  }
+  .topbar{grid-column:1 / -1;}
+  .stage{grid-column:2;min-width:0;}
+  .course-rail{
+    grid-column:1;grid-row:2;display:flex;flex-direction:column;
+    position:sticky;top:16px;margin-top:32px;padding:15px 11px 16px;
+    max-height:calc(100vh - 48px);overflow:auto;
+    border:1px solid rgba(216,205,187,.8);border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(246,239,228,.9));
+    box-shadow:0 12px 30px rgba(31,42,56,.06);
+  }
+  #railToggle{display:inline-flex;}
+  body.rail-hidden .page{display:block;width:min(1180px, calc(100% - 64px));}
+  body.rail-hidden .course-rail{display:none;}
+}
+
+/* ============ C · 纸质卡片主界面 ============ */
+
+.card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 188px;
+  grid-template-rows:auto minmax(0,1fr);
+  height:clamp(520px, calc(100vh - 336px), 660px);
+  margin-top:22px;
+  border-radius:20px;
+  border-color:rgba(216,205,187,.9);
+  background:linear-gradient(180deg,#fffdf8,#fdf7ec);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 12px 0 -8px var(--stack-1), 0 13px 0 -8px var(--stack-2),
+    0 24px 0 -16px var(--stack-1), 0 25px 0 -16px var(--stack-2),
+    0 40px 60px -30px rgba(31,42,56,.32);
+  overflow:hidden;
+}
+.card::before{display:none;}
+.card-top{grid-column:1 / -1;grid-row:1;padding:20px 26px 0;align-items:flex-start;}
+.card-body{grid-column:1;grid-row:2;padding:10px 30px 30px;}
+.card-index{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:var(--ink);color:#f6efe2;font-family:var(--mono);font-size:10px;
+  font-weight:700;letter-spacing:.08em;
+}
+
+/* 右侧：进度 + 三个按钮 */
+.card-side{
+  grid-column:2;grid-row:2;
+  display:flex;flex-direction:column;gap:10px;
+  padding:8px 20px 24px 0;min-width:0;
+}
+.side-stats{display:flex;flex-direction:column;gap:8px;}
+.side-stat{
+  padding:12px 14px;border-radius:14px;
+  border:1px solid rgba(216,205,187,.65);
+  background:rgba(238,231,219,.55);
+}
+.side-stat b{
+  display:block;color:var(--ink);font-family:var(--mono);
+  font-size:23px;line-height:1.05;letter-spacing:-.02em;
+}
+.side-stat span{display:block;margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:.06em;}
+.side-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;}
+.card-actions{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;}
+.card-actions .actions-label{display:none;}
+.card-side .mark-btn{
+  justify-content:center;width:100%;padding:11px 10px;border-radius:12px;
+  background:rgba(255,255,255,.66);border-color:rgba(216,205,187,.9);
+  color:var(--ink-soft);font-size:12.5px;font-weight:650;
+}
+.card-side .mark-btn:hover{transform:none;background:#fff;border-color:#c9b79f;color:var(--ink);}
+.card-side .mark-btn .kbd-hint{display:none;}
+.card-side .mark-btn[data-mark="mastered"]{background:var(--accent-soft);border-color:#e4bcb4;color:var(--accent-deep);}
+.card-side .mark-btn[data-mark="mastered"].active{
+  background:var(--accent);border-color:var(--accent);color:#fff;
+  box-shadow:0 8px 18px rgba(178,58,47,.24);
+}
+.card-side .mark-btn[data-mark="review"].active{background:var(--accent-soft);border-color:#d9a89f;color:var(--accent-deep);}
+.card-side .due-label{margin:0;text-align:center;font-size:10px;}
+.side-gap{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  padding:11px 10px;border:1px solid rgba(216,205,187,.9);border-radius:12px;
+  background:rgba(255,255,255,.66);color:var(--ink-soft);font-size:12.5px;font-weight:650;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.side-gap:hover{background:#fff;border-color:#c9b79f;color:var(--ink);}
+.side-gap[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+.side-gap .kbd-hint{margin-left:2px;font-size:8.5px;opacity:.7;}
+
+/* 纸质版正文留白更松、字号略大 */
+.card-body .word{font-size:clamp(34px,3.35vw,50px);}
+.card-body .lead,.card-body .punct{font-size:clamp(34px,3.35vw,50px);}
+.card-body .zh-text{font-size:clamp(22px,2.15vw,29px);}
+.card-body .ru-block{gap:30px 18px;}
+
+.card-side.is-hidden{display:none;}
+#cardActions{display:block;}
+/* 抽查模式下横跨整行 */
+.card .quiz-footer{grid-column:1 / -1;}
+
+/* ============ B · 专注模式 ============ */
+
+#focusToggle{white-space:nowrap;}
+#focusToggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+body.mode-focus{background:var(--focus-bg);}
+body.mode-focus .page{
+  display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:none;
+  height:100vh;min-height:0;overflow:hidden;padding:0;
+}
+body.mode-focus .global-sidebar{display:none!important;}
+body.mode-focus .topbar,
+body.mode-focus .course-rail,
+body.mode-focus .meta-row,
+body.mode-focus .progress,
+body.mode-focus .toolbar,
+body.mode-focus .hint-row,
+body.mode-focus .quiz-hud{display:none!important;}
+body.mode-focus .stage{
+  flex:1 1 auto;display:flex;flex-direction:column;gap:14px;
+  padding:18px 22px 84px;min-width:0;min-height:0;
+}
+body.mode-focus .card{
+  flex:1 1 0;display:flex;flex-direction:column;
+  height:auto;min-height:0;margin:0;padding:0;
+  border:1px solid rgba(255,255,255,.07);border-radius:22px;
+  background:linear-gradient(180deg,var(--focus-panel),var(--focus-bg));
+  box-shadow:0 30px 70px -40px #000;color:var(--focus-ink);overflow:hidden;
+}
+body.mode-focus .card-top{padding:16px 22px 0;color:var(--focus-muted);}
+body.mode-focus .card-source{
+  border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#cbb79c;
+}
+body.mode-focus .mini-btn{color:var(--focus-muted);}
+body.mode-focus .mini-btn:hover{color:var(--focus-ink);}
+body.mode-focus .card-index{background:#f3ebe0;color:#11161d;}
+body.mode-focus .card-body{
+  flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;
+  padding:22px 28px;overflow-y:auto;
+}
+body.mode-focus .card-body .word,
+body.mode-focus .card-body .lead,
+body.mode-focus .card-body .punct{font-size:clamp(38px,5.6vw,76px);color:var(--focus-ink);}
+body.mode-focus .card-body .word::after{background:var(--focus-ink);opacity:.5;}
+body.mode-focus .card-body .word .vowel{color:var(--focus-accent);}
+body.mode-focus .card-body .grammar{color:var(--focus-muted);font-size:11px;}
+body.mode-focus .card-body .grammar .g-case{color:var(--focus-accent);}
+body.mode-focus .card-body .zh-wrap{border-top-color:var(--focus-line);}
+body.mode-focus .card-body .zh-label{background:rgba(224,114,93,.16);color:var(--focus-accent);}
+body.mode-focus .card-body .zh-text{color:var(--focus-ink);font-size:clamp(23px,2.4vw,32px);}
+body.mode-focus .card-body .note{
+  background:rgba(255,255,255,.05);border-left-color:var(--focus-accent);
+}
+body.mode-focus .card-body .note p{color:#d9d2c7;}
+body.mode-focus .card-body .note-label{color:var(--focus-accent);}
+body.mode-focus .hide-slot{
+  border-color:var(--focus-line);background:rgba(255,255,255,.04);margin-top:24px;
+}
+body.mode-focus .hide-icon{background:rgba(255,255,255,.06);border-color:var(--focus-line);color:var(--focus-accent);}
+body.mode-focus .hide-title{color:var(--focus-ink);}
+body.mode-focus .hide-sub{color:var(--focus-muted);}
+body.mode-focus .reveal-btn{
+  border-color:rgba(255,255,255,.2);background:#f3ebe0;color:#11161d;
+}
+body.mode-focus .study-banner{
+  background:rgba(224,114,93,.12);border-color:rgba(224,114,93,.35);color:var(--focus-accent);
+  align-self:center;
+}
+body.mode-focus .card-side{
+  flex-direction:row;align-items:center;gap:10px;
+  padding:0 20px 18px;
+}
+body.mode-focus .side-stats{display:none;}
+body.mode-focus .side-actions{flex:1 1 auto;flex-direction:row;margin:0;gap:10px;}
+body.mode-focus #cardActions{flex:1 1 auto;display:flex;min-width:0;}
+body.mode-focus .card-actions{flex:1 1 auto;flex-direction:row;gap:10px;}
+body.mode-focus .card-side .mark-btn{
+  flex:1 1 0;padding:13px 12px;border-radius:13px;
+  background:rgba(255,255,255,.06);border-color:var(--focus-line);color:var(--focus-ink);
+}
+body.mode-focus .card-side .mark-btn:hover{background:rgba(255,255,255,.12);color:#fff;}
+body.mode-focus .card-side .mark-btn[data-mark="mastered"]{background:#f3ebe0;border-color:#f3ebe0;color:#11161d;}
+body.mode-focus .card-side .mark-btn[data-mark="mastered"].active{
+  background:var(--focus-accent);border-color:var(--focus-accent);color:#fff;box-shadow:none;
+}
+body.mode-focus .card-side .mark-btn[data-mark="review"].active{
+  background:rgba(224,114,93,.22);border-color:rgba(224,114,93,.5);color:#f3ebe0;
+}
+body.mode-focus .side-gap{
+  flex:0 0 auto;width:auto;padding:13px 18px;border-radius:13px;
+  background:rgba(255,255,255,.06);border-color:var(--focus-line);color:var(--focus-ink);
+}
+body.mode-focus .side-gap:hover{background:rgba(255,255,255,.12);color:#fff;}
+body.mode-focus .side-gap[aria-pressed="true"]{background:#f3ebe0;border-color:#f3ebe0;color:#11161d;}
+body.mode-focus .side-actions .due-label{display:none;}
+body.mode-focus .pager{
+  position:fixed;left:0;right:0;bottom:14px;z-index:20;
+  margin:0;padding:0 22px;justify-content:space-between;
+}
+body.mode-focus .page-jump{display:none;}
+body.mode-focus .nav-btn{
+  background:rgba(255,255,255,.05);border-color:var(--focus-line);color:var(--focus-ink);
+}
+body.mode-focus .nav-btn:hover:not(:disabled){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);}
+body.mode-focus .nav-btn:disabled{opacity:.28;}
+body.mode-focus .pager{margin-top:2px;}
+body.mode-focus #prevBtn,body.mode-focus #nextBtn{min-width:150px;justify-content:center;}
+body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
+
+/* ============ 中等宽度：右栏改到底部 ============ */
+
+@media (max-width:980px){
+  .card{
+    display:flex;flex-direction:column;
+    height:auto;min-height:clamp(440px, calc(100vh - 330px), 620px);
+  }
+  .card-top{padding:18px 22px 0;}
+  .card-body{padding:10px 22px 22px;flex:1 1 auto;}
+  .card-side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:0 22px 20px;gap:8px;}
+  .side-stats{flex-direction:row;width:100%;gap:8px;}
+  .side-stat{flex:1 1 0;padding:9px 12px;}
+  .side-stat b{font-size:18px;}
+  .side-actions{flex:1 1 auto;flex-direction:row;margin:0;gap:8px;}
+  .card-actions{flex:1 1 auto;flex-direction:row;gap:8px;}
+  .card-side .mark-btn{flex:1 1 0;width:auto;padding:10px 8px;}
+  .side-gap{flex:0 0 auto;width:auto;padding:10px 14px;}
+}
+
+@media (max-width:680px){
+  /* 手机上把「专注」挤到学习模式旁边，导入按钮独占一行下移 */
+  .top-actions{grid-template-columns:minmax(0,1fr) auto;gap:7px;}
+  .mode-switch{grid-column:1 / -1;}
+  .study-btn{grid-column:1;justify-self:start;}
+  #focusToggle{grid-column:2;justify-self:end;}
+  .top-actions .btn.primary{grid-column:1 / -1;justify-self:stretch;}
+  .card-side{padding:0 14px 16px;}
+  .side-stats{gap:6px;}
+  .side-stat{padding:8px 10px;}
+  .side-stat b{font-size:16px;}
+  .side-stat span{font-size:9px;}
+  body.mode-focus .stage{padding:10px 10px 12px;}
+  body.mode-focus .card-body .word,
+  body.mode-focus .card-body .lead,
+  body.mode-focus .card-body .punct{font-size:clamp(28px,9vw,44px);}
+  body.mode-focus .card-side{padding:0 10px 12px;flex-wrap:wrap;}
+  body.mode-focus #prevBtn,body.mode-focus #nextBtn{min-width:0;flex:1 1 0;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rail-item,.side-gap,.card-side .mark-btn{transition:none;}
+}
+
+</style>
 
 
 
@@ -730,7 +1044,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.6.5</span>
+          <span class="alpha-badge">BETA v2.7.0</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -749,12 +1063,32 @@ body{padding-top:46px;}
         <kbd class="kbd-hint">S</kbd>
       </button>
 
+      <button type="button" class="btn" id="railToggle" aria-pressed="true" title="显示 / 隐藏左侧课程栏">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h9M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        课程栏
+      </button>
+
+      <button type="button" class="btn" id="focusToggle" aria-pressed="false" title="专注背词：深色满屏，一次只看一个词（F）">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        专注
+        <kbd class="kbd-hint">F</kbd>
+      </button>
+
       <button type="button" class="btn primary" id="importBtn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         导入内容
       </button>
     </div>
   </header>
+
+  <aside class="course-rail" id="courseRail" aria-label="课程列表">
+    <div class="rail-head">
+      <span class="rail-title">课程</span>
+      <span class="rail-hint">掌握 / 全部</span>
+    </div>
+    <nav class="rail-list" id="railList"></nav>
+    <p class="rail-foot">按 <b>F</b> 进入专注模式<br>← → 翻页 · 空格看答案</p>
+  </aside>
 
   <main class="stage">
     <div class="meta-row">
@@ -808,13 +1142,19 @@ body{padding-top:46px;}
         <span class="card-source" id="cardSource" hidden></span>
         <div class="card-top-right">
           <button type="button" class="mini-btn" id="sourceBtn">来源</button>
-          <button type="button" class="mini-btn" id="gapBtn" aria-pressed="false">挖空 <kbd class="kbd-hint">G</kbd></button>
           <button type="button" class="mini-btn" id="editCardBtn">编辑</button>
           <button type="button" class="mini-btn" id="rehideBtn" hidden>隐藏答案 <kbd class="kbd-hint">空格</kbd></button>
-          <span class="card-index" id="cardIndex">CARD 01</span>
+          <span class="card-index" id="cardIndex">NO.01</span>
         </div>
       </div>
       <div class="card-body" id="cardBody"></div>
+      <aside class="card-side" id="cardSide" aria-label="学习进度">
+        <div class="side-stats" id="sideStats"></div>
+        <div class="side-actions">
+          <div id="cardActions"></div>
+          <button type="button" class="side-gap" id="gapBtn" aria-pressed="false" title="点击单词标记不记得的词，复习时挖空">挖空 <kbd class="kbd-hint">G</kbd></button>
+        </div>
+      </aside>
       <div class="quiz-footer" id="quizFooter" hidden></div>
     </article>
 
@@ -829,7 +1169,7 @@ body{padding-top:46px;}
     </nav>
 
     <div class="hint-row">
-      <p>← → 翻页 · 空格显示答案 · M 已掌握 · R 需复习 · 学习模式下点击单词看语法</p>
+      <p>← → 翻页 · 空格显示答案 · M 已掌握 · R 需复习 · F 专注模式 · 学习模式下点击单词看语法</p>
       <p class="legend"><span class="legend-accent">а́</span> 重音 · <span class="legend-rule"></span> 逐词语法</p>
     </div>
   </main>
@@ -983,7 +1323,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.6.5">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.7.0">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -5322,15 +5662,20 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     fileName: '',
     fileType: 'auto',
     quiz: null,
+    rail: true,
+    focus: false,
+    focusPrevMode: 'both',
     quizSettings: { n: 20, dir: 'ru', scope: 'all', deck: '' }
   };
 
   var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
   var cardBody = $('#cardBody');
   var toastEl = $('#toast');
   var modal = $('#importModal');
   var editModal = $('#editModal');
   var sourceModal = $('#sourceModal');
+  var modeButtons = $$('.mode-switch button');
   var toastTimer = null;
   var lastFocus = null;
 
@@ -6054,6 +6399,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
         onlyReview: state.onlyReview,
         dueOnly: state.dueOnly,
         deckId: state.deckId,
+        rail: state.rail,
         lastCards: state.lastCards,
         lastCard: card ? cardKey(card) : ''
       }));
@@ -6240,6 +6586,83 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       '<p>' + message + '</p>' +
       '<button type="button" class="btn ghost" data-clear-filters>清除筛选，显示全部</button>' +
     '</div>';
+  }
+
+  function masteredIn(cards) {
+    var n = 0;
+    (cards || []).forEach(function (card) {
+      if (state.progress[cardKey(card)] === 'mastered') n++;
+    });
+    return n;
+  }
+
+  function shortDeckTitle(title) {
+    var text = String(title || '').trim();
+    var cut = text.lastIndexOf('\u00b7');
+    return cut >= 0 ? text.slice(cut + 1).trim() : text;
+  }
+
+  // 左栏课程列表（方案 A）：只在宽窗口显示，窄屏幕全靠 #deckSelect
+  function renderRail() {
+    var list = $('#railList');
+    if (!list) return;
+    var decks = state.decks.filter(function (deck) { return deck.id !== 'plan' && deck.id !== 'review'; });
+    list.innerHTML = decks.map(function (deck, i) {
+      var active = deck.id === state.deckId;
+      return '<button type="button" class="rail-item' + (active ? ' active' : '') + '"' +
+        ' data-deck="' + escapeHtml(deck.id) + '" aria-current="' + (active ? 'true' : 'false') + '"' +
+        ' title="' + escapeHtml(deck.title) + ' · ' + deck.cards.length + ' 张">' +
+        '<span class="rail-num">' + pad(i + 1) + '</span>' +
+        '<span class="rail-name">' + escapeHtml(shortDeckTitle(deck.title)) + '</span>' +
+        '<span class="rail-count">' + masteredIn(deck.cards) + '/' + deck.cards.length + '</span>' +
+        '</button>';
+    }).join('');
+  }
+
+  // 右侧进度 + 学习进度按钮（方案 C 的右栏，专注模式下变成底部一排）
+  function renderCardSide(card) {
+    var stats = $('#sideStats');
+    var actions = $('#cardActions');
+    var side = $('#cardSide');
+    if (side) side.classList.toggle('is-hidden', !!state.quiz);
+    if (stats) {
+      var cards = (state.deck && state.deck.cards) || [];
+      stats.innerHTML =
+        '<div class="side-stat"><b>' + cards.length + '</b><span>本课词条</span></div>' +
+        '<div class="side-stat"><b>' + masteredIn(cards) + '</b><span>已掌握</span></div>';
+    }
+    if (actions) actions.innerHTML = card ? cardActionsHtml(card) : '';
+  }
+
+  function applyRailState() {
+    document.body.classList.toggle('rail-hidden', !state.rail);
+    var btn = $('#railToggle');
+    if (btn) btn.setAttribute('aria-pressed', state.rail ? 'true' : 'false');
+  }
+
+  function setRail(on) {
+    state.rail = !!on;
+    applyRailState();
+    saveUI();
+  }
+
+  // 专注模式（方案 B）：深色满屏 + 只看俄语，空格看中文；退出时恢复原来的对照模式
+  function setFocus(on) {
+    on = !!on;
+    if (on === state.focus) return;
+    if (on) {
+      state.focusPrevMode = state.mode;
+      state.mode = 'ru';
+      state.revealed = false;
+      state.focus = true;
+    } else {
+      state.mode = state.focusPrevMode || 'both';
+      state.focus = false;
+    }
+    document.body.classList.toggle('mode-focus', state.focus);
+    var btn = $('#focusToggle');
+    if (btn) btn.setAttribute('aria-pressed', state.focus ? 'true' : 'false');
+    render();
   }
 
   function cardActionsHtml(card) {
@@ -6443,16 +6866,8 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     return '<div class="note"><span class="note-label">语法提示</span><p>' + escapeHtml(card.note) + '</p></div>';
   }
 
-  function tagForDisplay(card) {
-    var tag = card.tag || '未分类';
-    if (state.mode === 'zh' && !state.revealed) {
-      return tag.split(' · ')[0] + ' · 回忆模式';
-    }
-    return tag;
-  }
-
   function render() {
-    if (state.quiz) { renderQuiz(); return; }
+    if (state.quiz) { renderCardSide(null); renderQuiz(); return; }
     var deck = state.deck;
     var total = state.visible.length;
     var card = total ? state.visible[state.index] : null;
@@ -6475,12 +6890,13 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     $('#currentNum').textContent = total ? pad(state.index + 1) : '—';
     $('#totalNum').textContent = pad(total);
     $('#jumpTotal').textContent = total;
-    $('#jumpInput').max = Math.max(1, total);
-    $('#jumpInput').value = total ? state.index + 1 : '';
-    $('#jumpInput').placeholder = total ? '' : '–';
-    $('#jumpInput').disabled = total === 0;
+    var jumpInput = $('#jumpInput');
+    jumpInput.max = Math.max(1, total);
+    jumpInput.value = total ? state.index + 1 : '';
+    jumpInput.placeholder = total ? '' : '–';
+    jumpInput.disabled = total === 0;
     var cardTag = $('#cardTag');
-    if (cardTag) cardTag.textContent = card ? tagForDisplay(card) : '无结果';
+    if (cardTag) cardTag.textContent = (card && card.tag) || '未分类';
     var cardSource = $('#cardSource');
     if (cardSource) {
       var firstSource = card && Array.isArray(card.sources) && card.sources.length ? card.sources[0] : null;
@@ -6493,10 +6909,10 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
         cardSource.hidden = true;
       }
     }
-    $('#cardIndex').textContent = card ? 'CARD ' + pad(state.index + 1) : '—';
+    $('#cardIndex').textContent = card ? 'NO.' + pad(state.index + 1) : '—';
     $('#progressBar').style.width = (total ? ((state.index + 1) / total * 100) : 0) + '%';
 
-    document.querySelectorAll('.mode-switch button').forEach(function (btn) {
+    modeButtons.forEach(function (btn) {
       var active = btn.dataset.mode === state.mode;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -6530,6 +6946,8 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     if (nextLabel) nextLabel.textContent = atLast && nextLesson ? '下一课' : '下一页';
 
     renderFilterUI();
+    renderRail();
+    renderCardSide(card);
 
     if (!card) {
       cardBody.innerHTML = emptyStateHtml();
@@ -6557,7 +6975,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     if ((state.mode === 'both' || state.revealed) && !state.study) {
       body += noteHtml(card);
     }
-    body += cardActionsHtml(card);
 
     cardBody.innerHTML = body;
     cardBody.classList.toggle('study-mode', state.study);
@@ -7698,6 +8115,19 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     switchDeck(this.value);
   });
 
+  var railList = $('#railList');
+  if (railList) {
+    railList.addEventListener('click', function (event) {
+      var item = event.target.closest('.rail-item');
+      if (!item) return;
+      switchDeck(item.dataset.deck);
+    });
+  }
+  var railToggle = $('#railToggle');
+  if (railToggle) railToggle.addEventListener('click', function () { setRail(!state.rail); });
+  var focusToggle = $('#focusToggle');
+  if (focusToggle) focusToggle.addEventListener('click', function () { setFocus(!state.focus); });
+
   document.querySelectorAll('input[name="importMode"]').forEach(function (radio) {
     radio.addEventListener('change', function () {
       var field = $('#newDeckField');
@@ -7917,6 +8347,12 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     var tag = (event.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target.isContentEditable) return;
 
+    if (event.key === 'Escape' && state.focus) {
+      event.preventDefault();
+      setFocus(false);
+      return;
+    }
+
     if (state.quiz) {
       var quiz = state.quiz;
       var quizKey = event.key;
@@ -7966,6 +8402,9 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     } else if (event.key === 's' || event.key === 'S') {
       event.preventDefault();
       toggleStudy();
+    } else if (event.key === 'f' || event.key === 'F') {
+      event.preventDefault();
+      setFocus(!state.focus);
     }
   });
 
@@ -8035,6 +8474,8 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       state.random = !!ui.random;
       state.onlyReview = !!ui.onlyReview;
       state.dueOnly = !!ui.dueOnly;
+      if (typeof ui.rail === 'boolean') state.rail = ui.rail;
+      applyRailState();
 
       var mode = params.get('mode');
       if (['both', 'ru', 'zh'].includes(mode)) state.mode = mode;
@@ -8097,6 +8538,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
           token.setAttribute('aria-expanded', 'true');
         }
       }
+      if (params.get('focus') === '1') setFocus(true);
       if (params.get('import') === '1') openModal();
       if (params.get('edit') === '1') openEditModal();
       if (params.get('source') === '1') openSourceModal();
@@ -8332,8 +8774,19 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 </script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.6.5",
+  "current": "2.7.0",
   "versions": [
+    {
+      "version": "2.7.0",
+      "label": "Beta v2.7.0",
+      "date": "2026-12-07",
+      "items": [
+        "学习页改版：左侧新增课程栏（可隐藏），右侧新增学习进度面板（词条数、已掌握、需复习与操作按钮）。",
+        "新增「专注模式」：深色满屏、只显示俄语，空格看中文；按 F 或点「专注」进入，Esc 退出。",
+        "移除卡片页的分类筛选下拉框，分类仍在导入/编辑中保留。",
+        "卡片序号改为 NO.01 样式，顶部工具栏收纳为「课程栏 / 专注 / 导入」。"
+      ]
+    },
     {
       "version": "2.6.5",
       "label": "Beta v2.6.5",
