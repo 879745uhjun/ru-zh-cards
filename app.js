@@ -3246,6 +3246,11 @@
     } else if (event.key === 'f' || event.key === 'F') {
       event.preventDefault();
       setFocus(!state.focus);
+    } else if (event.key === 'F11') {
+      // WebView2 会把 F11 当浏览器全屏吃掉，宿主的 ProcessCmdKey 收不到，
+      // 这里显式拦下来转给宿主
+      event.preventDefault();
+      toggleFullscreen();
     }
   });
 

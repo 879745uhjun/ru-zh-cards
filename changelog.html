@@ -65,10 +65,19 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.3</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.4</b>。</p>
     </div>
-    <div class="log-current">Beta v2.8.3</div>
+    <div class="log-current">Beta v2.8.4</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-head"><span class="log-version">Beta v2.8.4</span><span class="log-date">2026-12-08</span></div>
+    <ul>
+      <li>修应用端按 F11 不进全屏：WebView2 把 F11 当浏览器全屏吃掉了，宿主的快捷键收不到；现在页面里显式拦下并转给宿主执行（按钮、F11、Esc 三条路都通）。</li>
+      <li>验证了「专注 + 全屏」叠加：F 进专注 → F11 全屏（深色铺满、无菜单栏）→ Esc 退专注但仍全屏 → 再 Esc 退全屏并恢复窗口。</li>
+      <li>验证了超长卡片（第 2 课第 27 张，127 字）在 1280×860 下缩放 0.81、字高 34px，不触发下限也不会溢出。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-head"><span class="log-version">Beta v2.8.3</span><span class="log-date">2026-12-08</span></div>
