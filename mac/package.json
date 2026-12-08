@@ -1,7 +1,7 @@
 {
   "name": "ruzhcards-mac",
   "productName": "俄汉记忆卡",
-  "version": "2.8.2",
+  "version": "2.8.4",
   "private": true,
   "description": "俄汉记忆卡 · macOS 桌面版（Electron 外壳，网页资源与网页版同一份）",
   "main": "main.js",
@@ -43,9 +43,10 @@
           ]
         }
       ],
-      "hardenedRuntime": true,
+      "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "artifactName": "RuZhCards-mac-${version}-${arch}.${ext}"
+      "artifactName": "RuZhCards-mac-${version}-${arch}.${ext}",
+      "identity": null
     },
     "dmg": {
       "title": "RuZhCards ${version}"
@@ -57,7 +58,8 @@
         "repo": "ru-zh-cards",
         "releaseType": "release"
       }
-    ]
+    ],
+    "afterPack": "afterPack.js"
   },
   "dependencies": {
     "electron-updater": "^6.3.9"

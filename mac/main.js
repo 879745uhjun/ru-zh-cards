@@ -181,7 +181,11 @@ app.whenReady().then(() => {
 
   // 启动后静默检查一次（只在打包版里做，开发时跳过）
   if (app.isPackaged) {
-    setTimeout(() => checkForUpdates(false), 4000);
+    // 未签名/未公证的构建默认关闭自动更新：下载替换会破坏 app 的签名，
+    // 下次启动会被 Gatekeeper 判为「已损坏」。需要时用 RUZH_UPDATER=1 打开。
+    if (process.env.RUZH_UPDATER === '1') {
+      setTimeout(() => checkForUpdates(false), 4000);
+    }
   }
 
   app.on('activate', () => {
