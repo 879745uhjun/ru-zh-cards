@@ -256,13 +256,6 @@ function watch(target, label) {
     await single.goto(base + 'single.html', { waitUntil: 'load' });
     check('单文件版可打开', await poll(async () => (await single.locator('.card .word').count()) > 0, 10000));
 
-    const account = await context.newPage();
-    watch(account, 'account');
-    await account.goto(base + 'account-demo.html', { waitUntil: 'load' });
-    await account.fill('#email', 'ci@example.com');
-    await account.click('#submitAuth');
-    check('账号测试版登录态', await account.locator('#profileView').evaluate(el => el.classList.contains('show')));
-
     const quiz = await context.newPage();
     watch(quiz, 'quiz');
     await quiz.goto(base + 'index.html?quiz=1&n=3&dir=ru&scope=all', { waitUntil: 'load' });

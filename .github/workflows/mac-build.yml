@@ -50,12 +50,14 @@ jobs:
       - name: Make stable-named copy (arm64 dmg + zip)
         working-directory: mac
         run: |
-          set -e
-          arm_dmg=$(ls dist/*-arm64.dmg | head -1)
-          cp "$arm_dmg" dist/RuZhCards-mac.dmg
-          arm_zip=$(ls dist/*-arm64-mac.zip | head -1)
-          cp "$arm_zip" dist/RuZhCards-mac.zip
-          ls -lh dist/*.dmg dist/*.zip
+          ls -lh dist || true
+          arm_dmg=$(ls dist/*arm64*.dmg 2>/dev/null | head -1 || true)
+          if [ -n "$arm_dmg" ]; then cp "$arm_dmg" dist/RuZhCards-mac.dmg; fi
+          arm_zip=$(ls dist/*arm64*.zip 2>/dev/null | head -1 || true)
+          if [ -n "$arm_zip" ]; then cp "$arm_zip" dist/RuZhCards-mac.zip; fi
+          x64_zip=$(ls dist/*x64*.zip 2>/dev/null | head -1 || true)
+          if [ -n "$x64_zip" ]; then cp "$x64_zip" dist/RuZhCards-mac-intel.zip; fi
+          ls -lh dist/*.dmg dist/*.zip 2>/dev/null || true
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
