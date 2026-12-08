@@ -1,6 +1,21 @@
 (function () {
   'use strict';
 
+  // 桌面端不再打包 sources/ 里的 PDF：应用端把链接指向线上站点，
+  // 点开由系统浏览器/PDF 阅读器打开（WebView2 的 NewWindowRequested 会转给系统）。
+  function isAppShell() {
+    return location.hostname === 'app.local' ||
+      location.hostname === 'ruzh' ||
+      document.documentElement.className.indexOf('app-ui') !== -1;
+  }
+
+  function pdfHref(pdf, page) {
+    var href = String(pdf || '') + '#page=' + encodeURIComponent(String(page || '1'));
+    if (isAppShell()) href = 'https://879745uhjun.github.io/ru-zh-cards/' + href;
+    return href;
+  }
+
+
   var decks = window.RU_ZH_DECKS_SOURCE ? window.RU_ZH_DECKS_SOURCE.load() : [];
   var search = document.getElementById('sourceSearch');
   var results = document.getElementById('sourceResults');
@@ -222,7 +237,7 @@
         '<div class="source-route"><span class="source-kind">' + escapeHtml(typeLabel(source)) + '</span>' +
           escapeHtml(route(source)) +
           (source.page ? '<span class="source-page">第 ' + escapeHtml(source.page) + ' 页</span>' : '') +
-          (source.pdf ? '<a class="source-pdf" target="_blank" rel="noopener" href="' + escapeHtml(source.pdf) + '#page=' + encodeURIComponent(source.pdfPage || '1') + '">原 PDF · 第 ' + escapeHtml(source.pdfPage || '1') + ' 页</a>' : '') +
+          (source.pdf ? '<a class="source-pdf" target="_blank" rel="noopener" href="' + escapeHtml(pdfHref(source.pdf, source.pdfPage)) + '">原 PDF · 第 ' + escapeHtml(source.pdfPage || '1') + ' 页</a>' : '') +
         '</div>' +
         (source.title ? '<div class="source-title" style="font-size:11px;color:#5f574c;margin-top:5px;">' + escapeHtml(source.title) + '</div>' : '') +
         '<blockquote class="source-quote">' + highlight(quote, needle) + '</blockquote>' +

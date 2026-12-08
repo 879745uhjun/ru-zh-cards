@@ -1,6 +1,16 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.8",
+  "current": "2.8.9",
   "versions": [
+    {
+      "version": "2.8.9",
+      "label": "Beta v2.8.9",
+      "date": "2026-12-08",
+      "items": [
+        "桌面版不再打包课文 PDF：安装包从 9.5 MB 降到 0.7 MB，应用目录里的网页资源从 12 MB 降到 1.6 MB，自动更新清单从 10.7 MB 降到 974 KB。",
+        "桌面端点「原 PDF」改为打开线上文件（系统浏览器/PDF 阅读器），需要联网；网页版行为不变。",
+        "桌面版包内不再带构建脚本（build-*.js / check-site.js / sw.js）。"
+      ]
+    },
     {
       "version": "2.8.8",
       "label": "Beta v2.8.8",

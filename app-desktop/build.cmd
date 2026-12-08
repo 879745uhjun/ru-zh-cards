@@ -43,6 +43,9 @@ mkdir "%WWW%"
 copy /Y "%ROOT%\*.html" "%WWW%\" >nul
 copy /Y "%ROOT%\*.css" "%WWW%\" >nul
 copy /Y "%ROOT%\*.js" "%WWW%\" >nul
+if exist "%WWW%\build-*.js" del /q "%WWW%\build-*.js"
+if exist "%WWW%\check-site.js" del /q "%WWW%\check-site.js"
+if exist "%WWW%\sw.js" del /q "%WWW%\sw.js"
 copy /Y "%ROOT%\*.webmanifest" "%WWW%\" >nul
 copy /Y "%ROOT%\favicon.ico" "%WWW%\" >nul
 copy /Y "%ROOT%\favicon.svg" "%WWW%\" >nul
@@ -50,7 +53,6 @@ if exist "%WWW%\preview-*.html" del /q "%WWW%\preview-*.html"
 
 xcopy "%ROOT%\data" "%WWW%\data\" /E /I /Y /Q >nul
 xcopy "%ROOT%\icons" "%WWW%\icons\" /E /I /Y /Q >nul
-xcopy "%ROOT%\sources" "%WWW%\sources\" /E /I /Y /Q >nul
 
 echo [4/4] done.
 echo.

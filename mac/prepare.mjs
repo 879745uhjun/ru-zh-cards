@@ -12,7 +12,7 @@ const out = path.join(here, 'www');
 const ROOT_FILES = /\.(html|css|js|webmanifest|ico|svg)$/i;
 const SKIP_FILE = /^(check-site|build-|sweep|scan_|lt_test|make-)/i;
 const SKIP_HTML = /^(preview-|account-demo|version-popup-demo|single\.html$)/i;
-const DIRS = ['data', 'icons', 'sources'];
+const DIRS = ['data', 'icons'];
 
 function copyDir(from, to) {
   fs.mkdirSync(to, { recursive: true });
