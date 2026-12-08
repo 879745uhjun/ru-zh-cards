@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.8.9</title>
+<title>俄汉记忆卡 · Beta v2.8.10</title>
 
 <style>
 :root{
@@ -737,7 +737,7 @@ body{padding-top:46px;}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['study-v3.css?v=2.8.9'];
+  var files = ['study-v3.css?v=2.8.10'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -760,7 +760,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.9</span>
+          <span class="alpha-badge">BETA v2.8.10</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1051,7 +1051,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.9">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.10">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -5676,7 +5676,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     gap: {},
     gapMode: false,
     gapShown: {},
-    filter: 'all',
     query: '',
     random: false,
     randomOrder: null,
@@ -6255,7 +6254,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     saveUI();
     state.deckId = id;
     state.deck = next;
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -6439,7 +6437,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
         mode: state.mode,
         study: state.study,
         editEnabled: state.editEnabled,
-        filter: state.filter,
         random: state.random,
         onlyReview: state.onlyReview,
         dueOnly: state.dueOnly,
@@ -6522,7 +6519,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   }
 
   function matchesFilter(card) {
-    if (state.filter !== 'all' && card.tag !== state.filter) return false;
     if (state.onlyReview && statusOf(card) !== 'review') return false;
     if (state.dueOnly && !isDue(card)) return false;
     var q = state.query.trim().toLowerCase();
@@ -6558,7 +6554,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   function randomSignature(count) {
     return [
       state.deckId,
-      state.filter,
       state.query,
       state.onlyReview ? 1 : 0,
       state.dueOnly ? 1 : 0,
@@ -6789,7 +6784,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   }
 
   function clearFilters() {
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -6971,7 +6965,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     var width = body ? Math.round(body.clientWidth) : 0;
     var height = body ? Math.round(body.clientHeight) : 0;
     return [
-      state.deckId, state.filter, state.query,
+      state.deckId, state.query,
       state.onlyReview ? 1 : 0, state.dueOnly ? 1 : 0,
       state.mode, state.study ? 1 : 0, state.revealed ? 1 : 0,
       state.gapMode ? 1 : 0, state.visible.length, width + 'x' + height
@@ -7717,8 +7711,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
         state.deck.subtitle = state.deck.cards.length + ' 张卡片';
       }
 
-      state.filter = 'all';
-      state.query = '';
+        state.query = '';
       state.onlyReview = false;
       state.dueOnly = false;
     state.dueOnly = false;
@@ -7840,7 +7833,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     }
     state.deck = current;
     state.deckId = current.id;
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -7923,7 +7915,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       if (state.decks[i].id === state.deckId) state.decks[i] = builtin;
     }
     state.deck = builtin;
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -7979,7 +7970,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     state.decks = state.decks.filter(function (deck) { return deck.id !== state.deckId; });
     state.deckId = state.decks[0].id;
     state.deck = state.decks[0];
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -8106,7 +8096,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     state.study = false;
     state.gapMode = false;
     state.gapShown = {};
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -8751,7 +8740,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       if (['both', 'ru', 'zh'].includes(ui.mode)) state.mode = ui.mode;
       state.study = !!ui.study;
       state.editEnabled = !!ui.editEnabled;
-      if (typeof ui.filter === 'string') state.filter = ui.filter;
       state.random = !!ui.random;
       state.onlyReview = !!ui.onlyReview;
       state.dueOnly = !!ui.dueOnly;
@@ -8761,7 +8749,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       var mode = params.get('mode');
       if (['both', 'ru', 'zh'].includes(mode)) state.mode = mode;
       if (params.has('study')) state.study = params.get('study') === '1';
-      if (params.get('filter')) state.filter = params.get('filter');
       if (params.get('q')) state.query = params.get('q');
       if (params.get('review') === '1') state.onlyReview = true;
       if (params.get('edit') === '1' || params.get('editSave') === '1') state.editEnabled = true;
@@ -8770,7 +8757,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 
       var cardParam = parseInt(params.get('card'), 10);
       if (!isNaN(cardParam)) {
-        state.filter = params.get('filter') || 'all';
         state.query = params.get('q') || '';
         state.onlyReview = params.get('review') === '1';
         state.random = params.get('random') === '1';
@@ -9055,11 +9041,19 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 })();
 
 </script>
-<script src="app-rail.js?v=2.8.9"></script>
+<script src="app-rail.js?v=2.8.10"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.9",
+  "current": "2.8.10",
   "versions": [
+    {
+      "version": "2.8.10",
+      "label": "Beta v2.8.10",
+      "date": "2026-12-08",
+      "items": [
+        "删掉分类筛选遗留的最后一处死代码（state.filter 及其读取、保存、URL 参数、缩放签名里的引用），行为不变。"
+      ]
+    },
     {
       "version": "2.8.9",
       "label": "Beta v2.8.9",
@@ -9455,7 +9449,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
-<script src="data/deploy.js?v=2.8.9"></script>
+<script src="data/deploy.js?v=2.8.10"></script>
 <script>
 (function () {
   'use strict';

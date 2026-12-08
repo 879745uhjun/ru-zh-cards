@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.9",
+  "current": "2.8.10",
   "versions": [
+    {
+      "version": "2.8.10",
+      "label": "Beta v2.8.10",
+      "date": "2026-12-08",
+      "items": [
+        "删掉分类筛选遗留的最后一处死代码（state.filter 及其读取、保存、URL 参数、缩放签名里的引用），行为不变。"
+      ]
+    },
     {
       "version": "2.8.9",
       "label": "Beta v2.8.9",

@@ -196,7 +196,6 @@
     gap: {},
     gapMode: false,
     gapShown: {},
-    filter: 'all',
     query: '',
     random: false,
     randomOrder: null,
@@ -775,7 +774,6 @@
     saveUI();
     state.deckId = id;
     state.deck = next;
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -959,7 +957,6 @@
         mode: state.mode,
         study: state.study,
         editEnabled: state.editEnabled,
-        filter: state.filter,
         random: state.random,
         onlyReview: state.onlyReview,
         dueOnly: state.dueOnly,
@@ -1042,7 +1039,6 @@
   }
 
   function matchesFilter(card) {
-    if (state.filter !== 'all' && card.tag !== state.filter) return false;
     if (state.onlyReview && statusOf(card) !== 'review') return false;
     if (state.dueOnly && !isDue(card)) return false;
     var q = state.query.trim().toLowerCase();
@@ -1078,7 +1074,6 @@
   function randomSignature(count) {
     return [
       state.deckId,
-      state.filter,
       state.query,
       state.onlyReview ? 1 : 0,
       state.dueOnly ? 1 : 0,
@@ -1309,7 +1304,6 @@
   }
 
   function clearFilters() {
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -1491,7 +1485,7 @@
     var width = body ? Math.round(body.clientWidth) : 0;
     var height = body ? Math.round(body.clientHeight) : 0;
     return [
-      state.deckId, state.filter, state.query,
+      state.deckId, state.query,
       state.onlyReview ? 1 : 0, state.dueOnly ? 1 : 0,
       state.mode, state.study ? 1 : 0, state.revealed ? 1 : 0,
       state.gapMode ? 1 : 0, state.visible.length, width + 'x' + height
@@ -2237,8 +2231,7 @@
         state.deck.subtitle = state.deck.cards.length + ' 张卡片';
       }
 
-      state.filter = 'all';
-      state.query = '';
+        state.query = '';
       state.onlyReview = false;
       state.dueOnly = false;
     state.dueOnly = false;
@@ -2360,7 +2353,6 @@
     }
     state.deck = current;
     state.deckId = current.id;
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -2443,7 +2435,6 @@
       if (state.decks[i].id === state.deckId) state.decks[i] = builtin;
     }
     state.deck = builtin;
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -2499,7 +2490,6 @@
     state.decks = state.decks.filter(function (deck) { return deck.id !== state.deckId; });
     state.deckId = state.decks[0].id;
     state.deck = state.decks[0];
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -2626,7 +2616,6 @@
     state.study = false;
     state.gapMode = false;
     state.gapShown = {};
-    state.filter = 'all';
     state.query = '';
     state.onlyReview = false;
     state.dueOnly = false;
@@ -3271,7 +3260,6 @@
       if (['both', 'ru', 'zh'].includes(ui.mode)) state.mode = ui.mode;
       state.study = !!ui.study;
       state.editEnabled = !!ui.editEnabled;
-      if (typeof ui.filter === 'string') state.filter = ui.filter;
       state.random = !!ui.random;
       state.onlyReview = !!ui.onlyReview;
       state.dueOnly = !!ui.dueOnly;
@@ -3281,7 +3269,6 @@
       var mode = params.get('mode');
       if (['both', 'ru', 'zh'].includes(mode)) state.mode = mode;
       if (params.has('study')) state.study = params.get('study') === '1';
-      if (params.get('filter')) state.filter = params.get('filter');
       if (params.get('q')) state.query = params.get('q');
       if (params.get('review') === '1') state.onlyReview = true;
       if (params.get('edit') === '1' || params.get('editSave') === '1') state.editEnabled = true;
@@ -3290,7 +3277,6 @@
 
       var cardParam = parseInt(params.get('card'), 10);
       if (!isNaN(cardParam)) {
-        state.filter = params.get('filter') || 'all';
         state.query = params.get('q') || '';
         state.onlyReview = params.get('review') === '1';
         state.random = params.get('random') === '1';
