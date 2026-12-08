@@ -66,3 +66,12 @@ npm run dist       # 产出 dist/*.dmg 和 dist/*.zip
 - **未签名**：见上一节，自动更新在未签名包上可能被 Gatekeeper 拦；小范围使用可接受，出问题就手动换 dmg。
 - **包体积**：Electron 会带一个 Chromium，dmg 大约 80–100 MB（Windows 版只有 9.5 MB）。
 - **两套外壳**：Windows（WinForms）和 macOS（Electron）各有一套更新/打包逻辑，改界面只在网页资源里改，两边都受益。
+
+## 本地跑 browser smoke 测试
+
+```bash
+npm install playwright --prefix /d/tmp/pw          # 任意临时目录装一份即可
+NODE_PATH=/d/tmp/pw/node_modules   PW_EXECUTABLE="C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"   node tests/browser-smoke.js
+```
+
+用本机 Edge 跑，不用额外下 Chromium；当前 42 项全 PASS。

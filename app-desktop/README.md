@@ -63,3 +63,21 @@ app-desktop/
 https://879745uhjun.github.io/ru-zh-cards/book.html
 
 两份是同一套源码，`build.cmd` 只是把网页资源复制一份进应用。
+
+## 安装包（发给别人用）
+
+```
+app-desktop\installeruild-installer.mjs   → dist\RuZhCards-Setup-<版本>.exe
+```
+
+- 安装向导：可选安装位置（浏览）、是否创建桌面快捷方式 / 开始菜单项 / 安装后立即打开，装的时候有进度
+- 卸载：安装目录里的 `Uninstall.exe`（双击即卸载，会先弹确认），或「设置 → 应用」
+- 静默参数：`--silent`、`--dir=D:\路径`、`--uninstall`
+
+## 自动更新
+
+启动后按站点根目录的 `update.json`（由 `build-update-manifest.js` 生成）比对，只下载 sha1 变化的文件；菜单「文件 → 检查更新…」可手动触发。
+
+## 菜单
+
+文件：检查更新 / 打开数据目录 / 打开网页资源目录 / 退出；帮助：关于（显示当前版本与安装路径）。
