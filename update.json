@@ -1,9 +1,9 @@
 {
-  "version": "2.8.5",
-  "generatedAt": "2026-12-08T07:47:38.321Z",
+  "version": "2.8.6",
+  "generatedAt": "2026-12-08T08:16:37.463Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 59,
-  "totalSize": 11007748,
+  "totalSize": 11008297,
   "files": [
     {
       "path": "app-rail.js",
@@ -17,13 +17,13 @@
     },
     {
       "path": "app.js",
-      "size": 126424,
-      "sha1": "7b70324b832dc4bb98dcd9a12c42af7ed8152022"
+      "size": 125870,
+      "sha1": "b6df3f4232dbfa31318effab40b65361a9dc67e7"
     },
     {
       "path": "book.html",
       "size": 40664,
-      "sha1": "15bba76388b146bb38e3c1d5adaf3d52420c62de"
+      "sha1": "632fe7d78736fc653044b137693aa891b3b60538"
     },
     {
       "path": "changelog-ends.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 33931,
-      "sha1": "3cb89aad0e718b7671ca5cf86de1c0efce2d9f90"
+      "size": 34431,
+      "sha1": "251e0e8532a4da8f4f929e632dda850f11984b46"
     },
     {
       "path": "data/deck.js",
@@ -53,7 +53,7 @@
     {
       "path": "data/deploy.js",
       "size": 413,
-      "sha1": "69b65112dbe0b08edaafc8500a9b7959f2a5a737"
+      "sha1": "f4addc6aa8a33651420c4815c6f681d88253fa56"
     },
     {
       "path": "data/extra-texts.js",
@@ -122,8 +122,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 24781,
-      "sha1": "7c78a243872f82fd8adbabb033fe1355d1e230e0"
+      "size": 25206,
+      "sha1": "c758e28b567011da8b90a712f12ee10614f01950"
     },
     {
       "path": "download.html",
@@ -162,8 +162,8 @@
     },
     {
       "path": "index.html",
-      "size": 19393,
-      "sha1": "e55c0e5550996be5a799f136c7b7521cd7a06987"
+      "size": 19380,
+      "sha1": "535d2b2b0fdc82ae39790ced837dd3a8a19fa0b3"
     },
     {
       "path": "manifest.webmanifest",
@@ -178,7 +178,7 @@
     {
       "path": "plan.html",
       "size": 3761,
-      "sha1": "05cad0c5de12e653d02023902b51380bfcdca405"
+      "sha1": "de42f0773e8c62f76a3cdac047bd0d6803769f53"
     },
     {
       "path": "plan.js",
@@ -213,7 +213,7 @@
     {
       "path": "sources.html",
       "size": 3416,
-      "sha1": "bc570aa71e92dd766bb6118d8c18dbd0eee41ec2"
+      "sha1": "e1435f45f8c64f473cf0e5a84b5ac9f5e3cf489f"
     },
     {
       "path": "sources.js",
@@ -247,18 +247,18 @@
     },
     {
       "path": "study-v3.css",
-      "size": 22227,
-      "sha1": "265d5ac88cbf54eb085b7507fc1789b9735a0976"
+      "size": 22420,
+      "sha1": "db57bd70fde3d6aac0ae55e05fe36b92b418f5d8"
     },
     {
       "path": "styles.css",
-      "size": 42425,
-      "sha1": "eb592f24fb0b3a6c4d52e1e25a0962b5f8979ec7"
+      "size": 42496,
+      "sha1": "1dce01152c28098c2895b8434a452426dd7ac3d1"
     },
     {
       "path": "sw.js",
       "size": 2636,
-      "sha1": "05d7c8a3288a87510c5c76a6c778b9136d87288b"
+      "sha1": "cac53c80b633a17bfbdc92ab7c4e6ef802683025"
     },
     {
       "path": "texts.css",
@@ -268,7 +268,7 @@
     {
       "path": "texts.html",
       "size": 3338,
-      "sha1": "79b9fedcc8b22a8b38f3a10f4c6eeba78c0df83c"
+      "sha1": "15a1b40f69460c8c37f0075b372143d18de57138"
     },
     {
       "path": "texts.js",
@@ -283,12 +283,12 @@
     {
       "path": "unit.html",
       "size": 3505,
-      "sha1": "ea21ed60fc52e862e4332bd9be4ad5c18ea32a62"
+      "sha1": "8867d2c64ffd3f2ca97f8eb7c61afa1c738415dc"
     },
     {
       "path": "unit.js",
-      "size": 11749,
-      "sha1": "c70831b7dfe5e424bdabbc758c0b03d88fd8c4dd"
+      "size": 11676,
+      "sha1": "92da8fe41d2aab50701f8482b3a08a1f49ef532a"
     },
     {
       "path": "version-update.css",

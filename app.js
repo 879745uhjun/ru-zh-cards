@@ -1685,18 +1685,6 @@
     jumpInput.disabled = total === 0;
     var cardTag = $('#cardTag');
     if (cardTag) cardTag.textContent = (card && card.tag) || '未分类';
-    var cardSource = $('#cardSource');
-    if (cardSource) {
-      var firstSource = card && Array.isArray(card.sources) && card.sources.length ? card.sources[0] : null;
-      if (firstSource) {
-        cardSource.textContent = (firstSource.unit || '') + ' · ' + sourceTypeLabel(firstSource);
-        cardSource.title = [firstSource.book, firstSource.unit, firstSource.title].filter(Boolean).join(' · ');
-        cardSource.hidden = false;
-      } else {
-        cardSource.textContent = '';
-        cardSource.hidden = true;
-      }
-    }
     $('#cardIndex').textContent = card ? (IS_APP ? 'NO.' : 'CARD ') + pad(state.index + 1) : '—';
     $('#progressBar').style.width = (total ? ((state.index + 1) / total * 100) : 0) + '%';
 

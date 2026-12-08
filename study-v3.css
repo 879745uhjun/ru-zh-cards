@@ -547,3 +547,8 @@ body.mode-focus .card-top{position:relative;gap:12px;}
 
 /* 快捷条在应用端已并进头部：把 sidebar.css 为它预留的 46px 收掉，否则顶部会空一条 */
 body{padding-top:0 !important;}
+
+/* 卡片顶部：左侧固定「序号 + 来源」，右侧只留编辑/隐藏答案 */
+.card-top-left{gap:10px;}
+.card-top-left .card-index{order:0;}
+.card-top-left .mini-btn{order:1;}
