@@ -1,6 +1,16 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.4",
+  "current": "2.8.5",
   "versions": [
+    {
+      "version": "2.8.5",
+      "label": "Beta v2.8.5",
+      "date": "2026-12-08",
+      "items": [
+        "修复 macOS 版下载后提示「安装包已损坏」：构建改为 ad-hoc 签名（codesign --sign -）、关闭 hardenedRuntime；首次打开仍可右键「打开」，或终端执行 xattr -cr 一次。",
+        "macOS 版默认关闭自动更新（未签名包自更新会破坏签名），换版改为下载新 dmg 覆盖安装。",
+        "修复 Windows 端按 F11 不进全屏（F11 被 WebView2 拦下，现由页面转给宿主执行）。"
+      ]
+    },
     {
       "version": "2.8.4",
       "label": "Beta v2.8.4",

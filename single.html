@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.8.4</title>
+<title>俄汉记忆卡 · Beta v2.8.5</title>
 
 <style>
 :root{
@@ -740,7 +740,7 @@ body{padding-top:46px;}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['study-v3.css?v=2.8.4'];
+  var files = ['study-v3.css?v=2.8.5'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -763,7 +763,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.4</span>
+          <span class="alpha-badge">BETA v2.8.5</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1053,7 +1053,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.4">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.5">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -9103,11 +9103,21 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 })();
 
 </script>
-<script src="app-rail.js?v=2.8.4"></script>
+<script src="app-rail.js?v=2.8.5"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.4",
+  "current": "2.8.5",
   "versions": [
+    {
+      "version": "2.8.5",
+      "label": "Beta v2.8.5",
+      "date": "2026-12-08",
+      "items": [
+        "修复 macOS 版下载后提示「安装包已损坏」：构建改为 ad-hoc 签名（codesign --sign -）、关闭 hardenedRuntime；首次打开仍可右键「打开」，或终端执行 xattr -cr 一次。",
+        "macOS 版默认关闭自动更新（未签名包自更新会破坏签名），换版改为下载新 dmg 覆盖安装。",
+        "修复 Windows 端按 F11 不进全屏（F11 被 WebView2 拦下，现由页面转给宿主执行）。"
+      ]
+    },
     {
       "version": "2.8.4",
       "label": "Beta v2.8.4",
@@ -9455,7 +9465,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
-<script src="data/deploy.js?v=2.8.4"></script>
+<script src="data/deploy.js?v=2.8.5"></script>
 <script>
 (function () {
   'use strict';

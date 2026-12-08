@@ -65,10 +65,19 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.4</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.5</b>。</p>
     </div>
-    <div class="log-current">Beta v2.8.4</div>
+    <div class="log-current">Beta v2.8.5</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-head"><span class="log-version">Beta v2.8.5</span><span class="log-date">2026-12-08</span></div>
+    <ul>
+      <li>修复 macOS 版下载后提示「安装包已损坏」：构建改为 ad-hoc 签名（codesign --sign -）、关闭 hardenedRuntime；首次打开仍可右键「打开」，或终端执行 xattr -cr 一次。</li>
+      <li>macOS 版默认关闭自动更新（未签名包自更新会破坏签名），换版改为下载新 dmg 覆盖安装。</li>
+      <li>修复 Windows 端按 F11 不进全屏（F11 被 WebView2 拦下，现由页面转给宿主执行）。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-head"><span class="log-version">Beta v2.8.4</span><span class="log-date">2026-12-08</span></div>

@@ -35,11 +35,15 @@ npm run dist       # 产出 dist/*.dmg 和 dist/*.zip
 
 原因：签名要 Apple Developer Program（$99/年）+ 证书 + CI 接 secrets；这个项目目前只在小范围使用，不值得。
 
-影响与做法：
+影响与做法（2026-12-08 修正：下载后提示「已损坏」的问题）：
 
-- 用户第一次打开会看到「无法验证开发者」→ **右键点 App →「打开」→ 再点「打开」**，之后不再提示
-- 也可以命令行绕过一次：`xattr -dr com.apple.quarantine /Applications/俄汉记忆卡.app`
-- 因此 Mac 版**先不开 electron-updater 自动更新**（未签名的包自更新容易被 Gatekeeper 拦），换版走「下载新 dmg 覆盖安装」
+- 构建时给 `.app` 做 **ad-hoc 签名**（`codesign --force --deep --sign -`，见 `mac/afterPack.js`），
+  并关闭 `hardenedRuntime`（未签名的 hardened 包会被 macOS 直接判「已损坏」）。
+- 用户第一次打开：**右键点 App →「打开」→ 再点「打开」**；如果仍提示「已损坏」，在终端执行一次：
+  `xattr -cr /Applications/俄汉记忆卡.app`
+- 也可以先执行 `xattr -dr com.apple.quarantine <下载的 .dmg 或 .app>` 再去打开。
+- Mac 版**默认关闭 electron-updater**（`main.js` 里由 `RUZH_UPDATER=1` 才启用）：未签名包自更新会破坏签名，
+  下次启动就「已损坏」；换版走「下载新 dmg 覆盖安装」。
 
 以后要公开分发（给不认识的人下载）再回来做签名：见下面原来的步骤。
 
