@@ -47,13 +47,27 @@ function allowed(rel) {
 }
 
 function gh(args, input) {
-  const out = execFileSync('gh', args, {
-    cwd: ROOT,
-    input: input === undefined ? undefined : JSON.stringify(input),
-    encoding: 'utf8',
-    maxBuffer: 512 * 1024 * 1024
-  });
-  return out ? JSON.parse(out) : null;
+  // 这台机器到 api.github.com 偶尔 TLS 握手超时，重试几次
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const out = execFileSync('gh', args, {
+        cwd: ROOT,
+        input: input === undefined ? undefined : JSON.stringify(input),
+        encoding: 'utf8',
+        maxBuffer: 512 * 1024 * 1024
+      });
+      return out ? JSON.parse(out) : null;
+    } catch (err) {
+      lastError = err;
+      const msg = String((err && (err.stderr || err.message)) || '');
+      const retriable = /TLS handshake timeout|i\/o timeout|connection reset|EOF|502|503|504/i.test(msg);
+      if (!retriable || attempt === 3) throw err;
+      console.log('  gh 调用失败（第 ' + attempt + ' 次），5 秒后重试：' + msg.trim().slice(0, 80));
+      execFileSync(process.execPath, ['-e', 'setTimeout(()=>{},5000)']);
+    }
+  }
+  throw lastError;
 }
 
 function gitBlobSha(buffer) {

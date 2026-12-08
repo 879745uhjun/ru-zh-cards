@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* 自动发布：把「已经升好版本」的改动推上线（不自己升版本、不改内容）
-   判定门槛：data/versions.js 的 current 比 data/deploy.js 的 web 新 → 才发
+   判定门槛：距上次发布已经攒了 >= MIN_VERSIONS（默认 2）个版本才发
+   用法补充：node scripts/auto-publish.mjs --min-versions 1   # 改回一版一发
 
    用法：
      node scripts/auto-publish.mjs --check     # 只看该不该发
@@ -18,6 +19,12 @@ const REPO = '879745uhjun/ru-zh-cards';
 const args = new Set(process.argv.slice(2));
 const CHECK_ONLY = args.has('--check');
 const DRY = args.has('--dry');
+// 攒够几个版本才发（用户 2026-12-08：每 2 个小版本推一次）
+const MIN_VERSIONS = (() => {
+  const i = process.argv.indexOf('--min-versions');
+  const n = i >= 0 ? parseInt(process.argv[i + 1], 10) : 2;
+  return Number.isFinite(n) && n > 0 ? n : 2;
+})();
 const LOG_DIR = path.join(ROOT, 'logs');
 const LOG_FILE = path.join(LOG_DIR, 'auto-publish.log');
 
@@ -57,10 +64,22 @@ function cmp(a, b) {
 
 const local = version();
 const web = webVersion();
-const needsPublish = cmp(local, web) > 0;
 
-log('检查：local=' + local + ' web=' + web + ' → ' + (needsPublish ? '该发' : '无事可做'));
-if (CHECK_ONLY || !needsPublish) out({ status: needsPublish ? 'ready' : 'up-to-date', version: local, web });
+function pendingVersions() {
+  const src = readFileSync(path.join(ROOT, 'data', 'versions.js'), 'utf8');
+  const list = [...src.matchAll(/"version"\s*:\s*"([^"]+)"/g)].map((m) => m[1]);
+  return list.filter((v) => cmp(v, web) > 0).length;
+}
+
+const pending = pendingVersions();
+const needsPublish = cmp(local, web) > 0 && pending >= MIN_VERSIONS;
+
+log('检查：local=' + local + ' web=' + web + ' 待发版本=' + pending + '/' + MIN_VERSIONS +
+  ' → ' + (needsPublish ? '该发' : (cmp(local, web) > 0 ? '继续攒' : '无事可做')));
+if (CHECK_ONLY || !needsPublish) {
+  out({ status: needsPublish ? 'ready' : (cmp(local, web) > 0 ? 'collecting' : 'up-to-date'),
+        version: local, web, pending, minVersions: MIN_VERSIONS });
+}
 
 // 1) 构建 + 检查（任一失败就不发）
 for (const step of ['build-version-data.js', 'build-single.js', 'build-update-manifest.js', 'check-site.js']) {
