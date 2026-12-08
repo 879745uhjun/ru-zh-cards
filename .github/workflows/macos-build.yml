@@ -37,13 +37,13 @@ jobs:
         run: node prepare.mjs
 
       # 两个架构分开构建：并行构建时两个 dmg 会挂同名卷，hdiutil detach 容易失败
-      - name: Build (arm64: dmg + zip)
+      - name: "Build arm64 (dmg + zip)"
         working-directory: mac
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npx electron-builder --mac dmg zip --arm64 --publish never
 
-      - name: Build (x64: zip)
+      - name: "Build x64 (zip)"
         working-directory: mac
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
