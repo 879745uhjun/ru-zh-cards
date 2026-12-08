@@ -44,7 +44,8 @@
         }
       ],
       "hardenedRuntime": true,
-      "gatekeeperAssess": false
+      "gatekeeperAssess": false,
+      "artifactName": "RuZhCards-mac-${version}-${arch}.${ext}"
     },
     "dmg": {
       "title": "俄汉记忆卡 ${version}"

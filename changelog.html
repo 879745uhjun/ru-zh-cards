@@ -65,10 +65,19 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.2</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.3</b>。</p>
     </div>
-    <div class="log-current">Beta v2.8.2</div>
+    <div class="log-current">Beta v2.8.3</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-head"><span class="log-version">Beta v2.8.3</span><span class="log-date">2026-12-08</span></div>
+    <ul>
+      <li>macOS 版正式放出：打包产物改成 ASCII 文件名（`RuZhCards-mac-&lt;版本&gt;-&lt;架构&gt;.dmg/zip`），并额外生成固定名 `RuZhCards-mac.dmg` / `RuZhCards-mac.zip`，下载链接不会再随版本变。</li>
+      <li>macOS 同时构建 arm64 与 x64；`latest-mac.yml` 里的文件名和 Release 资产名现在一致，electron-updater 能正确找到更新包。</li>
+      <li>下载页的 macOS 卡片从「待发布」改为可下载（Apple 芯片下 dmg，Intel 用 zip），并说明首次打开需右键「打开」。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-head"><span class="log-version">Beta v2.8.2</span><span class="log-date">2026-12-08</span></div>

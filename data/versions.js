@@ -1,6 +1,16 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.2",
+  "current": "2.8.3",
   "versions": [
+    {
+      "version": "2.8.3",
+      "label": "Beta v2.8.3",
+      "date": "2026-12-08",
+      "items": [
+        "macOS 版正式放出：打包产物改成 ASCII 文件名（`RuZhCards-mac-<版本>-<架构>.dmg/zip`），并额外生成固定名 `RuZhCards-mac.dmg` / `RuZhCards-mac.zip`，下载链接不会再随版本变。",
+        "macOS 同时构建 arm64 与 x64；`latest-mac.yml` 里的文件名和 Release 资产名现在一致，electron-updater 能正确找到更新包。",
+        "下载页的 macOS 卡片从「待发布」改为可下载（Apple 芯片下 dmg，Intel 用 zip），并说明首次打开需右键「打开」。"
+      ]
+    },
     {
       "version": "2.8.2",
       "label": "Beta v2.8.2",

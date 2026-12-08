@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.8.2</title>
+<title>俄汉记忆卡 · Beta v2.8.3</title>
 
 <style>
 :root{
@@ -740,7 +740,7 @@ body{padding-top:46px;}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['study-v3.css?v=2.8.2'];
+  var files = ['study-v3.css?v=2.8.3'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -763,7 +763,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.2</span>
+          <span class="alpha-badge">BETA v2.8.3</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1053,7 +1053,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.2">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.3">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -9098,11 +9098,21 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 })();
 
 </script>
-<script src="app-rail.js?v=2.8.2"></script>
+<script src="app-rail.js?v=2.8.3"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.2",
+  "current": "2.8.3",
   "versions": [
+    {
+      "version": "2.8.3",
+      "label": "Beta v2.8.3",
+      "date": "2026-12-08",
+      "items": [
+        "macOS 版正式放出：打包产物改成 ASCII 文件名（`RuZhCards-mac-<版本>-<架构>.dmg/zip`），并额外生成固定名 `RuZhCards-mac.dmg` / `RuZhCards-mac.zip`，下载链接不会再随版本变。",
+        "macOS 同时构建 arm64 与 x64；`latest-mac.yml` 里的文件名和 Release 资产名现在一致，electron-updater 能正确找到更新包。",
+        "下载页的 macOS 卡片从「待发布」改为可下载（Apple 芯片下 dmg，Intel 用 zip），并说明首次打开需右键「打开」。"
+      ]
+    },
     {
       "version": "2.8.2",
       "label": "Beta v2.8.2",
@@ -9430,7 +9440,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
-<script src="data/deploy.js?v=2.8.2"></script>
+<script src="data/deploy.js?v=2.8.3"></script>
 <script>
 (function () {
   'use strict';

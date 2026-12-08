@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载桌面版 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.8.2">
-<link rel="stylesheet" href="sidebar.css?v=2.8.2">
+<link rel="stylesheet" href="unit.css?v=2.8.3">
+<link rel="stylesheet" href="sidebar.css?v=2.8.3">
 <script>
 /* 只有桌面应用（WebView2 的 app.local / macOS 壳的 app://ruzh）才加载 v3 界面 */
 (function () {
@@ -13,7 +13,7 @@
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.8.2'];
+  var files = ['app-v3.css?v=2.8.3'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -87,7 +87,7 @@
     <div class="dl-head">
       <span class="unit-eyebrow">DESKTOP APP</span>
       <h2>下载桌面版</h2>
-      <p>桌面版把全部词库、课文和音频资源打包在一起，不依赖网络；内容和网页版同步更新。目前提供 Windows 安装包，macOS 版还在打包与测试中。</p>
+      <p>桌面版把全部词库、课文和音频资源打包在一起，不依赖网络；内容和网页版同步更新。Windows 提供安装包，macOS 提供 dmg（Apple 芯片）与 zip（Intel）。</p>
     </div>
 
     <div class="dl-grid">
@@ -108,20 +108,20 @@
         </div>
       </section>
 
-      <section class="dl-card is-todo">
+      <section class="dl-card">
         <div class="dl-card-top">
           <span class="dl-os">macOS</span>
-          <span class="dl-badge soft">待发布</span>
+          <span class="dl-badge">可下载</span>
         </div>
-        <p class="dl-desc">macOS 版已经在打包流程里（Apple 芯片与 Intel 都会出 dmg），还没签名公证，正式放出来前先别下载。</p>
+        <p class="dl-desc">拖进「应用程序」即可使用，第一次打开需要右键 →「打开」（暂未签名公证）。Apple 芯片请下 dmg，Intel 机器用 zip。</p>
         <div class="dl-meta">
           <span>macOS 12+</span>
-          <span>arm64 / x64</span>
-          <span>暂未签名</span>
+          <span>arm64 dmg ≈ 100 MB</span>
+          <span>未签名</span>
         </div>
         <div class="dl-actions">
-          <button type="button" class="dl-btn disabled" id="macDownloadBtn" disabled>即将发布</button>
-          <a class="dl-btn ghost" href="book.html">先用浏览器版</a>
+          <a class="dl-btn" id="macDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac.dmg" target="_blank" rel="noopener">⬇ 下载 dmg（Apple 芯片）</a>
+          <a class="dl-btn ghost" id="macZipBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac.zip" target="_blank" rel="noopener">zip（Intel）</a>
         </div>
       </section>
     </div>
@@ -138,12 +138,12 @@
   </main>
 </div>
 
-<script src="sidebar.js?v=2.8.2"></script>
-<script src="app-rail.js?v=2.8.2"></script>
-<script src="data/versions.js?v=2.8.2"></script>
-<script src="data/deploy.js?v=2.8.2"></script>
-<script src="version-update.js?v=2.8.2"></script>
-<script src="pwa.js?v=2.8.2"></script>
+<script src="sidebar.js?v=2.8.3"></script>
+<script src="app-rail.js?v=2.8.3"></script>
+<script src="data/versions.js?v=2.8.3"></script>
+<script src="data/deploy.js?v=2.8.3"></script>
+<script src="version-update.js?v=2.8.3"></script>
+<script src="pwa.js?v=2.8.3"></script>
 <script src="shelf.js"></script>
 </body>
 </html>
