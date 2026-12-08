@@ -22,7 +22,7 @@ const dry = process.argv.includes('--dry');
 const TOP_FILE = /^[^/]+\.(html|css|js|json|webmanifest|ico|svg|md)$/i;
 const TOP_SKIP = /^(preview-|account-demo|version-popup-demo|俄汉记忆卡-单文件版)/i;
 const TOP_SKIP_FILE = /^(check-site|build-|sweep|scan_|lt_test|make-)/i;
-const ALLOW_DIRS = ['data', 'icons', 'sources', 'tests', 'scripts', '.github', 'app-desktop', 'mac'];
+const ALLOW_DIRS = ['data', 'icons', 'sources', 'tests', 'scripts', 'docs', '.github', 'app-desktop', 'mac'];
 const SKIP_PATHS = [
   /^app-desktop\/dist\//,
   /^app-desktop\/tmp/,
