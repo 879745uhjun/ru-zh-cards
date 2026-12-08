@@ -238,6 +238,7 @@ function watch(target, label) {
     if (await book.locator('#versionOk').count()) await book.click('#versionOk');
     check('书首页有错题本按钮', await book.locator('#reviewBtn').count() === 1);
     check('书首页有随机抽查按钮', await book.locator('#quizBtn').count() === 1);
+    await book.evaluate(() => { const d = document.getElementById('moreActions'); if (d) d.open = true; });
     await book.click('#quizBtn');
     check('抽查设置弹层可打开', await book.locator('#quizOverlay').isVisible());
     check('抽查可选 20/50/100', await book.locator('#quizChoices [data-quiz-n]').count() === 4);
