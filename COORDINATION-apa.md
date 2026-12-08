@@ -57,16 +57,16 @@
 2. `node check-site.js` 会逐课检查 `single.html` 是否含该课内容，缺课直接 FAIL。
 3. 发布后两端都要能查到新内容：应用端 `index.html?deck=lessonN`，浏览器端线上同一地址 + `single.html`。
 
-## 发布节奏（2026-12-08 更新：每 2 个小版本推一次）
+## 发布节奏（2026-12-08 定稿：有新版就发）
 
 | 项 | 规则 |
 |---|---|
-| 攒版 | 距上次发布累计 **≥ 2 个版本**（changelog 里比 `deploy.js` 的 web 新的条目数）才推 |
-| 判定 | `node scripts/auto-publish.mjs --check` → `pending` / `minVersions` / `status`（ready / collecting / up-to-date） |
-| 想改节奏 | `--min-versions 1`（一版一发）或 `--min-versions 3`（三版一发） |
-| 版本号 | 每次改动照常升 patch（2.8.x）；成组功能用 minor（2.9.0） |
-| 发布前 | 仍然必须跑 build-version-data / build-single / build-update-manifest / check-site，FAIL 不许发 |
-| 每次发布 | Release 里放 `RuZhCards-Setup.exe`（固定名）+ 带版本号副本；mac 产物由 tag 触发 workflow 自动挂上；`update.json` 在站点根目录 |
+| 默认 | **有新版本就发**（`--min-versions` 默认 1） |
+| 想批量 | `node scripts/auto-publish.mjs --min-versions 2`（两版一起发） |
+| 判定 | `--check` 输出 `pending` / `minVersions` / `status`（ready / collecting / up-to-date） |
+| 版本号 | 每次改动照常升 patch（2.8.x）；正式版用 minor/major（3.0.0） |
+| 发布前 | 必须跑 build-version-data / build-single / build-update-manifest / check-site，FAIL 不许发 |
+| 每次发布 | Release 里放 `RuZhCards-Setup.exe`（固定名）+ 带版本号副本；mac 产物由 tag 触发 workflow 自动挂上 |
 | 内容 | 词组/句子永远双端同步，不受节奏影响 |
 
 ## 发布申请记录
