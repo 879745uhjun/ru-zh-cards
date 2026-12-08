@@ -6,6 +6,15 @@
 
 双击 \`index.html\`，默认进入“新东方大学俄语（3）”书首页。不需要安装依赖，也不需要联网。
 
+**桌面版**：
+
+| 平台 | 获取方式 | 说明 |
+|---|---|---|
+| Windows | 下载页 / Releases 里的 RuZhCards-Setup.exe | 安装向导可选安装位置，装完有桌面与开始菜单快捷方式，启动后自动检查更新 |
+| macOS | Releases 里的 RuZhCards-mac.dmg（Apple 芯片）/ RuZhCards-mac-intel.zip（Intel） | 未签名，首次打开需右键「打开」 |
+
+桌面端源码：Windows 在 app-desktop/（WinForms + WebView2），macOS 在 mac/（Electron，说明见 docs/mac-build.md）。
+
 ## 页面
 
 | 页面 | 作用 |
