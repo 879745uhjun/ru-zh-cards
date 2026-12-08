@@ -24,7 +24,8 @@ const LESSONS = [
   { id: 'lesson5', file: 'data/lesson5.js', key: 'RU_ZH_LESSON5', cards: 41 },
   { id: 'lesson6', file: 'data/lesson6.js', key: 'RU_ZH_LESSON6', cards: 45 },
   { id: 'lesson7', file: 'data/lesson7.js', key: 'RU_ZH_LESSON7', cards: 46 },
-  { id: 'lesson8', file: 'data/lesson8.js', key: 'RU_ZH_LESSON8', cards: 43 }
+  { id: 'lesson8', file: 'data/lesson8.js', key: 'RU_ZH_LESSON8', cards: 43 },
+  { id: 'lesson9', file: 'data/lesson9.js', key: 'RU_ZH_LESSON9', cards: 8 }
 ];
 
 const decks = [];
@@ -66,7 +67,7 @@ GUARD_HTML.forEach(function (file) {
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
 });
 const GUARD_DATA = ['data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js',
-  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js'];
+  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js'];
 GUARD_DATA.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 200 && source.indexOf('window.') !== -1, source.length + 'B');
@@ -151,6 +152,17 @@ check('每课数据都挂在页面上', GUARD_HTML.filter(function (f) { return 
   if (f === 'texts.html' || f === 'changelog.html') return true;
   const source = fs.readFileSync(path.join(base, f), 'utf8');
   return source.includes('data/lesson6.js');
+}));
+
+// 内容双端同步（默认规则）：每一课的词组/句子都要同时出现在单文件版（浏览器端离线）里
+const singleHtml = fs.readFileSync(path.join(base, 'single.html'), 'utf8');
+LESSONS.forEach(function (item) {
+  const deck = decks.find(function (d) { return d.id === item.id; });
+  const title = deck ? String(deck.title || '') : '';
+  check('单文件版包含 ' + item.id + ' 内容', !!title && singleHtml.includes(title), title);
+});
+check('单文件版包含全部课程脚本', LESSONS.every(function (item) {
+  return singleHtml.includes('RU_ZH_' + item.key.replace('RU_ZH_', '')) || singleHtml.includes(item.key);
 }));
 
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');

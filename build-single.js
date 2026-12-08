@@ -4,14 +4,15 @@ const base = __dirname;
 let html = fs.readFileSync(path.join(base, 'index.html'), 'utf8');
 
 // Remove the book-home redirect so the single file opens the card page.
-const redirectStart = html.indexOf("<script>\ntry {");
+const redirectMatch = html.match(/<script>\r?\ntry \{/);
+const redirectStart = redirectMatch ? redirectMatch.index : -1;
 if (redirectStart !== -1) {
   const redirectEnd = html.indexOf('</script>', redirectStart);
   if (redirectEnd !== -1) html = html.slice(0, redirectStart) + html.slice(redirectEnd + 9);
 }
 
 // Inline stylesheets.
-for (const file of ['styles.css', 'global-search.css', 'sidebar.css', 'version-update.css', 'study-v3.css']) {
+for (const file of ['styles.css', 'global-search.css', 'sidebar.css', 'version-update.css']) {
   const start = html.indexOf('<link rel="stylesheet" href="' + file);
   if (start === -1) continue;
   const end = html.indexOf('>', start) + 1;
@@ -30,7 +31,7 @@ for (const marker of ['<link rel="icon"', '<link rel="apple-touch-icon"', '<link
 
 // Inline scripts in document order.
 const scripts = [
-  'data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js', 'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js',
+  'data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js', 'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js',
   'data/decks-source.js', 'data/sources.js', 'data/lemmas.js', 'app.js', 'global-search.js', 'sidebar.js',
   'data/versions.js', 'version-update.js'
 ];
