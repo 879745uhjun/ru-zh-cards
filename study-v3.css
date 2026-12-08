@@ -344,9 +344,9 @@ body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
 
   .course-rail {
     grid-column: 1; grid-row: 2;
-    align-self: stretch;
+    align-self: start;
     margin-top: 22px;
-    max-height: none;
+    max-height: calc(100vh - 96px);
     overflow: auto;
     scrollbar-width: thin;
   }
@@ -544,3 +544,6 @@ body.mode-focus .card-top{position:relative;gap:12px;}
   pointer-events:none;
   overflow:hidden;
 }
+
+/* 快捷条在应用端已并进头部：把 sidebar.css 为它预留的 46px 收掉，否则顶部会空一条 */
+body{padding-top:0 !important;}

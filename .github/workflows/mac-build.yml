@@ -54,6 +54,8 @@ jobs:
           path: |
             mac/dist/*.dmg
             mac/dist/*.zip
+            mac/dist/latest-mac.yml
+            mac/dist/*.blockmap
           if-no-files-found: error
 
       - name: Attach to release (tag builds only)
@@ -63,4 +65,6 @@ jobs:
           files: |
             mac/dist/*.dmg
             mac/dist/*.zip
+            mac/dist/latest-mac.yml
+            mac/dist/*.blockmap
           fail_on_unmatched_files: false

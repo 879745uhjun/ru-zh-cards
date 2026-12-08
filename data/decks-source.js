@@ -90,8 +90,42 @@
     return result;
   }
 
+  // 左栏只需要「课程名 + 张数」，不用解析每张卡（load() 会解析全部卡片，慢）
+  function titles() {
+    var deleted = {};
+    try {
+      deleted = JSON.parse(localStorage.getItem('ru-zh-cards-deleted-v1') || '{}') || {};
+    } catch (err) { deleted = {}; }
+
+    var saved = readSaved();
+    var savedById = {};
+    saved.forEach(function (deck) {
+      if (deck && deck.id && Array.isArray(deck.cards)) savedById[deck.id] = deck;
+    });
+
+    var result = builtinList()
+      .filter(function (deck) { return !deleted[deck.id]; })
+      .map(function (deck) {
+        var source = savedById[deck.id] || deck;
+        return {
+          id: deck.id,
+          title: source.title || deck.title || '未命名单元',
+          count: (source.cards || deck.cards || []).length
+        };
+      });
+
+    saved.forEach(function (deck) {
+      if (!deck || !deck.id || deck.id === 'plan' || !Array.isArray(deck.cards)) return;
+      if (result.some(function (d) { return d.id === deck.id; })) return;
+      result.push({ id: deck.id, title: deck.title || '导入课程', count: deck.cards.length });
+    });
+
+    return result;
+  }
+
   window.RU_ZH_DECKS_SOURCE = {
     load: load,
+    titles: titles,
     cleanRu: cleanRu,
     cardKey: cardKey
   };

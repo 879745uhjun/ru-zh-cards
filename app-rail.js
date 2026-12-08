@@ -15,7 +15,8 @@
   }
   // 学习页（index.html）自己就带课程栏，不重复加
   var page = (location.pathname.split('/').pop() || 'book.html').toLowerCase();
-  if (page === 'index.html') return;
+  // 学习页自己就带课程栏，不重复加；但顶部快捷条仍要融进头部
+  var skipRail = page === 'index.html';
 
   var params = new URLSearchParams(location.search);
   var currentDeck = params.get('deck') || '';
@@ -43,26 +44,40 @@
   }
 
   function decks() {
-    if (!window.RU_ZH_DECKS_SOURCE || typeof window.RU_ZH_DECKS_SOURCE.load !== 'function') return [];
+    var source = window.RU_ZH_DECKS_SOURCE;
+    if (!source) return [];
     try {
-      return window.RU_ZH_DECKS_SOURCE.load().filter(function (deck) {
+      // 优先用轻量接口（只取标题与张数），没有就退回完整 load()
+      if (typeof source.titles === 'function') {
+        return source.titles().filter(function (deck) {
+          return deck && deck.id !== 'plan' && deck.id !== 'review' && deck.id !== 'quiz';
+        });
+      }
+      return source.load().filter(function (deck) {
         return deck && deck.id !== 'plan' && deck.id !== 'review' && deck.id !== 'quiz';
       });
     } catch (err) { return []; }
   }
 
   function build() {
-    var main = document.querySelector('main');
-    if (!main || document.querySelector('.app-rail')) return;
-
-    var shell = document.createElement('div');
-    shell.className = 'app-shell';
-    main.parentNode.insertBefore(shell, main);
-    shell.appendChild(main);
-
-    var rail = document.createElement('aside');
-    rail.className = 'app-rail';
-    rail.setAttribute('aria-label', '快捷导航');
+    // 页面里已经写好了 .app-shell + <aside id="appRail">，这里只负责填内容，
+    // 不再把 <main> 搬来搬去（之前每次切页都会先错位再跳一下）。
+    var rail = document.getElementById('appRail');
+    if (!rail) {
+      var main = document.querySelector('main');
+      if (!main) return;
+      var shell = document.createElement('div');
+      shell.className = 'app-shell';
+      main.parentNode.insertBefore(shell, main);
+      shell.appendChild(main);
+      rail = document.createElement('aside');
+      rail.className = 'app-rail';
+      rail.id = 'appRail';
+      rail.setAttribute('aria-label', '快捷导航');
+      shell.insertBefore(rail, main);
+    }
+    if (rail.dataset.filled === '1') return;
+    rail.dataset.filled = '1';
 
     var html = '<div class="rail-head"><span class="rail-title">快捷</span>' +
       '<span class="rail-hint">应用端</span></div>' +
@@ -84,22 +99,70 @@
         list.map(function (deck, i) {
           var active = deck.id === currentDeck;
           return '<a class="rail-item' + (active ? ' active' : '') + '" href="' + deckHref + encodeURIComponent(deck.id) + '"' +
-            (active ? ' aria-current="true"' : '') + ' title="' + esc(deck.title) + ' · ' + deck.cards.length + ' 张">' +
+            (active ? ' aria-current="true"' : '') + ' title="' + esc(deck.title) + ' · ' + (deck.count || (deck.cards ? deck.cards.length : 0)) + ' 张">' +
             '<span class="rail-num">' + String(i + 1).padStart(2, '0') + '</span>' +
             '<span class="rail-name">' + esc(shortTitle(deck.title)) + '</span>' +
-            '<span class="rail-count">' + deck.cards.length + '</span></a>';
+            '<span class="rail-count">' + (deck.count || (deck.cards ? deck.cards.length : 0)) + '</span></a>';
         }).join('') +
         '</nav>';
     }
 
     html += '<p class="rail-foot">点课程进本课 · 点「背卡片」开始背</p>';
     rail.innerHTML = html;
-    shell.insertBefore(rail, main);
+  }
+
+  // 把顶部那条「快捷 / 上一级 / 翻页 / 书首页 / 日志 / 编辑」融进页面头部的控件行，
+  // 不再单独占一行。书首页、日志在左栏已经有了，这里只留真正有用的：上一级、翻页、编辑。
+  function mergeQuickBar() {
+    var bar = document.querySelector('.global-sidebar');
+    var header = document.querySelector('.unit-header') || document.querySelector('.topbar');
+    if (!bar || !header) return;
+
+    var target = header.querySelector('.unit-controls') ||
+      header.querySelector('.top-actions') ||
+      header.querySelector('.top-links');
+    if (!target) {
+      // 头部没有可用的控件区（例如书首页只有品牌 + 下载入口）→ 直接不显示这条，
+      // 否则它会和 sticky 的页头叠在一起，滚动时卡半截
+      bar.parentNode.removeChild(bar);
+      return;
+    }
+
+    var group = document.createElement('div');
+    group.className = 'gs-inline';
+
+    // 页面自己已经有「上一级」按钮的（本课 / 计划 / 来源 / 文本 / 日志），就不重复搬
+    var back = document.getElementById('gsBack');
+    var headerHasBack = !!header.querySelector('#backLevelLink');
+    if (back && !back.classList.contains('is-disabled') && !headerHasBack) group.appendChild(back);
+
+    // 页面自己有翻页条的（学习页），顶部就不再放一份
+    var pageGroup = bar.querySelector('.gs-page-group');
+    var prev = document.getElementById('gsPrev');
+    var hasPager = !!document.querySelector('.pager');
+    if (pageGroup && prev && !prev.disabled && !hasPager) group.appendChild(pageGroup);
+
+    // 学习页卡片右上角已经有「编辑」，顶部不再重复
+    var edit = document.getElementById('gsEdit');
+    var hasCardEdit = !!document.getElementById('editCardBtn');
+    if (edit && !edit.disabled && !hasCardEdit) group.appendChild(edit);
+
+    if (group.children.length) {
+      target.insertBefore(group, target.firstChild);
+      bar.parentNode.removeChild(bar);
+    } else {
+      bar.style.display = 'none';
+    }
+  }
+
+  function start() {
+    if (!skipRail) build();
+    mergeQuickBar();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', build);
+    document.addEventListener('DOMContentLoaded', start);
   } else {
-    build();
+    start();
   }
 })();

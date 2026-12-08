@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载桌面版 · 俄汉记忆卡</title>
+<link rel="stylesheet" href="unit.css?v=2.8.2">
+<link rel="stylesheet" href="sidebar.css?v=2.8.2">
+<script>
+/* 只有桌面应用（WebView2 的 app.local / macOS 壳的 app://ruzh）才加载 v3 界面 */
+(function () {
+  var app = location.hostname === 'app.local' || location.hostname === 'ruzh' ||
+    location.search.indexOf('ui=v3') !== -1;
+  if (!app) return;
+  document.documentElement.className += ' app-ui';
+  var files = ['app-v3.css?v=2.8.2'];
+  files.forEach(function (href) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  });
+})();
+</script>
+<style>
+  .dl-main{max-width:960px;margin:0 auto;padding:30px 32px 60px;}
+  .dl-head{margin-bottom:24px;}
+  .dl-head h2{margin:8px 0 0;font-size:26px;font-weight:650;letter-spacing:.01em;}
+  .dl-head p{margin:10px 0 0;color:var(--muted);font-size:12.5px;line-height:1.8;max-width:640px;}
+  .dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .dl-card{
+    display:flex;flex-direction:column;gap:14px;
+    padding:22px 22px 20px;border:1px solid rgba(216,205,187,.9);border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.7),#fdf8ee);
+    box-shadow:0 12px 30px -18px rgba(31,42,56,.3);
+  }
+  .dl-card.is-todo{opacity:.72;}
+  .dl-card-top{display:flex;align-items:center;gap:10px;}
+  .dl-os{font-size:17px;font-weight:700;color:var(--ink);}
+  .dl-badge{
+    display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+    background:var(--ink);color:#f6efe2;font-size:10px;font-weight:700;letter-spacing:.06em;
+  }
+  .dl-badge.soft{background:#efe7da;color:#8b7f6d;}
+  .dl-desc{margin:0;color:var(--muted);font-size:12px;line-height:1.75;flex:1;}
+  .dl-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-family:var(--mono);font-size:11px;}
+  .dl-actions{display:flex;flex-wrap:wrap;gap:10px;}
+  .dl-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    height:38px;padding:0 18px;border-radius:999px;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;
+    font-size:12.5px;font-weight:650;text-decoration:none;cursor:pointer;
+    box-shadow:0 8px 18px rgba(178,58,47,.22);
+  }
+  .dl-btn:hover{background:var(--accent-deep);border-color:var(--accent-deep);}
+  .dl-btn.ghost{background:rgba(255,253,248,.7);border-color:var(--line);color:var(--ink);box-shadow:none;}
+  .dl-btn.ghost:hover{background:var(--paper);border-color:#c9b79f;}
+  .dl-btn.disabled{background:#efe7da;border-color:#e2d8c8;color:#9a8d7c;box-shadow:none;cursor:not-allowed;}
+  .dl-notes{margin-top:26px;padding:18px 20px;border-radius:16px;border:1px dashed #d8ccba;background:rgba(255,253,248,.6);}
+  .dl-notes h3{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink);}
+  .dl-notes ul{margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.9;}
+  .dl-notes code{font-family:var(--mono);font-size:11px;color:var(--ink-soft);}
+  @media (max-width:760px){
+    .dl-main{padding:20px 16px 40px;}
+    .dl-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<header class="unit-header">
+  <div class="unit-brand">
+    <div class="unit-mark">Я</div>
+    <div>
+      <h1>下载桌面版</h1>
+      <p>Windows / macOS · 离线可用 · 自动更新</p>
+    </div>
+  </div>
+  <div class="unit-controls">
+    <a class="unit-btn" id="backLevelLink" href="book.html" title="返回书首页">← 书首页</a>
+    <a class="unit-btn primary" href="index.html?deck=lesson1">开始学习</a>
+  </div>
+</header>
+
+<div class="app-shell">
+  <aside class="app-rail" id="appRail" aria-label="快捷导航"></aside>
+  <main class="dl-main">
+    <div class="dl-head">
+      <span class="unit-eyebrow">DESKTOP APP</span>
+      <h2>下载桌面版</h2>
+      <p>桌面版把全部词库、课文和音频资源打包在一起，不依赖网络；内容和网页版同步更新。目前提供 Windows 安装包，macOS 版还在打包与测试中。</p>
+    </div>
+
+    <div class="dl-grid">
+      <section class="dl-card">
+        <div class="dl-card-top">
+          <span class="dl-os">Windows</span>
+          <span class="dl-badge">可下载</span>
+        </div>
+        <p class="dl-desc">安装向导可选安装位置，装完有桌面与开始菜单快捷方式，可从「设置 → 应用」卸载。启动后会自动检查更新。</p>
+        <div class="dl-meta">
+          <span>Windows 10 / 11 · 64 位</span>
+          <span>约 9.5 MB</span>
+          <span>需要 WebView2 运行时</span>
+        </div>
+        <div class="dl-actions">
+          <a class="dl-btn" id="winDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-Setup.exe" target="_blank" rel="noopener">⬇ 下载安装包</a>
+          <a class="dl-btn ghost" href="https://github.com/879745uhjun/ru-zh-cards/releases" target="_blank" rel="noopener">查看所有版本</a>
+        </div>
+      </section>
+
+      <section class="dl-card is-todo">
+        <div class="dl-card-top">
+          <span class="dl-os">macOS</span>
+          <span class="dl-badge soft">待发布</span>
+        </div>
+        <p class="dl-desc">macOS 版已经在打包流程里（Apple 芯片与 Intel 都会出 dmg），还没签名公证，正式放出来前先别下载。</p>
+        <div class="dl-meta">
+          <span>macOS 12+</span>
+          <span>arm64 / x64</span>
+          <span>暂未签名</span>
+        </div>
+        <div class="dl-actions">
+          <button type="button" class="dl-btn disabled" id="macDownloadBtn" disabled>即将发布</button>
+          <a class="dl-btn ghost" href="book.html">先用浏览器版</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="dl-notes">
+      <h3>说明</h3>
+      <ul>
+        <li>安装包放在 GitHub Releases，下载链接固定指向最新版本，换版不用改链接。</li>
+        <li>桌面版启动后会自动检查更新（读取站点根目录的 <code>update.json</code>），菜单「文件 → 检查更新…」也可以手动查。</li>
+        <li>学习进度保存在本机的应用目录里，换电脑请用「导入内容 → 导出备份」带走。</li>
+        <li>macOS 版发布前，Mac 上可以先用浏览器打开本站，Safari「添加到程序坞」/ Chrome「安装」都能得到一个独立窗口。</li>
+      </ul>
+    </div>
+  </main>
+</div>
+
+<script src="sidebar.js?v=2.8.2"></script>
+<script src="app-rail.js?v=2.8.2"></script>
+<script src="data/versions.js?v=2.8.2"></script>
+<script src="data/deploy.js?v=2.8.2"></script>
+<script src="version-update.js?v=2.8.2"></script>
+<script src="pwa.js?v=2.8.2"></script>
+<script src="shelf.js"></script>
+</body>
+</html>

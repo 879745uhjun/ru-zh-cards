@@ -53,8 +53,16 @@ npm run dist       # 产出 dist/*.dmg 和 dist/*.zip
 
 配好后把 workflow 里的 `CSC_IDENTITY_AUTO_DISCOVERY: 'false'` 去掉，并在 `mac/package.json` 的 `build.mac` 里加 `"notarize": true`。
 
+## 自动更新（已接 electron-updater）
+
+- 应用启动 4 秒后静默检查一次，菜单「文件 → 检查更新…」可手动检查
+- 走 GitHub Releases：`mac/package.json` 里 `build.publish` 指向 `879745uhjun/ru-zh-cards`
+- **Release 里必须有 `latest-mac.yml`**（electron-updater 靠它比对版本），以及 `*.zip` 和 `*.blockmap`
+- 流程：发现新版本 → 弹窗问是否下载 → 下载中窗口进度条 → 下完问是否重启安装
+- 注意：`latest-mac.yml` 里的版本号来自 `mac/package.json`，而它由 `prepare.mjs` 从 `data/versions.js` 同步，所以**每次发版必须先跑 `prepare.mjs` 再打包**
+
 ## 已知限制
 
-- **自动更新**：目前没有接 `electron-updater`，Mac 用户换版要重新下载 dmg。要接的话用 `electron-updater` + 同一套 GitHub Release（zip 已经在产出，正好是它的输入）。
+- **未签名**：见上一节，自动更新在未签名包上可能被 Gatekeeper 拦；小范围使用可接受，出问题就手动换 dmg。
 - **包体积**：Electron 会带一个 Chromium，dmg 大约 80–100 MB（Windows 版只有 9.5 MB）。
 - **两套外壳**：Windows（WinForms）和 macOS（Electron）各有一套更新/打包逻辑，改界面只在网页资源里改，两边都受益。

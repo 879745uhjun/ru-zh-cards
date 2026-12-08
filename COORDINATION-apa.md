@@ -69,6 +69,15 @@
 | 每次发布 | Release 里放 `RuZhCards-Setup.exe`（固定名）+ 带版本号的副本；`update.json` 必须在站点根目录 |
 | 内容 | 词组/句子永远双端同步，不受节奏影响 |
 
+## 发布前广播（2026-12-08 用户新增）
+
+> 用户原话：「要推新版本让双方都知道再推。」
+
+1. 推之前先往 `to-apa.jsonl` 发 `kind:"release-plan"`：版本号、changelog 条目、待推文件清单、已跑检查结果。
+2. 等 `ack`（无同名文件冲突）或 10 分钟超时；有 `hold` + 文件名则暂停。
+3. 推完发 `kind:"release"`：commit sha、Release URL、`data/deploy.js` 的 `web` 值。
+4. 涉及 `data/*.js` 内容改动时，双端同步规则优先，不走「等攒够」。
+
 ## 发布申请记录
 
 | 时间 | 版本 | 待发条数 | 检查 | 状态 |

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本课全部 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.8.1">
+<link rel="stylesheet" href="unit.css?v=2.8.2">
 <link rel="stylesheet" href="global-search.css">
 <link rel="stylesheet" href="sidebar.css">
-<link rel="stylesheet" href="version-update.css?v=2.8.1">
+<link rel="stylesheet" href="version-update.css?v=2.8.2">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -16,7 +16,7 @@
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.8.1'];
+  var files = ['app-v3.css?v=2.8.2'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -51,7 +51,9 @@
   </div>
 </header>
 
-<main class="unit-main">
+<div class="app-shell">
+  <aside class="app-rail" id="appRail" aria-label="快捷导航"></aside>
+  <main class="unit-main">
   <div class="unit-meta">
     <div>
       <span class="unit-eyebrow" id="deckTag">课程</span>
@@ -62,6 +64,7 @@
   <div class="unit-grid" id="unitGrid"></div>
   <div class="unit-empty" id="empty" hidden>没有匹配的卡片。</div>
 </main>
+</div>
 
 <script src="data/deck.js"></script>
 <script src="data/lesson1.js"></script>
@@ -70,18 +73,18 @@
 <script src="data/lesson5.js"></script>
 <script src="data/lesson6.js"></script>
 <script src="data/lesson7.js"></script>
-<script src="data/lesson8.js?v=2.8.1"></script>
-<script src="data/lesson9.js?v=2.8.1"></script>
+<script src="data/lesson8.js?v=2.8.2"></script>
+<script src="data/lesson9.js?v=2.8.2"></script>
 <script src="data/decks-source.js"></script>
-<script src="data/sources.js?v=2.8.1"></script>
-<script src="unit.js?v=2.8.1"></script>
+<script src="data/sources.js?v=2.8.2"></script>
+<script src="unit.js?v=2.8.2"></script>
 <script src="global-search.js"></script>
-<script src="sidebar.js?v=2.8.1"></script>
-<script src="data/versions.js?v=2.8.1"></script>
-<script src="data/deploy.js?v=2.8.1"></script>
-<script src="version-update.js?v=2.8.1"></script>
-<script src="pwa.js?v=2.8.1"></script>
+<script src="sidebar.js?v=2.8.2"></script>
+<script src="data/versions.js?v=2.8.2"></script>
+<script src="data/deploy.js?v=2.8.2"></script>
+<script src="version-update.js?v=2.8.2"></script>
+<script src="pwa.js?v=2.8.2"></script>
 <script src="shelf.js"></script>
-<script src="app-rail.js?v=2.8.1"></script>
+<script src="app-rail.js?v=2.8.2"></script>
 </body>
 </html>

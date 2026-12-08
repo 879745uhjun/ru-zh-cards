@@ -103,6 +103,7 @@ namespace RuZhCards
         private readonly string _stateFile;
 
         private WebView2 _webView;
+        private Panel _host;
         private bool _uiReady;
         private bool _isFullscreen;
         private Rectangle _fsBounds;
@@ -175,6 +176,11 @@ namespace RuZhCards
 
             _webView = null;
 
+            // 网页放进 Dock=Fill 的 Panel：面板排在菜单之后加入，
+            // 保证菜单先占顶部、网页只吃剩余高度，不会被菜单栏盖住。
+            _host = new Panel();
+            _host.Dock = DockStyle.Fill;
+            Controls.Add(_host);
             BuildMenu();
 
             Load += OnFormLoad;
@@ -199,11 +205,13 @@ namespace RuZhCards
             WebView2 view = new WebView2();
             view.Dock = DockStyle.Fill;
             view.AllowExternalDrop = false;
-            Controls.Add(view);
-            // Docking 按 z-order 从后往前布局：Fill 的网页必须排在最后（最底层），
-            // 否则它会压住 Dock=Top 的菜单栏（顶部被遮挡）。
-            view.SendToBack();
-            if (_menu != null) _menu.BringToFront();
+            if (_host == null)
+            {
+                _host = new Panel();
+                _host.Dock = DockStyle.Fill;
+                Controls.Add(_host);
+            }
+            _host.Controls.Add(view);
             _webView = view;
         }
 

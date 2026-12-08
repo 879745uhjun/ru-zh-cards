@@ -81,7 +81,6 @@ namespace RuZhCards
             _menu.Items.Add(helpMenu);
             MainMenuStrip = _menu;
             Controls.Add(_menu);
-            _menu.BringToFront();
         }
 
         private void OpenFolder(string path)

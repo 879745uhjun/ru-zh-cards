@@ -242,6 +242,7 @@ html.app-ui .app-shell{
 html.app-ui .app-shell > .app-rail{
   display:flex;flex-direction:column;
   grid-column:1;grid-row:1;
+  align-self:start;
   position:sticky;top:84px;
   max-height:calc(100vh - 108px);overflow:auto;
   margin-top:22px;padding:14px 10px;
@@ -306,3 +307,48 @@ html.app-ui .text-unit-number{
 
 /* 应用端已经有桌面版了，隐藏「下载桌面版」入口（浏览器端才显示） */
 html.app-ui .download-btn{display:none !important;}
+
+/* ---------- 应用端：顶部快捷条融进头部控件行（不再单独占一行） ---------- */
+html.app-ui .global-sidebar{
+  display:none !important;
+  position:static !important;
+}
+
+html.app-ui .gs-inline{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-right:6px;padding-right:12px;
+  border-right:1px solid rgba(216,205,187,.75);
+}
+html.app-ui .gs-inline .gs-btn,
+html.app-ui .gs-inline .gs-page{
+  display:inline-flex;align-items:center;gap:5px;
+  height:32px;padding:0 11px;
+  border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,253,248,.72);
+  color:var(--ink);font-size:12px;font-weight:600;line-height:1;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+}
+html.app-ui .gs-inline .gs-btn:hover{background:var(--paper);border-color:#c9b79f;}
+html.app-ui .gs-inline .gs-btn:disabled{opacity:.45;cursor:not-allowed;}
+html.app-ui .gs-inline .gs-page-group{
+  display:inline-flex;align-items:center;gap:2px;
+  padding:2px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,253,248,.72);
+}
+html.app-ui .gs-inline .gs-page-group .gs-page{
+  border:0;background:transparent;height:28px;padding:0 9px;
+}
+html.app-ui .gs-inline .gs-page-group .gs-page:hover{background:var(--paper);}
+html.app-ui .gs-inline .gs-page-label{display:none;}
+html.app-ui .gs-inline .gs-icon{font-size:12px;opacity:.75;}
+html.app-ui .gs-inline .gs-back{border-color:#e2b9b1;color:var(--accent-deep);background:rgba(243,222,217,.55);}
+html.app-ui .gs-inline .gs-back:hover{background:var(--accent-soft);}
+@media (max-width:1180px){
+  html.app-ui .gs-inline{display:none;}
+}
+
+/* 快捷条在应用端已经隐藏/并进头部：把 sidebar.css 为它预留的空间一起收掉，
+   否则顶部会空出 46px，sticky 页头也会被推到下面 */
+html.app-ui body{padding-top:0 !important;padding-bottom:0 !important;}
+html.app-ui .unit-header{top:0 !important;}
+html.app-ui .topbar{top:0 !important;}
