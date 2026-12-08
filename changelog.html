@@ -15,7 +15,7 @@
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.8.0'];
+  var files = ['app-v3.css?v=2.8.1'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -63,10 +63,18 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.0</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.1</b>。</p>
     </div>
-    <div class="log-current">Beta v2.8.0</div>
+    <div class="log-current">Beta v2.8.1</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-head"><span class="log-version">Beta v2.8.1</span><span class="log-date">2026-12-08</span></div>
+    <ul>
+      <li>书首页动作区瘦身：只留「继续学习」「学习计划」和「更多」菜单，来源查询 / 错题本 / 随机抽查收进菜单里，右侧不再一排按钮。</li>
+      <li>「默认打开本书」开关和「桌面版下载」移到页脚，主区域更干净。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-head"><span class="log-version">Beta v2.8.0</span><span class="log-date">2026-12-08</span></div>
@@ -393,12 +401,12 @@
   <footer class="log-foot">更新记录会继续追加到这里。当前线上版本：Beta v2.7.4。</footer>
 </main>
 
-<script src="data/versions.js?v=2.8.0"></script>
-<script src="data/deploy.js?v=2.8.0"></script>
-<script src="changelog-ends.js?v=2.8.0"></script>
+<script src="data/versions.js?v=2.8.1"></script>
+<script src="data/deploy.js?v=2.8.1"></script>
+<script src="changelog-ends.js?v=2.8.1"></script>
 <script src="sidebar.js"></script>
-<script src="pwa.js?v=2.8.0"></script>
+<script src="pwa.js?v=2.8.1"></script>
 <script src="shelf.js"></script>
-<script src="app-rail.js?v=2.8.0"></script>
+<script src="app-rail.js?v=2.8.1"></script>
 </body>
 </html>
