@@ -1,6 +1,15 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.7",
+  "current": "2.8.8",
   "versions": [
+    {
+      "version": "2.8.8",
+      "label": "Beta v2.8.8",
+      "date": "2026-12-08",
+      "items": [
+        "代码库清理（不影响使用）：删掉分类筛选遗留的全部代码（该下拉在 v2.6.4 已移除）、卡片分类/来源徽标与整课分类标签的废弃样式；清掉一次性脚本与测试残留文件。",
+        "打包体积略减：single.html 从 425KB 降到 423KB，项目从 53MB 降到 50MB。"
+      ]
+    },
     {
       "version": "2.8.7",
       "label": "Beta v2.8.7",

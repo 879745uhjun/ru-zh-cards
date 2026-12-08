@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.8.7</title>
+<title>俄汉记忆卡 · Beta v2.8.8</title>
 
 <style>
 :root{
@@ -190,9 +190,6 @@ button:disabled{cursor:not-allowed;}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--accent) 0%, #cb624b 34%, #d7a66f 62%, transparent 92%);opacity:.9;}
 .card-top{position:relative;z-index:1;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px 36px 0;}
 .card-top-left{display:flex;align-items:center;gap:12px;min-width:0;}
-.card-tag{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:11.5px;font-weight:650;letter-spacing:.025em;}
-.card-source{display:inline-flex;align-items:center;margin-left:9px;padding:4px 8px;border-radius:999px;border:1px solid #d9c4a8;background:#fbf3e6;color:#8d5a2a;font-size:9px;font-weight:650;white-space:nowrap;}
-.card-source[hidden]{display:none;}
 .card-top-right{display:flex;align-items:center;gap:14px;}
 .card-index{color:#9b9081;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;}
 .mini-btn{border:0;background:transparent;color:var(--muted);font-size:11.5px;text-decoration:underline;text-underline-offset:3px;padding:3px 2px;}
@@ -423,7 +420,6 @@ textarea#tableInput:focus, textarea#jsonInput:focus{border-color:#c9978d;box-sha
   .mode-switch button{min-width:0;padding:8px 4px;font-size:11px;white-space:nowrap;}
   .study-btn{grid-column:1;justify-self:start;}
   .top-actions .btn.primary{grid-column:2;justify-self:end;margin-left:0;}
-  .card-source{display:none;}
   .card-top{flex-wrap:wrap;gap:7px;}
   .global-search-toggle{flex:0 0 auto;}
   .filter-left{width:100%;}
@@ -741,7 +737,7 @@ body{padding-top:46px;}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['study-v3.css?v=2.8.7'];
+  var files = ['study-v3.css?v=2.8.8'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -764,7 +760,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.7</span>
+          <span class="alpha-badge">BETA v2.8.8</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1055,7 +1051,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.7">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.8">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -6267,7 +6263,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     state.revealed = false;
     var search = $('#searchInput');
     if (search) search.value = '';
-    rebuildCategoryOptions();
     refreshVisible({ preferredKey: state.lastCards[id] || '', fallbackIndex: 0 });
     render();
   }
@@ -6628,27 +6623,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     else state.index = Math.max(0, Math.min(fallback, cards.length - 1));
   }
 
-  function rebuildCategoryOptions() {
-    var select = $('#categorySelect');
-    if (!select) return;
-    var counts = {};
-    var allCards = state.deck.cards;
-    allCards.forEach(function (card) {
-      var tag = card.tag || '未分类';
-      counts[tag] = (counts[tag] || 0) + 1;
-    });
-    var html = '<option value="all">全部分类 (' + allCards.length + ')</option>';
-    Object.keys(counts).forEach(function (tag) {
-      html += '<option value="' + escapeHtml(tag) + '">' + escapeHtml(tag) + ' (' + counts[tag] + ')</option>';
-    });
-    select.innerHTML = html;
-    if (state.filter !== 'all' && !counts[state.filter]) state.filter = 'all';
-    select.value = state.filter;
-  }
-
   function renderFilterUI() {
-    var select = $('#categorySelect');
-    if (select) select.value = state.filter;
     var randomBtn = $('#randomBtn');
     var reviewBtn = $('#reviewBtn');
     var dueBtn = $('#dueBtn');
@@ -6821,7 +6796,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     state.random = false;
     var search = $('#searchInput');
     if (search) search.value = '';
-    rebuildCategoryOptions();
     refreshVisible({ fallbackIndex: 0 });
     render();
     showToast('已清除筛选，显示全部卡片');
@@ -7545,8 +7519,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       }).length;
 
       saveDecks();
-      rebuildCategoryOptions();
-      refreshVisible({ preferredKey: newKey, fallbackIndex: state.index });
+        refreshVisible({ preferredKey: newKey, fallbackIndex: state.index });
       closeEditModal();
       render();
       showToast(missing ? '卡片已保存；有 ' + missing + ' 个词未标语法' : '卡片已保存');
@@ -7753,8 +7726,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       var search = $('#searchInput');
       if (search) search.value = '';
       renderDeckOptions();
-      rebuildCategoryOptions();
-      refreshVisible({ preferredKey: targetKey, fallbackIndex: 0 });
+        refreshVisible({ preferredKey: targetKey, fallbackIndex: 0 });
       state.revealed = false;
       saveDeck();
       closeModal();
@@ -7880,7 +7852,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     saveSchedule();
     saveDecks();
     renderDeckOptions();
-    rebuildCategoryOptions();
     refreshVisible({ fallbackIndex: 0 });
     state.index = 0;
     render();
@@ -7960,7 +7931,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     var search = $('#searchInput');
     if (search) search.value = '';
     renderDeckOptions();
-    rebuildCategoryOptions();
     refreshVisible({ fallbackIndex: 0 });
     state.index = 0;
     state.revealed = false;
@@ -8017,7 +7987,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     var search = $('#searchInput');
     if (search) search.value = '';
     renderDeckOptions();
-    rebuildCategoryOptions();
     refreshVisible({ preferredKey: state.lastCards[state.deckId] || '', fallbackIndex: 0 });
     state.revealed = false;
     saveDeck();
@@ -8439,12 +8408,6 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       if (field) field.hidden = this.value !== 'new';
     });
   });
-  var categorySelect = $('#categorySelect');
-  if (categorySelect) categorySelect.addEventListener('change', function () {
-    state.filter = this.value;
-    refreshVisible({ fallbackIndex: 0 });
-    render();
-  });
   var searchInput = $('#searchInput');
   var searchTimer = null;
   searchInput.addEventListener('input', function () {
@@ -8835,8 +8798,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       }
 
       renderDeckOptions();
-      rebuildCategoryOptions();
-      if (params.get('quiz') === '1') startQuiz();
+        if (params.get('quiz') === '1') startQuiz();
       var preferred = !isNaN(cardParam) ? '' : (state.lastCards[state.deckId] || ui.lastCard || '');
       refreshVisible({ preferredKey: preferred, fallbackIndex: 0 });
       if (!isNaN(cardParam)) {
@@ -9093,11 +9055,20 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 })();
 
 </script>
-<script src="app-rail.js?v=2.8.7"></script>
+<script src="app-rail.js?v=2.8.8"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.7",
+  "current": "2.8.8",
   "versions": [
+    {
+      "version": "2.8.8",
+      "label": "Beta v2.8.8",
+      "date": "2026-12-08",
+      "items": [
+        "代码库清理（不影响使用）：删掉分类筛选遗留的全部代码（该下拉在 v2.6.4 已移除）、卡片分类/来源徽标与整课分类标签的废弃样式；清掉一次性脚本与测试残留文件。",
+        "打包体积略减：single.html 从 425KB 降到 423KB，项目从 53MB 降到 50MB。"
+      ]
+    },
     {
       "version": "2.8.7",
       "label": "Beta v2.8.7",
@@ -9474,7 +9445,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
-<script src="data/deploy.js?v=2.8.7"></script>
+<script src="data/deploy.js?v=2.8.8"></script>
 <script>
 (function () {
   'use strict';

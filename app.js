@@ -783,7 +783,6 @@
     state.revealed = false;
     var search = $('#searchInput');
     if (search) search.value = '';
-    rebuildCategoryOptions();
     refreshVisible({ preferredKey: state.lastCards[id] || '', fallbackIndex: 0 });
     render();
   }
@@ -1144,27 +1143,7 @@
     else state.index = Math.max(0, Math.min(fallback, cards.length - 1));
   }
 
-  function rebuildCategoryOptions() {
-    var select = $('#categorySelect');
-    if (!select) return;
-    var counts = {};
-    var allCards = state.deck.cards;
-    allCards.forEach(function (card) {
-      var tag = card.tag || '未分类';
-      counts[tag] = (counts[tag] || 0) + 1;
-    });
-    var html = '<option value="all">全部分类 (' + allCards.length + ')</option>';
-    Object.keys(counts).forEach(function (tag) {
-      html += '<option value="' + escapeHtml(tag) + '">' + escapeHtml(tag) + ' (' + counts[tag] + ')</option>';
-    });
-    select.innerHTML = html;
-    if (state.filter !== 'all' && !counts[state.filter]) state.filter = 'all';
-    select.value = state.filter;
-  }
-
   function renderFilterUI() {
-    var select = $('#categorySelect');
-    if (select) select.value = state.filter;
     var randomBtn = $('#randomBtn');
     var reviewBtn = $('#reviewBtn');
     var dueBtn = $('#dueBtn');
@@ -1337,7 +1316,6 @@
     state.random = false;
     var search = $('#searchInput');
     if (search) search.value = '';
-    rebuildCategoryOptions();
     refreshVisible({ fallbackIndex: 0 });
     render();
     showToast('已清除筛选，显示全部卡片');
@@ -2061,8 +2039,7 @@
       }).length;
 
       saveDecks();
-      rebuildCategoryOptions();
-      refreshVisible({ preferredKey: newKey, fallbackIndex: state.index });
+        refreshVisible({ preferredKey: newKey, fallbackIndex: state.index });
       closeEditModal();
       render();
       showToast(missing ? '卡片已保存；有 ' + missing + ' 个词未标语法' : '卡片已保存');
@@ -2269,8 +2246,7 @@
       var search = $('#searchInput');
       if (search) search.value = '';
       renderDeckOptions();
-      rebuildCategoryOptions();
-      refreshVisible({ preferredKey: targetKey, fallbackIndex: 0 });
+        refreshVisible({ preferredKey: targetKey, fallbackIndex: 0 });
       state.revealed = false;
       saveDeck();
       closeModal();
@@ -2396,7 +2372,6 @@
     saveSchedule();
     saveDecks();
     renderDeckOptions();
-    rebuildCategoryOptions();
     refreshVisible({ fallbackIndex: 0 });
     state.index = 0;
     render();
@@ -2476,7 +2451,6 @@
     var search = $('#searchInput');
     if (search) search.value = '';
     renderDeckOptions();
-    rebuildCategoryOptions();
     refreshVisible({ fallbackIndex: 0 });
     state.index = 0;
     state.revealed = false;
@@ -2533,7 +2507,6 @@
     var search = $('#searchInput');
     if (search) search.value = '';
     renderDeckOptions();
-    rebuildCategoryOptions();
     refreshVisible({ preferredKey: state.lastCards[state.deckId] || '', fallbackIndex: 0 });
     state.revealed = false;
     saveDeck();
@@ -2955,12 +2928,6 @@
       if (field) field.hidden = this.value !== 'new';
     });
   });
-  var categorySelect = $('#categorySelect');
-  if (categorySelect) categorySelect.addEventListener('change', function () {
-    state.filter = this.value;
-    refreshVisible({ fallbackIndex: 0 });
-    render();
-  });
   var searchInput = $('#searchInput');
   var searchTimer = null;
   searchInput.addEventListener('input', function () {
@@ -3351,8 +3318,7 @@
       }
 
       renderDeckOptions();
-      rebuildCategoryOptions();
-      if (params.get('quiz') === '1') startQuiz();
+        if (params.get('quiz') === '1') startQuiz();
       var preferred = !isNaN(cardParam) ? '' : (state.lastCards[state.deckId] || ui.lastCard || '');
       refreshVisible({ preferredKey: preferred, fallbackIndex: 0 });
       if (!isNaN(cardParam)) {

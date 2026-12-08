@@ -170,7 +170,6 @@
 .unit-grid{gap:16px;align-items:stretch;}
 .unit-card{padding:16px 18px 14px;display:flex;flex-direction:column;}
 .unit-card-head{margin-bottom:12px;}
-.unit-tag{font-size:10px;padding:4px 10px;}
 .unit-num{font-size:9.5px;}
 .unit-zh{margin-top:auto;padding-top:12px;}
 .unit-zh-text{font-size:17.5px;}
@@ -293,7 +292,6 @@ html.app-ui .unit-num{
 }
 html.app-ui .unit-card{background:linear-gradient(180deg,#fffdf8,#fdf7ec);}
 html.app-ui .unit-card::before{display:none;}
-html.app-ui .unit-tag{background:var(--accent-soft);color:var(--accent-deep);font-weight:700;}
 
 /* 应用端：日志/来源/文本的序号与标签也统一成胶囊 */
 html.app-ui .log-version{

@@ -194,9 +194,6 @@ body.mode-focus .card{
   box-shadow:0 30px 70px -40px #000;color:var(--focus-ink);overflow:hidden;
 }
 body.mode-focus .card-top{padding:16px 22px 0;color:var(--focus-muted);}
-body.mode-focus .card-source{
-  border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#cbb79c;
-}
 body.mode-focus .mini-btn{color:var(--focus-muted);}
 body.mode-focus .mini-btn:hover{color:var(--focus-ink);}
 body.mode-focus .card-index{background:#f3ebe0;color:#11161d;}
