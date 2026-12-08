@@ -65,10 +65,19 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.6</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.7</b>。</p>
     </div>
-    <div class="log-current">Beta v2.8.6</div>
+    <div class="log-current">Beta v2.8.7</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-head"><span class="log-version">Beta v2.8.7</span><span class="log-date">2026-12-08</span></div>
+    <ul>
+      <li>macOS 版现在也会自动检测更新：启动 4 秒后读站点根目录的 update.json，发现新版本会弹窗提示，点「打开下载页」直接去下载新 dmg。</li>
+      <li>macOS 不做自动替换安装（未签名的包自替换会破坏签名、下次启动被判「已损坏」）；菜单「文件 → 检查更新…」可手动检测。</li>
+      <li>Windows 版维持原样：启动后自动比对 update.json，只下载有变化的文件并刷新界面。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-head"><span class="log-version">Beta v2.8.6</span><span class="log-date">2026-12-08</span></div>

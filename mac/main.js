@@ -1,5 +1,6 @@
 const { app, BrowserWindow, Menu, dialog, protocol, net, shell } = require('electron');
 const path = require('node:path');
+const https = require('node:https');
 const { pathToFileURL } = require('node:url');
 
 // 桌面壳把网页资源挂在 app://ruzh/ 下：这样页面里的相对链接（book.html、data/*.js）
@@ -81,17 +82,81 @@ function getUpdater() {
   return updater;
 }
 
+// 未签名包不能自己替换自己（会破坏签名、下次启动被判「已损坏」），
+// 所以默认走「只检测 + 提示去下载页」这条路。
+// 用站点根目录的 update.json 判版本：和 Windows 端同一份，不依赖 github.com 下载域
+const VERSION_FEED = 'https://879745uhjun.github.io/ru-zh-cards/update.json';
+const DOWNLOAD_PAGE = 'https://879745uhjun.github.io/ru-zh-cards/download.html';
+
+function fetchText(url, redirects) {
+  const left = redirects === undefined ? 3 : redirects;
+  return new Promise((resolve, reject) => {
+    https.get(url, { headers: { 'Cache-Control': 'no-cache' } }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && left > 0) {
+        res.resume();
+        fetchText(res.headers.location, left - 1).then(resolve, reject);
+        return;
+      }
+      if (res.statusCode !== 200) { res.resume(); reject(new Error('HTTP ' + res.statusCode)); return; }
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', (chunk) => { body += chunk; });
+      res.on('end', () => resolve(body));
+    }).on('error', reject);
+  });
+}
+
+function compareVersion(a, b) {
+  const x = String(a).split('.').map(Number);
+  const y = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
+
+async function checkLatestRelease(manual) {
+  const current = app.getVersion();
+  try {
+    const json = await fetchText(VERSION_FEED);
+    const m = json.match(/"version"\s*:\s*"([0-9.]+)"/);
+    if (!m) throw new Error('清单里没有版本号');
+    const latest = m[1];
+    if (compareVersion(latest, current) <= 0) {
+      if (manual) {
+        dialog.showMessageBox(mainWindow, {
+          type: 'info', title: '检查更新', message: '已是最新版本', detail: '当前版本 v' + current + '。'
+        });
+      }
+      return;
+    }
+    const answer = dialog.showMessageBoxSync(mainWindow, {
+      type: 'info',
+      title: '有新版本',
+      message: '发现新版本 v' + latest + '（当前 v' + current + '）',
+      detail: 'macOS 版暂未签名，不能自动替换安装。点「打开下载页」下载新的 dmg，覆盖安装即可。',
+      buttons: ['打开下载页', '以后再说'],
+      defaultId: 0,
+      cancelId: 1
+    });
+    if (answer === 0) shell.openExternal(DOWNLOAD_PAGE);
+  } catch (err) {
+    if (manual) {
+      dialog.showMessageBox(mainWindow, {
+        type: 'error', title: '检查更新失败',
+        message: String(err && err.message ? err.message : err),
+        detail: '没联网时会失败，不影响使用。也可以直接打开下载页。'
+      });
+    }
+  }
+}
+
 function checkForUpdates(manual) {
   const up = getUpdater();
   if (!up) {
-    if (manual) {
-      dialog.showMessageBox(mainWindow, {
-        type: 'warning',
-        title: '检查更新',
-        message: '当前版本不支持自动更新',
-        detail: '请到 GitHub Releases 手动下载新版本。'
-      });
-    }
+    // 没有 electron-updater（或未启用）→ 只检测版本并引导去下载页
+    checkLatestRelease(manual);
     return;
   }
   up.checkForUpdates().catch((err) => {
@@ -185,6 +250,9 @@ app.whenReady().then(() => {
     // 下次启动会被 Gatekeeper 判为「已损坏」。需要时用 RUZH_UPDATER=1 打开。
     if (process.env.RUZH_UPDATER === '1') {
       setTimeout(() => checkForUpdates(false), 4000);
+    } else {
+      // 未签名包：只检测有没有新版本，发现就提示去下载页（不替换自己）
+      setTimeout(() => checkLatestRelease(false), 4000);
     }
   }
 

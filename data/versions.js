@@ -1,6 +1,16 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.6",
+  "current": "2.8.7",
   "versions": [
+    {
+      "version": "2.8.7",
+      "label": "Beta v2.8.7",
+      "date": "2026-12-08",
+      "items": [
+        "macOS 版现在也会自动检测更新：启动 4 秒后读站点根目录的 update.json，发现新版本会弹窗提示，点「打开下载页」直接去下载新 dmg。",
+        "macOS 不做自动替换安装（未签名的包自替换会破坏签名、下次启动被判「已损坏」）；菜单「文件 → 检查更新…」可手动检测。",
+        "Windows 版维持原样：启动后自动比对 update.json，只下载有变化的文件并刷新界面。"
+      ]
+    },
     {
       "version": "2.8.6",
       "label": "Beta v2.8.6",
