@@ -61,7 +61,7 @@ GUARD_JS.forEach(function (file) {
   check(file + ' 未被写坏', size > 200, size + 'B');
 });
 const GUARD_HTML = ['index.html', 'book.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html',
-  'changelog.html', 'account-demo.html', 'single.html'];
+  'changelog.html', 'download.html', 'single.html'];
 GUARD_HTML.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
@@ -142,13 +142,18 @@ const bookHtml = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
 const indexHtml = fs.readFileSync(path.join(base, 'index.html'), 'utf8');
 const appJs = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
 check('书首页有随机抽查入口', bookHtml.includes('id="quizBtn"'));
+const downloadHtml = fs.readFileSync(path.join(base, 'download.html'), 'utf8');
+check('下载页存在且有 Windows 入口', downloadHtml.includes('id="winDownloadBtn"'));
+check('下载页有 macOS 入口', downloadHtml.includes('id="macDownloadBtn"') && downloadHtml.includes('RuZhCards-mac.dmg'));
+check('书首页顶部有下载入口', bookHtml.includes('href="download.html"'));
+check('下载页已进 Service Worker 缓存', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes('./download.html'));
 check('抽查设置弹层含 20/50/100', bookHtml.includes('data-quiz-n="20"') && bookHtml.includes('data-quiz-n="50"') && bookHtml.includes('data-quiz-n="100"'));
 check('抽查弹层含俄汉与汉俄方向', bookHtml.includes('data-quiz-dir="ru"') && bookHtml.includes('data-quiz-dir="zh"'));
 check('卡片页有抽查进度容器', indexHtml.includes('id="quizHud"') && indexHtml.includes('id="quizStep"'));
 check('app.js 支持 quiz 参数', appJs.includes('params.get(\'quiz\')') && appJs.includes('startQuiz'));
 check('删除状态键存在', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('ru-zh-cards-deleted-v1'));
 check('备份包含 deleted', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('deleted: loadDeleted()'));
-check('每课数据都挂在页面上', GUARD_HTML.filter(function (f) { return f !== 'single.html' && f !== 'account-demo.html'; }).every(function (f) {
+check('每课数据都挂在页面上', GUARD_HTML.filter(function (f) { return f !== 'single.html' && f !== 'download.html'; }).every(function (f) {
   if (f === 'texts.html' || f === 'changelog.html') return true;
   const source = fs.readFileSync(path.join(base, f), 'utf8');
   return source.includes('data/lesson6.js');
