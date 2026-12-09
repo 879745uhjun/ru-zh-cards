@@ -1,9 +1,9 @@
 {
   "version": "2.8.20",
-  "generatedAt": "2026-12-09T11:27:01.557Z",
+  "generatedAt": "2026-12-09T12:31:03.194Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
-  "fileCount": 67,
-  "totalSize": 1076163,
+  "fileCount": 70,
+  "totalSize": 1795736,
   "files": [
     {
       "path": "app-rail.js",
@@ -121,6 +121,11 @@
       "sha1": "3533a17c0d3917add26d06028466d26bb8044c81"
     },
     {
+      "path": "data/grammar-data.js",
+      "size": 137244,
+      "sha1": "e33ff6de27f79854b4c1a6b91e5c188c1b3c51e2"
+    },
+    {
       "path": "data/lemmas.js",
       "size": 57054,
       "sha1": "38a362a67ecbe59ed7e7edcf676c4c0f008ba4b4"
@@ -184,6 +189,16 @@
       "path": "data/versions.js",
       "size": 31770,
       "sha1": "21b61f2e9bbc29bb2ec86196f8da2aeb2c6b96c6"
+    },
+    {
+      "path": "data/word-forms.js",
+      "size": 300090,
+      "sha1": "3091579209db3240859a5b510425e3e04e67af4c"
+    },
+    {
+      "path": "data/words-data.js",
+      "size": 282239,
+      "sha1": "ae56d62eb5550947565da342392138cd2aa454b5"
     },
     {
       "path": "download.html",
