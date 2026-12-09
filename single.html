@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.8.17</title>
+<title>俄汉记忆卡 · Beta v2.8.18</title>
 
 <style>
 :root{
@@ -737,7 +737,7 @@ body{padding-top:46px;}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['study-v3.css?v=2.8.17'];
+  var files = ['study-v3.css?v=2.8.18'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -760,7 +760,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.17</span>
+          <span class="alpha-badge">BETA v2.8.18</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1051,7 +1051,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.17">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.18">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -9795,10 +9795,27 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     };
   }
 
+  /* 当前课本：学习页的课程下拉与左栏只列这一本书的课，避免书 3/书 2 混编 01–21 */
+  function deckBook(id) { return String(id || '').indexOf('b2-') === 0 ? 'b2' : 'b3'; }
+  function currentBookKey() {
+    if (state.deckId && state.deckId !== 'plan' && state.deckId !== 'review') return deckBook(state.deckId);
+    try {
+      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      if (v === 'b1' || v === 'b2' || v === 'b3') return v;
+    } catch (e) {}
+    return 'b3';
+  }
+  function bookDecks() {
+    var bk = currentBookKey();
+    return state.decks.filter(function (deck) {
+      return deck.id !== 'plan' && deck.id !== 'review' && deckBook(deck.id) === bk;
+    });
+  }
+
   function renderDeckOptions() {
     var select = $('#deckSelect');
     if (!select) return;
-    var normalDecks = state.decks.filter(function (deck) { return deck.id !== 'plan' && deck.id !== 'review'; });
+    var normalDecks = bookDecks();
     select.innerHTML = normalDecks.map(function (deck) {
       return '<option value="' + escapeHtml(deck.id) + '">' + escapeHtml(deck.title) + ' · ' + deck.cards.length + ' 张</option>';
     }).join('');
@@ -10241,7 +10258,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   function renderRail() {
     var list = $('#railList');
     if (!list || !IS_APP) return;
-    var decks = state.decks.filter(function (deck) { return deck.id !== 'plan' && deck.id !== 'review'; });
+    var decks = bookDecks();
     list.innerHTML = decks.map(function (deck, i) {
       var active = deck.id === state.deckId;
       return '<button type="button" class="rail-item' + (active ? ' active' : '') + '"' +
@@ -12609,11 +12626,20 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 })();
 
 </script>
-<script src="app-rail.js?v=2.8.17"></script>
+<script src="app-rail.js?v=2.8.18"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.17",
+  "current": "2.8.18",
   "versions": [
+    {
+      "version": "2.8.18",
+      "label": "Beta v2.8.18",
+      "date": "2026-12-09",
+      "items": [
+        "左侧课程栏与学习页课程下拉按当前课本过滤：书 2 只列 12 课（01–12），书 3 只列 9 课（01–09），不再混编成 01–21。",
+        "此前书 2 的课程栏会先列书 3 的 9 课再接着列书 2，编号与课名对不上。"
+      ]
+    },
     {
       "version": "2.8.17",
       "label": "Beta v2.8.17",
@@ -13084,7 +13110,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
-<script src="data/deploy.js?v=2.8.17"></script>
+<script src="data/deploy.js?v=2.8.18"></script>
 <script>
 (function () {
   'use strict';

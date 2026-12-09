@@ -59,6 +59,19 @@
     } catch (err) { return []; }
   }
 
+  /* 当前课本：课程栏只列这本书的课，不能把书 3 和书 2 混在一起编号 */
+  function bookOf(id) { return String(id || '').indexOf('b2-') === 0 ? 'b2' : 'b3'; }
+  function currentBook() {
+    var m = /[?&]book=(b\d)/.exec(location.search);
+    if (m) return m[1];
+    if (currentDeck) return bookOf(currentDeck);
+    try {
+      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      if (v === 'b1' || v === 'b2' || v === 'b3') return v;
+    } catch (e) {}
+    return 'b3';
+  }
+
   function build() {
     // 页面里已经写好了 .app-shell + <aside id="appRail">，这里只负责填内容，
     // 不再把 <main> 搬来搬去（之前每次切页都会先错位再跳一下）。
@@ -90,7 +103,9 @@
       }).join('') +
       '</nav>';
 
-    var list = decks();
+    var allDecks = decks();
+    var book = currentBook();
+    var list = allDecks.filter(function (d) { return bookOf(d.id) === book; });
     if (list.length) {
       var deckHref = page === 'unit.html' ? 'unit.html?deck=' : 'index.html?deck=';
       html += '<div class="rail-head rail-head-sub"><span class="rail-title">课程</span>' +

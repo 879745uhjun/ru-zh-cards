@@ -234,5 +234,23 @@ check('书页课文模块按两个数据源统计', bookHtmlB2.indexOf('applyTex
   bookHtmlB2.indexOf('RU_ZH_SOURCE_SECTIONS') !== -1 && bookHtmlB2.indexOf('RU_ZH_EXTRA_TEXTS') !== -1);
 check('草稿首页已下线', !fs.existsSync(path.join(base, 'drafts', 'home.html')));
 
+// ---- 文案里不许复述统计数字（写死的课数/卡片数一定会和数据打架）----
+const copyPages = ['book.html', 'home.html'];
+const badCopy = [];
+copyPages.forEach(function (f) {
+  const src = fs.readFileSync(path.join(base, f), 'utf8');
+  const re = /[\d一二三四五六七八九十]+ 课(核心短语|词组|生词)/g;
+  let m;
+  while ((m = re.exec(src))) badCopy.push(f + ': ' + m[0]);
+});
+check('页面文案不复述课数', badCopy.length === 0, badCopy.join(' / '));
+
+// ---- 课程列表按课本隔离（书3/书2 不能混编 01–21）----
+const railSrc = fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8');
+check('左侧课程栏按当前课本过滤', railSrc.indexOf('currentBook') !== -1 && railSrc.indexOf('bookOf') !== -1);
+const appSrc = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
+check('学习页下拉与左栏按课本过滤', appSrc.indexOf('function bookDecks') !== -1 &&
+  appSrc.indexOf('var normalDecks = bookDecks();') !== -1);
+
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');
 process.exit(failures ? 1 : 0);

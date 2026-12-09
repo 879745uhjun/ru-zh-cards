@@ -820,10 +820,27 @@
     };
   }
 
+  /* 当前课本：学习页的课程下拉与左栏只列这一本书的课，避免书 3/书 2 混编 01–21 */
+  function deckBook(id) { return String(id || '').indexOf('b2-') === 0 ? 'b2' : 'b3'; }
+  function currentBookKey() {
+    if (state.deckId && state.deckId !== 'plan' && state.deckId !== 'review') return deckBook(state.deckId);
+    try {
+      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      if (v === 'b1' || v === 'b2' || v === 'b3') return v;
+    } catch (e) {}
+    return 'b3';
+  }
+  function bookDecks() {
+    var bk = currentBookKey();
+    return state.decks.filter(function (deck) {
+      return deck.id !== 'plan' && deck.id !== 'review' && deckBook(deck.id) === bk;
+    });
+  }
+
   function renderDeckOptions() {
     var select = $('#deckSelect');
     if (!select) return;
-    var normalDecks = state.decks.filter(function (deck) { return deck.id !== 'plan' && deck.id !== 'review'; });
+    var normalDecks = bookDecks();
     select.innerHTML = normalDecks.map(function (deck) {
       return '<option value="' + escapeHtml(deck.id) + '">' + escapeHtml(deck.title) + ' · ' + deck.cards.length + ' 张</option>';
     }).join('');
@@ -1266,7 +1283,7 @@
   function renderRail() {
     var list = $('#railList');
     if (!list || !IS_APP) return;
-    var decks = state.decks.filter(function (deck) { return deck.id !== 'plan' && deck.id !== 'review'; });
+    var decks = bookDecks();
     list.innerHTML = decks.map(function (deck, i) {
       var active = deck.id === state.deckId;
       return '<button type="button" class="rail-item' + (active ? ' active' : '') + '"' +
