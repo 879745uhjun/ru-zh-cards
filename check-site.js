@@ -180,7 +180,7 @@ const b2Total = B2.reduce((sum, f) => {
   const n = (src.match(/"ru":/g) || []).length;
   return sum + (m ? n : 0);
 }, 0);
-check('书2 卡片总数在 500 以上', b2Total >= 500);
+check('书2 词组卡只保留词组表内容（308 条）', b2Total === 308);
 check('书2 卡片 ru 字段无残留组合重音符', B2.every((f) => fs.readFileSync(path.join(base, f), 'utf8').split(String.fromCharCode(10)).filter((l) => l.indexOf('"ru":') !== -1).every((l) => l.indexOf(String.fromCharCode(769)) === -1)));
 
 const decksSrc = fs.readFileSync(path.join(base, 'data/decks-source.js'), 'utf8');

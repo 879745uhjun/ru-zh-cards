@@ -1,9 +1,9 @@
 {
-  "version": "2.8.19",
-  "generatedAt": "2026-12-09T05:42:22.343Z",
+  "version": "2.8.20",
+  "generatedAt": "2026-12-09T11:27:01.557Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 67,
-  "totalSize": 1143550,
+  "totalSize": 1076163,
   "files": [
     {
       "path": "app-rail.js",
@@ -37,68 +37,68 @@
     },
     {
       "path": "changelog.html",
-      "size": 41538,
-      "sha1": "16b0382ecb390ac4fe311af951b1743e8875d05c"
+      "size": 42190,
+      "sha1": "bba4001b583c824d2b3fede4a731d9afa06629f0"
     },
     {
       "path": "data/b2lesson1.js",
-      "size": 6661,
-      "sha1": "0e8d38f99f7da56842053db02be9d91214f63cce"
+      "size": 3111,
+      "sha1": "707cf9344158250f7bdb131879f9a087c84215ba"
     },
     {
       "path": "data/b2lesson10.js",
-      "size": 7132,
-      "sha1": "1ede80fe338c6190329fdf65a98d6e85bf408dd4"
+      "size": 5276,
+      "sha1": "04c0bcf20a4e004f1b80ddddd506c271f5575ee9"
     },
     {
       "path": "data/b2lesson11.js",
-      "size": 9363,
-      "sha1": "a546f7dab7d05c38ec03850106a7e458779a0130"
+      "size": 2780,
+      "sha1": "36fb507d1cbf7445e63115d04a8cba268a8a0798"
     },
     {
       "path": "data/b2lesson12.js",
-      "size": 16037,
-      "sha1": "f362d7fce7a8e5eb5d228f494b6975c6f511bcf0"
+      "size": 3220,
+      "sha1": "17aef31538dd267dd055def9127063a8605614d0"
     },
     {
       "path": "data/b2lesson2.js",
-      "size": 8441,
-      "sha1": "581d1934d55fa68ef3094d403728031b3f010043"
+      "size": 3156,
+      "sha1": "0c5758d83862877df962491f667e6b5afb365c58"
     },
     {
       "path": "data/b2lesson3.js",
-      "size": 8438,
-      "sha1": "55b95b139fff8d788241a849beda313fc18b9986"
+      "size": 4069,
+      "sha1": "e2b01224ed3bc50c7f3c0c9006cee19a1f246ac3"
     },
     {
       "path": "data/b2lesson4.js",
-      "size": 8203,
-      "sha1": "7bef48de53d7ef81a983a3caa122568c945051b3"
+      "size": 2928,
+      "sha1": "63c975a2736db9ec0765874417c1ec9c815a30d1"
     },
     {
       "path": "data/b2lesson5.js",
-      "size": 7585,
-      "sha1": "67d72d6e15cb03e7cbd5793fc2bd649d25a92130"
+      "size": 3333,
+      "sha1": "f911f6a431e54c5b4a793e0b99d4af47f74f7cc5"
     },
     {
       "path": "data/b2lesson6.js",
-      "size": 10194,
-      "sha1": "fcba86ab6242fdb91083a4a192b665dc64700031"
+      "size": 3942,
+      "sha1": "15e0e475876dd159ef68571936b949cd695c69b5"
     },
     {
       "path": "data/b2lesson7.js",
-      "size": 9995,
-      "sha1": "f094a25575675e1974daa17a9ab1049e825fee7f"
+      "size": 3068,
+      "sha1": "127ad268b07654f53eb6d467d347bf796cf6efce"
     },
     {
       "path": "data/b2lesson8.js",
-      "size": 10213,
-      "sha1": "c9b0904189ac5f56fbf8dbc1fed990f51a685b9f"
+      "size": 3243,
+      "sha1": "408f6296ebf4376fe71d512db07006f3e8a045fb"
     },
     {
       "path": "data/b2lesson9.js",
-      "size": 8160,
-      "sha1": "d508aa7b1bd06d118034fa050b535b76e0b9d3f8"
+      "size": 3777,
+      "sha1": "ba20efc39b726bd4ea896e2db734104166ec8bc0"
     },
     {
       "path": "data/deck.js",
@@ -113,7 +113,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "491ef1ff7eb01aacc0dda5fa553e198704cc3d72"
+      "sha1": "fa4462c3aad68f3cf6ac18f81b0ec4b365d7d09b"
     },
     {
       "path": "data/extra-texts.js",
@@ -182,8 +182,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 31290,
-      "sha1": "312d85a23bbe42b6818217477275b31b80431de1"
+      "size": 31770,
+      "sha1": "21b61f2e9bbc29bb2ec86196f8da2aeb2c6b96c6"
     },
     {
       "path": "download.html",
