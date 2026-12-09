@@ -171,7 +171,7 @@ check('单文件版包含全部课程脚本', LESSONS.every(function (item) {
 }));
 
 // ---- 大学俄语 2 接入 ----
-const B2 = Array.from({ length: 11 }, (_, i) => `data/b2lesson${i + 1}.js`);
+const B2 = Array.from({ length: 12 }, (_, i) => `data/b2lesson${i + 1}.js`);
 check('书2 的 11 个课程数据文件齐全', B2.every((f) => fs.existsSync(path.join(base, f))));
 
 const b2Total = B2.reduce((sum, f) => {
@@ -184,7 +184,7 @@ check('书2 卡片总数在 500 以上', b2Total >= 500);
 check('书2 卡片 ru 字段无残留组合重音符', B2.every((f) => fs.readFileSync(path.join(base, f), 'utf8').split(String.fromCharCode(10)).filter((l) => l.indexOf('"ru":') !== -1).every((l) => l.indexOf(String.fromCharCode(769)) === -1)));
 
 const decksSrc = fs.readFileSync(path.join(base, 'data/decks-source.js'), 'utf8');
-check('decks-source 注册了书2 的 11 个 deck', Array.from({ length: 11 }, (_, i) => `'b2-${i + 1}'`).every((id) => decksSrc.includes(id)));
+check('decks-source 注册了书2 的 11 个 deck', Array.from({ length: 12 }, (_, i) => `'b2-${i + 1}'`).every((id) => decksSrc.includes(id)));
 
 const bookHtmlB2 = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
 check('书页为单书视图（不再上下堆叠）', bookHtmlB2.indexOf('BOOK_META') !== -1 &&

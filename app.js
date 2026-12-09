@@ -31,6 +31,7 @@
   var BUILTIN_B2_9 = window.RU_ZH_B2_LESSON9;
   var BUILTIN_B2_10 = window.RU_ZH_B2_LESSON10;
   var BUILTIN_B2_11 = window.RU_ZH_B2_LESSON11;
+  var BUILTIN_B2_12 = window.RU_ZH_B2_LESSON12;
   // 桌面应用（WebView2 里的 app.local）才启用 v3 界面；浏览器端保持原来的版式。
   // 调试：任意地址后加 ?ui=v3 也能强制启用。
   var IS_APP = (location.hostname === 'app.local') || (location.hostname === 'ruzh') ||
@@ -696,6 +697,11 @@
       var b2_11 = Object.assign({}, BUILTIN_B2_11);
       b2_11.id = 'b2-11';
       list.push(b2_11);
+    }
+    if (BUILTIN_B2_12) {
+      var b2_12 = Object.assign({}, BUILTIN_B2_12);
+      b2_12.id = 'b2-12';
+      list.push(b2_12);
     }
     return list;
   }

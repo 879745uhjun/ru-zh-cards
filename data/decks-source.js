@@ -34,6 +34,7 @@
     if (window.RU_ZH_B2_LESSON9) list.push(Object.assign({ id: 'b2-9' }, window.RU_ZH_B2_LESSON9));
     if (window.RU_ZH_B2_LESSON10) list.push(Object.assign({ id: 'b2-10' }, window.RU_ZH_B2_LESSON10));
     if (window.RU_ZH_B2_LESSON11) list.push(Object.assign({ id: 'b2-11' }, window.RU_ZH_B2_LESSON11));
+    if (window.RU_ZH_B2_LESSON12) list.push(Object.assign({ id: 'b2-12' }, window.RU_ZH_B2_LESSON12));
     return list;
   }
 
