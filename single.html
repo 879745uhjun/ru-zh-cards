@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.8.11</title>
+<title>俄汉记忆卡 · Beta v2.8.12</title>
 
 <style>
 :root{
@@ -737,7 +737,7 @@ body{padding-top:46px;}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['study-v3.css?v=2.8.11'];
+  var files = ['study-v3.css?v=2.8.12'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -760,7 +760,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.11</span>
+          <span class="alpha-badge">BETA v2.8.12</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1051,7 +1051,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.11">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.12">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -9041,19 +9041,26 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 })();
 
 </script>
-<script src="app-rail.js?v=2.8.11"></script>
+<script src="app-rail.js?v=2.8.12"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.11",
+  "current": "2.8.12",
   "versions": [
     {
+      "version": "2.8.12",
+      "label": "Beta v2.8.12",
+      "date": "2026-12-09",
+      "items": [
+        "回退 v2.8.11 的首页改动：「选择课本」页暂缓上线，打开网页/应用仍直接进书首页（大学俄语 3）。",
+        "课本选择页保留在本地草稿 drafts/home.html，不进仓库、不发布；等课本 1、2 的内容接入后再一起放出。"
+      ]
+    },
+    {
       "version": "2.8.11",
-      "label": "Beta v2.8.11",
+      "label": "Beta v2.8.11（已回退）",
       "date": "2026-12-08",
       "items": [
-        "新增「选择课本」页（home.html）作为新的首页：三本书卡片式陈列（大学俄语 1 / 2 / 3），标注课数、卡片数与当前状态；点进去进入对应课本的书首页。",
-        "书首页右上角新增「切换课本」，随时回课本选择页。",
-        "打开应用或网页默认进入课本选择页（原来直接跳书首页）。"
+        "「选择课本」页完成初版但**暂缓上线**，先留在本地草稿（drafts/home.html），等课本 1/2 的内容接入后再一起放出。"
       ]
     },
     {
@@ -9459,7 +9466,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
-<script src="data/deploy.js?v=2.8.11"></script>
+<script src="data/deploy.js?v=2.8.12"></script>
 <script>
 (function () {
   'use strict';

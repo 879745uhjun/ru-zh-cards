@@ -24,6 +24,7 @@ const TOP_SKIP = /^(preview-|account-demo|version-popup-demo|俄汉记忆卡-单
 // 构建/检查脚本本来就在仓库里（CI 要用），不能跳过
 const TOP_SKIP_FILE = /^(sweep)/i;
 const ALLOW_DIRS = ['data', 'icons', 'sources', 'tests', 'scripts', 'docs', '.github', 'app-desktop', 'mac'];
+// drafts/ 是本地草稿，不发布（例如还没上线的新首页）
 const SKIP_PATHS = [
   /^app-desktop\/dist\//,
   /^app-desktop\/tmp/,
