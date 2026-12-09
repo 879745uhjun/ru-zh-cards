@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.16",
+  "current": "2.8.17",
   "versions": [
+    {
+      "version": "2.8.17",
+      "label": "Beta v2.8.17",
+      "date": "2026-12-09",
+      "items": [
+        "书 2 书首页的简介不再写死「11 课」——课数以实际列表为准，避免与 12 课的列表自相矛盾。"
+      ]
+    },
     {
       "version": "2.8.16",
       "label": "Beta v2.8.16",
