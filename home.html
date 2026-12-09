@@ -58,11 +58,12 @@
     border:1px solid #cfd8cd;color:#3f5c47;background:#f0f4ef}
   .chip.wip{border-color:#dfd0b8;color:#7a6440;background:#f7f1e6}
 
-  .desc{margin:14px 0 0;color:var(--soft);font-size:11.5px;line-height:1.75}
+  /* 描述吃掉多余高度，使统计行与底部入口在三张卡上对齐 */
+  .desc{margin:14px 0 0;color:var(--soft);font-size:11.5px;line-height:1.75;flex:1 1 auto}
   .stats{display:flex;gap:22px;margin-top:16px;padding-top:14px;border-top:1px solid #efe6d8}
   .stat b{display:block;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.02em}
   .stat span{display:block;margin-top:2px;color:var(--muted);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
-  .foot-line{margin-top:14px;display:flex;align-items:center;gap:8px;color:var(--accent-deep);
+  .foot-line{margin-top:14px;min-height:18px;display:flex;align-items:center;gap:8px;color:var(--accent-deep);
     font-size:11px;font-weight:600;letter-spacing:.01em}
   .foot-line .arr{margin-left:auto;font-size:14px;color:#b9ab96}
 
@@ -110,31 +111,31 @@
 
 </div>
 
-<script src="data/versions.js?v=2.8.14"></script>
-<script src="data/lesson1.js?v=2.8.14"></script>
-<script src="data/lesson2.js?v=2.8.14"></script>
-<script src="data/lesson3.js?v=2.8.14"></script>
-<script src="data/deck.js?v=2.8.14"></script>
-<script src="data/lesson5.js?v=2.8.14"></script>
-<script src="data/lesson6.js?v=2.8.14"></script>
-<script src="data/lesson7.js?v=2.8.14"></script>
-<script src="data/lesson8.js?v=2.8.14"></script>
-<script src="data/lesson9.js?v=2.8.14"></script>
-<script src="data/b2lesson1.js?v=2.8.14"></script>
-<script src="data/b2lesson2.js?v=2.8.14"></script>
-<script src="data/b2lesson3.js?v=2.8.14"></script>
-<script src="data/b2lesson4.js?v=2.8.14"></script>
-<script src="data/b2lesson5.js?v=2.8.14"></script>
-<script src="data/b2lesson6.js?v=2.8.14"></script>
-<script src="data/b2lesson7.js?v=2.8.14"></script>
-<script src="data/b2lesson8.js?v=2.8.14"></script>
-<script src="data/b2lesson9.js?v=2.8.14"></script>
-<script src="data/b2lesson10.js?v=2.8.14"></script>
-<script src="data/b2lesson11.js?v=2.8.14"></script>
-<script src="data/decks-source.js?v=2.8.14"></script>
-<script src="data/sources.js?v=2.8.14"></script>
-<script src="data/extra-texts.js?v=2.8.14"></script>
-<script src="data/deploy.js?v=2.8.14"></script>
+<script src="data/versions.js?v=2.8.15"></script>
+<script src="data/lesson1.js?v=2.8.15"></script>
+<script src="data/lesson2.js?v=2.8.15"></script>
+<script src="data/lesson3.js?v=2.8.15"></script>
+<script src="data/deck.js?v=2.8.15"></script>
+<script src="data/lesson5.js?v=2.8.15"></script>
+<script src="data/lesson6.js?v=2.8.15"></script>
+<script src="data/lesson7.js?v=2.8.15"></script>
+<script src="data/lesson8.js?v=2.8.15"></script>
+<script src="data/lesson9.js?v=2.8.15"></script>
+<script src="data/b2lesson1.js?v=2.8.15"></script>
+<script src="data/b2lesson2.js?v=2.8.15"></script>
+<script src="data/b2lesson3.js?v=2.8.15"></script>
+<script src="data/b2lesson4.js?v=2.8.15"></script>
+<script src="data/b2lesson5.js?v=2.8.15"></script>
+<script src="data/b2lesson6.js?v=2.8.15"></script>
+<script src="data/b2lesson7.js?v=2.8.15"></script>
+<script src="data/b2lesson8.js?v=2.8.15"></script>
+<script src="data/b2lesson9.js?v=2.8.15"></script>
+<script src="data/b2lesson10.js?v=2.8.15"></script>
+<script src="data/b2lesson11.js?v=2.8.15"></script>
+<script src="data/decks-source.js?v=2.8.15"></script>
+<script src="data/sources.js?v=2.8.15"></script>
+<script src="data/extra-texts.js?v=2.8.15"></script>
+<script src="data/deploy.js?v=2.8.15"></script>
 <script>
 (function () {
   'use strict';
@@ -206,6 +207,6 @@
   if (badge && cur) badge.textContent = 'BETA v' + cur;
 })();
 </script>
-<script src="pwa.js?v=2.8.14"></script>
+<script src="pwa.js?v=2.8.15"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.8.14</title>
+<title>俄汉记忆卡 · Beta v2.8.15</title>
 
 <style>
 :root{
@@ -737,7 +737,7 @@ body{padding-top:46px;}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['study-v3.css?v=2.8.14'];
+  var files = ['study-v3.css?v=2.8.15'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -760,7 +760,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.14</span>
+          <span class="alpha-badge">BETA v2.8.15</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1051,7 +1051,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.14">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.15">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -12185,11 +12185,20 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 })();
 
 </script>
-<script src="app-rail.js?v=2.8.14"></script>
+<script src="app-rail.js?v=2.8.15"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.14",
+  "current": "2.8.15",
   "versions": [
+    {
+      "version": "2.8.15",
+      "label": "Beta v2.8.15",
+      "date": "2026-12-09",
+      "items": [
+        "修「选择课本」页三张卡片对不齐的问题：说明文字吃掉多余高度，统计行与「进入这本书」在三张卡上水平对齐。",
+        "窄屏（手机）保持单列，卡片内部同样底对齐。"
+      ]
+    },
     {
       "version": "2.8.14",
       "label": "Beta v2.8.14",
@@ -12633,7 +12642,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
-<script src="data/deploy.js?v=2.8.14"></script>
+<script src="data/deploy.js?v=2.8.15"></script>
 <script>
 (function () {
   'use strict';
