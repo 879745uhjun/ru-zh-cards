@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ece4d6">
 <title>选择课本 · 俄汉记忆卡</title>
+<script>
+/* 启动行为：若用户选了「直接进入默认课本」，就跳过选书页；?pick=1 强制留在这一页。 */
+try {
+  if (!/[?&]pick=1/.test(location.search) &&
+      localStorage.getItem('ru-zh-cards-open-mode-v1') === 'book') {
+    var db = localStorage.getItem('ru-zh-cards-book-default-v1');
+    if (db === 'b2' || db === 'b3') location.replace('book.html?book=' + db);
+  }
+} catch (e) {}
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -73,6 +83,28 @@
   .pagefoot a:hover{color:var(--accent-deep)}
   .pagefoot .dot{color:#c8bba7}
 
+
+  .book-actions{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .book-actions .add{flex:1}
+  .default-btn{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.5);
+    color:var(--muted);font-size:9.5px;font-weight:600;letter-spacing:.02em;padding:5px 9px;
+    cursor:pointer;white-space:nowrap;transition:.15s}
+  .default-btn:hover{color:var(--accent-deep);border-color:#dcc0b9}
+  .default-btn.on{color:var(--accent-deep);border-color:#dfb7ae;background:#f7e9e5}
+  .chip.def{border-color:#dfb7ae;color:var(--accent-deep);background:#f9edea}
+  .startup{margin-top:26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,253,248,.62)}
+  .startup .sw{width:34px;height:18px;border-radius:999px;background:#cabda9;position:relative;
+    cursor:pointer;transition:.18s;flex:none;border:0;padding:0}
+  .startup .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;
+    border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .startup.on .sw{background:var(--accent)}
+  .startup.on .sw::after{transform:translateX(16px)}
+  .startup.on .sw[disabled]{opacity:.5;cursor:not-allowed}
+  .startup-txt{font-size:11.5px;line-height:1.6;color:var(--soft)}
+  .startup-txt b{color:var(--accent-deep);font-weight:650}
+  .startup-txt small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+
   @media (max-width:620px){
     .wrap{padding:22px 18px 44px}
     .hero h1{font-size:24px}
@@ -111,32 +143,32 @@
 
 </div>
 
-<script src="data/versions.js?v=2.8.18"></script>
-<script src="data/lesson1.js?v=2.8.18"></script>
-<script src="data/lesson2.js?v=2.8.18"></script>
-<script src="data/lesson3.js?v=2.8.18"></script>
-<script src="data/deck.js?v=2.8.18"></script>
-<script src="data/lesson5.js?v=2.8.18"></script>
-<script src="data/lesson6.js?v=2.8.18"></script>
-<script src="data/lesson7.js?v=2.8.18"></script>
-<script src="data/lesson8.js?v=2.8.18"></script>
-<script src="data/lesson9.js?v=2.8.18"></script>
-<script src="data/b2lesson1.js?v=2.8.18"></script>
-<script src="data/b2lesson2.js?v=2.8.18"></script>
-<script src="data/b2lesson3.js?v=2.8.18"></script>
-<script src="data/b2lesson4.js?v=2.8.18"></script>
-<script src="data/b2lesson5.js?v=2.8.18"></script>
-<script src="data/b2lesson6.js?v=2.8.18"></script>
-<script src="data/b2lesson7.js?v=2.8.18"></script>
-<script src="data/b2lesson8.js?v=2.8.18"></script>
-<script src="data/b2lesson9.js?v=2.8.18"></script>
-<script src="data/b2lesson10.js?v=2.8.18"></script>
-<script src="data/b2lesson11.js?v=2.8.18"></script>
-<script src="data/b2lesson12.js?v=2.8.18"></script>
-<script src="data/decks-source.js?v=2.8.18"></script>
-<script src="data/sources.js?v=2.8.18"></script>
-<script src="data/extra-texts.js?v=2.8.18"></script>
-<script src="data/deploy.js?v=2.8.18"></script>
+<script src="data/versions.js?v=2.8.19"></script>
+<script src="data/lesson1.js?v=2.8.19"></script>
+<script src="data/lesson2.js?v=2.8.19"></script>
+<script src="data/lesson3.js?v=2.8.19"></script>
+<script src="data/deck.js?v=2.8.19"></script>
+<script src="data/lesson5.js?v=2.8.19"></script>
+<script src="data/lesson6.js?v=2.8.19"></script>
+<script src="data/lesson7.js?v=2.8.19"></script>
+<script src="data/lesson8.js?v=2.8.19"></script>
+<script src="data/lesson9.js?v=2.8.19"></script>
+<script src="data/b2lesson1.js?v=2.8.19"></script>
+<script src="data/b2lesson2.js?v=2.8.19"></script>
+<script src="data/b2lesson3.js?v=2.8.19"></script>
+<script src="data/b2lesson4.js?v=2.8.19"></script>
+<script src="data/b2lesson5.js?v=2.8.19"></script>
+<script src="data/b2lesson6.js?v=2.8.19"></script>
+<script src="data/b2lesson7.js?v=2.8.19"></script>
+<script src="data/b2lesson8.js?v=2.8.19"></script>
+<script src="data/b2lesson9.js?v=2.8.19"></script>
+<script src="data/b2lesson10.js?v=2.8.19"></script>
+<script src="data/b2lesson11.js?v=2.8.19"></script>
+<script src="data/b2lesson12.js?v=2.8.19"></script>
+<script src="data/decks-source.js?v=2.8.19"></script>
+<script src="data/sources.js?v=2.8.19"></script>
+<script src="data/extra-texts.js?v=2.8.19"></script>
+<script src="data/deploy.js?v=2.8.19"></script>
 <script>
 (function () {
   'use strict';
@@ -160,22 +192,28 @@
   })();
 
   var b3 = countBook('b3'), b2 = countBook('b2');
+  var defBook = (function () {
+    try {
+      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      return (v === 'b2' || v === 'b3') ? v : '';
+    } catch (e) { return ''; }
+  })();
 
   var BOOKS = [
     {
-      id: 'book3', no: '3', title: '大学俄语 3', ru: 'Новый восток · 第三册',
+      id: 'book3', key: 'b3', no: '3', title: '大学俄语 3', ru: 'Новый восток · 第三册',
       desc: '词组卡：本课词组与句子，逐词重音与语法。另有 12 课 36 篇对话与课文可查。',
       lessons: b3.lessons, cards: b3.cards, texts: TEXTS.items,
       ok: b3.lessons > 0, chip: '可用', href: 'book.html?book=b3'
     },
     {
-      id: 'book2', no: '2', title: '大学俄语 2', ru: 'Новый восток · 第二册',
+      id: 'book2', key: 'b2', no: '2', title: '大学俄语 2', ru: 'Новый восток · 第二册',
       desc: '核心短语卡：句型、对话、课文、常用词，逐词重音。',
       lessons: b2.lessons, cards: b2.cards, texts: 0,
       ok: b2.lessons > 0, chip: '可用', href: 'book.html?book=b2'
     },
     {
-      id: 'book1', no: '1', title: '大学俄语 1', ru: 'Новый восток · 第一册',
+      id: 'book1', key: 'b1', no: '1', title: '大学俄语 1', ru: 'Новый восток · 第一册',
       desc: '本册以生词为主，生词总表已在本地整理（18 课 522 词），尚未做成卡片。',
       lessons: 18, cards: 0, texts: 0,
       ok: false, chip: '整理中', href: ''
@@ -188,19 +226,74 @@
     var stats = '<div class="stat"><b>' + b.lessons + '</b><span>课 LESSONS</span></div>';
     if (b.cards) stats += '<div class="stat"><b>' + b.cards + '</b><span>卡片 CARDS</span></div>';
     if (b.texts) stats += '<div class="stat"><b>' + b.texts + '</b><span>篇课文 TEXTS</span></div>';
+    var isDef = b.ok && b.key === defBook;
     return '<' + tag + attrs + ' class="book ' + b.id + (b.ok ? '' : ' is-soon') + '">' +
       '<div class="book-top">' +
         '<div class="no">' + b.no + '</div>' +
         '<div><div class="t">' + b.title + '</div><div class="ru">' + b.ru + '</div></div>' +
-        '<div class="chip' + (b.ok ? '' : ' wip') + '">' + b.chip + '</div>' +
+        (isDef ? '<div class="chip def">默认</div>' : '<div class="chip' + (b.ok ? '' : ' wip') + '">' + b.chip + '</div>') +
       '</div>' +
       '<p class="desc">' + b.desc + '</p>' +
       '<div class="stats">' + stats + '</div>' +
-      '<div class="foot-line">' + (b.ok ? '进入这本书' : '等卡片做好后开放') +
-        (b.ok ? '<span class="arr" aria-hidden="true">→</span>' : '') + '</div>' +
+      '<div class="book-actions">' +
+        '<div class="foot-line add">' + (b.ok ? '进入这本书' : '等卡片做好后开放') +
+          (b.ok ? '<span class="arr" aria-hidden="true">→</span>' : '') + '</div>' +
+        (b.ok ? '<button type="button" class="default-btn' + (isDef ? ' on' : '') +
+          '" data-def="' + b.key + '">' + (isDef ? '✓ 默认课本' : '设为默认') + '</button>' : '') +
+      '</div>' +
     '</' + tag + '>';
   }).join('');
+  var DEF_KEY = 'ru-zh-cards-book-default-v1';
+  var MODE_KEY = 'ru-zh-cards-open-mode-v1';
+  function readDef() {
+    try {
+      var v = localStorage.getItem(DEF_KEY);
+      return (v === 'b2' || v === 'b3') ? v : '';
+    } catch (e) { return ''; }
+  }
+  var openMode = 'home';
+  try { openMode = localStorage.getItem(MODE_KEY) === 'book' ? 'book' : 'home'; } catch (e) {}
+
+  function bookName(key) {
+    var hit = BOOKS.filter(function (b) { return b.key === key; })[0];
+    return hit ? hit.title : '';
+  }
+
   document.getElementById('books').innerHTML = html;
+
+  /* 底部：启动时直接进入默认课本 */
+  var startup = document.createElement('div');
+  startup.className = 'startup' + (openMode === 'book' && defBook ? ' on' : '');
+  startup.innerHTML =
+    '<button type="button" class="sw" id="startupSw" aria-pressed="' +
+      (openMode === 'book' && defBook ? 'true' : 'false') + '"' +
+      (defBook ? '' : ' disabled') + '></button>' +
+    '<span class="startup-txt">启动时直接进入默认课本' +
+      (defBook ? '：<b>' + bookName(defBook) + '</b>' : '') +
+      '<small>' + (defBook
+        ? '关掉则每次先停在这一页选书。想回来点这本书首页的「← 全部课本」。'
+        : '先在上面任意一本书上点「设为默认」，这个开关才会生效。') + '</small></span>';
+  document.getElementById('books').insertAdjacentElement('afterend', startup);
+
+  document.getElementById('books').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-def]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var key = btn.getAttribute('data-def');
+    try {
+      if (readDef() === key) localStorage.removeItem(DEF_KEY);
+      else localStorage.setItem(DEF_KEY, key);
+    } catch (err) {}
+    location.reload();
+  });
+
+  startup.addEventListener('click', function () {
+    if (!defBook) return;
+    var next = (openMode === 'book') ? 'home' : 'book';
+    try { localStorage.setItem(MODE_KEY, next); } catch (e) {}
+    location.reload();
+  });
 
   var V = window.RU_ZH_VERSIONS || {};
   var cur = V.current || (V.versions && V.versions[0] && V.versions[0].version) || '';
@@ -208,6 +301,6 @@
   if (badge && cur) badge.textContent = 'BETA v' + cur;
 })();
 </script>
-<script src="pwa.js?v=2.8.18"></script>
+<script src="pwa.js?v=2.8.19"></script>
 </body>
 </html>

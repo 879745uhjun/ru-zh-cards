@@ -252,5 +252,16 @@ const appSrc = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
 check('学习页下拉与左栏按课本过滤', appSrc.indexOf('function bookDecks') !== -1 &&
   appSrc.indexOf('var normalDecks = bookDecks();') !== -1);
 
+// ---- 默认课本（默认打开本书）----
+const homeDefault = fs.readFileSync(path.join(base, 'home.html'), 'utf8');
+check('选书页可设默认课本', homeDefault.indexOf('data-def=') !== -1 &&
+  homeDefault.indexOf('ru-zh-cards-book-default-v1') !== -1);
+check('选书页有启动模式开关', homeDefault.indexOf('ru-zh-cards-open-mode-v1') !== -1 &&
+  homeDefault.indexOf('startupSw') !== -1);
+check('设了默认课本会直接跳转', homeDefault.indexOf("location.replace('book.html?book='") !== -1);
+const bookDefault = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
+check('书首页不再有旧的默认开关', bookDefault.indexOf('defaultToggle') === -1);
+check('书首页可回选书页并跳过跳转', bookDefault.indexOf('home.html?pick=1') !== -1);
+
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');
 process.exit(failures ? 1 : 0);
