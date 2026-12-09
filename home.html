@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ece4d6">
+<title>选择课本 · 俄汉记忆卡</title>
+<script>
+/* 桌面应用端才加载 v3 样式 */
+(function () {
+  var app = location.hostname === 'app.local' || location.hostname === 'ruzh' ||
+    location.search.indexOf('ui=v3') !== -1;
+  if (!app) return;
+  document.documentElement.className += ' app-ui';
+  var files = ['app-v3.css?v=2.8.11'];
+  files.forEach(function (href) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  });
+})();
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --bg:#ece4d6;--paper:#fffdf8;--ink:#1e2a37;--soft:#5e574d;--muted:#8b8072;--line:#d8ccba;
+    --accent:#b23a2f;--accent-deep:#8d2a22;--accent-soft:#f2ddd8;--gold:#b68a4d;
+    --ru:"Times New Roman",Cambria,"Liberation Serif",serif;
+    --zh:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+    --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);background-color:var(--bg);
+    background-image:radial-gradient(circle at 12% 0%,rgba(255,255,255,.92),transparent 36%),
+      radial-gradient(circle at 94% 90%,rgba(178,58,47,.08),transparent 38%),
+      radial-gradient(rgba(30,42,55,.055) 1px,transparent 1px);
+    background-size:auto,auto,22px 22px;}
+  .wrap{max-width:1100px;margin:0 auto;padding:34px 30px 60px}
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:34px}
+  .brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-family:var(--ru);font-size:28px;
+    box-shadow:0 10px 22px rgba(143,43,35,.22),inset 0 1px 0 rgba(255,255,255,.25);}
+  .brand-name{font-size:17px;font-weight:700;line-height:1.2}
+  .brand-sub{margin-top:3px;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .brand-version{margin-left:6px;padding:1px 6px;border:1px solid #d9b6ad;border-radius:5px;
+    color:var(--accent-deep);font-family:var(--mono);font-size:8.5px;vertical-align:2px}
+
+  .hero{margin-bottom:26px}
+  .eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .hero h1{margin:8px 0 0;font-family:var(--zh);font-size:30px;font-weight:650;letter-spacing:.02em}
+  .hero p{margin:10px 0 0;max-width:640px;color:var(--muted);font-size:12.5px;line-height:1.8}
+
+  .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .book{
+    position:relative;display:flex;flex-direction:column;gap:12px;
+    padding:20px 20px 18px;border:1px solid rgba(216,204,186,.9);border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.72),var(--paper));
+    box-shadow:0 14px 32px -22px rgba(30,42,55,.4);
+    text-decoration:none;color:inherit;
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .book:hover{transform:translateY(-2px);border-color:#c9b7a0;
+    box-shadow:0 20px 40px -24px rgba(30,42,55,.5)}
+  .book.is-soon{opacity:.78;cursor:default}
+  .book.is-soon:hover{transform:none;border-color:rgba(216,204,186,.9);box-shadow:0 14px 32px -22px rgba(30,42,55,.4)}
+  .book-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .book-no{font-family:var(--ru);font-size:34px;line-height:1;color:var(--accent);opacity:.9}
+  .chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:9.5px;
+    font-weight:700;letter-spacing:.05em;white-space:nowrap;background:var(--accent-soft);color:var(--accent-deep)}
+  .chip.done{background:#e8f0e6;color:#3d6540;border:1px solid #b8cbb4}
+  .chip.wip{background:#f6efdf;color:#8d6a2f;border:1px solid #dfcba4}
+  .chip.soon{background:#efe7da;color:#9a8d7c;border:1px solid #e0d5c4}
+  .book h2{margin:0;font-family:var(--zh);font-size:19px;font-weight:650;letter-spacing:.01em}
+  .book-sub{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:.03em}
+  .book-desc{margin:0;color:var(--soft);font-size:11.5px;line-height:1.7}
+  .book-stats{display:flex;gap:16px;padding-top:10px;border-top:1px dashed var(--line);margin-top:auto}
+  .book-stats div{display:flex;flex-direction:column;gap:2px}
+  .book-stats b{font-family:var(--mono);font-size:15px;font-weight:600}
+  .book-stats span{color:var(--muted);font-size:9px;letter-spacing:.06em}
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid rgba(216,204,186,.7);
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
+    color:var(--muted);font-size:10.5px}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--accent-deep)}
+  @media (max-width:680px){.wrap{padding:20px 16px 40px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="brand-mark">Я</div>
+    <div>
+      <div class="brand-name">俄汉记忆卡 <span class="brand-version">BETA v2.8.11</span></div>
+      <div class="brand-sub">РУССКИЙ · 逐词重音与语法</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="eyebrow">ВЫБЕРИТЕ УЧЕБНИК</span>
+    <h1>选择课本</h1>
+    <p>三本书各自独立：课文、生词、重音都按课本原样整理。选一本进入它的书首页，学习进度按课本分开记。</p>
+  </div>
+
+  <div class="books" id="books"></div>
+
+  <div class="foot">
+    <span>俄汉记忆卡 · Beta v2.8.11 · 新东方《大学俄语》系列</span>
+    <span>
+      <a href="download.html">桌面版下载</a> ·
+      <a href="changelog.html">更新日志</a> ·
+      <a href="sources.html">来源查询</a>
+    </span>
+  </div>
+</div>
+
+<script>
+/* 课本清单：以后接入新课本只改这个数组 */
+var TEXTBOOKS = [
+  {
+    id: 'book3',
+    no: '3',
+    title: '大学俄语 3',
+    sub: 'Новый восток · 第三册',
+    desc: '12 课，360 张词组卡，逐词重音与语法；含对话、课文、生词与来源查询。',
+    units: 12,
+    cards: 360,
+    status: 'done',
+    statusText: '可用',
+    href: 'book.html'
+  },
+  {
+    id: 'book2',
+    no: '2',
+    title: '大学俄语 2',
+    sub: 'Новый восток · 第二册',
+    desc: '11 课，全文已转写为 Markdown（含对话、课文、生词），核心短语正在整理。',
+    units: 11,
+    cards: null,
+    status: 'wip',
+    statusText: '整理中',
+    href: 'book.html'
+  },
+  {
+    id: 'book1',
+    no: '1',
+    title: '大学俄语 1',
+    sub: 'Новый восток · 第一册',
+    desc: '18 课。本册以生词为主，生词总表（带重音）正在逐页录入。',
+    units: 18,
+    cards: null,
+    status: 'wip',
+    statusText: '录入中',
+    href: 'book.html'
+  }
+];
+
+(function render() {
+  var host = document.getElementById('books');
+  host.innerHTML = TEXTBOOKS.map(function (b) {
+    var chipCls = b.status === 'done' ? 'done' : (b.status === 'wip' ? 'wip' : 'soon');
+    var tag = b.status === 'soon' ? 'div' : 'a';
+    var attrs = b.status === 'soon' ? '' : ' href="' + b.href + '"';
+    var cls = 'book' + (b.status === 'soon' ? ' is-soon' : '');
+    return '<' + tag + ' class="' + cls + '"' + attrs + '>' +
+      '<div class="book-top">' +
+        '<span class="book-no">' + b.no + '</span>' +
+        '<span class="chip ' + chipCls + '">' + b.statusText + '</span>' +
+      '</div>' +
+      '<div>' +
+        '<h2>' + b.title + '</h2>' +
+        '<p class="book-sub">' + b.sub + '</p>' +
+      '</div>' +
+      '<p class="book-desc">' + b.desc + '</p>' +
+      '<div class="book-stats">' +
+        '<div><b>' + b.units + '</b><span>课 LESSONS</span></div>' +
+        (b.cards ? '<div><b>' + b.cards + '</b><span>卡片 CARDS</span></div>' : '') +
+      '</div>' +
+    '</' + tag + '>';
+  }).join('');
+})();
+</script>
+<script src="data/versions.js?v=2.8.11"></script>
+<script src="data/deploy.js?v=2.8.11"></script>
+<script src="version-update.js?v=2.8.11"></script>
+<script src="pwa.js?v=2.8.11"></script>
+</body>
+</html>

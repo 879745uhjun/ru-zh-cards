@@ -141,6 +141,13 @@ check('不在书首页链接来源查询作为文本入口', !fs.readFileSync(pa
 const bookHtml = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
 const indexHtml = fs.readFileSync(path.join(base, 'index.html'), 'utf8');
 const appJs = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
+const homeHtml = fs.readFileSync(path.join(base, 'home.html'), 'utf8');
+check('课本选择页存在', homeHtml.includes('选择课本'));
+check('课本选择页含三本书', (homeHtml.match(/id: 'book[123]'/g) || []).length === 3, String((homeHtml.match(/id: 'book[123]'/g) || []).length));
+check('index 默认进课本选择页', indexHtml.includes("location.replace('home.html')"));
+check('书首页可回课本选择页', bookHtml.includes('href="home.html"'));
+check('课本选择页已进 SW 缓存', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes('./home.html'));
+
 check('书首页有随机抽查入口', bookHtml.includes('id="quizBtn"'));
 const downloadHtml = fs.readFileSync(path.join(base, 'download.html'), 'utf8');
 check('下载页存在且有 Windows 入口', downloadHtml.includes('id="winDownloadBtn"'));
