@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.8.13</title>
+<title>俄汉记忆卡 · Beta v2.8.14</title>
 
 <style>
 :root{
@@ -737,7 +737,7 @@ body{padding-top:46px;}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['study-v3.css?v=2.8.13'];
+  var files = ['study-v3.css?v=2.8.14'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -760,7 +760,7 @@ body{padding-top:46px;}
       <div class="brand-copy">
         <div class="brand-line">
           <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.13</span>
+          <span class="alpha-badge">BETA v2.8.14</span>
         </div>
         <p>РУССКИЙ · 逐词重音与语法</p>
       </div>
@@ -1051,7 +1051,7 @@ body{padding-top:46px;}
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.13">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.8.14">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -12185,11 +12185,23 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 })();
 
 </script>
-<script src="app-rail.js?v=2.8.13"></script>
+<script src="app-rail.js?v=2.8.14"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.13",
+  "current": "2.8.14",
   "versions": [
+    {
+      "version": "2.8.14",
+      "label": "Beta v2.8.14",
+      "date": "2026-12-09",
+      "items": [
+        "新增「选择课本」整体首页：打开网页或桌面版，先进入这一页选书，三本书各自独立（书 3 词组卡 / 书 2 核心短语卡 / 书 1 生词整理中）。",
+        "每本书一个书首页，不再把第二本书接在第三本书下面；课时、卡片、进度各自统计，编号各自从 01 起。",
+        "书首页左上角多了「← 全部课本」，随时回选书页。",
+        "书 3 封面数字改为真实统计（9 个单元 / 368 张），不再写死「12 课」；课文模块按数据算 12 课 36 篇。",
+        "桌面版（Windows / macOS）启动后直接进选书页。"
+      ]
+    },
     {
       "version": "2.8.13",
       "label": "Beta v2.8.13",
@@ -12621,7 +12633,7 @@ window.RU_ZH_VERSIONS = {
 };
 
 </script>
-<script src="data/deploy.js?v=2.8.13"></script>
+<script src="data/deploy.js?v=2.8.14"></script>
 <script>
 (function () {
   'use strict';

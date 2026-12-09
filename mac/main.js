@@ -219,7 +219,7 @@ function createWindow() {
   mainWindow = win;
 
   // ?ui=v3 → 和 Windows 应用端同一套界面（左快捷栏 / 专注模式 / 固定一屏）
-  win.loadURL('app://ruzh/index.html?ui=v3');
+  win.loadURL('app://ruzh/home.html?ui=v3');
 
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/i.test(url)) shell.openExternal(url);

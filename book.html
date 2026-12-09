@@ -139,10 +139,13 @@ a{color:inherit}
 .quiz-pool{font-size:10.5px;color:var(--muted)}
 .quiz-pool b{color:var(--soft)}
 @media (max-width:640px){.quiz-choice-grid{grid-template-columns:repeat(2,1fr)}}
-.book-group-head{display:flex;align-items:baseline;justify-content:space-between;margin:38px 0 6px;padding-bottom:9px;border-bottom:1px solid var(--line)}
-.book-group-head:first-child{margin-top:8px}
-.book-group-name{font-family:var(--zh);font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--soft)}
-.book-group-count{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted)}
+/* ---------------- 顶栏：当前课本 + 回全部课本 ---------------- */
+.book-now{font-family:var(--zh);font-size:12.5px;color:var(--soft);letter-spacing:.02em;
+  padding-left:2px;white-space:nowrap}
+.all-books-btn{white-space:nowrap}
+@media(max-width:760px){
+  .book-now{display:none}
+}
 
 /* unit detail overlay */
 .unit-overlay{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none}
@@ -177,8 +180,8 @@ a{color:inherit}
 @media(max-width:1100px){.unit-open{display:none}.book-hero{grid-template-columns:280px minmax(0,1fr);gap:28px}.cover{height:380px}.unit-row{grid-template-columns:44px minmax(0,1fr) 170px 60px 16px}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page{padding:26px 24px 44px}}
 @media(max-width:760px){.unit-open{display:none}html,body{max-width:100%;}.topbar{padding:13px 16px;flex-wrap:wrap;max-width:100%}.top-actions{display:none}.section-count{display:none}.page{padding:20px 16px 40px;width:100%;max-width:100%}.book-hero{display:block;width:100%;max-width:100%;min-width:0}.cover{margin:0 auto}.book-copy{width:100%;max-width:100%}.book-desc{width:100%;max-width:100%}.cover{height:300px;max-width:280px}.cover-title{margin-top:40px;font-size:25px}.cover-num{font-size:88px}.book-copy h1{font-size:28px}.unit-row{grid-template-columns:34px minmax(0,1fr) 22px;gap:10px}.unit-progress,.unit-count{display:none}.unit-title{font-size:14px}.overlay-head{padding:12px 16px}.overlay-body{padding:22px 16px 40px}.overlay-title-row{display:block}.overlay-actions{margin-top:14px}.word-grid{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="sidebar.css?v=2.8.13">
-<link rel="stylesheet" href="version-update.css?v=2.8.13">
+<link rel="stylesheet" href="sidebar.css?v=2.8.14">
+<link rel="stylesheet" href="version-update.css?v=2.8.14">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -187,7 +190,7 @@ a{color:inherit}
     location.search.indexOf('ui=v3') !== -1;
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.8.13'];
+  var files = ['app-v3.css?v=2.8.14'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -206,11 +209,13 @@ a{color:inherit}
   <div class="brand">
     <div class="brand-mark">Я</div>
     <div>
-      <div class="brand-name">俄汉记忆卡 <span class="brand-version">BETA v2.8.13</span></div>
+      <div class="brand-name">俄汉记忆卡 <span class="brand-version">BETA v2.8.14</span></div>
       <div class="brand-sub">РУССКИЙ · 逐词重音与语法</div>
     </div>
   </div>
   <div class="top-links">
+    <a class="ghost-btn all-books-btn" id="allBooksBtn" href="home.html" title="回到全部课本">← 全部课本</a>
+    <span class="book-now" id="bookNow">大学俄语 3</span>
     <a class="ghost-btn download-btn" id="downloadEntry" href="download.html" title="下载 Windows / macOS 桌面版">⬇ 桌面版下载</a>
   </div>
 </header>
@@ -222,18 +227,18 @@ a{color:inherit}
     <div class="cover">
       <div class="cover-kicker">НОВЫЙ ВОСТОК · УЧЕБНИК</div>
       <h1 class="cover-title">大学俄语</h1>
-      <div class="cover-num">3</div>
-      <div class="cover-edition">新东方大学俄语（3）</div>
+      <div class="cover-num" id="coverEdNum">3</div>
+      <div class="cover-edition" id="coverEdition">新东方大学俄语（3）</div>
       <div class="cover-foot">
         <div><strong><span id="coverUnitCount">5</span> 个单元</strong><span id="coverCardCount">226</span> 张卡片</div>
         <div>BETA · 2026</div>
       </div>
     </div>
     <div class="book-copy">
-      <div class="eyebrow">УЧЕБНИК · 3</div>
-      <h1>新东方大学俄语（3）</h1>
-      <p class="ru-line">Новый восток · 大学俄语 第三册</p>
-      <p class="book-desc">按课顺序学习，或点击某一课查看本课全部单词、句子和逐词语法。书首页只显示课程列表，点进某一课后再看具体内容。</p>
+      <div class="eyebrow" id="bookEyebrow">УЧЕБНИК · 3</div>
+      <h1 id="bookTitle">新东方大学俄语（3）</h1>
+      <p class="ru-line" id="bookRuLine">Новый восток · 大学俄语 第三册</p>
+      <p class="book-desc" id="bookDesc">按课顺序学习，或点击某一课查看本课全部单词、句子和逐词语法。书首页只显示课程列表，点进某一课后再看具体内容。</p>
       <div class="book-stats">
         <div class="stat"><b id="bookUnitStat">5</b><span>单元 UNITS</span></div>
         <div class="stat-sep"></div>
@@ -242,12 +247,12 @@ a{color:inherit}
         <div class="stat"><b id="masteredTotal">0</b><span>已掌握 MASTERED</span></div>
       </div>
       <div class="book-actions">
-        <a class="primary-btn" href="index.html?deck=lesson1">继续学习 第 1 课</a>
+        <a class="primary-btn" id="startBookBtn" href="index.html?deck=lesson1">继续学习 第 1 课</a>
         <a class="ghost-btn" href="plan.html">学习计划</a>
         <details class="more-actions" id="moreActions">
           <summary class="ghost-btn">更多</summary>
           <div class="more-list">
-            <a href="sources.html?v=2.8.13">来源查询</a>
+            <a href="sources.html?v=2.8.14">来源查询</a>
             <a class="review-btn" id="reviewBtn" href="index.html?review=1">错题本 <span class="review-count" id="reviewCount">0</span></a>
             <button type="button" id="quizBtn" title="从全部课程随机抽词组/句子自测">随机抽查</button>
           </div>
@@ -256,11 +261,11 @@ a{color:inherit}
     </div>
   </section>
 
-  <a class="text-module" href="texts.html?v=2.8.13">
+  <a class="text-module" href="texts.html?v=2.8.14">
     <span class="text-module-copy">
-      <span class="text-module-kicker">ТЕКСТЫ · 5 УРОКОВ</span>
+      <span class="text-module-kicker" id="textsKicker">ТЕКСТЫ · 7 УРОКОВ</span>
       <span class="text-module-title">Диалоги и Текст</span>
-      <span class="text-module-desc">15 篇对话与课文 · 原文、页码、PDF</span>
+      <span class="text-module-desc" id="textsDesc">21 篇对话与课文 · 原文、页码、PDF</span>
     </span>
     <span class="text-module-arrow" aria-hidden="true">→</span>
   </a>
@@ -274,7 +279,7 @@ a{color:inherit}
   </section>
 
   <footer class="foot">
-    <span>新东方大学俄语（3） · Beta v2.8.13</span>
+    <span>新东方大学俄语（3） · Beta v2.8.14</span>
     <span class="foot-links">
       <button class="default-toggle" id="defaultToggle" type="button" aria-pressed="true" onclick="toggleDefault()"><span class="switch"></span>默认打开本书</button>
       <a href="changelog.html">更新日志</a>
@@ -358,19 +363,21 @@ a{color:inherit}
 <script src="data/lesson5.js"></script>
 <script src="data/lesson6.js"></script>
 <script src="data/lesson7.js"></script>
-<script src="data/lesson8.js?v=2.8.13"></script>
-<script src="data/lesson9.js?v=2.8.13"></script>
-<script src="data/b2lesson1.js?v=2.8.13"></script>
-<script src="data/b2lesson2.js?v=2.8.13"></script>
-<script src="data/b2lesson3.js?v=2.8.13"></script>
-<script src="data/b2lesson4.js?v=2.8.13"></script>
-<script src="data/b2lesson5.js?v=2.8.13"></script>
-<script src="data/b2lesson6.js?v=2.8.13"></script>
-<script src="data/b2lesson7.js?v=2.8.13"></script>
-<script src="data/b2lesson8.js?v=2.8.13"></script>
-<script src="data/b2lesson9.js?v=2.8.13"></script>
-<script src="data/b2lesson10.js?v=2.8.13"></script>
-<script src="data/b2lesson11.js?v=2.8.13"></script>
+<script src="data/lesson8.js?v=2.8.14"></script>
+<script src="data/lesson9.js?v=2.8.14"></script>
+<script src="data/b2lesson1.js?v=2.8.14"></script>
+<script src="data/b2lesson2.js?v=2.8.14"></script>
+<script src="data/b2lesson3.js?v=2.8.14"></script>
+<script src="data/b2lesson4.js?v=2.8.14"></script>
+<script src="data/b2lesson5.js?v=2.8.14"></script>
+<script src="data/b2lesson6.js?v=2.8.14"></script>
+<script src="data/b2lesson7.js?v=2.8.14"></script>
+<script src="data/b2lesson8.js?v=2.8.14"></script>
+<script src="data/b2lesson9.js?v=2.8.14"></script>
+<script src="data/b2lesson10.js?v=2.8.14"></script>
+<script src="data/b2lesson11.js?v=2.8.14"></script>
+<script src="data/sources.js?v=2.8.14"></script>
+<script src="data/extra-texts.js?v=2.8.14"></script>
 <script src="data/decks-source.js"></script>
 <script>
 (function(){
@@ -379,23 +386,36 @@ a{color:inherit}
   var DECKS=(window.RU_ZH_DECKS_SOURCE?window.RU_ZH_DECKS_SOURCE.load():[]).map(function(d,i){
     return Object.assign({},d,{num:String(i+1).padStart(2,'0'),sub:d.subtitle||('Урок '+(i+1))});
   });
-  // 按课本分组：书3（默认）+ 书2；组内各自从 01 编号
-  var BOOK_LABEL={b2:'大学俄语 2 · 11 课'};
+  /* ---------------- 课本：一次只显示一本 ---------------- */
+  var BOOK_KEY='ru-zh-cards-book-default-v1';
+  var BOOK_META={
+    b3:{no:'3',name:'大学俄语 3',cover:'新东方大学俄语（3）',ru:'Новый восток · 大学俄语 第三册',
+        desc:'按课顺序学习，或点击某一课查看本课全部单词、句子和逐词语法。书首页只显示课程列表，点进某一课后再看具体内容。',
+        texts:true},
+    b2:{no:'2',name:'大学俄语 2',cover:'新东方大学俄语（2）',ru:'Новый восток · 大学俄语 第二册',
+        desc:'11 课核心短语：句型、对话、课文、常用词，逐词标重音。按课顺序学习，或点进某一课看本课全部。',
+        texts:false},
+    b1:{no:'1',name:'大学俄语 1',cover:'新东方大学俄语（1）',ru:'Новый восток · 大学俄语 第一册',
+        desc:'18 课，本册以生词为主。',
+        texts:false}
+  };
   (function(){
-    var seen={};
-    DECKS.forEach(function(d){
-      var bk=d.book||'b3';
-      seen[bk]=(seen[bk]||0)+1;
-      d.bookKey=bk;
-      d.bookNum=String(seen[bk]).padStart(2,'0');
-    });
+    DECKS.forEach(function(d){ d.bookKey=d.book||'b3'; });
   })();
-  function bookGroupHtml(key){
-    var n=DECKS.filter(function(d){return d.bookKey===key;}).length;
-    var label=BOOK_LABEL[key]||'大学俄语 3 · 12 课';
-    return '<div class="book-group-head"><span class="book-group-name">'+esc(label)+'</span>'+
-      '<span class="book-group-count">'+n+' 课 LESSONS</span></div>';
+  function bookFromUrl(){
+    var m=/[?&]book=(b\d)/.exec(location.search);
+    return m?m[1]:null;
   }
+  function bookSaved(){
+    try{ var v=localStorage.getItem(BOOK_KEY); return BOOK_META[v]?v:null; }catch(e){ return null; }
+  }
+  var BOOK=bookFromUrl()||bookSaved()||'b3';
+  if(!DECKS.some(function(d){return d.bookKey===BOOK;})) BOOK='b3';
+  try{ localStorage.setItem(BOOK_KEY,BOOK); }catch(e){}
+  var DECKS_ALL=DECKS.slice();
+  DECKS=DECKS.filter(function(d){return d.bookKey===BOOK;});
+  DECKS.forEach(function(d,i){ d.bookNum=String(i+1).padStart(2,'0'); });
+  function bookMeta(key){ return BOOK_META[key]||BOOK_META.b3; }
   var current=null;
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);});}
   function progress(){try{return JSON.parse(localStorage.getItem('ru-zh-cards-progress-v0.2')||'{}');}catch(e){return {};}}
@@ -404,13 +424,10 @@ a{color:inherit}
   function renderHome(){
     var list=document.getElementById('unitList');
     var total=0, mast=0;
-    var lastBook=null;
     list.innerHTML=DECKS.map(function(d){
       total+=d.cards.length;mast+=mastered(d);
       var m=mastered(d), pct=d.cards.length?Math.round(m/d.cards.length*100):0;
-      var head='';
-      if(d.bookKey!==lastBook){ head=bookGroupHtml(d.bookKey); lastBook=d.bookKey; }
-      return head+'<a class="unit-row" href="#" onclick="openUnit(\''+d.id+'\');return false;">'+
+      return '<a class="unit-row" href="#" onclick="openUnit(\''+d.id+'\');return false;">'+
         '<span class="unit-no">'+d.bookNum+'</span>'+
         '<span><span class="unit-title">'+esc(d.title||('第 '+Number(d.bookNum)+' 课'))+'</span><span class="unit-sub">'+esc(d.sub||'')+'</span></span>'+
         '<span class="unit-progress"><span class="unit-progress-line"><span>已掌握 <b>'+m+'</b> / '+d.cards.length+'</span><span>'+pct+'%</span></span><span class="bar"><span style="width:'+pct+'%"></span></span></span>'+
@@ -437,7 +454,56 @@ a{color:inherit}
       btn.classList.toggle('is-empty',review===0);
       btn.title = review ? review+' 张卡片待复习' : '暂时没有标记为需复习的卡片';
     }
+    applyBook();
   }
+
+  /* 把当前课本渲染到整页（封面、标题、统计、第一篇课文、按钮） */
+  function applyBook(){
+    var meta=bookMeta(BOOK);
+    var first=DECKS[0];
+    var texts=document.querySelector('.text-module');
+    var setText=function(id,val){var el=document.getElementById(id);if(el)el.textContent=val;};
+    applyTextsModule();
+    setText('coverEdNum',meta.no);
+    setText('coverEdition',meta.cover);
+    setText('bookEyebrow','УЧЕБНИК · '+meta.no);
+    setText('bookTitle',meta.cover);
+    setText('bookRuLine',meta.ru);
+    setText('bookDesc',meta.desc);
+    var num=document.querySelector('.cover-num'); if(num)num.textContent=meta.no;
+    if(texts) texts.style.display = meta.texts ? '' : 'none';
+    var go=document.getElementById('startBookBtn');
+    if(go&&first){ go.href='index.html?deck='+encodeURIComponent(first.id); go.textContent='继续学习 第 1 课'; }
+    if(document.title.indexOf('·')===-1) document.title='俄汉记忆卡 · '+meta.name;
+    updateBookLabel();
+  }
+
+  /* 课文库模块：主库 data/sources.js + 追加 data/extra-texts.js 合并去重后统计 */
+  function applyTextsModule(){
+    var kicker=document.getElementById('textsKicker');
+    var desc=document.getElementById('textsDesc');
+    var main=window.RU_ZH_SOURCE_SECTIONS||[];
+    var extra=(window.RU_ZH_EXTRA_TEXTS&&window.RU_ZH_EXTRA_TEXTS.sections)||[];
+    if(!main.length&&!extra.length) return;
+    var seen={}, merged=[];
+    main.concat(extra).forEach(function(sec){
+      if(!sec||!sec.id||seen[sec.id])return;
+      seen[sec.id]=1; merged.push(sec);
+    });
+    var units=[];
+    merged.forEach(function(sec){
+      if(sec.unit&&units.indexOf(sec.unit)===-1)units.push(sec.unit);
+    });
+    if(kicker) kicker.textContent='ТЕКСТЫ · '+units.length+' УРОКОВ';
+    if(desc) desc.textContent=merged.length+' 篇对话与课文 · 原文、页码、PDF';
+  }
+
+  /* 顶栏书名 */
+  function updateBookLabel(){
+    var el=document.getElementById('bookNow');
+    if(el) el.textContent=bookMeta(BOOK).name;
+  }
+
   window.openUnit=function(id){
     current=DECKS.find(function(d){return d.id===id;});
     if(!current)return;
@@ -656,12 +722,12 @@ a{color:inherit}
   if(location.hash.indexOf('#unit-')===0)openUnit(location.hash.slice(6));
 })();
 </script>
-<script src="sidebar.js?v=2.8.13"></script>
-<script src="data/versions.js?v=2.8.13"></script>
-<script src="data/deploy.js?v=2.8.13"></script>
-<script src="version-update.js?v=2.8.13"></script>
-<script src="pwa.js?v=2.8.13"></script>
+<script src="sidebar.js?v=2.8.14"></script>
+<script src="data/versions.js?v=2.8.14"></script>
+<script src="data/deploy.js?v=2.8.14"></script>
+<script src="version-update.js?v=2.8.14"></script>
+<script src="pwa.js?v=2.8.14"></script>
 <script src="shelf.js"></script>
-<script src="app-rail.js?v=2.8.13"></script>
+<script src="app-rail.js?v=2.8.14"></script>
 </body>
 </html>

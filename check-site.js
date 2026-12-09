@@ -187,11 +187,52 @@ const decksSrc = fs.readFileSync(path.join(base, 'data/decks-source.js'), 'utf8'
 check('decks-source 注册了书2 的 11 个 deck', Array.from({ length: 11 }, (_, i) => `'b2-${i + 1}'`).every((id) => decksSrc.includes(id)));
 
 const bookHtmlB2 = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
-check('书页按课本分组', bookHtmlB2.includes('book-group-head') && bookHtmlB2.includes('大学俄语 2 · 11 课'));
+check('书页为单书视图（不再上下堆叠）', bookHtmlB2.indexOf('BOOK_META') !== -1 &&
+  bookHtmlB2.indexOf('book-group-head') === -1);
+check('书页可回到全部课本', bookHtmlB2.indexOf('全部课本') !== -1 && bookHtmlB2.indexOf('home.html') !== -1);
+
+// ---- 整体首页（选书）与入口 ----
+const homePath = path.join(base, 'home.html');
+check('整体首页 home.html 存在', fs.existsSync(homePath));
+const homeSrc = fs.existsSync(homePath) ? fs.readFileSync(homePath, 'utf8') : '';
+check('整体首页可进入书3 / 书2', homeSrc.includes('book.html?book=b3') && homeSrc.includes('book.html?book=b2'));
+check('整体首页列出三本书', (homeSrc.match(/id: 'book[123]'/g) || []).length === 3);
+check('网页默认进入整体首页', fs.readFileSync(path.join(base, 'index.html'), 'utf8').includes("location.replace('home.html')"));
+check('离线缓存含整体首页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./home.html'"));
+
+const winSrc = fs.readFileSync(path.join(base, 'app-desktop/src/Program.cs'), 'utf8');
+check('Windows 桌面端启动页为 home.html', winSrc.indexOf('/home.html"') !== -1 && winSrc.indexOf('/book.html"') === -1);
+const macSrc = fs.readFileSync(path.join(base, 'mac/main.js'), 'utf8');
+check('macOS 桌面端启动页为 home.html', macSrc.indexOf("app://ruzh/home.html") !== -1);
 check('书页引入了书2 数据', bookHtmlB2.includes('data/b2lesson1.js'));
 
 const swSrc = fs.readFileSync(path.join(base, 'sw.js'), 'utf8');
 check('离线缓存含书2 数据', swSrc.includes('./data/b2lesson11.js'));
+
+// ---- 课文库口径与数据一致（主库 + 追加，合并去重）----
+const textsSrc = fs.readFileSync(path.join(base, 'texts.html'), 'utf8');
+const textData = (function () {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(base, 'data/sources.js'), 'utf8'), sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(base, 'data/extra-texts.js'), 'utf8'), sandbox);
+  return {
+    main: sandbox.window.RU_ZH_SOURCE_SECTIONS || [],
+    extra: (sandbox.window.RU_ZH_EXTRA_TEXTS && sandbox.window.RU_ZH_EXTRA_TEXTS.sections) || []
+  };
+})();
+const seenId = {};
+const mergedTexts = textData.main.concat(textData.extra).filter(function (x) {
+  if (!x || !x.id || seenId[x.id]) return false;
+  seenId[x.id] = 1;
+  return true;
+});
+const textUnits = [];
+mergedTexts.forEach(function (x) { if (x.unit && textUnits.indexOf(x.unit) === -1) textUnits.push(x.unit); });
+check('课文库篇数与两个数据源一致', textsSrc.includes(String(mergedTexts.length) + ' 篇'));
+check('课文库课数与两个数据源一致', textsSrc.includes(String(textUnits.length) + ' 课'));
+check('书页课文模块按两个数据源统计', bookHtmlB2.indexOf('applyTextsModule') !== -1 &&
+  bookHtmlB2.indexOf('RU_ZH_SOURCE_SECTIONS') !== -1 && bookHtmlB2.indexOf('RU_ZH_EXTRA_TEXTS') !== -1);
+check('草稿首页已下线', !fs.existsSync(path.join(base, 'drafts', 'home.html')));
 
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');
 process.exit(failures ? 1 : 0);
