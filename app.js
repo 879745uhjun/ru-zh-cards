@@ -19,6 +19,18 @@
   var BUILTIN_LESSON7 = window.RU_ZH_LESSON7;
   var BUILTIN_LESSON8 = window.RU_ZH_LESSON8;
   var BUILTIN_LESSON9 = window.RU_ZH_LESSON9;
+  /* 大学俄语 2（11 课）*/
+  var BUILTIN_B2_1 = window.RU_ZH_B2_LESSON1;
+  var BUILTIN_B2_2 = window.RU_ZH_B2_LESSON2;
+  var BUILTIN_B2_3 = window.RU_ZH_B2_LESSON3;
+  var BUILTIN_B2_4 = window.RU_ZH_B2_LESSON4;
+  var BUILTIN_B2_5 = window.RU_ZH_B2_LESSON5;
+  var BUILTIN_B2_6 = window.RU_ZH_B2_LESSON6;
+  var BUILTIN_B2_7 = window.RU_ZH_B2_LESSON7;
+  var BUILTIN_B2_8 = window.RU_ZH_B2_LESSON8;
+  var BUILTIN_B2_9 = window.RU_ZH_B2_LESSON9;
+  var BUILTIN_B2_10 = window.RU_ZH_B2_LESSON10;
+  var BUILTIN_B2_11 = window.RU_ZH_B2_LESSON11;
   // 桌面应用（WebView2 里的 app.local）才启用 v3 界面；浏览器端保持原来的版式。
   // 调试：任意地址后加 ?ui=v3 也能强制启用。
   var IS_APP = (location.hostname === 'app.local') || (location.hostname === 'ruzh') ||
@@ -629,6 +641,61 @@
       var lesson9 = Object.assign({}, BUILTIN_LESSON9);
       lesson9.id = 'lesson9';
       list.push(lesson9);
+    }
+    if (BUILTIN_B2_1) {
+      var b2_1 = Object.assign({}, BUILTIN_B2_1);
+      b2_1.id = 'b2-1';
+      list.push(b2_1);
+    }
+    if (BUILTIN_B2_2) {
+      var b2_2 = Object.assign({}, BUILTIN_B2_2);
+      b2_2.id = 'b2-2';
+      list.push(b2_2);
+    }
+    if (BUILTIN_B2_3) {
+      var b2_3 = Object.assign({}, BUILTIN_B2_3);
+      b2_3.id = 'b2-3';
+      list.push(b2_3);
+    }
+    if (BUILTIN_B2_4) {
+      var b2_4 = Object.assign({}, BUILTIN_B2_4);
+      b2_4.id = 'b2-4';
+      list.push(b2_4);
+    }
+    if (BUILTIN_B2_5) {
+      var b2_5 = Object.assign({}, BUILTIN_B2_5);
+      b2_5.id = 'b2-5';
+      list.push(b2_5);
+    }
+    if (BUILTIN_B2_6) {
+      var b2_6 = Object.assign({}, BUILTIN_B2_6);
+      b2_6.id = 'b2-6';
+      list.push(b2_6);
+    }
+    if (BUILTIN_B2_7) {
+      var b2_7 = Object.assign({}, BUILTIN_B2_7);
+      b2_7.id = 'b2-7';
+      list.push(b2_7);
+    }
+    if (BUILTIN_B2_8) {
+      var b2_8 = Object.assign({}, BUILTIN_B2_8);
+      b2_8.id = 'b2-8';
+      list.push(b2_8);
+    }
+    if (BUILTIN_B2_9) {
+      var b2_9 = Object.assign({}, BUILTIN_B2_9);
+      b2_9.id = 'b2-9';
+      list.push(b2_9);
+    }
+    if (BUILTIN_B2_10) {
+      var b2_10 = Object.assign({}, BUILTIN_B2_10);
+      b2_10.id = 'b2-10';
+      list.push(b2_10);
+    }
+    if (BUILTIN_B2_11) {
+      var b2_11 = Object.assign({}, BUILTIN_B2_11);
+      b2_11.id = 'b2-11';
+      list.push(b2_11);
     }
     return list;
   }

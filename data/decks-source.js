@@ -22,6 +22,18 @@
     if (window.RU_ZH_LESSON7) list.push(Object.assign({ id: 'lesson7' }, window.RU_ZH_LESSON7));
     if (window.RU_ZH_LESSON8) list.push(Object.assign({ id: 'lesson8' }, window.RU_ZH_LESSON8));
     if (window.RU_ZH_LESSON9) list.push(Object.assign({ id: 'lesson9' }, window.RU_ZH_LESSON9));
+    /* ---- 大学俄语 2 · 11 课 ---- */
+    if (window.RU_ZH_B2_LESSON1) list.push(Object.assign({ id: 'b2-1' }, window.RU_ZH_B2_LESSON1));
+    if (window.RU_ZH_B2_LESSON2) list.push(Object.assign({ id: 'b2-2' }, window.RU_ZH_B2_LESSON2));
+    if (window.RU_ZH_B2_LESSON3) list.push(Object.assign({ id: 'b2-3' }, window.RU_ZH_B2_LESSON3));
+    if (window.RU_ZH_B2_LESSON4) list.push(Object.assign({ id: 'b2-4' }, window.RU_ZH_B2_LESSON4));
+    if (window.RU_ZH_B2_LESSON5) list.push(Object.assign({ id: 'b2-5' }, window.RU_ZH_B2_LESSON5));
+    if (window.RU_ZH_B2_LESSON6) list.push(Object.assign({ id: 'b2-6' }, window.RU_ZH_B2_LESSON6));
+    if (window.RU_ZH_B2_LESSON7) list.push(Object.assign({ id: 'b2-7' }, window.RU_ZH_B2_LESSON7));
+    if (window.RU_ZH_B2_LESSON8) list.push(Object.assign({ id: 'b2-8' }, window.RU_ZH_B2_LESSON8));
+    if (window.RU_ZH_B2_LESSON9) list.push(Object.assign({ id: 'b2-9' }, window.RU_ZH_B2_LESSON9));
+    if (window.RU_ZH_B2_LESSON10) list.push(Object.assign({ id: 'b2-10' }, window.RU_ZH_B2_LESSON10));
+    if (window.RU_ZH_B2_LESSON11) list.push(Object.assign({ id: 'b2-11' }, window.RU_ZH_B2_LESSON11));
     return list;
   }
 
@@ -73,6 +85,9 @@
         title: title,
         subtitle: subtitle,
         tag: source.tag || builtin.tag || '课程',
+        // 课本归属（b3 / b2）与课次，供书首页分组用
+        book: source.book || builtin.book || 'b3',
+        lesson: source.lesson || builtin.lesson || null,
         cards: (source.cards || []).map(normalizeCard).filter(Boolean)
       };
     });
