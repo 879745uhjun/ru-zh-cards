@@ -11,7 +11,7 @@ try {
   if (!/[?&]pick=1/.test(location.search) &&
       localStorage.getItem('ru-zh-cards-open-mode-v1') === 'book') {
     var db = localStorage.getItem('ru-zh-cards-book-default-v1');
-    if (db === 'b2' || db === 'b3') location.replace('book.html?book=' + db);
+    if (db === 'b2' || db === 'b3') location.replace('modules.html?book=' + db);
   }
 } catch (e) {}
 </script>
@@ -342,10 +342,10 @@ try {
     '<button type="button" class="sw" id="startupSw" aria-pressed="' +
       (openMode === 'book' && defBook ? 'true' : 'false') + '"' +
       (defBook ? '' : ' disabled') + '></button>' +
-    '<span class="startup-txt">启动时直接进入默认课本' +
+    '<span class="startup-txt">启动时直接进入默认课本的板块选择' +
       (defBook ? '：<b>' + bookName(defBook) + '</b>' : '') +
       '<small>' + (defBook
-        ? '关掉则每次先停在这一页选书。想回来点这本书首页的「← 全部课本」。'
+        ? '关掉则每次先停在这一页选书；开启后打开直接到默认课本的板块选择页。想回来点板块页的「← 换一本书」。'
         : '先在上面任意一本书上点「设为默认」，这个开关才会生效。') + '</small></span>';
   document.getElementById('books').insertAdjacentElement('afterend', startup);
 

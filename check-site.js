@@ -211,7 +211,7 @@ check('板块页三模块齐全', modulesSrc.indexOf('id="modWords"') !== -1 && 
 check('书1在板块页不显示词组板块', modulesSrc.indexOf("key==='b1'") !== -1 && modulesSrc.indexOf('modPhrase') !== -1);
 check('板块页按 book 参数选模块', modulesSrc.indexOf('[?&]book=') !== -1 && modulesSrc.indexOf('words.html?book=') !== -1 && modulesSrc.indexOf('grammar.html?book=') !== -1);
 // 内联脚本语法守卫：home/modules 的内联 <script> 必须能编译（防括号类笔误导致整页脚本失效）
-['home.html', 'modules.html'].forEach(function (f) {
+['home.html', 'modules.html', 'book.html', 'index.html', 'unit.html'].forEach(function (f) {
   const src = fs.readFileSync(path.join(base, f), 'utf8');
   const blocks = src.match(/<script>([\s\S]*?)<\/script>/g) || [];
   let ok = blocks.length > 0;
@@ -305,7 +305,11 @@ check('选书页可设默认课本', homeDefault.indexOf('data-def=') !== -1 &&
   homeDefault.indexOf('ru-zh-cards-book-default-v1') !== -1);
 check('选书页有启动模式开关', homeDefault.indexOf('ru-zh-cards-open-mode-v1') !== -1 &&
   homeDefault.indexOf('startupSw') !== -1);
-check('设了默认课本会直接跳转', homeDefault.indexOf("location.replace('book.html?book='") !== -1);
+check('设了默认课本会直接跳转', homeDefault.indexOf("location.replace('modules.html?book='") !== -1);
+check('词组界面有模块切换导航', ['book.html', 'index.html', 'unit.html'].every(function (f) {
+  const s = fs.readFileSync(path.join(base, f), 'utf8');
+  return s.indexOf('module-switch') !== -1 && s.indexOf('words.html?book=') !== -1 && s.indexOf('grammar.html?book=') !== -1;
+}));
 check('选书页启动开关变量在渲染函数外（点击不失效）', homeDefault.indexOf("var DEF_KEY") !== -1 && homeDefault.indexOf("var DEF_KEY") < homeDefault.indexOf('function renderBooks'));
 const bookDefault = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
 check('书首页不再有旧的默认开关', bookDefault.indexOf('defaultToggle') === -1);

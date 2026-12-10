@@ -40,7 +40,7 @@
     </div>
   </div>
   <div class="unit-controls">
-    <a class="unit-btn" id="backLevelLink" href="book.html" title="返回上一级">← 上一级</a>
+    <nav class="module-switch" aria-label="模块切换" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><a data-mod="home" href="home.html?pick=1" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">首页</a><a data-mod="words" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">单词</a><a data-mod="phrase" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #1f2a38;background:#1f2a38;font:600 12px Segoe UI;color:#fff;text-decoration:none">词组</a><a data-mod="grammar" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">语法</a></nav><a class="unit-btn" id="backLevelLink" href="book.html" title="返回上一级">← 上一级</a>
     <label class="unit-select-label">课程
       <select id="deckSelect"></select>
     </label>
@@ -101,5 +101,17 @@
 <script src="pwa.js?v=2.8.19"></script>
 <script src="shelf.js"></script>
 <script src="app-rail.js?v=2.8.19-railfix1"></script>
+
+<script>
+(function(){
+  var m=/[?&]deck=b2-/.test(location.search);
+  var bk=m?'b2':'b3';
+  var q=document;
+  var w=q.querySelector('[data-mod="words"]'), ph=q.querySelector('[data-mod="phrase"]'), g=q.querySelector('[data-mod="grammar"]');
+  if(w) w.setAttribute('href','words.html?book='+bk);
+  if(ph) ph.setAttribute('href','book.html?book='+bk);
+  if(g) g.setAttribute('href','grammar.html?book='+bk);
+})();
+</script>
 </body>
 </html>

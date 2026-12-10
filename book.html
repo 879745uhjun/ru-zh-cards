@@ -205,7 +205,7 @@ a{color:inherit}
     </div>
   </div>
   <div class="top-links">
-    <a class="ghost-btn all-books-btn" id="allBooksBtn" href="home.html?pick=1" title="回到全部课本">← 全部课本</a>
+    <nav class="module-switch" aria-label="模块切换" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><a data-mod="home" href="home.html?pick=1" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">首页</a><a data-mod="words" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">单词</a><a data-mod="phrase" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #1f2a38;background:#1f2a38;font:600 12px Segoe UI;color:#fff;text-decoration:none">词组</a><a data-mod="grammar" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">语法</a></nav><a class="ghost-btn all-books-btn" id="allBooksBtn" href="home.html?pick=1" title="回到全部课本">← 全部课本</a>
     <span class="book-now" id="bookNow">大学俄语 3</span>
     <a class="ghost-btn download-btn" id="downloadEntry" href="download.html" title="下载 Windows / macOS 桌面版">⬇ 桌面版下载</a>
   </div>
@@ -403,6 +403,15 @@ a{color:inherit}
   var BOOK=bookFromUrl()||bookSaved()||'b3';
   if(!DECKS.some(function(d){return d.bookKey===BOOK;})) BOOK='b3';
   try{ localStorage.setItem(BOOK_KEY,BOOK); }catch(e){}
+  (function(){
+    var w=document.querySelector('.top-links [data-mod="words"]');
+    var ph=document.querySelector('.top-links [data-mod="phrase"]');
+    var g=document.querySelector('.top-links [data-mod="grammar"]');
+    if(w) w.setAttribute('href','words.html?book='+BOOK);
+    if(ph){ ph.setAttribute('href','book.html?book='+BOOK); if(BOOK==='b1') ph.style.display='none'; }
+    if(g){ if(BOOK==='b1') g.style.display='none'; else g.setAttribute('href','grammar.html?book='+BOOK); }
+  })();
+
   var DECKS_ALL=DECKS.slice();
   DECKS=DECKS.filter(function(d){return d.bookKey===BOOK;});
   DECKS.forEach(function(d,i){ d.bookNum=String(i+1).padStart(2,'0'); });
