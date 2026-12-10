@@ -1,9 +1,9 @@
 {
-  "version": "2.8.26",
-  "generatedAt": "2026-12-10T11:17:28.424Z",
+  "version": "2.8.27",
+  "generatedAt": "2026-12-10T11:30:38.621Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
-  "fileCount": 77,
-  "totalSize": 1955370,
+  "fileCount": 78,
+  "totalSize": 2049477,
   "files": [
     {
       "path": "app-rail.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 48097,
-      "sha1": "a97bb3b632d21777b8ebe3f36f640fa17d72b74d"
+      "size": 48703,
+      "sha1": "be968ac74ff8bc399a4b06c20cda7419031a747f"
     },
     {
       "path": "data/b2lesson1.js",
@@ -113,12 +113,17 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "997ec9167fa9df0e66eb2c200c42d438f17d2aed"
+      "sha1": "99631c59ba07ddd1ad58ed7403552529a9a4ec31"
     },
     {
       "path": "data/extra-texts.js",
       "size": 64618,
       "sha1": "3533a17c0d3917add26d06028466d26bb8044c81"
+    },
+    {
+      "path": "data/grammar-b2-data.js",
+      "size": 91935,
+      "sha1": "54b1425a05dd48974a510bb03734bacbe53ca07e"
     },
     {
       "path": "data/grammar-data.js",
@@ -187,8 +192,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 36060,
-      "sha1": "1d2b2147772847b7e757f5034641af0a9de79e18"
+      "size": 36471,
+      "sha1": "64f9621e6dddcd1250cd607fee2eca24a8e06fb3"
     },
     {
       "path": "data/word-forms.js",
@@ -232,18 +237,18 @@
     },
     {
       "path": "grammar-page.js",
-      "size": 13861,
-      "sha1": "4b7dcb08b6cad52532d6247fbb9ae69ca4c091a9"
+      "size": 14660,
+      "sha1": "7fbb7815cf0f34fbfde7e15d78d3861489760c9e"
     },
     {
       "path": "grammar.html",
-      "size": 10429,
-      "sha1": "2ac482aa3fc78e1baf0da07e4fc271420053d849"
+      "size": 10478,
+      "sha1": "9770b9deead6446f90c7ee7ffae247c037e1ee91"
     },
     {
       "path": "home.html",
-      "size": 21474,
-      "sha1": "fa0d3381f0e5f2020dec062f1f41efde697a760f"
+      "size": 21684,
+      "sha1": "897f8a0b335d1f86066b549f3c6eb341ce6b9c67"
     },
     {
       "path": "hub.html",
@@ -272,8 +277,8 @@
     },
     {
       "path": "modules.html",
-      "size": 14755,
-      "sha1": "4c09560d5c6971fcf3bca38e836db4fd48da54a8"
+      "size": 14823,
+      "sha1": "3b75fdc7014990786569af92ee039c2ba7e3756f"
     },
     {
       "path": "plan.css",
@@ -337,8 +342,8 @@
     },
     {
       "path": "sw.js",
-      "size": 3127,
-      "sha1": "97f971305afe0c28ba6832804e9dfdaa66576b18"
+      "size": 3156,
+      "sha1": "020ad663abb446727a8481d97a1270c2c2a08b65"
     },
     {
       "path": "texts.css",

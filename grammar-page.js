@@ -1,18 +1,20 @@
 (function(){
-  var UNITS = (window.GRAMMAR_BOOK && window.GRAMMAR_BOOK.units) || [];
+  var BOOK_PARAM = (new URLSearchParams(location.search).get('book')==='b2') ? 'b2' : 'b3';
+  var GPRE = BOOK_PARAM==='b2' ? 'g2:' : 'g:';
+  var UNITS = BOOK_PARAM==='b2' ? ((window.GRAMMAR_B2_BOOK && window.GRAMMAR_B2_BOOK.units) || []) : ((window.GRAMMAR_BOOK && window.GRAMMAR_BOOK.units) || []);
   var KEY = 'ru-zh-unified-progress-v1';
   function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
   var progress = loadP();
   var state = { lesson:(UNITS[0]&&UNITS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'' };
-  var POS_KEY = 'ru-zh-grammar-pos-v1';
+  var POS_KEY = BOOK_PARAM==='b2' ? 'ru-zh-grammar-pos-v1-b2' : 'ru-zh-grammar-pos-v1';
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope})); }catch(e){} }
   (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(UNITS.some(function(u){return u.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function accent(s){ return esc(s); }
   function shuffle(a){ var x=a.slice(); for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=x[i]; x[i]=x[j]; x[j]=t; } return x; }
   function unit(n){ return UNITS.find(function(u){return u.n===n;})||UNITS[0]; }
-  function pKey(c,i){ return 'g:' + (c&&c._gi!=null ? (state.lesson+':'+c._gi) : (state.lesson+':'+i)); }
+  function pKey(c,i){ return GPRE + (c&&c._gi!=null ? (state.lesson+':'+c._gi) : (state.lesson+':'+i)); }
   function rec(k){ return progress[k]||null; }
   function isDue(k){ var r=rec(k); return r && r.due && r.due<=Date.now() && r.g<4; }
   function isDone(k){ var r=rec(k); return r && r.g>=3 && (!r.due || r.due>Date.now()); }
@@ -30,7 +32,7 @@
   }
   function buildQueue(){
     var base;
-    if(state.scope==='dueAll'){ base=[]; UNITS.forEach(function(u){ (u.cards||[]).forEach(function(c,i){ c._k='g:'+u.n+':'+(c._gi!=null?c._gi:i); c._ln=u.n; base.push(c); }); }); }
+    if(state.scope==='dueAll'){ base=[]; UNITS.forEach(function(u){ (u.cards||[]).forEach(function(c,i){ c._k=GPRE+u.n+':'+(c._gi!=null?c._gi:i); c._ln=u.n; base.push(c); }); }); }
     else { base = allCards().map(function(c,i){ var x={}; for(var k in c) x[k]=c[k]; x._k=pKey(c,i); x._ln=state.lesson; return x; }); }
     var list=base;
     if(state.scope==='due') list=list.filter(function(c){ return isDue(c._k)||(rec(c._k)&&rec(c._k).g===1); });
@@ -42,7 +44,7 @@
   }
   function renderStats(){
     var total=0,due=0,done=0,fresh=0;
-    UNITS.forEach(function(u){ (u.cards||[]).forEach(function(c,i){ var k='g:'+u.n+':'+(c._gi!=null?c._gi:i); total++; if(isDone(k)) done++; else if(isDue(k)||(rec(k)&&rec(k).g===1)) due++; if(isNew(k)) fresh++; }); });
+    UNITS.forEach(function(u){ (u.cards||[]).forEach(function(c,i){ var k=GPRE+u.n+':'+(c._gi!=null?c._gi:i); total++; if(isDone(k)) done++; else if(isDue(k)||(rec(k)&&rec(k).g===1)) due++; if(isNew(k)) fresh++; }); });
     var el=function(id){return document.getElementById(id);};
     if(el('stTotal')) el('stTotal').textContent=total;
     if(el('stDue')) el('stDue').textContent=due;
@@ -52,7 +54,7 @@
   function renderLessons(){
     var box=document.getElementById('lessonList'); if(!box) return;
     box.innerHTML=UNITS.map(function(u){
-      var due=(u.cards||[]).filter(function(c,i){ var k='g:'+u.n+':'+(c._gi!=null?c._gi:i); return isDue(k)||(rec(k)&&rec(k).g===1); }).length;
+      var due=(u.cards||[]).filter(function(c,i){ var k=GPRE+u.n+':'+(c._gi!=null?c._gi:i); return isDue(k)||(rec(k)&&rec(k).g===1); }).length;
       return '<div class="w-lesson'+(u.n===state.lesson?' active':'')+'" data-ln="'+u.n+'"><div class="w-ln">'+u.n+'</div><div style="min-width:0"><div class="w-lt">第 '+u.n+' 课 · '+esc(u.title||'')+'</div><div class="w-lm">'+esc(u.ru||u.short||'')+' · '+((u.cards||[]).length)+' 题'+(due?(' · <span style="color:#8a5a1f">'+due+' 待复习</span>'):'')+'</div></div></div>';
     }).join('');
     box.querySelectorAll('.w-lesson').forEach(function(el){ el.addEventListener('click',function(){ state.lesson=Number(el.getAttribute('data-ln')); state.index=0; state.show=false; buildQueue(); render(); }); });
@@ -153,5 +155,9 @@
     else if(e.key>='1'&&e.key<='4'){ grade(Number(e.key)); }
   });
   try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; }catch(e){}
+  if(BOOK_PARAM==='b2'){
+    var _gsub=document.querySelector('.w-sub'); if(_gsub) _gsub.textContent='大学俄语 2 语法挖空：先填空，再看规则与例句出处。按四档间隔复习。';
+    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('words.html')!==-1) a.style.display='none'; if(h.indexOf('book.html')!==-1) a.setAttribute('href','book.html?book=b2'); if(h==='grammar.html') a.setAttribute('href','grammar.html?book=b2'); });
+  }
   renderStats(); buildQueue(); render();
 })();
