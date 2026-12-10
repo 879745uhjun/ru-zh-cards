@@ -68,7 +68,7 @@ GUARD_HTML.forEach(function (file) {
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
 });
 const GUARD_DATA = ['data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js',
-  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/word-forms.js', 'data/grammar-data.js'];
+  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/word-forms.js', 'data/grammar-data.js'];
 GUARD_DATA.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 200 && source.indexOf('window.') !== -1, source.length + 'B');
@@ -215,6 +215,9 @@ check('离线缓存含板块页', fs.readFileSync(path.join(base, 'sw.js'), 'utf
 // ---- 单词/语法页与统一进度、位置保存 ----
 const wordsBook = load('data/words-data.js', 'RU_WORDS_BOOK');
 check('单词数据 1022 词', !!wordsBook && Array.isArray(wordsBook.items) && wordsBook.items.length === 1022, wordsBook && wordsBook.items ? String(wordsBook.items.length) : 'none');
+const wordsB1 = load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK');
+check('书1单词数据 521 词·17课', !!wordsB1 && Array.isArray(wordsB1.items) && wordsB1.items.length === 521 && Array.isArray(wordsB1.lessons) && wordsB1.lessons.length === 17, wordsB1 && wordsB1.items ? String(wordsB1.items.length) : 'none');
+check('书1单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-b1-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B1_BOOK') && modulesSrc.includes('words.html?book=b1'));
 const grammarBook = load('data/grammar-data.js', 'GRAMMAR_BOOK');
 let grammarTotal = 0;
 if (grammarBook && Array.isArray(grammarBook.units)) grammarBook.units.forEach(function (u) { grammarTotal += (u.cards || []).length; });

@@ -257,9 +257,9 @@ try {
     },
     {
       id: 'book1', key: 'b1', no: '1', title: '大学俄语 1', ru: 'Новый восток · 第一册',
-      desc: '本册以生词为主，生词总表已在本地整理（18 课 522 词），尚未做成卡片。',
-      lessons: 18, cards: 0, texts: 0,
-      ok: false, chip: '整理中', href: ''
+      desc: '生词卡：附录 СЛОВАРЬ 521 词（第1–17课，И–Я部分），逐词重音与释义。',
+      lessons: 17, cards: 521, texts: 0,
+      ok: true, chip: '可用', href: 'modules.html?book=b1'
     }
   ];
 
@@ -366,11 +366,12 @@ try {
 })();
 </script>
 <script src="data/words-data.js?v=2.8.19"></script>
+<script src="data/words-b1-data.js?v=2.8.19"></script>
 <script src="data/grammar-data.js?v=2.8.19"></script>
 <script>
 (function(){
   try{
-    var w=(window.RU_WORDS_BOOK&&window.RU_WORDS_BOOK.items||[]).length;
+    var w=(window.RU_WORDS_BOOK&&window.RU_WORDS_BOOK.items||[]).length + ((window.RU_WORDS_B1_BOOK&&window.RU_WORDS_B1_BOOK.items)||[]).length;
     var units=(window.GRAMMAR_BOOK&&window.GRAMMAR_BOOK.units)||[];
     var g=units.reduce(function(s,u){return s+((u.cards||[]).length);},0);
     // phrase count already computed above as b2.cards+b3.cards in the books script (same DECKS load); recompute defensively:

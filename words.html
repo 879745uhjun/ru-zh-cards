@@ -150,8 +150,8 @@ table.formtbl td.ru{font-family:"Times New Roman",Cambria,serif;font-size:16px;c
       </div>
     </section>
     <aside class="w-detail" aria-label="详情">
-      <div class="w-box"><h3>例句（课文原句）</h3><div id="exBox"><p class="empty-note" style="padding:0;text-align:left">选择词条后显示例句。</p></div></div>
-      <div class="w-box"><h3>变形 / 变位</h3><div id="formBox"><p class="empty-note" style="padding:0;text-align:left">选择词条后显示变形信息。</p></div></div>
+      <div class="w-box" id="exSection"><h3>例句（课文原句）</h3><div id="exBox"><p class="empty-note" style="padding:0;text-align:left">选择词条后显示例句。</p></div></div>
+      <div class="w-box" id="formSection"><h3>变形 / 变位</h3><div id="formBox"><p class="empty-note" style="padding:0;text-align:left">选择词条后显示变形信息。</p></div></div>
       <div class="w-box">
         <h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>本课词列表（点选跳转）</span><span id="listCount" style="font-size:11px;color:#7d7367;font-weight:600"></span></h3>
         <div id="wordList" style="max-height:340px;overflow:auto;display:grid;grid-template-columns:1fr;gap:8px"></div>
@@ -160,6 +160,7 @@ table.formtbl td.ru{font-family:"Times New Roman",Cambria,serif;font-size:16px;c
   </div>
 </main>
 <script src="data/words-data.js"></script>
+<script src="data/words-b1-data.js"></script>
 <script src="data/word-forms.js"></script>
 <script src="words-page.js"></script>
 <script src="pwa.js?v=2.8.19"></script>
