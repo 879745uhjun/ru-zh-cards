@@ -138,6 +138,21 @@ try {
     .hero h1{font-size:26px}
     .books,.books-grid{grid-template-columns:1fr}
   }
+  /* 内容一屏放得下的高度：固定整页，不上下滚动；矮窗口仍可滚动避免截断 */
+  @media (min-height:820px) and (min-width:621px){
+    html,body{height:100%;overflow:hidden}
+    .wrap{height:100%;display:flex;flex-direction:column}
+  }
+  @media (max-height:1040px){
+    .wrap{padding-top:18px;padding-bottom:24px}
+    .brand{margin-bottom:20px}
+    .hero p{line-height:1.6}
+    .section-head{margin-top:16px;padding-top:16px}
+    .book{min-height:0}
+    .desc{min-height:52px}
+    .startup{margin-top:14px}
+    .pagefoot{margin-top:18px}
+  }
 </style>
 </head>
 <body>

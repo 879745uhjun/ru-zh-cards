@@ -24,6 +24,9 @@
 </script>
 <style>
   .dl-main{max-width:960px;margin:0 auto;padding:30px 32px 60px;}
+  /* 内容一屏放得下时固定整页，不上下滚动；矮窗口仍可滚动 */
+  @media (min-height:760px) and (min-width:761px){ html,body{height:100%;overflow:hidden} }
+  @media (max-height:920px){ .dl-main{padding-top:18px;padding-bottom:24px} .dl-head{margin-bottom:16px} }
   .dl-head{margin-bottom:24px;}
   .dl-head h2{margin:8px 0 0;font-size:26px;font-weight:650;letter-spacing:.01em;}
   .dl-head p{margin:10px 0 0;color:var(--muted);font-size:12.5px;line-height:1.8;max-width:640px;}
