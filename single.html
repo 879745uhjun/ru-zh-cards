@@ -750,6 +750,7 @@ body{padding-top:46px;}
 
 
 
+<link rel="stylesheet" href="module-switch.css">
 </head>
 <body>
 <!-- 单文件离线版：卡片学习可用；书首页、整课、计划、来源、文本等跨页链接需要完整包。 -->
@@ -767,7 +768,7 @@ body{padding-top:46px;}
     </div>
 
     <div class="top-actions">
-      <nav class="module-switch" aria-label="模块切换" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><a data-mod="home" href="home.html?pick=1" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">首页</a><a data-mod="words" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">单词</a><a data-mod="phrase" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #1f2a38;background:#1f2a38;font:600 12px Segoe UI;color:#fff;text-decoration:none">词组</a><a data-mod="grammar" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">语法</a></nav><div class="mode-switch" role="tablist" aria-label="学习模式">
+      <nav class="module-switch" aria-label="模块切换"><a data-mod="home" href="home.html?pick=1">首页</a><a data-mod="words" href="#">单词</a><a data-mod="phrase" href="#" class="active">词组</a><a data-mod="grammar" href="#">语法</a></nav><div class="mode-switch" role="tablist" aria-label="学习模式">
         <button type="button" data-mode="both" role="tab" class="active" aria-selected="true">对照</button>
         <button type="button" data-mode="ru" role="tab">俄 → 汉</button>
         <button type="button" data-mode="zh" role="tab">汉 → 俄</button>
@@ -11041,8 +11042,17 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 <script src="app-rail.js?v=2.8.19-railfix1"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.36",
+  "current": "2.8.37",
   "versions": [
+    {
+      "version": "2.8.37",
+      "label": "Beta v2.8.37",
+      "date": "2026-12-10",
+      "items": [
+        "单词、语法、课本、背卡、本课全部五页的切换导航统一为同一套样式与位置（标题栏右侧，当前模块深色高亮），链接按当前书自动带上 book 参数。",
+        "板块选择页去掉“进入课本首页”条，词组直达背卡页不变；课本页仍可从背卡页返回与应用侧栏进入。"
+      ]
+    },
     {
       "version": "2.8.36",
       "label": "Beta v2.8.36",
@@ -11096,6 +11106,15 @@ window.RU_ZH_VERSIONS = {
         "大学俄语 1 生词补入附录 А–И 段中课次可确定者 93 条（总数 521 → 614 词，仍为第1–17课）；OCR 课次错位定不下来的 98 条未收录，不乱猜。第 18 课为复习课、词典无 (18) 标注新词。",
         "大学俄语 2 生词补入此前剔除的错位释义条目 93 条（逐条回附录与各课生词区校对，总数 763 → 856 词）；余 2 条词形 OCR 残缺未收。",
         "大学俄语 2 语法补 1 条顺序数词课件例句（共 81 题）；大学俄语 3 语法再补 14 条课本例句（摘句总数 155 → 169 题，自编剩 29 题并标注）。"
+      ]
+    },
+    {
+      "version": "2.8.37",
+      "label": "Beta v2.8.37",
+      "date": "2026-12-10",
+      "items": [
+        "单词、语法、课本、背卡、本课全部五页的切换导航统一为同一套样式与位置（标题栏右侧，当前模块深色高亮），链接按当前书自动带上 book 参数。",
+        "板块选择页去掉“进入课本首页”条，词组直达背卡页不变；课本页仍可从背卡页返回与应用侧栏进入。"
       ]
     },
     {

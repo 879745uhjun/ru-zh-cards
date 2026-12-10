@@ -80,11 +80,6 @@
   .book.mod-disabled{opacity:.62}
   .book.mod-disabled .foot-line{color:var(--muted)}
   .sel-book{color:var(--accent-deep);font-weight:650}
-  .book-entry{display:flex;align-items:center;gap:8px;margin-top:16px;padding:16px 20px;border-radius:14px;
-    background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 20px rgba(30,42,55,.05);
-    color:var(--accent-deep);font-size:13px;font-weight:650;text-decoration:none}
-  .book-entry:hover{border-color:#dcc0b9}
-  .book-entry .arr{margin-left:auto;color:#b9ab96}
   @media (max-width:900px){.books-grid{grid-template-columns:1fr}}
   @media (max-width:620px){
     .wrap{padding:22px 18px 44px}
@@ -167,7 +162,6 @@
     </a>
   </div>
 
-  <a class="book-entry" id="bookPageLink" href="book.html?book=b3">进入课本首页（课程列表 · 对话与课文）<span class="arr" aria-hidden="true">→</span></a>
 
   <div class="pagefoot">
     <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
@@ -205,7 +199,6 @@
     var m=MODS[key]||MODS.b3;
     /* 书1没有词组板块：不显示词组卡（单词/语法仍标整理中） */
     var ph=document.getElementById('modPhrase'); if(ph) ph.style.display=(key==='b1')?'none':'';
-    var bp=document.getElementById('bookPageLink'); if(bp){ if(key==='b1'){ bp.style.display='none'; } else { bp.style.display=''; bp.setAttribute('href','book.html?book='+key); } }
     var n=document.getElementById('selBookName'); if(n) n.textContent='· '+m.name;
     var sub=document.getElementById('modSub'); if(sub) sub.textContent='当前：'+m.name+'。没接入的模块会标“整理中”，不可进入。';
     [['Words','words'],['Phrase','phrase'],['Grammar','grammar']].forEach(function(pair){

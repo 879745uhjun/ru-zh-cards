@@ -88,6 +88,7 @@ header.unit-header{flex:none}
   .w-lessons{max-height:34vh}
 }
 </style>
+<link rel="stylesheet" href="module-switch.css">
 </head>
 <body>
 <header class="unit-header">
@@ -99,11 +100,11 @@ header.unit-header{flex:none}
     </div>
   </div>
   <div class="unit-controls">
-    <nav class="module-switch" aria-label="模块" style="display:flex;gap:6px;flex-wrap:wrap">
-      <a href="home.html?pick=1" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">首页</a>
-      <a href="words.html" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">单词</a>
-      <a href="book.html?book=b3" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">词组</a>
-      <a href="grammar.html" style="padding:8px 14px;border-radius:999px;border:1px solid #1f2a38;background:#1f2a38;font:600 12px Segoe UI;color:#fff;text-decoration:none">语法</a>
+    <nav class="module-switch" aria-label="模块">
+      <a href="home.html?pick=1">首页</a>
+      <a href="words.html">单词</a>
+      <a href="book.html?book=b3">词组</a>
+      <a href="grammar.html" class="active">语法</a>
     </nav>
   </div>
 </header>

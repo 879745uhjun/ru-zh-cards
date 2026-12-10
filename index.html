@@ -37,6 +37,7 @@ try {
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="module-switch.css">
 </head>
 <body>
 <div class="page">
@@ -53,7 +54,7 @@ try {
     </div>
 
     <div class="top-actions">
-      <nav class="module-switch" aria-label="模块切换" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><a data-mod="home" href="home.html?pick=1" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">首页</a><a data-mod="words" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">单词</a><a data-mod="phrase" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #1f2a38;background:#1f2a38;font:600 12px Segoe UI;color:#fff;text-decoration:none">词组</a><a data-mod="grammar" href="#" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">语法</a></nav><div class="mode-switch" role="tablist" aria-label="学习模式">
+      <nav class="module-switch" aria-label="模块切换"><a data-mod="home" href="home.html?pick=1">首页</a><a data-mod="words" href="#">单词</a><a data-mod="phrase" href="#" class="active">词组</a><a data-mod="grammar" href="#">语法</a></nav><div class="mode-switch" role="tablist" aria-label="学习模式">
         <button type="button" data-mode="both" role="tab" class="active" aria-selected="true">对照</button>
         <button type="button" data-mode="ru" role="tab">俄 → 汉</button>
         <button type="button" data-mode="zh" role="tab">汉 → 俄</button>
