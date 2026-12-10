@@ -92,20 +92,30 @@
     if (rail.dataset.filled === '1') return;
     rail.dataset.filled = '1';
 
+    /* 「背卡片 / 本课全部」必须带 deck 参数：裸 index.html 无参数会被
+       index.html 头部脚本跳去 home.html，home.html 在「直接进默认课本」
+       开启时又跳回 book.html，看起来就像点了没反应、卡几秒弹回来。 */
+    var allDecks = decks();
+    var book = currentBook();
+    var list = allDecks.filter(function (d) { return bookOf(d.id) === book; });
+    var targetDeck = currentDeck || (list[0] && list[0].id) || (book === 'b2' ? 'b2-1' : 'lesson1');
+    function navHref(href) {
+      if (href === 'index.html') return 'index.html?deck=' + encodeURIComponent(targetDeck);
+      if (href === 'unit.html') return 'unit.html?deck=' + encodeURIComponent(targetDeck);
+      if (href === 'book.html') return 'book.html?book=' + encodeURIComponent(book === 'b1' ? 'b3' : book);
+      return href;
+    }
+
     var html = '<div class="rail-head"><span class="rail-title">快捷</span>' +
       '<span class="rail-hint">应用端</span></div>' +
       '<nav class="rail-list app-rail-nav">' +
       NAV.map(function (item) {
         var active = item[0] === page || (page === '' && item[0] === 'book.html');
-        return '<a class="rail-item app-rail-link' + (active ? ' active' : '') + '" href="' + item[0] + '"' +
+        return '<a class="rail-item app-rail-link' + (active ? ' active' : '') + '" href="' + esc(navHref(item[0])) + '"' +
           (active ? ' aria-current="page"' : '') + '>' +
           '<span class="rail-name">' + esc(item[1]) + '</span></a>';
       }).join('') +
       '</nav>';
-
-    var allDecks = decks();
-    var book = currentBook();
-    var list = allDecks.filter(function (d) { return bookOf(d.id) === book; });
     if (list.length) {
       var deckHref = page === 'unit.html' ? 'unit.html?deck=' : 'index.html?deck=';
       html += '<div class="rail-head rail-head-sub"><span class="rail-title">课程</span>' +

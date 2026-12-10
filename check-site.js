@@ -25,7 +25,7 @@ const LESSONS = [
   { id: 'lesson6', file: 'data/lesson6.js', key: 'RU_ZH_LESSON6', cards: 45 },
   { id: 'lesson7', file: 'data/lesson7.js', key: 'RU_ZH_LESSON7', cards: 46 },
   { id: 'lesson8', file: 'data/lesson8.js', key: 'RU_ZH_LESSON8', cards: 43 },
-  { id: 'lesson9', file: 'data/lesson9.js', key: 'RU_ZH_LESSON9', cards: 8 }
+  { id: 'lesson9', file: 'data/lesson9.js', key: 'RU_ZH_LESSON9', cards: 25 }
 ];
 
 const decks = [];
@@ -248,6 +248,8 @@ check('页面文案不复述课数', badCopy.length === 0, badCopy.join(' / '));
 // ---- 课程列表按课本隔离（书3/书2 不能混编 01–21）----
 const railSrc = fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8');
 check('左侧课程栏按当前课本过滤', railSrc.indexOf('currentBook') !== -1 && railSrc.indexOf('bookOf') !== -1);
+check('左侧背卡片/本课全部带 deck 参数直达', railSrc.indexOf('navHref') !== -1 &&
+  railSrc.indexOf("'index.html?deck='") !== -1 && railSrc.indexOf("'unit.html?deck='") !== -1);
 const appSrc = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
 check('学习页下拉与左栏按课本过滤', appSrc.indexOf('function bookDecks') !== -1 &&
   appSrc.indexOf('var normalDecks = bookDecks();') !== -1);

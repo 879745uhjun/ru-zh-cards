@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ece4d6">
-<title>选择课本 · 俄汉记忆卡</title>
+<title>俄汉记忆卡 · 单词词组语法</title>
 <script>
 /* 启动行为：若用户选了「直接进入默认课本」，就跳过选书页；?pick=1 强制留在这一页。 */
 try {
@@ -50,29 +50,31 @@ try {
   .hero h1{margin:8px 0 0;font-family:var(--zh);font-size:29px;font-weight:650;letter-spacing:.02em}
   .hero p{margin:10px 0 0;max-width:640px;color:var(--muted);font-size:12.5px;line-height:1.8}
 
-  .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px}
-  .book{position:relative;display:flex;flex-direction:column;gap:0;padding:18px 18px 16px;border-radius:16px;
+  .books,.books-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+  html,body{overflow-x:hidden}
+  .book{min-width:0}
+  .book{position:relative;display:flex;flex-direction:column;gap:0;padding:20px 20px 18px;border-radius:16px;min-height:236px;
     background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 30px rgba(30,42,55,.07);
     text-decoration:none;color:inherit;transition:transform .16s,box-shadow .16s,border-color .16s}
   .book:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(30,42,55,.12);border-color:#cbbca6}
-  .book.is-soon{opacity:.6;pointer-events:none}
+  .book.is-soon{opacity:.6}
   .book-top{display:flex;align-items:flex-start;gap:12px}
-  .no{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  .no{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
     font-family:var(--ru);font-size:23px;color:#fff;background:linear-gradient(150deg,#a8362c,#7d251e);
     box-shadow:0 6px 14px rgba(143,43,35,.24)}
   .book-2 .no{background:linear-gradient(150deg,#4a5b52,#334038);box-shadow:0 6px 14px rgba(51,64,56,.24)}
   .book-1 .no{background:linear-gradient(150deg,#6b6357,#4a443b);box-shadow:none}
-  .t{font-family:var(--zh);font-size:16px;font-weight:650;letter-spacing:.01em;line-height:1.3}
-  .ru{margin-top:4px;color:var(--muted);font-size:9.5px;letter-spacing:.05em}
-  .chip{margin-left:auto;flex:none;padding:2px 7px;border-radius:999px;font-size:9px;letter-spacing:.04em;
+  .t{font-family:var(--zh);font-size:17px;font-weight:650;letter-spacing:.01em;line-height:1.3}
+  .ru{margin-top:4px;color:var(--muted);font-size:9.5px;letter-spacing:.06em}
+  .chip{margin-left:auto;flex:none;padding:3px 8px;border-radius:999px;font-size:9px;letter-spacing:.04em;
     border:1px solid #cfd8cd;color:#3f5c47;background:#f0f4ef}
   .chip.wip{border-color:#dfd0b8;color:#7a6440;background:#f7f1e6}
 
   /* 描述吃掉多余高度，使统计行与底部入口在三张卡上对齐 */
-  .desc{margin:14px 0 0;color:var(--soft);font-size:11.5px;line-height:1.75;flex:1 1 auto}
+  .desc{margin:14px 0 0;color:var(--soft);font-size:12px;line-height:1.8;flex:1 1 auto;min-height:66px}
   .stats{display:flex;gap:22px;margin-top:16px;padding-top:14px;border-top:1px solid #efe6d8}
   .stat b{display:block;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.02em}
-  .stat span{display:block;margin-top:2px;color:var(--muted);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
+  .stat span{display:block;margin-top:3px;color:var(--muted);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
   .foot-line{margin-top:14px;min-height:18px;display:flex;align-items:center;gap:8px;color:var(--accent-deep);
     font-size:11px;font-weight:600;letter-spacing:.01em}
   .foot-line .arr{margin-left:auto;font-size:14px;color:#b9ab96}
@@ -105,10 +107,36 @@ try {
   .startup-txt b{color:var(--accent-deep);font-weight:650}
   .startup-txt small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
 
+
+  .wrap{max-width:1180px;}
+  .hero{max-width:860px;margin-bottom:8px}
+  .hero h1{font-size:34px}
+  .hero p{font-size:13px;max-width:640px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:30px 0 14px;padding-top:24px;border-top:1px solid rgba(216,204,186,.85)}
+  .section-head .kicker{color:var(--accent);font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+  .section-head h2{margin:0;font-family:var(--zh);font-size:21px;font-weight:650;letter-spacing:.01em}
+  .section-head .sub{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+  .section-head .aside{font-size:11px;color:var(--muted);white-space:nowrap}
+  .section-head .aside a{color:var(--accent-deep);text-decoration:none}
+  .section-head .aside a:hover{text-decoration:underline}
+  .mod-word .no{background:linear-gradient(150deg,#4f7a5f,#345241)}
+  .mod-phrase .no{background:linear-gradient(150deg,#a8362c,#7d251e)}
+  .mod-grammar .no{background:linear-gradient(150deg,#8a6a3a,#5f4522)}
+
+  .progress-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 4px}
+  .pstat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 8px 20px rgba(30,42,55,.05)}
+  .pstat b{display:block;font:650 22px/1 Georgia,serif;letter-spacing:.01em}
+  .pstat span{display:block;margin-top:5px;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .book.is-selected{border-color:#d9a49c;box-shadow:0 0 0 2px rgba(178,58,47,.18),0 12px 30px rgba(30,42,55,.08)}
+  .book.mod-disabled{opacity:.62}
+  .book.mod-disabled .foot-line{color:var(--muted)}
+  .sel-book{color:var(--accent-deep);font-weight:650}
+  @media (max-width:900px){.progress-strip{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:900px){.books,.books-grid{grid-template-columns:1fr}}
   @media (max-width:620px){
     .wrap{padding:22px 18px 44px}
-    .hero h1{font-size:24px}
-    .books{grid-template-columns:1fr}
+    .hero h1{font-size:26px}
+    .books,.books-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -119,17 +147,74 @@ try {
     <div class="brand-mark">Я</div>
     <div>
       <div class="brand-name">俄汉记忆卡 <span class="ver" id="verBadge">BETA</span></div>
-      <div class="brand-sub">РУССКИЙ · 逐词重音与语法</div>
+      <div class="brand-sub">СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</div>
     </div>
   </div>
 
   <div class="hero">
-    <div class="eyebrow">ВЫБЕРИТЕ УЧЕБНИК</div>
-    <h1>选择课本</h1>
-    <p>一本书一个书首页：进度、课程、课文库各自独立，不会互相挤在一起。进去以后在左上角点「全部课本」就能回到这里换书。</p>
+    <div class="eyebrow">НОВЫЙ ВОСТОК · 学习台</div>
+    <h1>单词、词组、语法，一处学习</h1>
+    <p>围绕《大学俄语》整理三类卡片：单词看重音与变形，词组按课本背诵，语法做挖空与规则巩固。都在同一个应用里，进度保存在本机。</p>
   </div>
 
-  <div class="books" id="books"></div>
+  <div class="progress-strip" id="progress" aria-label="三类合计进度">
+    <div class="pstat"><b id="sTotal">—</b><span>总条目（三类合计）</span></div>
+    <div class="pstat"><b id="sDue">—</b><span>今日待复习</span></div>
+    <div class="pstat"><b id="sDone">—</b><span>已掌握</span></div>
+    <div class="pstat"><b id="sKinds">3</b><span>学习模块</span></div>
+  </div>
+
+  <div class="section-head" id="bookSection">
+    <div>
+      <div class="kicker">УЧЕБНИКИ · 课本 · 第一步</div>
+      <h2>先选一本书</h2>
+      <p class="sub">点一本书选中它，下面再选要学的内容（单词 / 词组 / 语法）。没接入的模块会标“整理中”。</p>
+    </div>
+  </div>
+
+  <div class="books-grid" id="books"></div>
+
+  <div class="section-head" id="modulesSection">
+    <div>
+      <div class="kicker">МОДУЛИ · 学习模块 · 第二步</div>
+      <h2>再选要学习的内容 <span class="sel-book" id="selBookName">· 大学俄语 3</span></h2>
+      <p class="sub" id="modSub">当前这本书的内容如下；单词 / 语法目前只接入大学俄语 3。</p>
+    </div>
+    <div class="aside"><a href="#progress">今日进度</a></div>
+  </div>
+
+  <div class="books-grid" style="margin-bottom:6px">
+    <a class="book mod-word" id="modWords" href="words.html?book=b3">
+      <div class="book-top">
+        <div class="no">С</div>
+        <div><div class="t">单词</div><div class="ru">СЛОВА · 生词与变形</div></div>
+        <span class="chip" id="modWordsChip" style="border-color:#c8d8cc;color:#355f45;background:#eef5f0">已接入</span>
+      </div>
+      <p class="desc" id="modWordsDesc">大学俄语 3 生词：逐词重音、词性释义、课文例句高亮，并保留变格 / 变位表。</p>
+      <div class="stats" id="modWordsStats"><div class="stat"><b>1022</b><span>词条 WORDS</span></div><div class="stat"><b>888</b><span>例句 EXAMPLES</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
+      <div class="foot-line"><span id="modWordsFoot">进入单词</span> <span class="arr" aria-hidden="true">→</span></div>
+    </a>
+    <a class="book mod-phrase" id="modPhrase" href="index.html?deck=lesson1">
+      <div class="book-top">
+        <div class="no">Ф</div>
+        <div><div class="t">词组</div><div class="ru">ФРАЗЫ · 课本短语</div></div>
+        <span class="chip" id="modPhraseChip" style="border-color:#e3c9c4;color:#8d2a22;background:#fbf1ef">已接入</span>
+      </div>
+      <p class="desc" id="modPhraseDesc">按课本的核心短语与句子，俄汉对照与互测。直达第 1 课背卡页，页内可切课。</p>
+      <div class="stats" id="modPhraseStats"><div class="stat"><b>676</b><span>词组 PHRASES</span></div><div class="stat"><b>2</b><span>课本 BOOKS</span></div><div class="stat"><b>21</b><span>课 LESSONS</span></div></div>
+      <div class="foot-line"><span id="modPhraseFoot">进入词组</span> <span class="arr" aria-hidden="true">→</span></div>
+    </a>
+    <a class="book mod-grammar" id="modGrammar" href="grammar.html?book=b3">
+      <div class="book-top">
+        <div class="no">Г</div>
+        <div><div class="t">语法</div><div class="ru">ГРАММАТИКА · 规则与挖空</div></div>
+        <span class="chip" id="modGrammarChip" style="border-color:#e4d6bc;color:#7a5a2f;background:#faf5ea">已接入</span>
+      </div>
+      <p class="desc" id="modGrammarDesc">按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。</p>
+      <div class="stats" id="modGrammarStats"><div class="stat"><b>198</b><span>题 ITEMS</span></div><div class="stat"><b>24</b><span>语法点 POINTS</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
+      <div class="foot-line"><span id="modGrammarFoot">进入语法</span> <span class="arr" aria-hidden="true">→</span></div>
+    </a>
+  </div>
 
   <div class="pagefoot">
     <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
@@ -220,14 +305,22 @@ try {
     }
   ];
 
+  var HOME_BOOK_KEY = 'ru-zh-cards-home-book-v1';
+  var selectedBook = (function () {
+    if (defBook) return defBook;
+    try { var v = localStorage.getItem(HOME_BOOK_KEY); if (v === 'b1' || v === 'b2' || v === 'b3') return v; } catch (e) {}
+    return 'b3';
+  })();
+  function renderBooks() {
   var html = BOOKS.map(function (b) {
-    var tag = b.ok ? 'a' : 'div';
-    var attrs = b.ok ? ' href="' + b.href + '"' : '';
+    var tag = 'a';
+    var attrs = ' href="#" data-book="' + b.key + '"';
     var stats = '<div class="stat"><b>' + b.lessons + '</b><span>课 LESSONS</span></div>';
     if (b.cards) stats += '<div class="stat"><b>' + b.cards + '</b><span>卡片 CARDS</span></div>';
     if (b.texts) stats += '<div class="stat"><b>' + b.texts + '</b><span>篇课文 TEXTS</span></div>';
     var isDef = b.ok && b.key === defBook;
-    return '<' + tag + attrs + ' class="book ' + b.id + (b.ok ? '' : ' is-soon') + '">' +
+    var isSel = b.key === selectedBook;
+    return '<' + tag + attrs + ' class="book ' + b.id + (b.ok ? '' : ' is-soon') + (isSel ? ' is-selected' : '') + '">' +
       '<div class="book-top">' +
         '<div class="no">' + b.no + '</div>' +
         '<div><div class="t">' + b.title + '</div><div class="ru">' + b.ru + '</div></div>' +
@@ -236,8 +329,8 @@ try {
       '<p class="desc">' + b.desc + '</p>' +
       '<div class="stats">' + stats + '</div>' +
       '<div class="book-actions">' +
-        '<div class="foot-line add">' + (b.ok ? '进入这本书' : '等卡片做好后开放') +
-          (b.ok ? '<span class="arr" aria-hidden="true">→</span>' : '') + '</div>' +
+        '<div class="foot-line add">' + (isSel ? '✓ 已选这本书，去下面选内容' : '选这本书') +
+          '<span class="arr" aria-hidden="true">↓</span></div>' +
         (b.ok ? '<button type="button" class="default-btn' + (isDef ? ' on' : '') +
           '" data-def="' + b.key + '">' + (isDef ? '✓ 默认课本' : '设为默认') + '</button>' : '') +
       '</div>' +
@@ -260,6 +353,43 @@ try {
   }
 
   document.getElementById('books').innerHTML = html;
+  }
+  var MODS = {
+    b3:{name:'大学俄语 3',
+      words:{on:1,href:'words.html?book=b3',chip:'已接入',desc:'大学俄语 3 生词：逐词重音、词性释义、课文例句高亮，并保留变格 / 变位表。',stats:[['1022','词条 WORDS'],['888','例句 EXAMPLES'],['12','课 LESSONS']],foot:'进入单词'},
+      phrase:{on:1,href:'index.html?deck=lesson1',chip:'已接入',desc:'大学俄语 3 词组与句子，俄汉对照与互测。直达第 1 课背卡页，页内可切课。',stats:[['385','卡片 CARDS'],['9','课 LESSONS'],['36','篇课文 TEXTS']],foot:'进入词组'},
+      grammar:{on:1,href:'grammar.html?book=b3',chip:'已接入',desc:'按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。',stats:[['198','题 ITEMS'],['24','语法点 POINTS'],['12','课 LESSONS']],foot:'进入语法'}},
+    b2:{name:'大学俄语 2',
+      words:{on:0,chip:'整理中',desc:'大学俄语 2 单词尚未接入，先学词组。',stats:[['—','词条 WORDS'],['—','例句 EXAMPLES'],['12','课 LESSONS']],foot:'单词整理中'},
+      phrase:{on:1,href:'index.html?deck=b2-1',chip:'已接入',desc:'大学俄语 2 核心短语卡（docx 词组表 308 条）：直达第 1 课背卡页，页内可切课。',stats:[['308','卡片 CARDS'],['12','课 LESSONS']],foot:'进入词组'},
+      grammar:{on:0,chip:'整理中',desc:'大学俄语 2 语法尚未接入，先学词组。',stats:[['—','题 ITEMS'],['—','语法点 POINTS'],['12','课 LESSONS']],foot:'语法整理中'}},
+    b1:{name:'大学俄语 1',
+      words:{on:0,chip:'整理中',desc:'生词总表已整理（18 课 522 词），卡片尚未接入。',stats:[['522','生词 WORDS'],['18','课 LESSONS'],['—','卡片 CARDS']],foot:'单词整理中'},
+      phrase:{on:0,chip:'整理中',desc:'大学俄语 1 词组尚未做成卡片，等卡片做好后开放。',stats:[['—','卡片 CARDS'],['18','课 LESSONS']],foot:'词组整理中'},
+      grammar:{on:0,chip:'整理中',desc:'大学俄语 1 语法尚未接入。',stats:[['—','题 ITEMS'],['18','课 LESSONS']],foot:'语法整理中'}}
+  };
+  function applyBook(key){
+    var m=MODS[key]||MODS.b3;
+    var n=document.getElementById('selBookName'); if(n) n.textContent='· '+m.name;
+    var sub=document.getElementById('modSub'); if(sub) sub.textContent='当前：'+m.name+'。没接入的模块会标“整理中”，不可进入。';
+    [['Words','words'],['Phrase','phrase'],['Grammar','grammar']].forEach(function(pair){
+      var card=document.getElementById('mod'+pair[0]); if(!card) return;
+      var cfg=m[pair[1]];
+      if(cfg.on){card.setAttribute('href',cfg.href);card.classList.remove('mod-disabled');}else{card.setAttribute('href','#');card.classList.add('mod-disabled');}
+      var chip=document.getElementById('mod'+pair[0]+'Chip'); if(chip) chip.textContent=cfg.chip;
+      var desc=document.getElementById('mod'+pair[0]+'Desc'); if(desc) desc.textContent=cfg.desc;
+      var foot=document.getElementById('mod'+pair[0]+'Foot'); if(foot) foot.textContent=cfg.foot;
+      var stats=document.getElementById('mod'+pair[0]+'Stats');
+      if(stats) stats.innerHTML=cfg.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+    });
+  }
+  function selectBook(key,scroll){
+    selectedBook=key;
+    try{localStorage.setItem(HOME_BOOK_KEY,key);}catch(e){}
+    renderBooks(); applyBook(key);
+    if(scroll){var t=document.getElementById('modulesSection'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});}
+  }
+  renderBooks(); applyBook(selectedBook);
 
   /* 底部：启动时直接进入默认课本 */
   var startup = document.createElement('div');
@@ -277,7 +407,13 @@ try {
 
   document.getElementById('books').addEventListener('click', function (e) {
     var btn = e.target.closest('[data-def]');
-    if (!btn) return;
+    if (!btn) {
+      var card = e.target.closest('[data-book]');
+      if (!card) return;
+      e.preventDefault();
+      selectBook(card.getAttribute('data-book'), true);
+      return;
+    }
     e.preventDefault();
     e.stopPropagation();
     var key = btn.getAttribute('data-def');
@@ -299,6 +435,31 @@ try {
   var cur = V.current || (V.versions && V.versions[0] && V.versions[0].version) || '';
   var badge = document.getElementById('verBadge');
   if (badge && cur) badge.textContent = 'BETA v' + cur;
+})();
+</script>
+<script src="data/words-data.js?v=2.8.19"></script>
+<script src="data/grammar-data.js?v=2.8.19"></script>
+<script>
+(function(){
+  try{
+    var w=(window.RU_WORDS_BOOK&&window.RU_WORDS_BOOK.items||[]).length;
+    var units=(window.GRAMMAR_BOOK&&window.GRAMMAR_BOOK.units)||[];
+    var g=units.reduce(function(s,u){return s+((u.cards||[]).length);},0);
+    // phrase count already computed above as b2.cards+b3.cards in the books script (same DECKS load); recompute defensively:
+    var p=0;
+    try{ var ds=(window.RU_ZH_DECKS_SOURCE?window.RU_ZH_DECKS_SOURCE.load():[]); p=ds.reduce(function(s,d){return s+(d.cards||[]).length;},0); }catch(e){}
+    var total=w+p+g;
+    var set=function(id,v){var e=document.getElementById(id); if(e) e.textContent=v;};
+    set('sTotal', total||'—');
+    // unified progress (words/grammar share ru-zh-unified-progress-v1; phrases migrate later, show — if none)
+    var due=0, done=0;
+    try{
+      var pr=JSON.parse(localStorage.getItem('ru-zh-unified-progress-v1')||'{}')||{};
+      var now=Date.now();
+      Object.keys(pr).forEach(function(k){ var r=pr[k]; if(!r) return; if(r.g>=3 && (!r.due||r.due>now)) done++; else if(r.due&&r.due<=now&&r.g<4) due++; else if(r.g===1) due++; });
+    }catch(e){}
+    set('sDue', due); set('sDone', done);
+  }catch(e){}
 })();
 </script>
 <script src="pwa.js?v=2.8.19"></script>

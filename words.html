@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee7db">
+<title>单词 · 俄汉记忆卡</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="unit.css">
+<link rel="stylesheet" href="app-v3.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+.w-main{max-width:1320px;margin:0 auto;padding:24px 32px 48px}
+.w-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.w-head h2{margin:4px 0 0;font:650 28px/1.2 "Noto Serif SC","Songti SC",serif;color:var(--ink)}
+.w-kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#2f6b4f}
+.w-sub{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+.w-stats{display:flex;gap:10px;flex-wrap:wrap}
+.w-stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:84px}
+.w-stat b{display:block;font:650 20px/1 Georgia,serif;color:var(--ink)} .w-stat span{font-size:10px;color:var(--muted);letter-spacing:.04em}
+.w-layout{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:18px;align-items:start}
+.w-detail{display:grid;grid-template-rows:auto auto 1fr;gap:18px;min-width:0}
+.w-panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 24px rgba(31,42,56,.05);overflow:hidden}
+.w-panel-h{padding:14px 16px;border-bottom:1px solid var(--line-soft);font:700 12px/1 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.w-lessons{max-height:68vh;overflow:auto}
+.w-lesson{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #efe7d8;cursor:pointer}
+.w-lesson:hover{background:#fbf7ef}
+.w-lesson.active{background:#eef5f0}
+.w-ln{width:34px;height:34px;border-radius:10px;background:#f3eee4;border:1px solid #e3d8c6;display:grid;place-items:center;font:700 13px/1 Georgia,serif;color:#6a5f4d;flex:none}
+.w-lesson.active .w-ln{background:#e4efe6;border-color:#c9dbc9;color:#2f6b4f}
+.w-lt{font:600 13px/1.35 "Noto Serif SC",serif;color:var(--ink)} .w-lm{font-size:11px;color:var(--muted);margin-top:3px}
+.w-card-top{padding:16px 22px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.w-tag{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#2f6b4f}
+.w-counter{font-size:12px;color:var(--muted)}
+.w-progress{height:3px;background:#e8dfd1}.w-progress span{display:block;height:100%;width:0;background:#3d7a52;transition:width .25s}
+.w-body{padding:36px 28px 14px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.w-word{font-family:"Times New Roman",Cambria,serif;font-size:64px;line-height:1.12;color:var(--ink);margin:0;word-break:break-word}
+.w-word .ac{color:var(--accent)}
+.w-pos{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{font-size:11.5px;color:#344150;background:rgba(238,231,219,.55);border:1px solid #e8dfd1;border-radius:999px;padding:4px 10px}
+.w-meaning{font:28px/1.5 "Noto Serif SC","Songti SC",serif;color:var(--ink);margin:20px 0 0;min-height:42px}
+.w-meaning.hidden{filter:blur(7px);user-select:none;cursor:pointer;opacity:.55}
+.w-hint{margin-top:20px;font-size:12px;color:#8a7f71}
+.w-hint kbd,.w-btn kbd{font:11px Consolas,monospace;background:#fff;border:1px solid #d8cdbb;border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:#344150}
+.w-pager{display:flex;justify-content:space-between;align-items:center;padding:0 22px 12px;color:#7d7367;font-size:12px;gap:10px}
+.w-btn{border:1px solid #d8cdbb;background:rgba(255,253,248,.72);border-radius:999px;padding:8px 14px;font:600 12px "Segoe UI",sans-serif;color:#344150;cursor:pointer}
+.w-btn:hover{background:#fff}
+.w-btn.primary{background:#2f6b4f;border-color:#2f6b4f;color:#fff}
+.w-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 22px 20px;border-top:1px solid #e8dfd1}
+.grade{border:1px solid var(--line);background:rgba(255,253,248,.85);border-radius:12px;padding:12px 8px;cursor:pointer;
+  font:600 13px "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink-soft);display:flex;flex-direction:column;gap:4px;align-items:center}
+.grade kbd{font:10.5px Consolas,monospace;color:var(--muted)}
+.grade:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(31,42,56,.08)}
+.g1:hover{background:#fbeeec;border-color:#e0b4ad;color:#8f2b23}
+.g2:hover{background:#fdf3e2;border-color:#e3c9a0;color:#9a6b1f}
+.g3:hover{background:#eef6f0;border-color:#c9dbc9;color:#2f6b4f}
+.g4:hover{background:#e6f2e8;border-color:#b7ceb9;color:#245a3c}
+.w-extra{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.w-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.w-box h3{margin:0 0 12px;font:650 14px/1.2 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}
+.w-box p{margin:0;font-size:13px;color:#5f574c;line-height:1.8}
+table.formtbl{width:100%;border-collapse:collapse;font-size:13px}
+table.formtbl td,table.formtbl th{padding:7px 10px;border-bottom:1px solid #ece3d4;text-align:left;vertical-align:top}
+table.formtbl th{color:#7d7367;font-weight:600;font-size:11px;letter-spacing:.02em;white-space:nowrap}
+table.formtbl td.ru{font-family:"Times New Roman",Cambria,serif;font-size:16px;color:#1f2a38}
+.empty-note{padding:28px 20px;color:var(--muted);font-size:13px;text-align:center}
+.mode-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mini-sel,.mini-input{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 10px;font:600 11px "Segoe UI",sans-serif;color:var(--ink-soft)}
+.mini-input{min-width:160px}
+@media (max-width:1180px){.w-layout{grid-template-columns:280px minmax(0,1fr)}.w-detail{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:none}.w-detail .w-box:last-child{grid-column:1/-1}}
+@media (max-width:980px){.w-layout{grid-template-columns:1fr}.w-detail{grid-template-columns:1fr}.w-extra{grid-template-columns:1fr}.w-word{font-size:48px}.w-stats{width:100%}}
+</style>
+</head>
+<body>
+<header class="unit-header">
+  <div class="unit-brand">
+    <div class="unit-mark">Я</div>
+    <div>
+      <h1>俄汉记忆卡</h1>
+      <p>СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</p>
+    </div>
+  </div>
+  <div class="unit-controls">
+    <nav class="module-switch" aria-label="模块" style="display:flex;gap:6px;flex-wrap:wrap">
+      <a href="home.html?pick=1" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">首页</a>
+      <a href="words.html" style="padding:8px 14px;border-radius:999px;border:1px solid #1f2a38;background:#1f2a38;font:600 12px Segoe UI;color:#fff;text-decoration:none">单词</a>
+      <a href="book.html?book=b3" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">词组</a>
+      <a href="grammar.html" style="padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;background:rgba(255,253,248,.72);font:600 12px Segoe UI;color:#344150;text-decoration:none">语法</a>
+    </nav>
+  </div>
+</header>
+<main class="w-main">
+  <div class="w-head">
+    <div>
+      <div class="w-kicker">СЛОВА · 单词模块</div>
+      <h2>生词与变形</h2>
+      <p class="w-sub">大学俄语 3 生词卡：重音、释义、例句与变形。按四档间隔复习（忘了/模糊/记得/轻松）。</p>
+    </div>
+    <div class="w-stats">
+      <div class="w-stat"><b id="stTotal">0</b><span>词条</span></div>
+      <div class="w-stat"><b id="stDue">0</b><span>待复习</span></div>
+      <div class="w-stat"><b id="stDone">0</b><span>已掌握</span></div>
+      <div class="w-stat"><b id="stNew">0</b><span>未学习</span></div>
+    </div>
+  </div>
+  <div class="w-layout">
+    <aside class="w-panel">
+      <div class="w-panel-h"><span>课次</span><span id="lessonCount"></span></div>
+      <div class="w-lessons" id="lessonList"></div>
+    </aside>
+    <section>
+      <div class="w-panel">
+        <div class="w-card-top">
+          <div>
+            <div class="w-tag" id="deckTag">第 1 课</div>
+            <div class="mode-row" style="margin-top:8px">
+              <label style="font-size:11px;color:#7d7367">范围
+<select class="mini-sel" id="scopeSel">
+                  <option value="lesson">本课全部</option>
+                  <option value="due">本课待复习</option>
+                  <option value="new">本课未学习</option>
+                  <option value="dueAll">全部待复习</option>
+                </select>
+              </label>
+              <label style="font-size:11px;color:#7d7367"><input type="checkbox" id="shuffleChk"> 随机</label>
+              <select class="mini-sel" id="dirSel" title="学习方向">
+                <option value="ru2zh">俄 → 汉</option>
+                <option value="zh2ru">汉 → 俄</option>
+              </select>
+              <input class="mini-input" id="searchInput" type="search" placeholder="搜索俄语/中文">
+            </div>
+          </div>
+          <div class="w-counter" id="counter">0 / 0</div>
+        </div>
+        <div class="w-progress"><span id="progBar"></span></div>
+        <div class="w-body" id="cardBody"><p class="empty-note">正在载入单词数据…</p></div>
+        <div class="w-pager">
+          <button type="button" class="w-btn" id="prevBtn">← 上一个</button>
+          <span id="pagerPos" style="min-width:64px;text-align:center">— / —</span>
+          <button type="button" class="w-btn primary" id="revealBtn">显示释义 <kbd>空格</kbd></button>
+          <button type="button" class="w-btn" id="nextBtn">下一个 →</button>
+        </div>
+        <div class="w-grades">
+          <button class="grade g1" data-g="1">忘了<kbd>1</kbd></button>
+          <button class="grade g2" data-g="2">模糊<kbd>2</kbd></button>
+          <button class="grade g3" data-g="3">记得<kbd>3</kbd></button>
+          <button class="grade g4" data-g="4">轻松<kbd>4</kbd></button>
+        </div>
+      </div>
+    </section>
+    <aside class="w-detail" aria-label="详情">
+      <div class="w-box"><h3>例句（课文原句）</h3><div id="exBox"><p class="empty-note" style="padding:0;text-align:left">选择词条后显示例句。</p></div></div>
+      <div class="w-box"><h3>变形 / 变位</h3><div id="formBox"><p class="empty-note" style="padding:0;text-align:left">选择词条后显示变形信息。</p></div></div>
+      <div class="w-box">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>本课词列表（点选跳转）</span><span id="listCount" style="font-size:11px;color:#7d7367;font-weight:600"></span></h3>
+        <div id="wordList" style="max-height:340px;overflow:auto;display:grid;grid-template-columns:1fr;gap:8px"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="data/words-data.js"></script>
+<script src="data/word-forms.js"></script>
+<script src="words-page.js"></script>
+<script src="pwa.js?v=2.8.19"></script>
+</body>
+</html>

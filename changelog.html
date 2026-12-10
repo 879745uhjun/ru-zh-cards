@@ -48,8 +48,8 @@
   <div class="unit-brand">
     <div class="unit-mark">Я</div>
     <div>
-      <h1>更新日志</h1>
-      <p>版本变化 · 新功能 · 修复</p>
+      <h1>俄汉记忆卡</h1>
+      <p>СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</p>
     </div>
   </div>
   <div class="unit-controls">
@@ -57,6 +57,9 @@
     <a class="unit-btn primary" href="book.html">书首页</a>
   </div>
 </header>
+<style>.page-title-block{max-width:1320px;margin:0 auto;padding:22px 32px 0}.page-title-block h2{margin:0;font:650 24px/1.25 "Noto Serif SC","Songti SC",serif}.page-title-block p{margin:6px 0 0;font-size:12px;color:var(--muted)}</style>
+<div class="page-title-block"><h2>更新日志</h2><p>版本变化 · 新功能 · 修复</p></div>
+
 
 <div class="app-shell">
   <aside class="app-rail" id="appRail" aria-label="快捷导航"></aside>
@@ -65,10 +68,27 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.12</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.21</b>。</p>
     </div>
-    <div class="log-current">Beta v2.8.19</div>
+    <div class="log-current">Beta v2.8.21</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.8.21</span>
+      <span class="log-date">2026-12-10</span>
+    </div>
+    <h3 class="log-title">三合一首页两步式：先选书，再选单词 / 词组 / 语法</h3>
+    <ul>
+      <li>首页改为两步式：先选一本书（大学俄语 1 / 2 / 3），再在下面选要学的模块（单词 / 词组 / 语法），不再「上面选模块、下面又按课本选词组」重复跳转。大学俄语 1 可点选，其模块暂标「整理中」。</li>
+      <li>新增「单词」模块（words.html）：大学俄语 3 共 12 课 1022 词，逐词重音、词性释义、例句高亮与变形表，支持俄→汉 / 汉→俄切换、搜索、随机与四档评分（忘了 / 模糊 / 记得 / 轻松）。</li>
+      <li>新增「语法」模块（grammar.html）：12 课 198 题挖空练习，附规则、解析与易错点，支持筛选、搜索、随机与四档评分。</li>
+      <li>词组模块改为直达第 1 课背卡页（页内可切课），不再先进课本页多选一次课。</li>
+      <li>修复应用端左侧快捷栏「背卡片」点了卡几秒又弹回书首页：快捷入口改为带 deck 参数直达，不再经首页绕圈跳转。</li>
+      <li>书 3 第 9 课（民俗与节日）词组按测验稿补全：由 8 张补到 25 张，新增 17 条课文词组。</li>
+      <li>首页进度条统一统计三类条目（单词 1022 + 词组 693 + 语法 198，共 1913）。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -586,6 +606,6 @@
 <script src="sidebar.js"></script>
 <script src="pwa.js?v=2.8.1"></script>
 <script src="shelf.js"></script>
-<script src="app-rail.js?v=2.8.1"></script>
+<script src="app-rail.js?v=2.8.19-railfix1"></script>
 </body>
 </html>
