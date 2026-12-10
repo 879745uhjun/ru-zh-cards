@@ -223,7 +223,7 @@
     var m=/[?&]book=(b\d)/.exec(location.search);
     if(m&&MODS[m[1]]) return m[1];
     try{var v=localStorage.getItem(HOME_BOOK_KEY); if(MODS[v]) return v;}catch(e){}
-    try{var d=localStorage.getItem(DEF_KEY); if(d==='b2'||d==='b3') return d;}catch(e){}
+    try{var d=localStorage.getItem(DEF_KEY); if(d==='b1'||d==='b2'||d==='b3') return d;}catch(e){}
     return 'b3';
   }
   var bookKey=pickBook();

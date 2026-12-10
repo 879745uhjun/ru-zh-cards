@@ -11,7 +11,7 @@ try {
   if (!/[?&]pick=1/.test(location.search) &&
       localStorage.getItem('ru-zh-cards-open-mode-v1') === 'book') {
     var db = localStorage.getItem('ru-zh-cards-book-default-v1');
-    if (db === 'b2' || db === 'b3') location.replace('modules.html?book=' + db);
+    if (db === 'b1' || db === 'b2' || db === 'b3') location.replace('modules.html?book=' + db);
   }
 } catch (e) {}
 </script>
@@ -253,7 +253,7 @@ try {
   var defBook = (function () {
     try {
       var v = localStorage.getItem('ru-zh-cards-book-default-v1');
-      return (v === 'b2' || v === 'b3') ? v : '';
+      return (v === 'b1' || v === 'b2' || v === 'b3') ? v : '';
     } catch (e) { return ''; }
   })();
 
@@ -289,7 +289,7 @@ try {
   function readDef() {
     try {
       var v = localStorage.getItem(DEF_KEY);
-      return (v === 'b2' || v === 'b3') ? v : '';
+      return (v === 'b1' || v === 'b2' || v === 'b3') ? v : '';
     } catch (e) { return ''; }
   }
   var openMode = 'home';

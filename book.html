@@ -407,9 +407,11 @@ a{color:inherit}
     var w=document.querySelector('.top-links [data-mod="words"]');
     var ph=document.querySelector('.top-links [data-mod="phrase"]');
     var g=document.querySelector('.top-links [data-mod="grammar"]');
-    if(w) w.setAttribute('href','words.html?book='+BOOK);
-    if(ph){ ph.setAttribute('href','book.html?book='+BOOK); if(BOOK==='b1') ph.style.display='none'; }
-    if(g){ if(BOOK==='b1') g.style.display='none'; else g.setAttribute('href','grammar.html?book='+BOOK); }
+    var urlBook=(/[?&]book=(b\d)/.exec(location.search)||[])[1]||'';
+    var navBook=(urlBook==='b1')?'b1':BOOK;
+    if(w) w.setAttribute('href','words.html?book='+navBook);
+    if(ph){ ph.setAttribute('href','book.html?book='+navBook); if(navBook==='b1') ph.style.display='none'; }
+    if(g){ if(navBook==='b1') g.style.display='none'; else g.setAttribute('href','grammar.html?book='+navBook); }
   })();
 
   var DECKS_ALL=DECKS.slice();

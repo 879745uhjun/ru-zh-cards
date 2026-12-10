@@ -306,6 +306,8 @@ check('选书页可设默认课本', homeDefault.indexOf('data-def=') !== -1 &&
 check('选书页有启动模式开关', homeDefault.indexOf('ru-zh-cards-open-mode-v1') !== -1 &&
   homeDefault.indexOf('startupSw') !== -1);
 check('设了默认课本会直接跳转', homeDefault.indexOf("location.replace('modules.html?book='") !== -1);
+check('默认书覆盖 b1/b2/b3 直达板块页', homeDefault.indexOf("db === 'b1' || db === 'b2' || db === 'b3'") !== -1);
+check('课本页书1隐藏词组与语法切换', fs.readFileSync(path.join(base, 'book.html'), 'utf8').indexOf("navBook==='b1'") !== -1);
 check('词组界面有模块切换导航', ['book.html', 'index.html', 'unit.html'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
   return s.indexOf('module-switch') !== -1 && s.indexOf('words.html?book=') !== -1 && s.indexOf('grammar.html?book=') !== -1;
