@@ -216,10 +216,10 @@ check('离线缓存含板块页', fs.readFileSync(path.join(base, 'sw.js'), 'utf
 const wordsBook = load('data/words-data.js', 'RU_WORDS_BOOK');
 check('单词数据 1022 词', !!wordsBook && Array.isArray(wordsBook.items) && wordsBook.items.length === 1022, wordsBook && wordsBook.items ? String(wordsBook.items.length) : 'none');
 const wordsB1 = load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK');
-check('书1单词数据 614 词·17课', !!wordsB1 && Array.isArray(wordsB1.items) && wordsB1.items.length === 614 && Array.isArray(wordsB1.lessons) && wordsB1.lessons.length === 17, wordsB1 && wordsB1.items ? String(wordsB1.items.length) : 'none');
+check('书1单词数据 711 词·17课', !!wordsB1 && Array.isArray(wordsB1.items) && wordsB1.items.length === 711 && Array.isArray(wordsB1.lessons) && wordsB1.lessons.length === 17, wordsB1 && wordsB1.items ? String(wordsB1.items.length) : 'none');
 check('书1单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-b1-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B1_BOOK') && modulesSrc.includes('words.html?book=b1'));
 const wordsB2 = load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK');
-check('书2单词数据 856 词·12课', !!wordsB2 && Array.isArray(wordsB2.items) && wordsB2.items.length === 856 && Array.isArray(wordsB2.lessons) && wordsB2.lessons.length === 12, wordsB2 && wordsB2.items ? String(wordsB2.items.length) : 'none');
+check('书2单词数据 859 词·12课', !!wordsB2 && Array.isArray(wordsB2.items) && wordsB2.items.length === 859 && Array.isArray(wordsB2.lessons) && wordsB2.lessons.length === 12, wordsB2 && wordsB2.items ? String(wordsB2.items.length) : 'none');
 check('书2单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-b2-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B2_BOOK') && modulesSrc.includes('words.html?book=b2'));
 const grammarBook = load('data/grammar-data.js', 'GRAMMAR_BOOK');
 let grammarTotal = 0;

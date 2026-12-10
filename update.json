@@ -1,9 +1,9 @@
 {
-  "version": "2.8.31",
-  "generatedAt": "2026-12-10T12:47:25.336Z",
+  "version": "2.8.32",
+  "generatedAt": "2026-12-10T13:27:39.112Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 79,
-  "totalSize": 2150012,
+  "totalSize": 2163644,
   "files": [
     {
       "path": "app-rail.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 51706,
-      "sha1": "471bb137e56b7d8fbb2f0f6efa78a967a16fd888"
+      "size": 54340,
+      "sha1": "b7165b6223c2343143e49b4d5420ff31ccc4dad7"
     },
     {
       "path": "data/b2lesson1.js",
@@ -113,7 +113,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "f61ffbce604099fd9658b2cd3ddfb653296ba316"
+      "sha1": "140d989ac02ebef757053735474a511536845f91"
     },
     {
       "path": "data/extra-texts.js",
@@ -192,8 +192,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 38688,
-      "sha1": "b061b9e347ae9217df4cde4654a476bc4a5e1e75"
+      "size": 40665,
+      "sha1": "def82b75005b22b3b4de10a3fd3eb929afd53b0a"
     },
     {
       "path": "data/word-forms.js",
@@ -202,13 +202,13 @@
     },
     {
       "path": "data/words-b1-data.js",
-      "size": 56595,
-      "sha1": "a97255953ada7dfb5eff642612bb6f0416686d85"
+      "size": 65111,
+      "sha1": "d30b37833c5c7749ef5ea3ad28f96be0ee0e305e"
     },
     {
       "path": "data/words-b2-data.js",
-      "size": 81739,
-      "sha1": "e9b4568437a08487dffe73db822663f226d667ec"
+      "size": 82035,
+      "sha1": "02acd8b8ec00d8215e8b4d2b784152d8c98cf23a"
     },
     {
       "path": "data/words-data.js",
@@ -252,8 +252,8 @@
     },
     {
       "path": "home.html",
-      "size": 22413,
-      "sha1": "df588e42c168014b29503697c97826e7fd54e77a"
+      "size": 22401,
+      "sha1": "ca1635c2c6b2cef29392c682f7957a2b5c4415e7"
     },
     {
       "path": "hub.html",
@@ -282,8 +282,8 @@
     },
     {
       "path": "modules.html",
-      "size": 15425,
-      "sha1": "8d61fef0951f4929b08f20bea87e491700294963"
+      "size": 15646,
+      "sha1": "2b8656a58fad6f515af1c8840a1a63948ee7d057"
     },
     {
       "path": "plan.css",
@@ -348,7 +348,7 @@
     {
       "path": "sw.js",
       "size": 3183,
-      "sha1": "43a84525bbe9ca5ff25840ddf00de24d8aa2d13b"
+      "sha1": "10ac74c5c9f65a8928fd30bf8891272d14f333be"
     },
     {
       "path": "texts.css",
