@@ -1,6 +1,6 @@
 (function(){
-  var BOOK_PARAM = (new URLSearchParams(location.search).get('book')==='b1') ? 'b1' : 'b3';
-  var BOOK = BOOK_PARAM==='b1' ? (window.RU_WORDS_B1_BOOK || {lessons:[],items:[],bank:[]}) : (window.RU_WORDS_BOOK || {lessons:[],items:[],bank:[]});
+  var BOOK_PARAM = (new URLSearchParams(location.search).get('book')==='b1') ? 'b1' : ((new URLSearchParams(location.search).get('book')==='b2') ? 'b2' : 'b3');
+  var BOOK = BOOK_PARAM==='b1' ? (window.RU_WORDS_B1_BOOK || {lessons:[],items:[],bank:[]}) : (BOOK_PARAM==='b2' ? (window.RU_WORDS_B2_BOOK || {lessons:[],items:[],bank:[]}) : (window.RU_WORDS_BOOK || {lessons:[],items:[],bank:[]}));
   var LESSONS = BOOK.lessons || [];
   var ITEMS = BOOK.items || [];
   var BANK = (function(){ var b=BOOK.bank||[]; var m={}; if(Array.isArray(b)){ b.forEach(function(x){ if(x&&x.id) m[x.id]=x; }); } else { m=b; } return m; })();
@@ -10,7 +10,7 @@
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
   var progress = loadP();
   var state = { lesson: (LESSONS[0]&&LESSONS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'', dir:'ru2zh' };
-  var POS_KEY = BOOK_PARAM==='b1' ? 'ru-zh-words-pos-v1-b1' : 'ru-zh-words-pos-v1';
+  var POS_KEY = BOOK_PARAM==='b1' ? 'ru-zh-words-pos-v1-b1' : (BOOK_PARAM==='b2' ? 'ru-zh-words-pos-v1-b2' : 'ru-zh-words-pos-v1');
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope,dir:state.dir})); }catch(e){} }
   (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(LESSONS.some(function(l){return l.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(p.dir==='ru2zh'||p.dir==='zh2ru') state.dir=p.dir; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
 
@@ -188,9 +188,9 @@
     else if(e.key>='1'&&e.key<='4'){ grade(Number(e.key)); }
   });
 
-  if(BOOK_PARAM==='b1'){
-    var _sub=document.querySelector('.w-sub'); if(_sub) _sub.textContent='大学俄语 1 生词卡：重音与释义。按四档间隔复习（忘了/模糊/记得/轻松）。';
-    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('book.html')!==-1||h.indexOf('grammar.html')!==-1) a.style.display='none'; if(h==='words.html') a.setAttribute('href','words.html?book=b1'); });
+  if(BOOK_PARAM==='b1'||BOOK_PARAM==='b2'){
+    var _sub=document.querySelector('.w-sub'); if(_sub) _sub.textContent=(BOOK_PARAM==='b1'?'大学俄语 1':'大学俄语 2')+' 生词卡：重音与释义。按四档间隔复习（忘了/模糊/记得/轻松）。';
+    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h==='words.html') a.setAttribute('href','words.html?book='+BOOK_PARAM); if(BOOK_PARAM==='b1'&&(h.indexOf('book.html')!==-1||h.indexOf('grammar.html')!==-1)) a.style.display='none'; if(BOOK_PARAM==='b2'&&h.indexOf('book.html')!==-1) a.setAttribute('href','book.html?book=b2'); if(BOOK_PARAM==='b2'&&h.indexOf('grammar.html')!==-1) a.setAttribute('href','grammar.html?book=b2'); });
     ['exSection','formSection'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display='none'; });
   }
   try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; if(dirEl) dirEl.value=state.dir; }catch(e){}
