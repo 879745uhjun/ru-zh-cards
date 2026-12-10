@@ -168,53 +168,11 @@ try {
     <div>
       <div class="kicker">УЧЕБНИКИ · 课本 · 第一步</div>
       <h2>先选一本书</h2>
-      <p class="sub">点一本书选中它，下面再选要学的内容（单词 / 词组 / 语法）。没接入的模块会标“整理中”。</p>
+      <p class="sub">点一本书进入板块选择页，再选要学的内容（单词 / 词组 / 语法）。没接入的模块会标“整理中”。</p>
     </div>
   </div>
 
   <div class="books-grid" id="books"></div>
-
-  <div class="section-head" id="modulesSection">
-    <div>
-      <div class="kicker">МОДУЛИ · 学习模块 · 第二步</div>
-      <h2>再选要学习的内容 <span class="sel-book" id="selBookName">· 大学俄语 3</span></h2>
-      <p class="sub" id="modSub">当前这本书的内容如下；单词 / 语法目前只接入大学俄语 3。</p>
-    </div>
-    <div class="aside"><a href="#progress">今日进度</a></div>
-  </div>
-
-  <div class="books-grid" style="margin-bottom:6px">
-    <a class="book mod-word" id="modWords" href="words.html?book=b3">
-      <div class="book-top">
-        <div class="no">С</div>
-        <div><div class="t">单词</div><div class="ru">СЛОВА · 生词与变形</div></div>
-        <span class="chip" id="modWordsChip" style="border-color:#c8d8cc;color:#355f45;background:#eef5f0">已接入</span>
-      </div>
-      <p class="desc" id="modWordsDesc">大学俄语 3 生词：逐词重音、词性释义、课文例句高亮，并保留变格 / 变位表。</p>
-      <div class="stats" id="modWordsStats"><div class="stat"><b>1022</b><span>词条 WORDS</span></div><div class="stat"><b>888</b><span>例句 EXAMPLES</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
-      <div class="foot-line"><span id="modWordsFoot">进入单词</span> <span class="arr" aria-hidden="true">→</span></div>
-    </a>
-    <a class="book mod-phrase" id="modPhrase" href="index.html?deck=lesson1">
-      <div class="book-top">
-        <div class="no">Ф</div>
-        <div><div class="t">词组</div><div class="ru">ФРАЗЫ · 课本短语</div></div>
-        <span class="chip" id="modPhraseChip" style="border-color:#e3c9c4;color:#8d2a22;background:#fbf1ef">已接入</span>
-      </div>
-      <p class="desc" id="modPhraseDesc">按课本的核心短语与句子，俄汉对照与互测。直达第 1 课背卡页，页内可切课。</p>
-      <div class="stats" id="modPhraseStats"><div class="stat"><b>676</b><span>词组 PHRASES</span></div><div class="stat"><b>2</b><span>课本 BOOKS</span></div><div class="stat"><b>21</b><span>课 LESSONS</span></div></div>
-      <div class="foot-line"><span id="modPhraseFoot">进入词组</span> <span class="arr" aria-hidden="true">→</span></div>
-    </a>
-    <a class="book mod-grammar" id="modGrammar" href="grammar.html?book=b3">
-      <div class="book-top">
-        <div class="no">Г</div>
-        <div><div class="t">语法</div><div class="ru">ГРАММАТИКА · 规则与挖空</div></div>
-        <span class="chip" id="modGrammarChip" style="border-color:#e4d6bc;color:#7a5a2f;background:#faf5ea">已接入</span>
-      </div>
-      <p class="desc" id="modGrammarDesc">按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。</p>
-      <div class="stats" id="modGrammarStats"><div class="stat"><b>198</b><span>题 ITEMS</span></div><div class="stat"><b>24</b><span>语法点 POINTS</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
-      <div class="foot-line"><span id="modGrammarFoot">进入语法</span> <span class="arr" aria-hidden="true">→</span></div>
-    </a>
-  </div>
 
   <div class="pagefoot">
     <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
@@ -329,8 +287,8 @@ try {
       '<p class="desc">' + b.desc + '</p>' +
       '<div class="stats">' + stats + '</div>' +
       '<div class="book-actions">' +
-        '<div class="foot-line add">' + (isSel ? '✓ 已选这本书，去下面选内容' : '选这本书') +
-          '<span class="arr" aria-hidden="true">↓</span></div>' +
+        '<div class="foot-line add">' + (isSel ? '进入这本书 · 选板块' : '选这本书，进入板块页') +
+          '<span class="arr" aria-hidden="true">→</span></div>' +
         (b.ok ? '<button type="button" class="default-btn' + (isDef ? ' on' : '') +
           '" data-def="' + b.key + '">' + (isDef ? '✓ 默认课本' : '设为默认') + '</button>' : '') +
       '</div>' +
@@ -354,42 +312,12 @@ try {
 
   document.getElementById('books').innerHTML = html;
   }
-  var MODS = {
-    b3:{name:'大学俄语 3',
-      words:{on:1,href:'words.html?book=b3',chip:'已接入',desc:'大学俄语 3 生词：逐词重音、词性释义、课文例句高亮，并保留变格 / 变位表。',stats:[['1022','词条 WORDS'],['888','例句 EXAMPLES'],['12','课 LESSONS']],foot:'进入单词'},
-      phrase:{on:1,href:'index.html?deck=lesson1',chip:'已接入',desc:'大学俄语 3 词组与句子，俄汉对照与互测。直达第 1 课背卡页，页内可切课。',stats:[['385','卡片 CARDS'],['9','课 LESSONS'],['36','篇课文 TEXTS']],foot:'进入词组'},
-      grammar:{on:1,href:'grammar.html?book=b3',chip:'已接入',desc:'按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。',stats:[['198','题 ITEMS'],['24','语法点 POINTS'],['12','课 LESSONS']],foot:'进入语法'}},
-    b2:{name:'大学俄语 2',
-      words:{on:0,chip:'整理中',desc:'大学俄语 2 单词尚未接入，先学词组。',stats:[['—','词条 WORDS'],['—','例句 EXAMPLES'],['12','课 LESSONS']],foot:'单词整理中'},
-      phrase:{on:1,href:'index.html?deck=b2-1',chip:'已接入',desc:'大学俄语 2 核心短语卡（docx 词组表 308 条）：直达第 1 课背卡页，页内可切课。',stats:[['308','卡片 CARDS'],['12','课 LESSONS']],foot:'进入词组'},
-      grammar:{on:0,chip:'整理中',desc:'大学俄语 2 语法尚未接入，先学词组。',stats:[['—','题 ITEMS'],['—','语法点 POINTS'],['12','课 LESSONS']],foot:'语法整理中'}},
-    b1:{name:'大学俄语 1',
-      words:{on:0,chip:'整理中',desc:'生词总表已整理（18 课 522 词），卡片尚未接入。',stats:[['522','生词 WORDS'],['18','课 LESSONS'],['—','卡片 CARDS']],foot:'单词整理中'},
-      phrase:{on:0,chip:'整理中',desc:'大学俄语 1 词组尚未做成卡片，等卡片做好后开放。',stats:[['—','卡片 CARDS'],['18','课 LESSONS']],foot:'词组整理中'},
-      grammar:{on:0,chip:'整理中',desc:'大学俄语 1 语法尚未接入。',stats:[['—','题 ITEMS'],['18','课 LESSONS']],foot:'语法整理中'}}
-  };
-  function applyBook(key){
-    var m=MODS[key]||MODS.b3;
-    var n=document.getElementById('selBookName'); if(n) n.textContent='· '+m.name;
-    var sub=document.getElementById('modSub'); if(sub) sub.textContent='当前：'+m.name+'。没接入的模块会标“整理中”，不可进入。';
-    [['Words','words'],['Phrase','phrase'],['Grammar','grammar']].forEach(function(pair){
-      var card=document.getElementById('mod'+pair[0]); if(!card) return;
-      var cfg=m[pair[1]];
-      if(cfg.on){card.setAttribute('href',cfg.href);card.classList.remove('mod-disabled');}else{card.setAttribute('href','#');card.classList.add('mod-disabled');}
-      var chip=document.getElementById('mod'+pair[0]+'Chip'); if(chip) chip.textContent=cfg.chip;
-      var desc=document.getElementById('mod'+pair[0]+'Desc'); if(desc) desc.textContent=cfg.desc;
-      var foot=document.getElementById('mod'+pair[0]+'Foot'); if(foot) foot.textContent=cfg.foot;
-      var stats=document.getElementById('mod'+pair[0]+'Stats');
-      if(stats) stats.innerHTML=cfg.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
-    });
-  }
-  function selectBook(key,scroll){
+  function selectBook(key){
     selectedBook=key;
     try{localStorage.setItem(HOME_BOOK_KEY,key);}catch(e){}
-    renderBooks(); applyBook(key);
-    if(scroll){var t=document.getElementById('modulesSection'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});}
+    location.href='modules.html?book='+encodeURIComponent(key);
   }
-  renderBooks(); applyBook(selectedBook);
+  renderBooks();
 
   /* 底部：启动时直接进入默认课本 */
   var startup = document.createElement('div');
@@ -411,7 +339,7 @@ try {
       var card = e.target.closest('[data-book]');
       if (!card) return;
       e.preventDefault();
-      selectBook(card.getAttribute('data-book'), true);
+      selectBook(card.getAttribute('data-book'));
       return;
     }
     e.preventDefault();

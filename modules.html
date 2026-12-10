@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ece4d6">
+<title>俄汉记忆卡 · 选板块</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --bg:#ece4d6;--paper:#fffdf8;--ink:#1e2a37;--soft:#5e574d;--muted:#8b8072;--line:#d8ccba;
+    --accent:#b23a2f;--accent-deep:#8d2a22;--accent-soft:#f2ddd8;--gold:#b68a4d;
+    --ru:"Times New Roman",Cambria,"Liberation Serif",serif;
+    --zh:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+    --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);background-color:var(--bg);
+    background-image:radial-gradient(circle at 12% 0%,rgba(255,255,255,.92),transparent 36%),
+      radial-gradient(circle at 94% 90%,rgba(178,58,47,.08),transparent 38%),
+      radial-gradient(rgba(30,42,55,.055) 1px,transparent 1px);
+    background-size:auto,auto,22px 22px}
+  .wrap{max-width:1180px;margin:0 auto;padding:30px 28px 56px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:44px}
+  .brand-mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-family:var(--ru);font-size:27px;
+    box-shadow:0 10px 22px rgba(143,43,35,.22),inset 0 1px 0 rgba(255,255,255,.25)}
+  .brand-name{font-size:16px;font-weight:700;line-height:1.2}
+  .brand-sub{margin-top:3px;color:var(--muted);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase}
+  .ver{margin-left:6px;padding:1px 6px;border:1px solid #d9b6ad;border-radius:5px;
+    color:var(--accent-deep);font-family:var(--mono);font-size:8.5px;vertical-align:2px}
+  .back-btn{margin-left:auto;flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,253,248,.7);color:var(--accent-deep);font-size:12px;font-weight:600;text-decoration:none}
+  .back-btn:hover{border-color:#dcc0b9}
+  .hero{max-width:860px;margin-bottom:8px}
+  .eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .hero h1{margin:8px 0 0;font-family:var(--zh);font-size:34px;font-weight:650;letter-spacing:.02em}
+  .hero p{margin:10px 0 0;max-width:640px;color:var(--muted);font-size:13px;line-height:1.8}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:30px 0 14px;padding-top:24px;border-top:1px solid rgba(216,204,186,.85)}
+  .section-head .kicker{color:var(--accent);font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+  .section-head h2{margin:0;font-family:var(--zh);font-size:21px;font-weight:650;letter-spacing:.01em}
+  .section-head .sub{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+  .section-head .aside{font-size:11px;color:var(--muted);white-space:nowrap}
+  .section-head .aside a{color:var(--accent-deep);text-decoration:none}
+  .section-head .aside a:hover{text-decoration:underline}
+  .books-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+  html,body{overflow-x:hidden}
+  .book{min-width:0}
+  .book{position:relative;display:flex;flex-direction:column;gap:0;padding:20px 20px 18px;border-radius:16px;min-height:236px;
+    background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 30px rgba(30,42,55,.07);
+    text-decoration:none;color:inherit;transition:transform .16s,box-shadow .16s,border-color .16s}
+  .book:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(30,42,55,.12);border-color:#cbbca6}
+  .book-top{display:flex;align-items:flex-start;gap:12px}
+  .no{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    font-family:var(--ru);font-size:23px;color:#fff;background:linear-gradient(150deg,#a8362c,#7d251e);
+    box-shadow:0 6px 14px rgba(143,43,35,.24)}
+  .t{font-family:var(--zh);font-size:17px;font-weight:650;letter-spacing:.01em;line-height:1.3}
+  .ru{margin-top:4px;color:var(--muted);font-size:9.5px;letter-spacing:.06em}
+  .chip{margin-left:auto;flex:none;padding:3px 8px;border-radius:999px;font-size:9px;letter-spacing:.04em;
+    border:1px solid #cfd8cd;color:#3f5c47;background:#f0f4ef}
+  .desc{margin:14px 0 0;color:var(--soft);font-size:12px;line-height:1.8;flex:1 1 auto;min-height:66px}
+  .stats{display:flex;gap:22px;margin-top:16px;padding-top:14px;border-top:1px solid #efe6d8}
+  .stat b{display:block;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.02em}
+  .stat span{display:block;margin-top:3px;color:var(--muted);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
+  .foot-line{margin-top:14px;min-height:18px;display:flex;align-items:center;gap:8px;color:var(--accent-deep);
+    font-size:11px;font-weight:600;letter-spacing:.01em}
+  .foot-line .arr{margin-left:auto;font-size:14px;color:#b9ab96}
+  .pagefoot{margin-top:38px;padding-top:18px;border-top:1px solid rgba(216,204,186,.8);
+    display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:11px}
+  .pagefoot a{color:var(--muted);text-decoration:none}
+  .pagefoot a:hover{color:var(--accent-deep)}
+  .pagefoot .dot{color:#c8bba7}
+  .mod-word .no{background:linear-gradient(150deg,#4f7a5f,#345241)}
+  .mod-phrase .no{background:linear-gradient(150deg,#a8362c,#7d251e)}
+  .mod-grammar .no{background:linear-gradient(150deg,#8a6a3a,#5f4522)}
+  .book.mod-disabled{opacity:.62}
+  .book.mod-disabled .foot-line{color:var(--muted)}
+  .sel-book{color:var(--accent-deep);font-weight:650}
+  @media (max-width:900px){.books-grid{grid-template-columns:1fr}}
+  @media (max-width:620px){
+    .wrap{padding:22px 18px 44px}
+    .hero h1{font-size:26px}
+    .books-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="brand-mark">Я</div>
+    <div>
+      <div class="brand-name">俄汉记忆卡 <span class="ver" id="verBadge">BETA</span></div>
+      <div class="brand-sub">СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</div>
+    </div>
+    <a class="back-btn" href="home.html?pick=1">← 换一本书</a>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">НОВЫЙ ВОСТОК · 学习台</div>
+    <h1>单词、词组、语法，一处学习</h1>
+    <p>围绕《大学俄语》整理三类卡片：单词看重音与变形，词组按课本背诵，语法做挖空与规则巩固。都在同一个应用里，进度保存在本机。</p>
+  </div>
+
+  <div class="section-head" id="modulesSection">
+    <div>
+      <div class="kicker">МОДУЛИ · 学习模块 · 第二步</div>
+      <h2>再选要学习的内容 <span class="sel-book" id="selBookName">· 大学俄语 3</span></h2>
+      <p class="sub" id="modSub">当前这本书的内容如下；单词 / 语法目前只接入大学俄语 3。</p>
+    </div>
+    <div class="aside"><a href="home.html?pick=1#progress">今日进度</a></div>
+  </div>
+
+  <div class="books-grid" style="margin-bottom:6px">
+    <a class="book mod-word" id="modWords" href="words.html?book=b3">
+      <div class="book-top">
+        <div class="no">С</div>
+        <div><div class="t">单词</div><div class="ru">СЛОВА · 生词与变形</div></div>
+        <span class="chip" id="modWordsChip" style="border-color:#c8d8cc;color:#355f45;background:#eef5f0">已接入</span>
+      </div>
+      <p class="desc" id="modWordsDesc">大学俄语 3 生词：逐词重音、词性释义、课文例句高亮，并保留变格 / 变位表。</p>
+      <div class="stats" id="modWordsStats"><div class="stat"><b>1022</b><span>词条 WORDS</span></div><div class="stat"><b>888</b><span>例句 EXAMPLES</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
+      <div class="foot-line"><span id="modWordsFoot">进入单词</span> <span class="arr" aria-hidden="true">→</span></div>
+    </a>
+    <a class="book mod-phrase" id="modPhrase" href="index.html?deck=lesson1">
+      <div class="book-top">
+        <div class="no">Ф</div>
+        <div><div class="t">词组</div><div class="ru">ФРАЗЫ · 课本短语</div></div>
+        <span class="chip" id="modPhraseChip" style="border-color:#e3c9c4;color:#8d2a22;background:#fbf1ef">已接入</span>
+      </div>
+      <p class="desc" id="modPhraseDesc">按课本的核心短语与句子，俄汉对照与互测。直达第 1 课背卡页，页内可切课。</p>
+      <div class="stats" id="modPhraseStats"><div class="stat"><b>676</b><span>词组 PHRASES</span></div><div class="stat"><b>2</b><span>课本 BOOKS</span></div><div class="stat"><b>21</b><span>课 LESSONS</span></div></div>
+      <div class="foot-line"><span id="modPhraseFoot">进入词组</span> <span class="arr" aria-hidden="true">→</span></div>
+    </a>
+    <a class="book mod-grammar" id="modGrammar" href="grammar.html?book=b3">
+      <div class="book-top">
+        <div class="no">Г</div>
+        <div><div class="t">语法</div><div class="ru">ГРАММАТИКА · 规则与挖空</div></div>
+        <span class="chip" id="modGrammarChip" style="border-color:#e4d6bc;color:#7a5a2f;background:#faf5ea">已接入</span>
+      </div>
+      <p class="desc" id="modGrammarDesc">按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。</p>
+      <div class="stats" id="modGrammarStats"><div class="stat"><b>198</b><span>题 ITEMS</span></div><div class="stat"><b>24</b><span>语法点 POINTS</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
+      <div class="foot-line"><span id="modGrammarFoot">进入语法</span> <span class="arr" aria-hidden="true">→</span></div>
+    </a>
+  </div>
+
+  <div class="pagefoot">
+    <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
+    <span class="dot">·</span>
+    <a href="download.html">桌面版下载</a>
+    <span class="dot">·</span>
+    <a href="changelog.html">更新日志</a>
+    <span class="dot">·</span>
+    <a href="sources.html">来源查询</a>
+  </div>
+
+</div>
+
+<script src="data/versions.js?v=2.8.19"></script>
+<script>
+(function () {
+  'use strict';
+  var HOME_BOOK_KEY = 'ru-zh-cards-home-book-v1';
+  var DEF_KEY = 'ru-zh-cards-book-default-v1';
+  var MODS = {
+    b3:{name:'大学俄语 3',
+      words:{on:1,href:'words.html?book=b3',chip:'已接入',desc:'大学俄语 3 生词：逐词重音、词性释义、课文例句高亮，并保留变格 / 变位表。',stats:[['1022','词条 WORDS'],['888','例句 EXAMPLES'],['12','课 LESSONS']],foot:'进入单词'},
+      phrase:{on:1,href:'index.html?deck=lesson1',chip:'已接入',desc:'大学俄语 3 词组与句子，俄汉对照与互测。直达第 1 课背卡页，页内可切课。',stats:[['385','卡片 CARDS'],['9','课 LESSONS'],['36','篇课文 TEXTS']],foot:'进入词组'},
+      grammar:{on:1,href:'grammar.html?book=b3',chip:'已接入',desc:'按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。',stats:[['198','题 ITEMS'],['24','语法点 POINTS'],['12','课 LESSONS']],foot:'进入语法'}},
+    b2:{name:'大学俄语 2',
+      words:{on:0,chip:'整理中',desc:'大学俄语 2 单词尚未接入，先学词组。',stats:[['—','词条 WORDS'],['—','例句 EXAMPLES'],['12','课 LESSONS']],foot:'单词整理中'},
+      phrase:{on:1,href:'index.html?deck=b2-1',chip:'已接入',desc:'大学俄语 2 核心短语卡（docx 词组表 308 条）：直达第 1 课背卡页，页内可切课。',stats:[['308','卡片 CARDS'],['12','课 LESSONS']],foot:'进入词组'},
+      grammar:{on:0,chip:'整理中',desc:'大学俄语 2 语法尚未接入，先学词组。',stats:[['—','题 ITEMS'],['—','语法点 POINTS'],['12','课 LESSONS']],foot:'语法整理中'}},
+    b1:{name:'大学俄语 1',
+      words:{on:0,chip:'整理中',desc:'生词总表已整理（18 课 522 词），卡片尚未接入。',stats:[['522','生词 WORDS'],['18','课 LESSONS'],['—','卡片 CARDS']],foot:'单词整理中'},
+      phrase:{on:0,chip:'整理中',desc:'大学俄语 1 词组尚未做成卡片，等卡片做好后开放。',stats:[['—','卡片 CARDS'],['18','课 LESSONS']],foot:'词组整理中'},
+      grammar:{on:0,chip:'整理中',desc:'大学俄语 1 语法尚未接入。',stats:[['—','题 ITEMS'],['18','课 LESSONS']],foot:'语法整理中'}}
+  };
+  function applyBook(key){
+    var m=MODS[key]||MODS.b3;
+    var n=document.getElementById('selBookName'); if(n) n.textContent='· '+m.name;
+    var sub=document.getElementById('modSub'); if(sub) sub.textContent='当前：'+m.name+'。没接入的模块会标“整理中”，不可进入。';
+    [['Words','words'],['Phrase','phrase'],['Grammar','grammar']].forEach(function(pair){
+      var card=document.getElementById('mod'+pair[0]); if(!card) return;
+      var cfg=m[pair[1]];
+      if(cfg.on){card.setAttribute('href',cfg.href);card.classList.remove('mod-disabled');}else{card.setAttribute('href','#');card.classList.add('mod-disabled');}
+      var chip=document.getElementById('mod'+pair[0]+'Chip'); if(chip) chip.textContent=cfg.chip;
+      var desc=document.getElementById('mod'+pair[0]+'Desc'); if(desc) desc.textContent=cfg.desc;
+      var foot=document.getElementById('mod'+pair[0]+'Foot'); if(foot) foot.textContent=cfg.foot;
+      var stats=document.getElementById('mod'+pair[0]+'Stats');
+      if(stats) stats.innerHTML=cfg.stats.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+    });
+  }
+  function pickBook(){
+    var m=/[?&]book=(b\d)/.exec(location.search);
+    if(m&&MODS[m[1]]) return m[1];
+    try{var v=localStorage.getItem(HOME_BOOK_KEY); if(MODS[v]) return v;}catch(e){}
+    try{var d=localStorage.getItem(DEF_KEY); if(d==='b2'||d==='b3') return d;}catch(e){}
+    return 'b3';
+  }
+  var bookKey=pickBook();
+  try{localStorage.setItem(HOME_BOOK_KEY,bookKey);}catch(e){}
+  applyBook(bookKey);
+
+  var V = window.RU_ZH_VERSIONS || {};
+  var cur = V.current || (V.versions && V.versions[0] && V.versions[0].version) || '';
+  var badge = document.getElementById('verBadge');
+  if (badge && cur) badge.textContent = 'BETA v' + cur;
+})();
+</script>
+</body>
+</html>

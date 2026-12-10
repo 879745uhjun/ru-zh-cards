@@ -61,7 +61,7 @@ GUARD_JS.forEach(function (file) {
   check(file + ' 未被写坏', size > 200, size + 'B');
 });
 const GUARD_HTML = ['index.html', 'book.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html',
-  'changelog.html', 'download.html', 'single.html'];
+  'changelog.html', 'download.html', 'single.html', 'modules.html'];
 GUARD_HTML.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
@@ -154,7 +154,7 @@ check('app.js 支持 quiz 参数', appJs.includes('params.get(\'quiz\')') && app
 check('删除状态键存在', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('ru-zh-cards-deleted-v1'));
 check('备份包含 deleted', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('deleted: loadDeleted()'));
 check('每课数据都挂在页面上', GUARD_HTML.filter(function (f) { return f !== 'single.html' && f !== 'download.html'; }).every(function (f) {
-  if (f === 'texts.html' || f === 'changelog.html') return true;
+  if (f === 'texts.html' || f === 'changelog.html' || f === 'modules.html') return true;
   const source = fs.readFileSync(path.join(base, f), 'utf8');
   return source.includes('data/lesson6.js');
 }));
@@ -199,6 +199,16 @@ check('整体首页可进入书3 / 书2', homeSrc.includes('book.html?book=b3') 
 check('整体首页列出三本书', (homeSrc.match(/id: 'book[123]'/g) || []).length === 3);
 check('网页默认进入整体首页', fs.readFileSync(path.join(base, 'index.html'), 'utf8').includes("location.replace('home.html')"));
 check('离线缓存含整体首页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./home.html'"));
+
+// ---- 两页式：首页只选书，板块页按 ?book= 选模块 ----
+const modulesPath = path.join(base, 'modules.html');
+check('板块页 modules.html 存在', fs.existsSync(modulesPath));
+const modulesSrc = fs.existsSync(modulesPath) ? fs.readFileSync(modulesPath, 'utf8') : '';
+check('选书页跳转到板块页', homeSrc.indexOf('modules.html?book=') !== -1);
+check('选书页不再内嵌板块区', homeSrc.indexOf('modulesSection') === -1 && homeSrc.indexOf('id="modWords"') === -1);
+check('板块页三模块齐全', modulesSrc.indexOf('id="modWords"') !== -1 && modulesSrc.indexOf('id="modPhrase"') !== -1 && modulesSrc.indexOf('id="modGrammar"') !== -1);
+check('板块页按 book 参数选模块', modulesSrc.indexOf('[?&]book=') !== -1 && modulesSrc.indexOf('words.html?book=') !== -1 && modulesSrc.indexOf('grammar.html?book=') !== -1);
+check('离线缓存含板块页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./modules.html'"));
 
 const winSrc = fs.readFileSync(path.join(base, 'app-desktop/src/Program.cs'), 'utf8');
 check('Windows 桌面端启动页为 home.html', winSrc.indexOf('/home.html"') !== -1 && winSrc.indexOf('/book.html"') === -1);
