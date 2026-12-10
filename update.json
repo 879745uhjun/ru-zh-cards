@@ -1,9 +1,9 @@
 {
-  "version": "2.8.21",
-  "generatedAt": "2026-12-10T10:03:19.501Z",
+  "version": "2.8.22",
+  "generatedAt": "2026-12-10T10:08:41.061Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 75,
-  "totalSize": 1876658,
+  "totalSize": 1878120,
   "files": [
     {
       "path": "app-rail.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 44150,
-      "sha1": "390232f34135ebab480d3c9995a7972caf893943"
+      "size": 44972,
+      "sha1": "b68187ff79faefda6a0da2f31ca11260fc9f3d7c"
     },
     {
       "path": "data/b2lesson1.js",
@@ -57,8 +57,8 @@
     },
     {
       "path": "data/b2lesson12.js",
-      "size": 3220,
-      "sha1": "17aef31538dd267dd055def9127063a8605614d0"
+      "size": 3243,
+      "sha1": "24ed5a54d1812d601227803fb95e5d6d15f20b74"
     },
     {
       "path": "data/b2lesson2.js",
@@ -113,7 +113,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "7dc4ee36c3ad9aaa3a450799152fdcacff4789a1"
+      "sha1": "8b0681d44af193e1a146e44a2e71ce48234c539a"
     },
     {
       "path": "data/extra-texts.js",
@@ -187,8 +187,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 33112,
-      "sha1": "d83c88fe2b34d3c8451f391b60aa4f50a1473339"
+      "size": 33729,
+      "sha1": "2e56f46492d2fbc689f988e2c8152104fd3f4adf"
     },
     {
       "path": "data/word-forms.js",
@@ -328,7 +328,7 @@
     {
       "path": "sw.js",
       "size": 3082,
-      "sha1": "d34d4700c508e87ecaca77e3f6a6f54ff5c3ea67"
+      "sha1": "69558851776062667d9d3dc2291088faee8a20c8"
     },
     {
       "path": "texts.css",
