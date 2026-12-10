@@ -110,7 +110,7 @@
   var q=document;
   var w=q.querySelector('[data-mod="words"]'), ph=q.querySelector('[data-mod="phrase"]'), g=q.querySelector('[data-mod="grammar"]');
   if(w) w.setAttribute('href','words.html?book='+bk);
-  if(ph) ph.setAttribute('href','book.html?book='+bk);
+  if(ph) ph.setAttribute('href','index.html?deck='+(bk==='b2'?'b2-1':'lesson1'));
   if(g) g.setAttribute('href','grammar.html?book='+bk);
 })();
 </script>

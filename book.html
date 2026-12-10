@@ -411,7 +411,7 @@ a{color:inherit}
     var urlBook=(/[?&]book=(b\d)/.exec(location.search)||[])[1]||'';
     var navBook=(urlBook==='b1')?'b1':BOOK;
     if(w) w.setAttribute('href','words.html?book='+navBook);
-    if(ph){ ph.setAttribute('href','book.html?book='+navBook); if(navBook==='b1') ph.style.display='none'; }
+    if(ph){ ph.setAttribute('href','index.html?deck='+(navBook==='b2'?'b2-1':'lesson1')); if(navBook==='b1') ph.style.display='none'; }
     if(g){ if(navBook==='b1') g.style.display='none'; else g.setAttribute('href','grammar.html?book='+navBook); }
   })();
 

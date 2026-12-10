@@ -311,6 +311,10 @@ check('课本页书1隐藏词组与语法切换', fs.readFileSync(path.join(base
 check('模块切换样式全站统一引用', ['words.html', 'grammar.html', 'book.html', 'index.html', 'unit.html'].every(function (f) {
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('module-switch.css') !== -1;
 }) && fs.existsSync(path.join(base, 'module-switch.css')));
+check('词组切换直达背卡页', ['words-page.js', 'grammar-page.js', 'book.html', 'index.html', 'unit.html'].every(function (f) {
+  const s = fs.readFileSync(path.join(base, f), 'utf8');
+  return s.indexOf('index.html?deck=') !== -1 && s.indexOf('b2-1') !== -1 && s.indexOf('lesson1') !== -1;
+}));
 check('词组界面有模块切换导航', ['book.html', 'index.html', 'unit.html'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
   return s.indexOf('module-switch') !== -1 && s.indexOf('words.html?book=') !== -1 && s.indexOf('grammar.html?book=') !== -1;

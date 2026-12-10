@@ -157,7 +157,8 @@
   try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; }catch(e){}
   if(BOOK_PARAM==='b2'){
     var _gsub=document.querySelector('.w-sub'); if(_gsub) _gsub.textContent='大学俄语 2 语法挖空：先填空，再看规则与例句出处。按四档间隔复习。';
-    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('words.html')!==-1) a.setAttribute('href','words.html?book=b2'); if(h.indexOf('book.html')!==-1) a.setAttribute('href','book.html?book=b2'); if(h==='grammar.html') a.setAttribute('href','grammar.html?book=b2'); });
+    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('words.html')!==-1) a.setAttribute('href','words.html?book=b2'); if(h.indexOf('book.html')!==-1) a.setAttribute('href','index.html?deck=b2-1'); if(h==='grammar.html') a.setAttribute('href','grammar.html?book=b2'); });
   }
+  if(BOOK_PARAM==='b3'){ document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('book.html')!==-1) a.setAttribute('href','index.html?deck=lesson1'); }); }
   renderStats(); buildQueue(); render();
 })();

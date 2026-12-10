@@ -190,9 +190,10 @@
 
   if(BOOK_PARAM==='b1'||BOOK_PARAM==='b2'){
     var _sub=document.querySelector('.w-sub'); if(_sub) _sub.textContent=(BOOK_PARAM==='b1'?'大学俄语 1':'大学俄语 2')+' 生词卡：重音与释义。按四档间隔复习（忘了/模糊/记得/轻松）。';
-    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h==='words.html') a.setAttribute('href','words.html?book='+BOOK_PARAM); if(BOOK_PARAM==='b1'&&(h.indexOf('book.html')!==-1||h.indexOf('grammar.html')!==-1)) a.style.display='none'; if(BOOK_PARAM==='b2'&&h.indexOf('book.html')!==-1) a.setAttribute('href','book.html?book=b2'); if(BOOK_PARAM==='b2'&&h.indexOf('grammar.html')!==-1) a.setAttribute('href','grammar.html?book=b2'); });
+    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h==='words.html') a.setAttribute('href','words.html?book='+BOOK_PARAM); if(BOOK_PARAM==='b1'&&(h.indexOf('book.html')!==-1||h.indexOf('grammar.html')!==-1)) a.style.display='none'; if(BOOK_PARAM==='b2'&&h.indexOf('book.html')!==-1) a.setAttribute('href','index.html?deck=b2-1'); if(BOOK_PARAM==='b2'&&h.indexOf('grammar.html')!==-1) a.setAttribute('href','grammar.html?book=b2'); });
     ['exSection','formSection'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display='none'; });
   }
+  if(BOOK_PARAM==='b3'){ document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('book.html')!==-1) a.setAttribute('href','index.html?deck=lesson1'); }); }
   try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; if(dirEl) dirEl.value=state.dir; }catch(e){}
   renderStats(); buildQueue(); render();
 })();
