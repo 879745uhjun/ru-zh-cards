@@ -112,6 +112,7 @@
       + (c.a?'<p style="font:700 26px/1.5 Times New Roman,serif;color:#8f2b23;margin:0 0 8px">'+esc(c.a)+'</p>':'')
       + (c.full?'<p style="font:18px/1.8 Times New Roman,serif;color:#1f2a38;margin:0 0 8px">'+esc(c.full)+'</p>':'')
       + (c.zh?'<p style="font:15px/1.7 Noto Serif SC,serif;color:#5f574c;margin:0 0 10px">'+esc(c.zh)+'</p>':'')
+      + (c.src?'<p style="font-size:12px;color:#8a7d6a;margin:0 0 8px"><b>出处：</b>'+esc(c.src)+'</p>':'')
       + (c.rule?'<p style="font-size:13px;line-height:1.8;color:#3e3a33;margin:0 0 8px"><b>规则：</b>'+esc(c.rule)+'</p>':'')
       + (c.note?'<p style="font-size:12px;line-height:1.75;color:#7a6e5d;background:#f7f2e8;border-radius:10px;padding:10px 12px;margin:0 0 8px">'+esc(c.note)+'</p>':'')
       + (c.trap?'<p style="font-size:12px;line-height:1.75;color:#8f2b23;background:#fbf1ef;border:1px solid #ead9d4;border-radius:10px;padding:10px 12px;margin:0"><b>易错：</b>'+esc(c.trap)+'</p>':'')

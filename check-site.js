@@ -207,6 +207,7 @@ const modulesSrc = fs.existsSync(modulesPath) ? fs.readFileSync(modulesPath, 'ut
 check('选书页跳转到板块页', homeSrc.indexOf('modules.html?book=') !== -1);
 check('选书页不再内嵌板块区', homeSrc.indexOf('modulesSection') === -1 && homeSrc.indexOf('id="modWords"') === -1);
 check('板块页三模块齐全', modulesSrc.indexOf('id="modWords"') !== -1 && modulesSrc.indexOf('id="modPhrase"') !== -1 && modulesSrc.indexOf('id="modGrammar"') !== -1);
+check('书1在板块页不显示词组板块', modulesSrc.indexOf("key==='b1'") !== -1 && modulesSrc.indexOf('modPhrase') !== -1);
 check('板块页按 book 参数选模块', modulesSrc.indexOf('[?&]book=') !== -1 && modulesSrc.indexOf('words.html?book=') !== -1 && modulesSrc.indexOf('grammar.html?book=') !== -1);
 check('离线缓存含板块页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./modules.html'"));
 

@@ -182,6 +182,8 @@
   };
   function applyBook(key){
     var m=MODS[key]||MODS.b3;
+    /* 书1没有词组板块：不显示词组卡（单词/语法仍标整理中） */
+    var ph=document.getElementById('modPhrase'); if(ph) ph.style.display=(key==='b1')?'none':'';
     var n=document.getElementById('selBookName'); if(n) n.textContent='· '+m.name;
     var sub=document.getElementById('modSub'); if(sub) sub.textContent='当前：'+m.name+'。没接入的模块会标“整理中”，不可进入。';
     [['Words','words'],['Phrase','phrase'],['Grammar','grammar']].forEach(function(pair){
