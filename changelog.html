@@ -68,10 +68,23 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.32</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.8.33</b>。</p>
     </div>
-    <div class="log-current">Beta v2.8.32</div>
+    <div class="log-current">Beta v2.8.33</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.8.33</span>
+      <span class="log-date">2026-12-10</span>
+    </div>
+    <h3 class="log-title">修复选书页卡片点不动、板块页脚本语法错误</h3>
+    <ul>
+      <li>选书页：启动开关相关变量误声明在渲染函数内，导致点击处理器未注册、点书无反应，已移到外层作用域并加回归检查。</li>
+      <li>板块页：书2单词配置多了一个括号，整页脚本失效（切书仍显示书3内容），已修复；内联脚本新增语法守卫检查。</li>
+      <li>板块页新增「进入课本首页」直达链（大学俄语 2 / 3），与词组直达背卡页并存。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -96,6 +109,19 @@
       <li>大学俄语 1 生词补入附录 А–И 段中课次可确定者 93 条（总数 521 → 614 词，仍为第1–17课）；OCR 课次错位定不下来的 98 条未收录，不乱猜。第 18 课为复习课、词典无 (18) 标注新词。</li>
       <li>大学俄语 2 生词补入此前剔除的错位释义条目 93 条（逐条回附录与各课生词区校对，总数 763 → 856 词）；余 2 条词形 OCR 残缺未收。</li>
       <li>大学俄语 2 语法补 1 条顺序数词课件例句（共 81 题）；大学俄语 3 语法再补 14 条课本例句（摘句总数 155 → 169 题，自编剩 29 题并标注）。</li>
+    </ul>
+  </section>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.8.33</span>
+      <span class="log-date">2026-12-10</span>
+    </div>
+    <h3 class="log-title">修复选书页卡片点不动、板块页脚本语法错误</h3>
+    <ul>
+      <li>选书页：启动开关相关变量误声明在渲染函数内，导致点击处理器未注册、点书无反应，已移到外层作用域并加回归检查。</li>
+      <li>板块页：书2单词配置多了一个括号，整页脚本失效（切书仍显示书3内容），已修复；内联脚本新增语法守卫检查。</li>
+      <li>板块页新增「进入课本首页」直达链（大学俄语 2 / 3），与词组直达背卡页并存。</li>
     </ul>
   </section>
 

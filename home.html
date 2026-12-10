@@ -284,6 +284,23 @@ try {
     try { var v = localStorage.getItem(HOME_BOOK_KEY); if (v === 'b1' || v === 'b2' || v === 'b3') return v; } catch (e) {}
     return 'b3';
   })();
+  var DEF_KEY = 'ru-zh-cards-book-default-v1';
+  var MODE_KEY = 'ru-zh-cards-open-mode-v1';
+  function readDef() {
+    try {
+      var v = localStorage.getItem(DEF_KEY);
+      return (v === 'b2' || v === 'b3') ? v : '';
+    } catch (e) { return ''; }
+  }
+  var openMode = 'home';
+  try { openMode = localStorage.getItem(MODE_KEY) === 'book' ? 'book' : 'home'; } catch (e) {}
+
+  function bookName(key) {
+    var hit = BOOKS.filter(function (b) { return b.key === key; })[0];
+    return hit ? hit.title : '';
+  }
+
+
   function renderBooks() {
   var html = BOOKS.map(function (b) {
     var tag = 'a';
@@ -309,22 +326,6 @@ try {
       '</div>' +
     '</' + tag + '>';
   }).join('');
-  var DEF_KEY = 'ru-zh-cards-book-default-v1';
-  var MODE_KEY = 'ru-zh-cards-open-mode-v1';
-  function readDef() {
-    try {
-      var v = localStorage.getItem(DEF_KEY);
-      return (v === 'b2' || v === 'b3') ? v : '';
-    } catch (e) { return ''; }
-  }
-  var openMode = 'home';
-  try { openMode = localStorage.getItem(MODE_KEY) === 'book' ? 'book' : 'home'; } catch (e) {}
-
-  function bookName(key) {
-    var hit = BOOKS.filter(function (b) { return b.key === key; })[0];
-    return hit ? hit.title : '';
-  }
-
   document.getElementById('books').innerHTML = html;
   }
   function selectBook(key){
