@@ -1,5 +1,5 @@
 /* 模块切换导航：全站统一位置（标题栏右侧）与样式 */
-.module-switch{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.module-switch{display:flex;flex:none;gap:6px;flex-wrap:wrap;align-items:center}
 .module-switch a{padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;
   background:rgba(255,253,248,.72);font:600 12px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   color:#344150;text-decoration:none;white-space:nowrap}
