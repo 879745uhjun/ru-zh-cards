@@ -5,6 +5,9 @@
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
   var progress = loadP();
   var state = { lesson:(UNITS[0]&&UNITS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'' };
+  var POS_KEY = 'ru-zh-grammar-pos-v1';
+  function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope})); }catch(e){} }
+  (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(UNITS.some(function(u){return u.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function accent(s){ return esc(s); }
   function shuffle(a){ var x=a.slice(); for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=x[i]; x[i]=x[j]; x[j]=t; } return x; }
@@ -99,6 +102,7 @@
     var body=document.getElementById('cardBody');
     if(!list.length){ body.innerHTML='<p class="empty-note">这个范围里没有题目。换成「本课全部 / 全部待复习」或清空搜索。</p>'; document.getElementById('counter').textContent='0 / 0'; document.getElementById('pagerPos').textContent='0 / 0'; document.getElementById('progBar').style.width='0%'; renderList(); return; }
     if(state.index>=list.length) state.index=0;
+    savePos();
     var c=list[state.index]; var u=unit(c._ln||state.lesson);
     document.getElementById('deckTag').textContent='第 '+(c._ln||state.lesson)+' 课 · '+((u&&u.title)||'')+' · '+esc(c.secTitle||'');
     document.getElementById('counter').textContent=(state.index+1)+' / '+list.length+(state.scope==='dueAll'?'（全库待复习）':'');
@@ -148,5 +152,6 @@
     else if(e.key==='ArrowRight'){ next(1); }
     else if(e.key>='1'&&e.key<='4'){ grade(Number(e.key)); }
   });
+  try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; }catch(e){}
   renderStats(); buildQueue(); render();
 })();

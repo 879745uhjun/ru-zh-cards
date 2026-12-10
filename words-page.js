@@ -9,6 +9,9 @@
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
   var progress = loadP();
   var state = { lesson: (LESSONS[0]&&LESSONS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'', dir:'ru2zh' };
+  var POS_KEY = 'ru-zh-words-pos-v1';
+  function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope,dir:state.dir})); }catch(e){} }
+  (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(LESSONS.some(function(l){return l.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(p.dir==='ru2zh'||p.dir==='zh2ru') state.dir=p.dir; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
 
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function accentize(ru){
@@ -133,6 +136,7 @@
       document.getElementById('progBar').style.width='0%'; renderWordList(); return;
     }
     if(state.index>=list.length) state.index=0;
+    savePos();
     var it=list[state.index];
     var total=lessonItems(state.lesson).length;
     var lessonTitle = (LESSONS.find(function(l){return l.n===state.lesson;})||{}).title||'';
@@ -183,5 +187,6 @@
     else if(e.key>='1'&&e.key<='4'){ grade(Number(e.key)); }
   });
 
+  try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; if(dirEl) dirEl.value=state.dir; }catch(e){}
   renderStats(); buildQueue(); render();
 })();

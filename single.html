@@ -7364,6 +7364,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   var PLAN_KEY = 'ru-zh-cards-plan-v1';
   var QUIZ_KEY = 'ru-zh-cards-quiz-v1';
   var DELETED_KEY = 'ru-zh-cards-deleted-v1';
+  var UNIFIED_KEY = 'ru-zh-unified-progress-v1';
   var BUILTIN_DECK = window.RU_ZH_DECK;
   var BUILTIN_LESSON1 = window.RU_ZH_LESSON1;
   var BUILTIN_LESSON2 = window.RU_ZH_LESSON2;
@@ -8320,6 +8321,37 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     } catch (err) {
       // 忽略本地存储失败。
     }
+    syncUnifiedPhraseProgress();
+  }
+
+  /* 词组旧进度（mastered/review）镜像到统一进度键（前缀 p:），供首页统计与单词/语法共用。
+     mastered -> g3 记得（到期日取 schedule，无则 +3 天）；review -> g1（到期即现在）；取消标记同步删除。 */
+  function syncUnifiedPhraseProgress() {
+    try {
+      var uni = {};
+      try { uni = JSON.parse(localStorage.getItem(UNIFIED_KEY) || '{}') || {}; } catch (e) { uni = {}; }
+      var changed = false;
+      Object.keys(uni).forEach(function (k) {
+        if (k.indexOf('p:') === 0 && !state.progress[k.slice(2)]) { delete uni[k]; changed = true; }
+      });
+      Object.keys(state.progress).forEach(function (key) {
+        var status = state.progress[key];
+        if (status !== 'mastered' && status !== 'review') return;
+        var due = Date.now();
+        if (status === 'mastered') {
+          due = Date.now() + 3 * 86400000;
+          var sch = state.schedule && state.schedule[key];
+          if (sch && sch.due) {
+            var parts = String(sch.due).split('-');
+            if (parts.length === 3) due = new Date(+parts[0], +parts[1] - 1, +parts[2], 12).getTime();
+          }
+        }
+        var prev = uni['p:' + key] || {};
+        uni['p:' + key] = { g: status === 'mastered' ? 3 : 1, due: due, seen: prev.seen || 1, last: Date.now(), from: 'phrase-v0.2' };
+        changed = true;
+      });
+      if (changed) localStorage.setItem(UNIFIED_KEY, JSON.stringify(uni));
+    } catch (err) {}
   }
 
   function dateKey(date) {
@@ -10665,6 +10697,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
       state.decks = loadDecks();
       state.progress = loadProgress();
       state.schedule = loadSchedule();
+      syncUnifiedPhraseProgress();
       state.gap = loadGap();
       var ui = loadUI();
       state.quizSettings = loadQuizSettings();
@@ -11008,8 +11041,18 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 <script src="app-rail.js?v=2.8.19-railfix1"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.8.24",
+  "current": "2.8.25",
   "versions": [
+    {
+      "version": "2.8.25",
+      "label": "Beta v2.8.25",
+      "date": "2026-12-10",
+      "items": [
+        "词组卡旧进度（已掌握 / 需复习）同步进统一进度：已掌握按“记得”档并沿用原复习日期，需复习立即到期；取消标记同步删除。首页进度条现在把词组、单词、语法三类一起统计。",
+        "单词页和语法页保存并恢复上次位置（课次、题号、范围，单词页含方向），刷新或重新进入不用从头背起。",
+        "自动检查覆盖单词 / 语法两页与数据（1022 词、198 题），CI 同步检查这两个页面的脚本。"
+      ]
+    },
     {
       "version": "2.8.24",
       "label": "Beta v2.8.24",

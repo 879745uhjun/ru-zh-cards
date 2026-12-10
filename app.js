@@ -10,6 +10,7 @@
   var PLAN_KEY = 'ru-zh-cards-plan-v1';
   var QUIZ_KEY = 'ru-zh-cards-quiz-v1';
   var DELETED_KEY = 'ru-zh-cards-deleted-v1';
+  var UNIFIED_KEY = 'ru-zh-unified-progress-v1';
   var BUILTIN_DECK = window.RU_ZH_DECK;
   var BUILTIN_LESSON1 = window.RU_ZH_LESSON1;
   var BUILTIN_LESSON2 = window.RU_ZH_LESSON2;
@@ -966,6 +967,37 @@
     } catch (err) {
       // 忽略本地存储失败。
     }
+    syncUnifiedPhraseProgress();
+  }
+
+  /* 词组旧进度（mastered/review）镜像到统一进度键（前缀 p:），供首页统计与单词/语法共用。
+     mastered -> g3 记得（到期日取 schedule，无则 +3 天）；review -> g1（到期即现在）；取消标记同步删除。 */
+  function syncUnifiedPhraseProgress() {
+    try {
+      var uni = {};
+      try { uni = JSON.parse(localStorage.getItem(UNIFIED_KEY) || '{}') || {}; } catch (e) { uni = {}; }
+      var changed = false;
+      Object.keys(uni).forEach(function (k) {
+        if (k.indexOf('p:') === 0 && !state.progress[k.slice(2)]) { delete uni[k]; changed = true; }
+      });
+      Object.keys(state.progress).forEach(function (key) {
+        var status = state.progress[key];
+        if (status !== 'mastered' && status !== 'review') return;
+        var due = Date.now();
+        if (status === 'mastered') {
+          due = Date.now() + 3 * 86400000;
+          var sch = state.schedule && state.schedule[key];
+          if (sch && sch.due) {
+            var parts = String(sch.due).split('-');
+            if (parts.length === 3) due = new Date(+parts[0], +parts[1] - 1, +parts[2], 12).getTime();
+          }
+        }
+        var prev = uni['p:' + key] || {};
+        uni['p:' + key] = { g: status === 'mastered' ? 3 : 1, due: due, seen: prev.seen || 1, last: Date.now(), from: 'phrase-v0.2' };
+        changed = true;
+      });
+      if (changed) localStorage.setItem(UNIFIED_KEY, JSON.stringify(uni));
+    } catch (err) {}
   }
 
   function dateKey(date) {
@@ -3311,6 +3343,7 @@
       state.decks = loadDecks();
       state.progress = loadProgress();
       state.schedule = loadSchedule();
+      syncUnifiedPhraseProgress();
       state.gap = loadGap();
       var ui = loadUI();
       state.quizSettings = loadQuizSettings();

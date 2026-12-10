@@ -55,19 +55,20 @@ check('同义卡已合并', decks.reduce(function (n, deck) {
 
 // 脏写守卫：任何源码文件被写成极小内容都直接失败
 const GUARD_JS = ['app.js', 'unit.js', 'plan.js', 'sources.js', 'texts.js', 'sidebar.js', 'global-search.js',
-  'version-update.js', 'pwa.js', 'sw.js', 'check-site.js', 'build-sources.js', 'build-single.js', 'build-version-data.js'];
+  'version-update.js', 'pwa.js', 'sw.js', 'check-site.js', 'build-sources.js', 'build-single.js', 'build-version-data.js',
+  'app-rail.js', 'words-page.js', 'grammar-page.js'];
 GUARD_JS.forEach(function (file) {
   const size = fs.statSync(path.join(base, file)).size;
   check(file + ' 未被写坏', size > 200, size + 'B');
 });
 const GUARD_HTML = ['index.html', 'book.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html',
-  'changelog.html', 'download.html', 'single.html', 'modules.html'];
+  'changelog.html', 'download.html', 'single.html', 'modules.html', 'home.html', 'words.html', 'grammar.html'];
 GUARD_HTML.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
 });
 const GUARD_DATA = ['data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js',
-  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js'];
+  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/word-forms.js', 'data/grammar-data.js'];
 GUARD_DATA.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 200 && source.indexOf('window.') !== -1, source.length + 'B');
@@ -154,7 +155,7 @@ check('app.js 支持 quiz 参数', appJs.includes('params.get(\'quiz\')') && app
 check('删除状态键存在', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('ru-zh-cards-deleted-v1'));
 check('备份包含 deleted', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('deleted: loadDeleted()'));
 check('每课数据都挂在页面上', GUARD_HTML.filter(function (f) { return f !== 'single.html' && f !== 'download.html'; }).every(function (f) {
-  if (f === 'texts.html' || f === 'changelog.html' || f === 'modules.html') return true;
+  if (f === 'texts.html' || f === 'changelog.html' || f === 'modules.html' || f === 'home.html' || f === 'words.html' || f === 'grammar.html') return true;
   const source = fs.readFileSync(path.join(base, f), 'utf8');
   return source.includes('data/lesson6.js');
 }));
@@ -210,6 +211,17 @@ check('板块页三模块齐全', modulesSrc.indexOf('id="modWords"') !== -1 && 
 check('书1在板块页不显示词组板块', modulesSrc.indexOf("key==='b1'") !== -1 && modulesSrc.indexOf('modPhrase') !== -1);
 check('板块页按 book 参数选模块', modulesSrc.indexOf('[?&]book=') !== -1 && modulesSrc.indexOf('words.html?book=') !== -1 && modulesSrc.indexOf('grammar.html?book=') !== -1);
 check('离线缓存含板块页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./modules.html'"));
+
+// ---- 单词/语法页与统一进度、位置保存 ----
+const wordsBook = load('data/words-data.js', 'RU_WORDS_BOOK');
+check('单词数据 1022 词', !!wordsBook && Array.isArray(wordsBook.items) && wordsBook.items.length === 1022, wordsBook && wordsBook.items ? String(wordsBook.items.length) : 'none');
+const grammarBook = load('data/grammar-data.js', 'GRAMMAR_BOOK');
+let grammarTotal = 0;
+if (grammarBook && Array.isArray(grammarBook.units)) grammarBook.units.forEach(function (u) { grammarTotal += (u.cards || []).length; });
+check('语法数据 198 题', grammarTotal === 198, String(grammarTotal));
+check('单词/语法页挂载各自数据', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-data.js') && fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-data.js'));
+check('词组进度镜像统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('syncUnifiedPhraseProgress') && fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('ru-zh-cards-progress-v0.2'));
+check('单词/语法页保存位置', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('ru-zh-words-pos-v1') && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').includes('ru-zh-grammar-pos-v1'));
 
 const winSrc = fs.readFileSync(path.join(base, 'app-desktop/src/Program.cs'), 'utf8');
 check('Windows 桌面端启动页为 home.html', winSrc.indexOf('/home.html"') !== -1 && winSrc.indexOf('/book.html"') === -1);

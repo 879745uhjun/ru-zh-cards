@@ -26,7 +26,7 @@ jobs:
           if ! git rev-parse "$base" >/dev/null 2>&1; then base="$(git rev-list --max-parents=0 HEAD | tail -1)"; fi
           files=$(git diff --name-only "$base" HEAD || true)
           echo "$files"
-          if echo "$files" | grep -Eq '(^|/)(app\.js|unit\.js|plan\.js|sources\.js|texts\.js|sidebar\.js|global-search\.js|version-update\.js|pwa\.js|sw\.js)$|\.html$|\.css$|^data/'; then
+          if echo "$files" | grep -Eq '(^|/)(app\.js|unit\.js|plan\.js|sources\.js|texts\.js|sidebar\.js|global-search\.js|version-update\.js|pwa\.js|sw\.js|words-page\.js|grammar-page\.js|app-rail\.js)$|\.html$|\.css$|^data/'; then
             echo "ui=true" >> "$GITHUB_OUTPUT"
           else
             echo "ui=false" >> "$GITHUB_OUTPUT"
@@ -53,6 +53,8 @@ jobs:
           node --check version-update.js
           node --check sw.js
           node --check pwa.js
+          node --check words-page.js
+          node --check grammar-page.js
       - name: Verify version data is generated from changelog
         run: |
           node build-version-data.js

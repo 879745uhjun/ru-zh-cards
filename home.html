@@ -379,7 +379,15 @@ try {
     var total=w+p+g;
     var set=function(id,v){var e=document.getElementById(id); if(e) e.textContent=v;};
     set('sTotal', total||'—');
-    // unified progress (words/grammar share ru-zh-unified-progress-v1; phrases migrate later, show — if none)
+    // unified progress (words/grammar/phrases share ru-zh-unified-progress-v1)
+    // 词组旧进度先镜像进统一键（mastered->记得g3按schedule到期，review->g1到期现在），再统计。
+    try{
+      var oldP=JSON.parse(localStorage.getItem('ru-zh-cards-progress-v0.2')||'{}')||{};
+      var oldS=JSON.parse(localStorage.getItem('ru-zh-cards-schedule-v0.3')||'{}')||{};
+      var uni=JSON.parse(localStorage.getItem('ru-zh-unified-progress-v1')||'{}')||{};
+      Object.keys(oldP).forEach(function(k){ var st=oldP[k]; if(st!=='mastered'&&st!=='review') return; var due=Date.now(); if(st==='mastered'){ var sch=oldS[k]; var parts=sch&&sch.due?String(sch.due).split('-'):null; due=(parts&&parts.length===3)?new Date(+parts[0],+parts[1]-1,+parts[2],12).getTime():Date.now()+3*86400000; } var prev=uni['p:'+k]||{}; uni['p:'+k]={g:st==='mastered'?3:1,due:due,seen:prev.seen||1,last:Date.now(),from:'phrase-v0.2'}; });
+      localStorage.setItem('ru-zh-unified-progress-v1',JSON.stringify(uni));
+    }catch(e){}
     var due=0, done=0;
     try{
       var pr=JSON.parse(localStorage.getItem('ru-zh-unified-progress-v1')||'{}')||{};
