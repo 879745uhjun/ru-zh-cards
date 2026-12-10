@@ -58,6 +58,36 @@
 @media (max-width:1180px){.w-layout{grid-template-columns:280px minmax(0,1fr)}.w-detail{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:none}}
 @media (max-width:980px){.w-layout{grid-template-columns:1fr}.w-detail{grid-template-columns:1fr}.w-extra{grid-template-columns:1fr}.w-stats{width:100%}}
 </style>
+
+<style>
+/* 主页面固定：整页不滚动，三栏各自内部滚动；页眉压缩 */
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column}
+header.unit-header{flex:none}
+.w-main{flex:1;min-height:0;width:100%;max-width:1320px;margin:0 auto;box-sizing:border-box;
+  display:flex;flex-direction:column;padding:10px 20px 12px}
+.w-head{flex:none;margin-bottom:10px}
+.w-head h2{font-size:22px}
+.w-sub{display:none}
+.w-stat{padding:6px 10px;min-width:72px}
+.w-stat b{font-size:16px}
+.w-layout{flex:1;min-height:0;align-items:stretch}
+.w-layout>aside.w-panel{display:flex;flex-direction:column;min-height:0}
+.w-lessons{flex:1;min-height:0;max-height:none;overflow-y:auto}
+.w-layout>section{min-height:0;display:flex}
+.w-layout>section>.w-panel{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+.w-body{flex:1;min-height:0;padding-top:20px;padding-bottom:8px}
+.w-detail{overflow-y:auto;min-height:0;padding-right:4px;box-sizing:border-box}
+@media (max-width:1180px){
+  .w-layout{overflow-y:auto}
+  .w-detail{overflow:visible}
+  .w-lessons{max-height:40vh;flex:none}
+}
+@media (max-width:980px){
+  .w-layout{overflow-y:auto}
+  .w-lessons{max-height:34vh}
+}
+</style>
 </head>
 <body>
 <header class="unit-header">
