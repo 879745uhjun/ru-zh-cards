@@ -315,6 +315,9 @@ check('词组切换直达背卡页', ['words-page.js', 'grammar-page.js', 'book.
   const s = fs.readFileSync(path.join(base, f), 'utf8');
   return s.indexOf('index.html?deck=') !== -1 && s.indexOf('b2-1') !== -1 && s.indexOf('lesson1') !== -1;
 }));
+check('单词语法页词组按 data-mod 匹配', ['words.html', 'grammar.html'].every(function (f) {
+  return fs.readFileSync(path.join(base, f), 'utf8').indexOf('data-mod="phrase"') !== -1;
+}) && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').indexOf("a.dataset.mod==='phrase'") !== -1 && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf("a.dataset.mod==='phrase'") !== -1);
 check('词组界面有模块切换导航', ['book.html', 'index.html', 'unit.html'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
   return s.indexOf('module-switch') !== -1 && s.indexOf('words.html?book=') !== -1 && s.indexOf('grammar.html?book=') !== -1;
