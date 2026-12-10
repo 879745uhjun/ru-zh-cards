@@ -6,3 +6,9 @@
 .module-switch a:hover{background:#fff}
 .module-switch a.active{background:#1f2a38;border-color:#1f2a38;color:#fff}
 .module-switch a.active:hover{background:#1f2a38}
+/* 顶栏不换行：切换导航始终停在首行右侧末尾（窄宽时顶栏内横向滚动兜底） */
+.top-actions,.top-links,.unit-controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.top-actions::-webkit-scrollbar,.top-links::-webkit-scrollbar,.unit-controls::-webkit-scrollbar{display:none}
+.top-actions .btn{padding:7px 10px}
+.top-actions .kbd-hint{display:none}
+.mode-switch button{padding:7px 10px}
