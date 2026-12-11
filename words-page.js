@@ -4,7 +4,7 @@
   var LESSONS = BOOK.lessons || [];
   var ITEMS = BOOK.items || [];
   var BANK = (function(){ var b=BOOK.bank||[]; var m={}; if(Array.isArray(b)){ b.forEach(function(x){ if(x&&x.id) m[x.id]=x; }); } else { m=b; } return m; })();
-  var FORMS = window.RU_WORDS_FORMS || {};
+  var FORMS = BOOK_PARAM==='b1' ? (window.RU_WORDS_B1_FORMS || {}) : (BOOK_PARAM==='b2' ? (window.RU_WORDS_B2_FORMS || {}) : (window.RU_WORDS_FORMS || {}));
   var KEY = 'ru-zh-unified-progress-v1';
   function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
@@ -201,7 +201,6 @@
   if(BOOK_PARAM==='b1'||BOOK_PARAM==='b2'){
     var _sub=document.querySelector('.w-sub'); if(_sub) _sub.textContent=(BOOK_PARAM==='b1'?'大学俄语 1':'大学俄语 2')+' 生词卡：重音与释义。按四档间隔复习（忘了/模糊/记得/轻松）。';
     document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(a.dataset.mod==='phrase'){ if(BOOK_PARAM==='b1') a.style.display='none'; else a.setAttribute('href','index.html?deck='+(BOOK_PARAM==='b2'?'b2-1':'lesson1')); } if(h==='words.html') a.setAttribute('href','words.html?book='+BOOK_PARAM); if(BOOK_PARAM==='b1'&&h.indexOf('grammar.html')!==-1) a.style.display='none'; if(BOOK_PARAM==='b2'&&h.indexOf('grammar.html')!==-1) a.setAttribute('href','grammar.html?book=b2'); });
-    var _fx=document.getElementById('formSection'); if(_fx) _fx.style.display='none';
     if(BOOK_PARAM==='b2'){ var _ex=document.getElementById('exSection'); if(_ex) _ex.style.display='none'; }
   }
   if(BOOK_PARAM==='b3'){ document.querySelectorAll('.module-switch a').forEach(function(a){ if(a.dataset.mod==='phrase') a.setAttribute('href','index.html?deck=lesson1'); }); }

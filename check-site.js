@@ -245,7 +245,7 @@ check('语法数据 198 题', grammarTotal === 198, String(grammarTotal));
 const grammarB2 = load('data/grammar-b2-data.js', 'GRAMMAR_B2_BOOK');
 let grammarB2Total = 0;
 if (grammarB2 && Array.isArray(grammarB2.units)) grammarB2.units.forEach(function (u) { grammarB2Total += (u.cards || []).length; });
-check('书2语法数据 81 题', grammarB2Total === 81, String(grammarB2Total));
+check('书2语法数据 86 题', grammarB2Total === 86, String(grammarB2Total));
 const grammarB1 = load('data/grammar-b1-data.js', 'GRAMMAR_B1_BOOK');
 let grammarB1Total = 0;
 if (grammarB1 && Array.isArray(grammarB1.units)) grammarB1.units.forEach(function (u) { grammarB1Total += (u.cards || []).length; });
@@ -338,6 +338,11 @@ check('全局设置三页共用同一键', ['words-page.js', 'grammar-page.js', 
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('ru-zh-cards-settings-v1') !== -1;
 }));
 check('背卡页范围下拉与四档评分', fs.readFileSync(path.join(base, 'index.html'), 'utf8').indexOf('id="scopeSel"') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1);
+check('书1书2单词变形表', (function () {
+  const f1 = load('data/words-b1-forms.js', 'RU_WORDS_B1_FORMS');
+  const f2 = load('data/words-b2-forms.js', 'RU_WORDS_B2_FORMS');
+  return !!f1 && Object.keys(f1).length === 528 && !!f2 && Object.keys(f2).length === 616;
+})());
 check('更新弹窗限定首页且日志条目不重复', fs.readFileSync(path.join(base, 'version-update.js'), 'utf8').indexOf("_pg !== 'home.html'") !== -1 && (function () {
   const spans = fs.readFileSync(path.join(base, 'changelog.html'), 'utf8').match(/<span class="log-version">([^<]+)<\/span>/g) || [];
   return new Set(spans).size === spans.length;
