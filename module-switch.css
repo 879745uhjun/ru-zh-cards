@@ -243,3 +243,11 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page .ph-ru{font-size:15px}
   body.phrase-page .src-text{font-family:"Times New Roman",Cambria,serif;font-size:14px}
 }
+/* 2.9.13 手机实机：词组页翻页/评分行窄屏换行均分 */
+@media (max-width:760px){
+  body.phrase-page .w-pager{flex-wrap:wrap}
+  body.phrase-page #revealBtn{order:4;flex:1 1 100%;justify-content:center;min-height:44px}
+  body.phrase-page #prevBtn,body.phrase-page #nextBtn{flex:1;justify-content:center;min-height:44px}
+  body.phrase-page #gradeRow .grades4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body.phrase-page #gradeRow .grade4{min-width:0;padding:10px 2px}
+}

@@ -129,6 +129,11 @@ body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
   .w-layout>aside.w-panel{flex:none}
   .w-box{padding:14px}
   input[type="search"],input[type="text"],select{font-size:16px}
+  .w-pager{flex-wrap:wrap}
+  .w-pager #revealBtn{order:4;flex:1 1 100%;justify-content:center;min-height:44px}
+  .w-pager #prevBtn,.w-pager #nextBtn{flex:1;justify-content:center;min-height:44px}
+  .w-grades{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grade{min-width:0;padding:10px 2px}
 }
 @media (min-width:761px){
   .w-box p,.w-box li{font-size:14px}
