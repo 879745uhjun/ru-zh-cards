@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.9.20</title>
+<title>俄汉记忆卡 · Beta v2.9.21</title>
 
 <style>
 :root{
@@ -666,67 +666,6 @@ body{padding-top:46px;}
   .unit-header{top:44px!important;}
 }
 @media print{.global-sidebar{display:none!important;}body{padding-top:0!important;padding-bottom:0!important;}.unit-header{top:0!important;}}
-
-</style>
-<style>
-/* version update modal */
-.version-modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:22px}
-.version-modal[hidden]{display:none}
-.version-backdrop{position:absolute;inset:0;background:rgba(27,35,45,.48);backdrop-filter:blur(7px)}
-.version-panel{position:relative;width:min(620px,100%);max-height:min(90vh,760px);display:flex;flex-direction:column;border-radius:24px;background:var(--paper);border:1px solid rgba(216,205,187,.95);box-shadow:0 34px 90px rgba(20,28,38,.3);overflow:hidden;animation:versionPop .22s ease-out}
-@keyframes versionPop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-.version-head{position:relative;padding:28px 30px 17px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fffdf8,#f7ede0)}
-.version-eyebrow{color:var(--accent);font-size:8px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-.version-badge{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:8.5px;font-weight:800;letter-spacing:.05em}
-.version-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.version-head h2{margin:9px 0 0;font-family:var(--zh);font-size:27px;line-height:1.2;font-weight:600}
-.version-head p{margin:7px 0 0;color:var(--muted);font-size:10.5px;line-height:1.7}
-.version-close{position:absolute;right:18px;top:18px;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:rgba(255,253,248,.7);color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
-.version-close:hover{color:var(--accent);border-color:#d8b0a7}
-.version-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:18px 30px 4px;scrollbar-width:thin}
-.version-scroll::-webkit-scrollbar{width:7px}
-.version-scroll::-webkit-scrollbar-thumb{background:#d8cbb8;border-radius:99px}
-.version-item{position:relative;padding:0 0 20px 24px;border-left:1px solid #e3d6c3;margin-left:5px}
-.version-item:last-child{padding-bottom:8px}
-.version-item::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:#cbbba3;border:2px solid var(--paper);box-shadow:0 0 0 1px #cbbba3}
-.version-item.current::before{background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.version-item-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.version-item-head strong{font-family:var(--mono);font-size:12px;letter-spacing:.03em}
-.version-item-head time{font-family:var(--mono);font-size:8px;color:#a29583;margin-left:auto}
-.version-now{color:var(--accent);font-size:7.5px;font-weight:800;letter-spacing:.1em;background:var(--accent-soft);border-radius:99px;padding:2px 6px}
-.version-item ul{margin:0;padding:0 0 0 12px;color:#5d564c;font-size:11.5px;line-height:1.85}
-.version-item li{margin:2px 0;padding-left:2px}
-.version-item li::marker{color:#c9a77a}
-.version-summary{color:var(--muted);font-size:10px;margin:0 0 5px}
-.version-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:13px 30px 15px;background:#fbf6ed}
-.version-remember{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:9.5px;cursor:pointer;user-select:none}
-.version-remember input{width:14px;height:14px;accent-color:var(--accent)}
-.version-actions{display:flex;align-items:center;gap:10px}
-.version-link{color:var(--muted);font-size:9.5px;text-decoration:underline;text-underline-offset:3px}
-.version-link:hover{color:var(--accent)}
-.version-ok{border:0;border-radius:999px;background:var(--accent);color:#fff;padding:9px 18px;font-size:10.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(178,58,47,.22)}
-.version-ok:hover{background:var(--accent-deep)}
-@media(max-width:620px){
- .version-modal{padding:14px;align-items:center}
- .version-panel{width:min(620px,100%);max-height:84dvh;border-radius:22px}
- .version-head{padding:24px 20px 14px}
- .version-head h2{font-size:23px}
- .version-scroll{padding:16px 20px 2px}
- .version-foot{padding:11px 20px calc(12px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:9px}
- .version-remember{order:2;width:auto}
- .version-actions{order:1;width:100%;display:flex;flex-direction:column-reverse;align-items:stretch;gap:8px}
- .version-link{order:2;text-align:center;white-space:normal;line-height:1.5}
- .version-ok{order:1;width:100%;padding:11px 18px}
- .version-item{padding-left:20px}
- .version-item ul{font-size:11px}
-}
-@media(prefers-reduced-motion:reduce){.version-panel{animation:none}}
-
-/* 双端状态行（本端 / 另一端 各在什么版本） */
-.version-ends{
-  margin:8px 0 0;color:#7d7367;font-size:11.5px;line-height:1.7;
-}
-.version-ends b{color:#1f2a38;font-weight:650;}
 
 </style>
 <script>
@@ -11209,8 +11148,18 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 <script src="app-rail.js?v=2.9.8-railfix1"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.20",
+  "current": "2.9.21",
   "versions": [
+    {
+      "version": "2.9.21",
+      "label": "Beta v2.9.21",
+      "date": "2026-12-11",
+      "items": [
+        "首页「课文文本」入口改为统计条下全宽横幅「对话和课文」，并改名；底部快捷行的小按钮入口移除。",
+        "对话和课文页改两步：先选大学俄语 1 / 2 / 3，再显示该书的对话与课文（补齐书2的 196 篇与书1的 31 篇，均为俄语原文；书1第8课原文无标记暂缺）。",
+        "模块页页眉新增「对话和课文」（按当前书直达）与「学习计划」入口；应用导航同步改名。"
+      ]
+    },
     {
       "version": "2.9.20",
       "label": "Beta v2.9.20",
@@ -12170,127 +12119,6 @@ window.RU_ZH_VERSIONS = {
 </script>
 <script src="data/deploy.js?v=2.9.8"></script>
 <script src="check-update.js"></script>
-<script>
-(function () {
-  'use strict';
-  if (document.getElementById('versionUpdateModal')) return;
-  if (/changelog\.html$/i.test(location.pathname)) return;
-  var _pg = (location.pathname.split('/').pop() || '').toLowerCase();
-  if (_pg && _pg !== 'home.html') return;
-
-  var DATA = window.RU_ZH_VERSIONS || {};
-  var CURRENT = DATA.current;
-  var VERSIONS = Array.isArray(DATA.versions) ? DATA.versions : [];
-  if (!CURRENT || !VERSIONS.length) return;
-
-  var SEEN_KEY = 'ru-zh-cards-version-seen-v1';
-  var MUTE_KEY = 'ru-zh-cards-version-muted-v1';
-  var DEFAULT_SEEN = VERSIONS[1] ? VERSIONS[1].version : '0';
-
-  function read(key) { try { return localStorage.getItem(key); } catch (err) { return null; } }
-  function write(key, value) { try { localStorage.setItem(key, value); } catch (err) {} }
-  function versionParts(v) {
-    return String(v || '0').split('.').map(function (part) { return parseInt(part, 10) || 0; });
-  }
-  function compareVersion(a, b) {
-    var left = versionParts(a);
-    var right = versionParts(b);
-    var length = Math.max(left.length, right.length);
-    for (var i = 0; i < length; i++) {
-      var diff = (left[i] || 0) - (right[i] || 0);
-      if (diff !== 0) return diff;
-    }
-    return 0;
-  }
-  function esc(value) {
-    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]);
-    });
-  }
-
-  // 双端状态：本端是应用还是浏览器，两端各在什么版本（数据来自 data/deploy.js）
-  function endVersions() {
-    var D = window.RU_ZH_DEPLOY || {};
-    return { app: D.app || '', web: D.web || '' };
-  }
-  function endsLine() {
-    var ends = endVersions();
-    var isApp = document.documentElement.className.indexOf('app-ui') !== -1;
-    var mine = isApp ? ends.app : ends.web;
-    var other = isApp ? ends.web : ends.app;
-    var mineLabel = isApp ? '应用端' : '浏览器端';
-    var otherLabel = isApp ? '浏览器端' : '应用端';
-    return '<p class="version-ends">本端：<b>' + esc(mineLabel) + (mine ? ' v' + esc(mine) : ' 未记录') + '</b>' +
-      ' · ' + esc(otherLabel) + (other ? ' v' + esc(other) : ' 未记录') +
-      ' · 本端' + (isApp ? '打包版本即最新' : '线上版本见更新日志') + '。</p>';
-  }
-
-  var seen = read(SEEN_KEY) || DEFAULT_SEEN;
-  var muted = read(MUTE_KEY) === '1';
-  if (muted || compareVersion(seen, CURRENT) >= 0) return;
-  var missed = [];
-  var _seenV = {};
-  VERSIONS.forEach(function (item) { if (compareVersion(item.version, seen) > 0 && !_seenV[item.version]) { _seenV[item.version] = 1; missed.push(item); } });
-  if (!missed.length) return;
-
-  var modal = document.createElement('div');
-  modal.className = 'version-modal';
-  modal.id = 'versionUpdateModal';
-  modal.innerHTML =
-    '<div class="version-backdrop" data-version-close></div>' +
-    '<section class="version-panel" role="dialog" aria-modal="true" aria-labelledby="versionUpdateTitle">' +
-      '<header class="version-head">' +
-        '<button class="version-close" type="button" data-version-close aria-label="关闭">×</button>' +
-        '<span class="version-eyebrow">WHAT\'S NEW · 更新记录</span>' +
-        '<span class="version-badge">新版本已更新</span>' +
-        '<h2 id="versionUpdateTitle">' + esc(missed[0].label) + '</h2>' +
-        '<p>本次共更新 ' + missed.length + ' 个版本，最近一次 ' + esc(missed[0].date) + '。</p>' +
-        endsLine() +
-      '</header>' +
-      '<div class="version-scroll">' +
-        missed.map(function (item, index) {
-          return '<article class="version-item' + (index === 0 ? ' current' : '') + '">' +
-            '<div class="version-item-head">' +
-              (index === 0 ? '<span class="version-now">最新</span>' : '') +
-              '<strong>' + esc(item.label) + '</strong>' +
-              '<time>' + esc(item.date) + '</time>' +
-            '</div>' +
-            '<ul>' + (item.items || []).map(function (text) { return '<li>' + esc(text) + '</li>'; }).join('') + '</ul>' +
-          '</article>';
-        }).join('') +
-      '</div>' +
-      '<footer class="version-foot">' +
-        '<label class="version-remember"><input type="checkbox" id="versionRemember"> 以后不再自动弹出</label>' +
-        '<div class="version-actions">' +
-          '<a class="version-link" href="changelog.html" id="versionLogLink">查看完整更新日志</a>' +
-          '<button class="version-ok" type="button" id="versionOk">知道了</button>' +
-        '</div>' +
-      '</footer>' +
-    '</section>';
-
-  function close(remember) {
-    write(SEEN_KEY, CURRENT);
-    if (remember) write(MUTE_KEY, '1');
-    modal.remove();
-    document.body.style.overflow = '';
-  }
-
-  document.body.appendChild(modal);
-  document.body.style.overflow = 'hidden';
-  var remember = modal.querySelector('#versionRemember');
-  modal.querySelector('#versionOk').addEventListener('click', function () { close(remember && remember.checked); });
-  modal.querySelector('#versionLogLink').addEventListener('click', function () { write(SEEN_KEY, CURRENT); });
-  modal.querySelectorAll('[data-version-close]').forEach(function (el) {
-    el.addEventListener('click', function () { close(remember && remember.checked); });
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && document.getElementById('versionUpdateModal')) {
-      close(remember && remember.checked);
-    }
-  });
-})();
-
-</script>
 
 
 

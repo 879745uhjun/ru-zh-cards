@@ -16,11 +16,14 @@
   }
 
 
+  var BOOK = (function () { var b = new URLSearchParams(location.search).get('book'); return (b === 'b1' || b === 'b2' || b === 'b3') ? b : null; })();
   var map = window.RU_ZH_SOURCES || {};
-  var extra = window.RU_ZH_EXTRA_TEXTS || {};
-  var INDEX = window.RU_ZH_TEXT_SEARCH || { sections: [], unitTitles: {} };
+  var extra = !BOOK || BOOK === 'b3' ? (window.RU_ZH_EXTRA_TEXTS || {}) : {};
+  var INDEX = BOOK === 'b2' ? (window.RU_ZH_TEXT_SEARCH_B2 || { sections: [], unitTitles: {} })
+    : BOOK === 'b1' ? (window.RU_ZH_TEXT_SEARCH_B1 || { sections: [], unitTitles: {} })
+    : (window.RU_ZH_TEXT_SEARCH || { sections: [], unitTitles: {} });
   var seen = {};
-  var sections = Array.isArray(window.RU_ZH_SOURCE_SECTIONS) ? window.RU_ZH_SOURCE_SECTIONS.slice() : [];
+  var sections = BOOK === 'b2' ? (window.RU_ZH_TEXTS_B2_SECTIONS || []).slice() : BOOK === 'b1' ? (window.RU_ZH_TEXTS_B1_SECTIONS || []).slice() : (Array.isArray(window.RU_ZH_SOURCE_SECTIONS) ? window.RU_ZH_SOURCE_SECTIONS.slice() : []);
   (extra.sections || []).forEach(function (source) {
     if (!sections.some(function (item) { return item.id === source.id; })) sections.push(source);
   });
@@ -89,17 +92,17 @@
     return source.kind === '对话' ? dialogueHtml(text) : paragraphs(text);
   }
 
-  var UNIT_TITLES = {
+  var UNIT_TITLES = Object.assign({
     '第 1 课': '外貌与性格', '第 2 课': '性格与生活', '第 3 课': '运动与爱好', '第 4 课': '旅游与城市',
     '第 5 课': '图书馆与阅读', '第 6 课': '居住', '第 7 课': '俄语学习', '第 8 课': '传媒',
     '第 9 课': '节日', '第 10 课': '民族饮食', '第 11 课': '博物馆与展览', '第 12 课': '戏剧与电影'
-  };
+  }, INDEX.unitTitles || {});
 
   function itemTitle(source) {
     var itemNo = (String(source.number || '').match(/(\d+)/) || [])[1] || '';
     if (source.kind === '对话') return 'Диалог ' + itemNo;
     var textTitle = String(source.title || '').replace(/^Урок\s*\d+\s*·\s*/, '').trim() || 'Текст';
-    return 'Текст · ' + textTitle;
+    return textTitle === 'Текст' ? 'Текст' : 'Текст · ' + textTitle;
   }
 
   function routeLabel(source) {
@@ -132,6 +135,30 @@
     (groups[key] = groups[key] || []).push(source);
   });
   var list = document.getElementById('textsList');
+  if (!BOOK) {
+    var _sw = document.querySelector('.text-search');
+    if (_sw) _sw.style.display = 'none';
+    var _counts = { b1: (window.RU_ZH_TEXTS_B1_SECTIONS || []).length, b2: (window.RU_ZH_TEXTS_B2_SECTIONS || []).length, b3: sections.length };
+    var _card = function (b, num, sub) {
+      return '<a class="texts-bookcard" href="texts.html?book=' + b + '"><span class="texts-bookcard-num">' + num + '</span>' +
+        '<span class="texts-bookcard-body"><span class="texts-bookcard-name">大学俄语 ' + num + '</span>' +
+        '<span class="texts-bookcard-sub">' + sub + '</span>' +
+        '<span class="texts-bookcard-meta">' + _counts[b] + ' 篇对话与课文</span></span><span class="texts-bookcard-arrow">→</span></a>';
+    };
+    list.innerHTML = '<div class="texts-bookpick">' + _card('b3', '3', '新东方大学俄语 · 第三册') + _card('b2', '2', '新东方大学俄语 · 第二册') + _card('b1', '1', '新东方大学俄语 · 第一册') + '</div>';
+    return;
+  }
+  (function () {
+    var _units = {};
+    sections.forEach(function (s) { _units[s.unit] = 1; });
+    var _uc = Object.keys(_units).length;
+    var _pt = document.querySelector('.page-title-block p');
+    if (_pt) _pt.textContent = _uc + ' 课 · ' + sections.length + ' 篇对话与课文';
+    var _hp = document.querySelector('.texts-hero p');
+    if (_hp && BOOK !== 'b3') _hp.textContent = '按课次整理 ' + _uc + ' 课 ' + sections.length + ' 篇对话与课文（俄语原文）。展开查看全文。';
+    var _eb = document.querySelector('.texts-hero .unit-eyebrow');
+    if (_eb) _eb.textContent = 'ТЕКСТЫ · ' + _uc + ' УРОКОВ';
+  })();
   list.innerHTML = Object.keys(groups).sort(function (a, b) {
     var ma = String(a).match(/(\d+)/), mb = String(b).match(/(\d+)/);
     return (ma ? Number(ma[1]) : 99) - (mb ? Number(mb[1]) : 99);
@@ -143,7 +170,7 @@
     return '<section class="text-unit">' +
       '<div class="text-unit-head">' +
         '<span class="text-unit-number">' + (number ? String(number[1]).padStart(2, '0') : '—') + '</span>' +
-        '<div class="text-unit-title"><h3>' + escapeHtml(unit) + ' · ' + escapeHtml(UNIT_TITLES[unit] || '') + '</h3>' +
+        '<div class="text-unit-title"><h3>' + escapeHtml(unit) + (UNIT_TITLES[unit] ? ' · ' + escapeHtml(UNIT_TITLES[unit]) : '') + '</h3>' +
           '<p>' + items.length + ' 篇 · ' + (dialogues ? '对话 ' + dialogues : '') + (dialogues && texts ? ' · ' : '') + (texts ? '课文 ' + texts : '') + '</p></div>' +
       '</div>' +
       '<div class="text-unit-items">' + items.map(itemHtml).join('') + '</div>' +

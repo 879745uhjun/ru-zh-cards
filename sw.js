@@ -1,4 +1,4 @@
-const CACHE = 'ru-zh-cards-v2.9.20';
+const CACHE = 'ru-zh-cards-v2.9.21';
 const ASSETS = [
   './', './index.html', './home.html', './modules.html', './words.html', './grammar.html', './book.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
   './styles.css', './cards.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
@@ -9,7 +9,7 @@ const ASSETS = [
   './data/versions.js', './data/deploy.js', './changelog-ends.js', './data/deck.js', './data/lesson1.js', './data/lesson2.js', './data/lesson3.js',
   './data/lesson5.js', './data/lesson6.js', './data/lesson7.js', './data/lesson8.js', './data/lesson9.js',
   './data/b2lesson1.js', './data/b2lesson2.js', './data/b2lesson3.js', './data/b2lesson4.js', './data/b2lesson5.js', './data/b2lesson6.js', './data/b2lesson7.js', './data/b2lesson8.js', './data/b2lesson9.js', './data/b2lesson10.js', './data/b2lesson11.js', './data/b2lesson12.js', './data/decks-source.js', './data/sources.js', './data/lemmas.js',
-  './data/extra-texts.js', './data/text-search.js', './data/words-data.js', './data/words-b1-data.js', './data/words-b2-data.js', './data/words-b1-forms.js', './data/words-b2-forms.js', './data/word-forms.js', './data/grammar-data.js', './data/grammar-b2-data.js', './data/grammar-b1-data.js', './data/phrase-sources.js'
+  './data/extra-texts.js', './data/text-search.js', './data/texts-b1-data.js', './data/texts-b2-data.js', './data/text-search-b1.js', './data/text-search-b2.js', './data/words-data.js', './data/words-b1-data.js', './data/words-b2-data.js', './data/words-b1-forms.js', './data/words-b2-forms.js', './data/word-forms.js', './data/grammar-data.js', './data/grammar-b2-data.js', './data/grammar-b1-data.js', './data/phrase-sources.js'
 ];
 
 self.addEventListener('install', function (event) {

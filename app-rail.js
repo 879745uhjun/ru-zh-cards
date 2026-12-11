@@ -27,7 +27,7 @@
     ['unit.html', '本课全部'],
     ['plan.html', '学习计划'],
     ['sources.html', '来源查询'],
-    ['texts.html', '文本库'],
+    ['texts.html', '对话和课文'],
     ['changelog.html', '更新日志']
   ];
 

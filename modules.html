@@ -116,6 +116,8 @@
       <div class="brand-name">俄汉记忆卡 <span class="ver" id="verBadge">BETA</span></div>
       <div class="brand-sub">СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</div>
     </div>
+    <a class="back-btn" id="modTextsLink" href="texts.html?book=b3">对话和课文</a>
+    <a class="back-btn" href="plan.html">学习计划</a>
     <a class="back-btn" href="home.html?pick=1">← 换一本书</a>
   </div>
 
@@ -205,6 +207,7 @@
     var m=MODS[key]||MODS.b3;
     /* 书1没有词组板块：不显示词组卡（单词/语法仍标整理中） */
     var ph=document.getElementById('modPhrase'); if(ph) ph.style.display=(key==='b1')?'none':'';
+    var _mt=document.getElementById('modTextsLink'); if(_mt) _mt.href='texts.html?book='+key;
     var n=document.getElementById('selBookName'); if(n) n.textContent='· '+m.name;
     var sub=document.getElementById('modSub'); if(sub) sub.textContent='当前：'+m.name+'。没接入的模块会标“整理中”，不可进入。';
     [['Words','words'],['Phrase','phrase'],['Grammar','grammar']].forEach(function(pair){

@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="unit.css">
 <link rel="stylesheet" href="texts.css?v=2.9.8">
 <link rel="stylesheet" href="sidebar.css?v=2.9.8">
-<link rel="stylesheet" href="version-update.css?v=2.9.8">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -40,11 +39,21 @@
     </div>
   </div>
   <div class="unit-controls">
-    <a class="unit-btn" href="book.html">← 上一级</a>
+    <a class="unit-btn" href="texts.html">← 选课本</a>
     <a class="unit-btn" href="sources.html?v=2.9.8">来源查询</a>
   </div>
 </header>
-<style>.page-title-block{max-width:1320px;margin:0 auto;padding:22px 32px 0}.page-title-block h2{margin:0;font:650 24px/1.25 "Noto Serif SC","Songti SC",serif}.page-title-block p{margin:6px 0 0;font-size:12px;color:var(--muted)}</style>
+<style>.page-title-block{max-width:1320px;margin:0 auto;padding:22px 32px 0}.page-title-block h2{margin:0;font:650 24px/1.25 "Noto Serif SC","Songti SC",serif}.page-title-block p{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.texts-bookpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.texts-bookcard{display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid rgba(216,205,187,.9);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.7),#fdf8ee);box-shadow:0 12px 30px -18px rgba(31,42,56,.3);text-decoration:none;color:inherit}
+.texts-bookcard:hover{border-color:#c9b79f;background:#fffdf8}
+.texts-bookcard-num{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(150deg,#a8362c,#7d251e);color:#fff;font-family:Georgia,serif;font-size:26px;font-weight:700}
+.texts-bookcard-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.texts-bookcard-name{font:650 18px "Noto Serif SC","Songti SC",serif;color:#1e2a37}
+.texts-bookcard-sub{font-size:11px;color:#8b8072}
+.texts-bookcard-meta{font-size:12px;color:#5f574c;margin-top:4px}
+.texts-bookcard-arrow{flex:none;color:#b9ab96;font-size:18px}
+</style>
 <div class="page-title-block"><h2>Диалоги и Текст</h2><p>12 课 · 36 篇对话与课文</p></div>
 
 
@@ -71,11 +80,14 @@
 <script src="data/sources.js?v=2.9.8"></script>
 <script src="data/extra-texts.js?v=2.9.8"></script>
 <script src="data/text-search.js?v=2.9.8"></script>
+<script src="data/texts-b2-data.js?v=2.9.8"></script>
+<script src="data/texts-b1-data.js?v=2.9.8"></script>
+<script src="data/text-search-b2.js?v=2.9.8"></script>
+<script src="data/text-search-b1.js?v=2.9.8"></script>
 <script src="texts.js?v=2.9.8"></script>
 <script src="sidebar.js?v=2.9.8"></script>
 <script src="data/versions.js?v=2.9.8"></script>
 <script src="data/deploy.js?v=2.9.8"></script>
-<script src="version-update.js?v=2.9.8"></script>
 <script src="pwa.js?v=2.9.8"></script>
 
 <script src="app-rail.js?v=2.9.8-railfix1"></script>
