@@ -319,6 +319,9 @@ check('模块切换样式全站统一引用', ['words.html', 'grammar.html', 'bo
 const msCss = fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8');
 check('顶栏不换行且切换组整组不拆', msCss.indexOf('flex-wrap:nowrap') !== -1 && msCss.indexOf('.top-actions .module-switch,.top-links .module-switch,.unit-controls .module-switch{flex:none}') !== -1 && msCss.indexOf('.top-actions .kbd-hint{display:none}') !== -1);
 check('浏览器端隐藏全局快捷条且课本本课固定主区', msCss.indexOf('html:not(.app-ui) .global-sidebar{display:none}') !== -1 && msCss.indexOf('body.fixed-main') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('modules.html?book=') !== -1);
+check('双端统一：词组与辅助页恒定v3', ['book.html', 'index.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html', 'changelog.html', 'download.html'].every(function (f) {
+  return fs.readFileSync(path.join(base, f), 'utf8').indexOf('var app = true;') !== -1;
+}));
 check('更新弹窗限定首页且日志条目不重复', fs.readFileSync(path.join(base, 'version-update.js'), 'utf8').indexOf("_pg !== 'home.html'") !== -1 && (function () {
   const spans = fs.readFileSync(path.join(base, 'changelog.html'), 'utf8').match(/<span class="log-version">([^<]+)<\/span>/g) || [];
   return new Set(spans).size === spans.length;

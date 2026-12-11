@@ -1,9 +1,9 @@
 {
-  "version": "2.8.46",
-  "generatedAt": "2026-12-11T00:46:07.299Z",
+  "version": "2.8.47",
+  "generatedAt": "2026-12-11T00:50:17.647Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 81,
-  "totalSize": 2322190,
+  "totalSize": 2322877,
   "files": [
     {
       "path": "app-rail.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 61211,
-      "sha1": "4ac52ce1f183c8e9e6530a06c2b5195f3023472a"
+      "size": 61717,
+      "sha1": "e043d009761320096d92e8e8b19e097aea1ff57f"
     },
     {
       "path": "data/b2lesson1.js",
@@ -113,7 +113,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "5d4cd152a5c2f018dacc54fbbf5e31d259e271ea"
+      "sha1": "af10837df8d7b9b93549512eba3fadb8993d56fc"
     },
     {
       "path": "data/extra-texts.js",
@@ -197,8 +197,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 45272,
-      "sha1": "9712d90a0f18561a7a6baf442f71dfcd7d7cc029"
+      "size": 45617,
+      "sha1": "05263d08fe63a987923a4996bf3a617269ad3b30"
     },
     {
       "path": "data/word-forms.js",
@@ -222,8 +222,8 @@
     },
     {
       "path": "download.html",
-      "size": 8155,
-      "sha1": "6dd8b3b57f8f41399d58a440b93a921719fe3e8c"
+      "size": 8114,
+      "sha1": "c0f78b97324048377fe275fa418a434fbeb10d66"
     },
     {
       "path": "favicon.ico",
@@ -302,8 +302,8 @@
     },
     {
       "path": "plan.html",
-      "size": 4161,
-      "sha1": "46b857fa18f96df86cb41c91ffc8c4303ab7e049"
+      "size": 4120,
+      "sha1": "feca74e8586cd9cc33c4325fd974ee0efdc67203"
     },
     {
       "path": "plan.js",
@@ -337,8 +337,8 @@
     },
     {
       "path": "sources.html",
-      "size": 3818,
-      "sha1": "07e6e0b5364dd0d2d4f1fb7fbfb00bcbbc0576e3"
+      "size": 3777,
+      "sha1": "688c049c06881ebfc28f2c40d0a6363824d9f622"
     },
     {
       "path": "sources.js",
@@ -358,7 +358,7 @@
     {
       "path": "sw.js",
       "size": 3235,
-      "sha1": "e26df6a378f9d07deb43a2f504fc6028a32de914"
+      "sha1": "a365852d58e1498c678e96e102ff54a241186d75"
     },
     {
       "path": "texts.css",
@@ -367,8 +367,8 @@
     },
     {
       "path": "texts.html",
-      "size": 3741,
-      "sha1": "7c28d9f697d67ab67a8930988d10b2a869c66da3"
+      "size": 3700,
+      "sha1": "295c34166f3199fddc4b42f55fb5fb2fadf62a9a"
     },
     {
       "path": "texts.js",
