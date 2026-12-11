@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # build-texts-b12.py — 由本地课本原文生成书1/书2对话与课文数据(data/texts-b{1,2}-data.js + text-search-b{1,2}.js)
-# 来源: 大学俄语2各课《课文_带重音.md》(课文,精校) + 《全课原文.md》РЕЧЕВЫЕ ОБРАЗЦЫ分组(对话);
-#       大学俄语1各课《全课原文.md》的Диалог/Текст标题分段(OCR初稿)。
-# 归一: 保留重音符号与ё(展示与书3一致), 去PDF页码标记注释行, 仅收标题分段(练习区/语音节不收)。
+# 来源: 大学俄语2各课《课文_带重音》(课文,精校) + 《全课原文》РЕЧЕВЫЕ ОБРАЗЦЫ纯对话分组(对话,遇ГРАММАТИКА标题停收,中文讲解行剔除);
+#       大学俄语1各课《全课原文》的Диалог/Текст标题分段(OCR初稿,段尾以Задание/标题为界,前缀杂字容忍)。
+# 归一: 保留重音符号与ё(展示与书3一致), 去PDF页码标记注释行, 仅收标题分段(练习区/语音节/语法区不收)。
 # 运行: python build-texts-b12.py   (依赖本机 D:/Deepseek work/Test/Working-2/ 下的原文目录)
 import pathlib, re, json
 ROOT = pathlib.Path(r'D:/Deepseek work/workplace/ru-zh-cards')
@@ -95,10 +95,19 @@ def harvest_b2():
             if start is not None:
                 groups = []  # (title, [lines])
                 cur = None
+                mode_grammar = False
                 i = start + 1
                 while i < len(lines):
                     ls = lines[i].strip()
                     if ls.startswith('<!--'):
+                        i += 1; continue
+                    cleaned = ls.lstrip('«»"©®№Ш—- ')
+                    if cleaned.startswith('ГРАММАТИКА'):
+                        mode_grammar = True
+                        cur = None
+                        i += 1; continue
+                    if re.match(r'^(Текст\b|Комментарий)', cleaned) or 'Задание' in ls[:12]:
+                        cur = None
                         i += 1; continue
                     gm = re.match(r'^(\d+)\.\s+(.+)$', ls)
                     if gm and len(ls) < 90 and cyr_count(ls) >= 3:
@@ -107,18 +116,26 @@ def harvest_b2():
                         while title.count('(') > title.count(')') and i + 1 < len(lines):
                             i += 1
                             title += ' ' + lines[i].strip()
-                        cur = (title, [])
-                        groups.append(cur)
+                        if mode_grammar:
+                            cur = None
+                        else:
+                            cur = (title, [])
+                            groups.append(cur)
                         i += 1; continue
-                    if re.match(r'^(Задание|№|Ш\s*—|Текст\b|Комментарий)', ls):
-                        cur = None
-                        i += 1; continue
-                    if cur is not None and ls and cyr_count(ls) >= 2:
-                        cur[1].append(ls)
+                    if cur is not None and ls:
+                        cjk_n = len(re.findall(r'[\u3400-\u9fff]', ls))
+                        cyr_n = cyr_count(ls)
+                        if cyr_n >= 2 and cjk_n < cyr_n:
+                            cur[1].append(ls)
                     i += 1
                 k = 0
                 for (gt, glines) in groups:
                     if len(glines) < 2:
+                        continue
+                    _all = '\n'.join(glines)
+                    _cjk = len(re.findall(r'[\u3400-\u9fff]', _all))
+                    _cyr = cyr_count(_all)
+                    if _cyr < 40 or (_cjk + _cyr) > 0 and _cjk / (_cjk + _cyr) > 0.25:
                         continue
                     k += 1
                     sections.append({'id': f'b2-l{n}d{k}', 'lesson': n, 'unit': unit, 'kind': '对话',
@@ -144,7 +161,8 @@ def harvest_b1():
             ls = raw.strip()
             if ls.startswith('<!--'):
                 continue
-            m_start = re.match(r'^(Текст|Диалог)\b\s*(.*)$', ls)
+            cleaned = ls.lstrip('«»"©®№Ш—- ')
+            m_start = re.match(r'^(Текст|Диалог)\b\s*(.*)$', cleaned)
             if m_start:
                 kind = '课文' if m_start.group(1) == 'Текст' else '对话'
                 rest = m_start.group(2).strip().strip('·:：- ')
@@ -153,7 +171,7 @@ def harvest_b1():
                 cur = [kind, rest, []]
                 segs.append(cur)
                 continue
-            if cur is not None and any(ls.startswith(em) for em in END_MARKERS):
+            if cur is not None and ('Задание' in cleaned[:14] or any(cleaned.startswith(em) for em in END_MARKERS)):
                 cur = None
                 continue
             if cur is not None and ls and cyr_count(ls) >= 2 and len(re.findall(r'[A-Za-z]', ls)) < cyr_count(ls):

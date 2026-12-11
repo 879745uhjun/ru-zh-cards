@@ -276,3 +276,12 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page .unit-header{position:static}
   body.phrase-page .w-layout{overflow:visible}
 }
+/* 2.9.23 竖屏去拥挤补修(ca80e792)：页眉/课次头/工具条再收紧 */
+@media (max-width:760px){
+  body.phrase-page #fullscreenToggle{display:none}
+  body.phrase-page .w-panel-h{display:none}
+  body.phrase-page #scopeSel{flex:1 1 30%}
+  body.phrase-page #dirSel{flex:1 1 30%}
+  body.phrase-page .ph-link[href="plan.html"]{display:none}
+  body.phrase-page .w-stat{min-width:60px;padding:5px 8px}
+}
