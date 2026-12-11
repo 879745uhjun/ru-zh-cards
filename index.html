@@ -139,8 +139,12 @@ try {
       </div>
       <div class="filter-right">
         <button type="button" class="filter-btn" id="randomBtn" aria-pressed="false" title="随机打乱当前筛选结果">随机</button>
-        <button type="button" class="filter-btn" id="dueBtn" aria-pressed="false" title="只显示今天到期需要复习的卡片">今日复习 <span class="filter-count" id="dueCount">0</span></button>
-        <button type="button" class="filter-btn" id="reviewBtn" aria-pressed="false" title="错题本：只显示标记为“需复习”的卡片">错题本 <span class="filter-count" id="reviewCount">0</span></button>
+        <select class="mini-sel" id="scopeSel" title="学习范围">
+          <option value="lesson">本课全部</option>
+          <option value="due">本课待复习</option>
+          <option value="new">本课未学习</option>
+          <option value="dueAll">全部待复习</option>
+        </select>
         <span class="summary" id="progressSummary">已掌握 0 · 需复习 0</span>
       </div>
     </div>

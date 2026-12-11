@@ -87,6 +87,9 @@ header.unit-header{flex:none}
   .w-layout{overflow-y:auto}
   .w-lessons{max-height:34vh}
 }
+body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr) 340px}
+body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
+@media (max-width:1180px){body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="module-switch.css">
 </head>
@@ -142,6 +145,8 @@ header.unit-header{flex:none}
                 </select>
               </label>
               <label style="font-size:11px;color:#7d7367"><input type="checkbox" id="shuffleChk"> 随机</label>
+              <select class="mini-sel" id="dirSel" title="显示方式"><option value="both">对照</option><option value="ru2zh">俄 → 汉</option><option value="zh2ru">汉 → 俄</option></select>
+              <label style="font-size:11px;color:#7d7367"><input type="checkbox" id="railChk"> 课次栏</label>
               <input class="mini-input" id="searchInput" type="search" placeholder="搜索句子/规则">
             </div>
           </div>

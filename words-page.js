@@ -8,11 +8,18 @@
   var KEY = 'ru-zh-unified-progress-v1';
   function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
+  var GSET_KEY='ru-zh-cards-settings-v1';
+  function loadGSet(){ try{ return JSON.parse(localStorage.getItem(GSET_KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function saveGSet(patch){ try{ var s=loadGSet(); Object.keys(patch).forEach(function(k){ s[k]=patch[k]; }); localStorage.setItem(GSET_KEY, JSON.stringify(s)); }catch(e){} }
   var progress = loadP();
   var state = { lesson: (LESSONS[0]&&LESSONS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'', dir:'ru2zh' };
   var POS_KEY = BOOK_PARAM==='b1' ? 'ru-zh-words-pos-v1-b1' : (BOOK_PARAM==='b2' ? 'ru-zh-words-pos-v1-b2' : 'ru-zh-words-pos-v1');
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope,dir:state.dir})); }catch(e){} }
   (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(LESSONS.some(function(l){return l.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(p.dir==='ru2zh'||p.dir==='zh2ru') state.dir=p.dir; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
+  var gs = loadGSet();
+  if(['lesson','due','new','dueAll'].indexOf(gs.scope)!==-1) state.scope = gs.scope;
+  if(typeof gs.shuffle==='boolean') state.shuffle = gs.shuffle;
+  if(gs.displayMode==='both'||gs.displayMode==='ru2zh'||gs.displayMode==='zh2ru') state.dir = gs.displayMode;
 
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function accentize(ru){
@@ -155,8 +162,8 @@
       ? '<p class="w-word" style="font-family:Noto Serif SC,Songti SC,serif;font-size:42px;line-height:1.4">'+esc(it.zh||'')+'</p>'
       : '<p class="w-word">'+accentize(it.ru)+'</p>';
     var backHtml = zh2ru
-      ? '<p class="w-meaning '+(state.show?'':'hidden')+'" id="meaning" style="font-family:Times New Roman,Cambria,serif;font-size:52px" title="'+(state.show?'':'点击显示俄语')+'">'+accentize(it.ru)+'</p>'
-      : '<p class="w-meaning '+(state.show?'':'hidden')+'" id="meaning" title="'+(state.show?'':'点击显示释义')+'">'+esc(it.zh||'')+'</p>';
+      ? '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" style="font-family:Times New Roman,Cambria,serif;font-size:52px" title="'+(state.show?'':'点击显示俄语')+'">'+accentize(it.ru)+'</p>'
+      : '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" title="'+(state.show?'':'点击显示释义')+'">'+esc(it.zh||'')+'</p>';
     document.getElementById('cardBody').innerHTML =
       frontHtml+
       '<div class="w-pos">'+chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div>'+
@@ -174,9 +181,12 @@
   document.getElementById('prevBtn').addEventListener('click', function(){ next(-1); });
   document.getElementById('nextBtn').addEventListener('click', function(){ next(1); });
   document.getElementById('revealBtn').addEventListener('click', function(){ state.show=!state.show; renderCardOnly(); });
-  document.getElementById('scopeSel').addEventListener('change', function(e){ state.scope=e.target.value; state.index=0; state.show=false; buildQueue(); render(); });
-  document.getElementById('shuffleChk').addEventListener('change', function(e){ state.shuffle=e.target.checked; state.index=0; buildQueue(); render(); });
-  var dirEl=document.getElementById('dirSel'); if(dirEl){ dirEl.addEventListener('change', function(e){ state.dir=e.target.value; state.show=false; render(); }); }
+  document.getElementById('scopeSel').addEventListener('change', function(e){ state.scope=e.target.value; saveGSet({scope:state.scope}); state.index=0; state.show=false; buildQueue(); render(); });
+  document.getElementById('shuffleChk').addEventListener('change', function(e){ state.shuffle=e.target.checked; saveGSet({shuffle:state.shuffle}); state.index=0; buildQueue(); render(); });
+  var dirEl=document.getElementById('dirSel'); if(dirEl){ dirEl.addEventListener('change', function(e){ state.dir=e.target.value; saveGSet({displayMode:state.dir}); state.show=false; render(); }); }
+  var railEl=document.getElementById('railChk');
+  if(railEl){ railEl.checked = gs.showRail!==false; railEl.addEventListener('change', function(e){ saveGSet({showRail:e.target.checked}); document.body.classList.toggle('hide-lesson-rail', !e.target.checked); }); }
+  document.body.classList.toggle('hide-lesson-rail', gs.showRail===false);
   var searchEl=document.getElementById('searchInput');
   if(searchEl){ searchEl.addEventListener('input', function(e){ state.q=e.target.value.trim(); state.index=0; buildQueue(); render(); }); }
   document.querySelectorAll('.grade').forEach(function(btn){ btn.addEventListener('click', function(){ grade(Number(btn.getAttribute('data-g'))); }); });
@@ -191,9 +201,10 @@
   if(BOOK_PARAM==='b1'||BOOK_PARAM==='b2'){
     var _sub=document.querySelector('.w-sub'); if(_sub) _sub.textContent=(BOOK_PARAM==='b1'?'大学俄语 1':'大学俄语 2')+' 生词卡：重音与释义。按四档间隔复习（忘了/模糊/记得/轻松）。';
     document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(a.dataset.mod==='phrase'){ if(BOOK_PARAM==='b1') a.style.display='none'; else a.setAttribute('href','index.html?deck='+(BOOK_PARAM==='b2'?'b2-1':'lesson1')); } if(h==='words.html') a.setAttribute('href','words.html?book='+BOOK_PARAM); if(BOOK_PARAM==='b1'&&h.indexOf('grammar.html')!==-1) a.style.display='none'; if(BOOK_PARAM==='b2'&&h.indexOf('grammar.html')!==-1) a.setAttribute('href','grammar.html?book=b2'); });
-    ['exSection','formSection'].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display='none'; });
+    var _fx=document.getElementById('formSection'); if(_fx) _fx.style.display='none';
+    if(BOOK_PARAM==='b2'){ var _ex=document.getElementById('exSection'); if(_ex) _ex.style.display='none'; }
   }
   if(BOOK_PARAM==='b3'){ document.querySelectorAll('.module-switch a').forEach(function(a){ if(a.dataset.mod==='phrase') a.setAttribute('href','index.html?deck=lesson1'); }); }
-  try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; if(dirEl) dirEl.value=state.dir; }catch(e){}
+  try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; var _sh=document.getElementById('shuffleChk'); if(_sh) _sh.checked=state.shuffle; if(dirEl) dirEl.value=state.dir; }catch(e){}
   renderStats(); buildQueue(); render();
 })();

@@ -1,4 +1,7 @@
 (function(){
+  var GSET_KEY='ru-zh-cards-settings-v1';
+  function loadGSet(){ try{ return JSON.parse(localStorage.getItem(GSET_KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function saveGSet(patch){ try{ var s=loadGSet(); Object.keys(patch).forEach(function(k){ s[k]=patch[k]; }); localStorage.setItem(GSET_KEY, JSON.stringify(s)); }catch(e){} }
   var _bp0 = new URLSearchParams(location.search).get('book');
   var BOOK_PARAM = (_bp0==='b1'||_bp0==='b2') ? _bp0 : 'b3';
   var GPRE = BOOK_PARAM==='b2' ? 'g2:' : (BOOK_PARAM==='b1' ? 'g1:' : 'g:');
@@ -7,10 +10,14 @@
   function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
   var progress = loadP();
-  var state = { lesson:(UNITS[0]&&UNITS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'' };
+  var state = { lesson:(UNITS[0]&&UNITS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, dir:'both', queue:[], _sig:'', q:'' };
   var POS_KEY = BOOK_PARAM==='b2' ? 'ru-zh-grammar-pos-v1-b2' : (BOOK_PARAM==='b1' ? 'ru-zh-grammar-pos-v1-b1' : 'ru-zh-grammar-pos-v1');
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope})); }catch(e){} }
   (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(UNITS.some(function(u){return u.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
+  var gs = loadGSet();
+  if(['lesson','due','new','dueAll'].indexOf(gs.scope)!==-1) state.scope=gs.scope;
+  if(typeof gs.shuffle==='boolean') state.shuffle=gs.shuffle;
+  if(['both','ru2zh','zh2ru'].indexOf(gs.displayMode)!==-1) state.dir=gs.displayMode;
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function accent(s){ return esc(s); }
   function shuffle(a){ var x=a.slice(); for(var i=x.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=x[i]; x[i]=x[j]; x[j]=t; } return x; }
@@ -119,7 +126,7 @@
     var back = '<div id="backBox" style="display:'+(state.show?'block':'none')+'">'
       + (c.a?'<p style="font:700 26px/1.5 Times New Roman,serif;color:#8f2b23;margin:0 0 8px">'+esc(c.a)+'</p>':'')
       + (c.full?'<p style="font:18px/1.8 Times New Roman,serif;color:#1f2a38;margin:0 0 8px">'+esc(c.full)+'</p>':'')
-      + (c.zh?'<p style="font:15px/1.7 Noto Serif SC,serif;color:#5f574c;margin:0 0 10px">'+esc(c.zh)+'</p>':'')
+      + ((c.zh && state.dir!=='zh2ru')?'<p style="font:15px/1.7 Noto Serif SC,serif;color:#5f574c;margin:0 0 10px">'+esc(c.zh)+'</p>':'')
       + (c.src?'<p style="font-size:12px;color:#8a7d6a;margin:0 0 8px"><b>出处：</b>'+esc(c.src)+'</p>':'')
       + (c.rule?'<p style="font-size:13px;line-height:1.8;color:#3e3a33;margin:0 0 8px"><b>规则：</b>'+esc(c.rule)+'</p>':'')
       + (c.note?'<p style="font-size:12px;line-height:1.75;color:#7a6e5d;background:#f7f2e8;border-radius:10px;padding:10px 12px;margin:0 0 8px">'+esc(c.note)+'</p>':'')
@@ -145,8 +152,10 @@
   var _prev=document.getElementById('prevBtn'); if(_prev) _prev.addEventListener('click',function(){next(-1);});
   var _next=document.getElementById('nextBtn'); if(_next) _next.addEventListener('click',function(){next(1);});
   var _rev=document.getElementById('revealBtn'); if(_rev) _rev.addEventListener('click',function(){ state.show=!state.show; render(); });
-  var _sc=document.getElementById('scopeSel'); if(_sc) _sc.addEventListener('change',function(e){ state.scope=e.target.value; state.index=0; state.show=false; buildQueue(); render(); });
-  var _sh=document.getElementById('shuffleChk'); if(_sh) _sh.addEventListener('change',function(e){ state.shuffle=e.target.checked; state.index=0; buildQueue(); render(); });
+  var _sc=document.getElementById('scopeSel'); if(_sc) _sc.addEventListener('change',function(e){ state.scope=e.target.value; saveGSet({scope:state.scope}); state.index=0; state.show=false; buildQueue(); render(); });
+  var _sh=document.getElementById('shuffleChk'); if(_sh) _sh.addEventListener('change',function(e){ state.shuffle=e.target.checked; saveGSet({shuffle:state.shuffle}); state.index=0; buildQueue(); render(); });
+  var _dir=document.getElementById('dirSel'); if(_dir) _dir.addEventListener('change',function(e){ state.dir=e.target.value; saveGSet({displayMode:state.dir}); render(); });
+  var _rail=document.getElementById('railChk'); if(_rail) _rail.addEventListener('change',function(e){ saveGSet({showRail:e.target.checked}); document.body.classList.toggle('hide-lesson-rail', !e.target.checked); });
   var _se=document.getElementById('searchInput'); if(_se) _se.addEventListener('input',function(e){ state.q=e.target.value.trim(); state.index=0; buildQueue(); render(); });
   document.querySelectorAll('.grade').forEach(function(b){ b.addEventListener('click',function(){ grade(Number(b.getAttribute('data-g'))); }); });
   document.addEventListener('keydown',function(e){
@@ -156,7 +165,7 @@
     else if(e.key==='ArrowRight'){ next(1); }
     else if(e.key>='1'&&e.key<='4'){ grade(Number(e.key)); }
   });
-  try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; }catch(e){}
+  try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; var _shInit=document.getElementById('shuffleChk'); if(_shInit) _shInit.checked=state.shuffle; var _dirInit=document.getElementById('dirSel'); if(_dirInit) _dirInit.value=state.dir; var _railInit=document.getElementById('railChk'); if(_railInit) _railInit.checked=(gs.showRail!==false); document.body.classList.toggle('hide-lesson-rail', gs.showRail===false); }catch(e){}
   if(BOOK_PARAM==='b2'){
     var _gsub=document.querySelector('.w-sub'); if(_gsub) _gsub.textContent='大学俄语 2 语法挖空：先填空，再看规则与例句出处。按四档间隔复习。';
     document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('words.html')!==-1) a.setAttribute('href','words.html?book=b2'); if(a.dataset.mod==='phrase') a.setAttribute('href','index.html?deck=b2-1'); if(h==='grammar.html') a.setAttribute('href','grammar.html?book=b2'); });

@@ -36,3 +36,11 @@ html:not(.app-ui) .global-sidebar{display:none}
 .grade4.g3:hover{background:#eef6f0;border-color:#c9dbc9;color:#2f6b4f}
 .grade4.g4:hover{background:#e6f2e8;border-color:#b7ceb9;color:#245a3c}
 body .ru-block{justify-content:center}
+
+/* 范围下拉：与单词/语法页同款药丸样式 */
+select.mini-sel{border:1px solid var(--line,#d8ccba);border-radius:999px;background:rgba(255,253,248,.72);
+  padding:6px 10px;font:600 11px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink-soft,#344150)}
+/* 全局设置：隐藏左栏（单词/语法页课次栏） */
+body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
+@media (min-width:1181px){ body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr) 340px} }
+@media (max-width:1180px){ body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr)} }

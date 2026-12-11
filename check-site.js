@@ -226,8 +226,14 @@ check('离线缓存含板块页', fs.readFileSync(path.join(base, 'sw.js'), 'utf
 // ---- 单词/语法页与统一进度、位置保存 ----
 const wordsBook = load('data/words-data.js', 'RU_WORDS_BOOK');
 check('单词数据 1022 词', !!wordsBook && Array.isArray(wordsBook.items) && wordsBook.items.length === 1022, wordsBook && wordsBook.items ? String(wordsBook.items.length) : 'none');
+check('三本单词 id 全局唯一', [wordsBook, load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK'), load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK')].every(function (b) {
+  if (!b || !Array.isArray(b.items)) return false;
+  const ids = b.items.map(function (i) { return i.id; });
+  return new Set(ids).size === ids.length;
+}));
 const wordsB1 = load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK');
 check('书1单词数据 711 词·17课', !!wordsB1 && Array.isArray(wordsB1.items) && wordsB1.items.length === 711 && Array.isArray(wordsB1.lessons) && wordsB1.lessons.length === 17, wordsB1 && wordsB1.items ? String(wordsB1.items.length) : 'none');
+check('书1单词例句 382 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 382 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 382);
 check('书1单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-b1-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B1_BOOK') && modulesSrc.includes('words.html?book=b1'));
 const wordsB2 = load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK');
 check('书2单词数据 859 词·12课', !!wordsB2 && Array.isArray(wordsB2.items) && wordsB2.items.length === 859 && Array.isArray(wordsB2.lessons) && wordsB2.lessons.length === 12, wordsB2 && wordsB2.items ? String(wordsB2.items.length) : 'none');
@@ -324,6 +330,10 @@ check('双端统一：词组与辅助页恒定v3', ['book.html', 'index.html', '
 }));
 check('背卡页四档评分与统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('data-grade') !== -1 && fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8').indexOf('.grades4') !== -1);
 check('语法页左栏显示语法主题', fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('u.sections.map(function(s){return s.title;})') !== -1);
+check('全局设置三页共用同一键', ['words-page.js', 'grammar-page.js', 'app.js'].every(function (f) {
+  return fs.readFileSync(path.join(base, f), 'utf8').indexOf('ru-zh-cards-settings-v1') !== -1;
+}));
+check('背卡页范围下拉与四档评分', fs.readFileSync(path.join(base, 'index.html'), 'utf8').indexOf('id="scopeSel"') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1);
 check('更新弹窗限定首页且日志条目不重复', fs.readFileSync(path.join(base, 'version-update.js'), 'utf8').indexOf("_pg !== 'home.html'") !== -1 && (function () {
   const spans = fs.readFileSync(path.join(base, 'changelog.html'), 'utf8').match(/<span class="log-version">([^<]+)<\/span>/g) || [];
   return new Set(spans).size === spans.length;
