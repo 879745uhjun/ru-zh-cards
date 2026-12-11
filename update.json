@@ -1,6 +1,6 @@
 {
   "version": "2.8.47",
-  "generatedAt": "2026-12-11T00:50:17.647Z",
+  "generatedAt": "2026-12-11T00:51:58.972Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 81,
   "totalSize": 2322877,
@@ -113,7 +113,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "af10837df8d7b9b93549512eba3fadb8993d56fc"
+      "sha1": "e07135e832f2c987a398ddc42f17ad6eab4d3208"
     },
     {
       "path": "data/extra-texts.js",
