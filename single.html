@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
-<title>俄汉记忆卡 · Beta v2.9.13</title>
+<title>俄汉记忆卡 · Beta v2.9.15</title>
 
 <style>
 :root{
@@ -756,7 +756,7 @@ body{padding-top:46px;}
   <div class="unit-brand">
     <div class="unit-mark" aria-hidden="true">Я</div>
     <div>
-      <h1>俄汉记忆卡</h1>
+      <h1>俄汉记忆卡 <span class="ver" id="verBadge">BETA</span></h1>
       <p>СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</p>
     </div>
   </div>
@@ -11209,8 +11209,17 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 <script src="app-rail.js?v=2.9.8-railfix1"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.14",
+  "current": "2.9.15",
   "versions": [
+    {
+      "version": "2.9.15",
+      "label": "Beta v2.9.15",
+      "date": "2026-12-11",
+      "items": [
+        "首页、模块页、书籍页与三卡页页眉的版本号徽标旁新增「检查更新」按钮：点击联网读取线上最新版本号比对，有新版时提示版本号并给出更新日志与下载入口，已是最新或网络失败分别提示。",
+        "单词 / 语法 / 词组页页眉标题旁补同款版本号徽标（随版本数据自动填充）。"
+      ]
+    },
     {
       "version": "2.9.14",
       "label": "Beta v2.9.14",
@@ -12116,6 +12125,7 @@ window.RU_ZH_VERSIONS = {
 
 </script>
 <script src="data/deploy.js?v=2.9.8"></script>
+<script src="check-update.js"></script>
 <script>
 (function () {
   'use strict';
