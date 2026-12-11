@@ -285,3 +285,34 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page .ph-link[href="plan.html"]{display:none}
   body.phrase-page .w-stat{min-width:60px;padding:5px 8px}
 }
+/* 2.9.24 竖屏关闭线(ca80e792补)：页眉两排≤115px、工具条范围随机方向同排（≤760，桌面不变） */
+@media (max-width:760px){
+  body.phrase-page #focusToggle,body.phrase-page #importBtn{display:none}
+  body.phrase-page .unit-brand p{display:none}
+  body.phrase-page #scopeSel{flex:0 1 34%}
+  body.phrase-page #dirSel{flex:0 1 34%}
+}
+/* 2.9.24 竖屏工具条三排：范围+随机+方向同排（≤760） */
+@media (max-width:760px){
+  body.phrase-page .ph-tool-label{flex:0 0 auto}
+  body.phrase-page #scopeSel{flex:0 1 auto}
+  body.phrase-page #dirSel{flex:0 1 auto}
+  body.phrase-page #searchInput{flex:1 1 40%}
+  body.phrase-page #overviewLink{display:none}
+}
+/* 2.9.24 工具条首行：范围/随机/方向同排（select可收缩） */
+@media (max-width:760px){
+  body.phrase-page .ph-tool-label{flex:0 1 auto;min-width:0}
+  body.phrase-page #scopeSel{min-width:0}
+  body.phrase-page #dirSel{min-width:0}
+}
+/* 2.9.24b 工具条首行定宽：范围+随机+方向同排 */
+@media (max-width:760px){
+  body.phrase-page #scopeSel{width:118px;flex:none}
+  body.phrase-page #dirSel{width:92px;flex:none}
+  body.phrase-page .ph-tool-label{flex:none}
+}
+/* 2.9.24c 工具条首行同排：窄屏隐藏卡顶计数（翻页行已有页码） */
+@media (max-width:760px){
+  body.phrase-page .w-counter{display:none}
+}
