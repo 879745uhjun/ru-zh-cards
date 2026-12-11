@@ -158,6 +158,8 @@
     if (_hp && BOOK !== 'b3') _hp.textContent = '按课次整理 ' + _uc + ' 课 ' + sections.length + ' 篇对话与课文（俄语原文）。展开查看全文。';
     var _eb = document.querySelector('.texts-hero .unit-eyebrow');
     if (_eb) _eb.textContent = 'ТЕКСТЫ · ' + _uc + ' УРОКОВ';
+    var _bs = document.getElementById('bookSwitch');
+    if (_bs) { _bs.hidden = false; _bs.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.dataset.b === BOOK); }); }
   })();
   list.innerHTML = Object.keys(groups).sort(function (a, b) {
     var ma = String(a).match(/(\d+)/), mb = String(b).match(/(\d+)/);
@@ -302,7 +304,7 @@
     results.innerHTML = '';
     list.hidden = false;
     clearBtn.hidden = true;
-    hint.textContent = '支持俄语词形变化：输入 длинная 也能找到 длинные';
+    hint.textContent = BOOK && BOOK !== 'b3' ? '支持俄语词形变化：输入 длинная 也能找到 длинные（仅搜索当前书）' : '支持俄语词形变化：输入 длинная 也能找到 длинные';
   }
 
   results.addEventListener('click', function (event) {

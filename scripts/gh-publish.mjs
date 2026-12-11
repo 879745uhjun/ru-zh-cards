@@ -41,7 +41,7 @@ const SKIP_PATHS = [
 function allowed(rel) {
   if (SKIP_PATHS.some((re) => re.test(rel))) return false;
   if (rel.indexOf('/') === -1) {
-    return TOP_FILE.test(rel) && !TOP_SKIP.test(rel) && !TOP_SKIP_FILE.test(rel);
+    return (TOP_FILE.test(rel) || rel === 'build-texts-b12.py') && !TOP_SKIP.test(rel) && !TOP_SKIP_FILE.test(rel);
   }
   const top = rel.split('/')[0];
   return ALLOW_DIRS.indexOf(top) !== -1;

@@ -284,6 +284,12 @@ mergedTexts.forEach(function (x) { if (x.unit && textUnits.indexOf(x.unit) === -
 check('课文库篇数与两个数据源一致', textsSrc.includes(String(mergedTexts.length) + ' 篇'));
 check('课文库课数与两个数据源一致', textsSrc.includes(String(textUnits.length) + ' 课'));
 check('文本页按两个数据源统计', textsSrc.includes('data/sources.js') && textsSrc.includes('data/extra-texts.js'));
+check('三本书文本数据齐全', (function () {
+  const b2 = load('data/texts-b2-data.js', 'RU_ZH_TEXTS_B2_SECTIONS');
+  const b1 = load('data/texts-b1-data.js', 'RU_ZH_TEXTS_B1_SECTIONS');
+  return Array.isArray(b2) && b2.length === 196 && b2.every(function (s) { return s.unit && s.kind && s.text && s.text.length > 10; }) &&
+    Array.isArray(b1) && b1.length === 31 && b1.every(function (s) { return s.unit && s.kind && s.text && s.text.length > 10; });
+})());
 check('草稿首页已下线', !fs.existsSync(path.join(base, 'drafts', 'home.html')));
 
 // ---- 文案里不许复述统计数字（写死的课数/卡片数一定会和数据打架）----
