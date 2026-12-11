@@ -243,7 +243,7 @@ check('书2语法数据 81 题', grammarB2Total === 81, String(grammarB2Total));
 const grammarB1 = load('data/grammar-b1-data.js', 'GRAMMAR_B1_BOOK');
 let grammarB1Total = 0;
 if (grammarB1 && Array.isArray(grammarB1.units)) grammarB1.units.forEach(function (u) { grammarB1Total += (u.cards || []).length; });
-check('书1语法数据 118 题', grammarB1Total === 118, String(grammarB1Total));
+check('书1语法数据 154 题', grammarB1Total === 154, String(grammarB1Total));
 check('书1语法按 book 参数切换', fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').indexOf('data/grammar-b1-data.js') !== -1 && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('GRAMMAR_B1_BOOK') !== -1 && modulesSrc.indexOf('grammar.html?book=b1') !== -1);
 check('书2语法按 book 参数切换', fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-b2-data.js') && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').includes('GRAMMAR_B2_BOOK'));
 check('单词/语法页挂载各自数据', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-data.js') && fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-data.js'));
