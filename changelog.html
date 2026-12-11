@@ -67,10 +67,24 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.4</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.5</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.4</div>
+    <div class="log-current">Beta v2.9.5</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.9.5</span>
+      <span class="log-date">2026-12-10</span>
+    </div>
+    <h3 class="log-title">变形表主格残留 76 条定点修正</h3>
+    <ul>
+      <li>-ой 结尾形容词主格原样保留（большой、молодой、дорогой 等 30 条），мой / твой / свой 用代词全格表（моего、твоей、своим）。</li>
+      <li>中性 -ие 名词（собрание、общежитие、сочинение 等 33 条）改走中性 -ие 变格：собрания / собранию / собранием / собрании，复数第二格 собраний。</li>
+      <li>误判词性纠正：столовая、ванная、гостиная 等 6 条 -ая 名词改走阴性变格；двое / трое / лёгкие / единственное 与副词 порой / весной / зимой 移出变形表。</li>
+      <li>ребёнок 单数斜格补流动元音脱落：ребёнка / ребёнку / ребёнком。生成器与自检新增硬断言：每条主格单数（去重音后）必须与词条原形逐字一致。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
