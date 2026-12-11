@@ -1,9 +1,9 @@
 {
-  "version": "2.9.18",
-  "generatedAt": "2026-12-11T11:43:48.983Z",
+  "version": "2.9.19",
+  "generatedAt": "2026-12-11T11:47:56.666Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 84,
-  "totalSize": 3048115,
+  "totalSize": 3050978,
   "files": [
     {
       "path": "app-rail.js",
@@ -23,7 +23,7 @@
     {
       "path": "book.html",
       "size": 45701,
-      "sha1": "0b82683e038d89ce4e7f93ca18fb12c7ed56a69c"
+      "sha1": "44870c2180a781b2589abae28023dfa8fa19da26"
     },
     {
       "path": "changelog-ends.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 79053,
-      "sha1": "e49e6052d306b42b1490dcd67d5597406679a6cc"
+      "size": 79593,
+      "sha1": "3a45565f059b0c9b2c35fcccc12acf4056686a1f"
     },
     {
       "path": "check-update.js",
@@ -118,7 +118,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "e45ff72843df46dd43ec9c5bab474891f780f928"
+      "sha1": "a3e6442a53122e8f7f5b937e17452b0ab83af7d1"
     },
     {
       "path": "data/extra-texts.js",
@@ -207,8 +207,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 59017,
-      "sha1": "fe129189fb8a5629d45a5bbc16a7d052b99c44ec"
+      "size": 59370,
+      "sha1": "5ca360ed9112fb33ac624438e5cae285e3a9679e"
     },
     {
       "path": "data/word-forms.js",
@@ -242,8 +242,8 @@
     },
     {
       "path": "download.html",
-      "size": 8081,
-      "sha1": "f405edf793d232b5d6fbe3188680ce7753b11593"
+      "size": 10051,
+      "sha1": "56f22b1bfc696385556a0c98ce397ab7a64cff52"
     },
     {
       "path": "favicon.ico",
@@ -298,7 +298,7 @@
     {
       "path": "index.html",
       "size": 20998,
-      "sha1": "504e7524f454d6ae080a944cafebca9ec87613b9"
+      "sha1": "a45e1e762864b7cc382a8e148e1ffa79fb0acdd4"
     },
     {
       "path": "manifest.webmanifest",
@@ -373,7 +373,7 @@
     {
       "path": "sw.js",
       "size": 3340,
-      "sha1": "f7cade89554526f4bd3c194dca15858c6547e56a"
+      "sha1": "c42d64d024462e07ab0992236337702dfbe0c1d3"
     },
     {
       "path": "texts.css",

@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.18",
+  "current": "2.9.19",
   "versions": [
+    {
+      "version": "2.9.19",
+      "label": "Beta v2.9.19",
+      "date": "2026-12-11",
+      "items": [
+        "下载页新增 Android 与 iOS 两张安装卡，均标注「正在开发中」，按钮暂不可下载；现阶段可用手机浏览器打开本站学习，或用「添加到主屏幕」获得近似应用的体验。"
+      ]
+    },
     {
       "version": "2.9.18",
       "label": "Beta v2.9.18",
