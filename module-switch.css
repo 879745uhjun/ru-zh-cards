@@ -316,3 +316,30 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
 @media (max-width:760px){
   body.phrase-page .w-counter{display:none}
 }
+/* 2.9.25 竖屏关闭线补修(ca80e792)：页眉两排+专注/导入恢复可见+统计片隐藏+工具条首行同排 */
+@media (max-width:760px){
+  body.phrase-page #focusToggle,body.phrase-page #importBtn{display:inline-flex}
+  body.phrase-page .unit-brand p{display:none}
+  body.phrase-page #verBadge{display:none}
+  body.phrase-page .unit-brand{flex:0 1 auto;min-width:0}
+  body.phrase-page .unit-mark{width:32px;height:32px}
+  body.phrase-page .unit-controls{flex:1 1 0%;min-width:0;justify-content:flex-end}
+  body.phrase-page .module-switch{flex:1 1 100%}
+  body.phrase-page .w-stats{display:none}
+  body.phrase-page #scopeSel{width:104px}
+  body.phrase-page #dirSel{width:84px}
+  body.phrase-page .ver-check-btn{padding:2px 8px}
+}
+/* 2.9.25b 页眉同排：模块导航可收缩、品牌标题不折行 */
+@media (max-width:760px){
+  body.phrase-page .module-switch{min-width:0}
+  body.phrase-page .unit-brand h1{white-space:nowrap}
+}
+/* 2.9.25b 页眉同排：controls解散与品牌同行，模块丸整行第二排 */
+@media (max-width:760px){
+  body.phrase-page .unit-controls{display:contents}
+  body.phrase-page .unit-mark{width:28px;height:28px;font-size:18px}
+  body.phrase-page .unit-brand h1{font-size:15px}
+  body.phrase-page #focusToggle{padding:6px 9px}
+  body.phrase-page #importBtn{padding:6px 11px}
+}
