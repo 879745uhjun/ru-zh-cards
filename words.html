@@ -68,7 +68,7 @@ table.formtbl td.ru{font-family:"Times New Roman",Cambria,serif;font-size:16px;c
 .mode-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr) 340px}
 body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
-.mini-sel,.mini-input{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 10px;font:600 11px "Segoe UI",sans-serif;color:var(--ink-soft)}
+.mini-sel,.mini-input{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 10px;font:600 12px "Segoe UI",sans-serif;color:var(--ink-soft)}
 .mini-input{min-width:160px}
 @media (max-width:1180px){.w-layout{grid-template-columns:280px minmax(0,1fr)}body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr)}.w-detail{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:none}.w-detail .w-box:last-child{grid-column:1/-1}}
 @media (max-width:980px){.w-layout{grid-template-columns:1fr}.w-detail{grid-template-columns:1fr}.w-extra{grid-template-columns:1fr}.w-word{font-size:48px}.w-stats{width:100%}}
@@ -140,6 +140,12 @@ header.unit-header{flex:none}
   .w-layout>aside.w-panel{flex:none}
   .w-box{padding:14px}
   input[type="search"],input[type="text"],select{font-size:16px}
+}
+@media (min-width:761px){
+  .w-box p,.w-box li{font-size:14px}
+  .chip{font-size:12px}
+  #exBox p{font-size:14px!important}
+  .unit-brand p{font-size:10.5px}
 }
 @supports (height:100dvh){
   html,body{height:100dvh}

@@ -39,7 +39,7 @@ body .ru-block{justify-content:center}
 
 /* 范围下拉：与单词/语法页同款药丸样式 */
 select.mini-sel{border:1px solid var(--line,#d8ccba);border-radius:999px;background:rgba(255,253,248,.72);
-  padding:6px 10px;font:600 11px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink-soft,#344150)}
+  padding:6px 10px;font:600 12px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink-soft,#344150)}
 /* 全局设置：隐藏左栏（单词/语法页课次栏） */
 body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
 @media (min-width:1181px){ body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr) 340px} }
@@ -70,7 +70,7 @@ body .rail-item:hover{background:#fbf7ef}
 body .rail-item.active{background:#eef5f0}
 body .rail-item .rail-num{width:34px;height:34px;border-radius:10px;background:#f3eee4;border:1px solid #e3d8c6;display:grid;place-items:center;font:700 13px Georgia,serif;color:#6a5f4d;flex:none}
 body .rail-item.active .rail-num{background:#e4efe6;border-color:#c9dbc9;color:#2f6b4f}
-body .rail-item .rail-name{font:600 13px/1.35 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink,#1f2a38);min-width:0}
+body .rail-item .rail-name{font:600 13px/1.35 "Noto Serif SC","Songti SC",serif;color:var(--ink,#1f2a38);min-width:0}
 body .rail-item .rail-count{margin-left:auto;font-size:11px;color:var(--muted,#8b8072);flex:none}
 @media (max-width:1180px){ body .stage-grid{grid-template-columns:minmax(0,1fr)} }
 /* 背卡页模板：工具条贴合卡片顶部，组成同一面板；翻页行收紧与卡片间距 */
@@ -127,7 +127,7 @@ body.phrase-page #railToggle{display:inline-flex}
 body.phrase-page .mode-switch{display:inline-flex;background:rgba(255,253,248,.72);border:1px solid #d8cdbb;border-radius:999px;padding:3px;gap:2px}
 body.phrase-page .mode-switch button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font:600 12px "Segoe UI",sans-serif;color:#344150;cursor:pointer}
 body.phrase-page .mode-switch button.active{background:#1f2a38;color:#fff}
-body.phrase-page .mini-sel{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 10px;font:600 11px "Segoe UI",sans-serif;color:var(--ink-soft)}
+body.phrase-page .mini-sel{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 10px;font:600 12px "Segoe UI",sans-serif;color:var(--ink-soft)}
 body.phrase-page .mini-input{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 12px;font:600 11px "Segoe UI",sans-serif;color:var(--ink-soft);min-width:150px}
 body.phrase-page .ph-summary{font-size:11px;color:var(--muted)}
 body.phrase-page .ph-link{font-size:11px;color:var(--accent-deep);text-decoration:none;font-weight:600}
@@ -237,4 +237,9 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page .unit-controls{flex-wrap:wrap;overflow:visible}
   body.phrase-page .module-switch{flex:1 1 100%;display:flex}
   body.phrase-page .module-switch a{flex:1 1 0%;min-width:0;padding-inline:6px;text-align:center}
+}
+/* 2.9.12 桌面端字号对齐（≤760px 手机端规则不变） */
+@media (min-width:761px){
+  body.phrase-page .ph-ru{font-size:15px}
+  body.phrase-page .src-text{font-family:"Times New Roman",Cambria,serif;font-size:14px}
 }
