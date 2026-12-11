@@ -343,6 +343,30 @@ check('书1书2单词变形表', (function () {
   const f2 = load('data/words-b2-forms.js', 'RU_WORDS_B2_FORMS');
   return !!f1 && Object.keys(f1).length === 528 && !!f2 && Object.keys(f2).length === 616;
 })());
+check('变形表伪形零检：形容词无-яго、颚音阳性二格非-я、动画样本四格=二格', (function () {
+  const strip = s => String(s).replace(/\u0301/g, '');
+  const plain = s => strip(s).replace(/[\[\]]/g, '').toLowerCase();
+  const pairs = [['data/words-b1-data.js', 'RU_WORDS_B1_BOOK', 'data/words-b1-forms.js', 'RU_WORDS_B1_FORMS'], ['data/words-b2-data.js', 'RU_WORDS_B2_BOOK', 'data/words-b2-forms.js', 'RU_WORDS_B2_FORMS']];
+  let yago = 0, velarJa = 0, animChecked = 0, animBad = 0;
+  const animWords = ['студент', 'друг', 'человек', 'отец', 'учитель', 'мальчик', 'мужчина', 'ребёнок'];
+  pairs.forEach(([bf, bk, ff, fk]) => {
+    const book = load(bf, bk), fm = load(ff, fk);
+    if (!book || !fm) return;
+    book.items.forEach(it => {
+      const f = fm[it.id]; if (!f) return;
+      const pl = plain(it.ru);
+      if (f.k === 'a' && strip(JSON.stringify(f.r)).includes('яго')) yago++;
+      if (f.k === 'n' && /[гкх]$/.test(pl) && strip(f.r[1][1]).endsWith('я')) velarJa++;
+      if (animWords.some(w => pl === w || pl === w.replace(/ё/g, 'е'))) {
+        animChecked++;
+        const accSg = strip(f.r[3][1]), genSg = strip(f.r[1][1]), accPl = strip(f.r[3][2]), genPl = strip(f.r[1][2]);
+        const aStemOk = /[ая]$/.test(pl); // -a词干阳性（мужчина）单数四格用-у形，复数须=二格
+        if (accPl !== genPl || (!aStemOk && accSg !== genSg)) animBad++;
+      }
+    });
+  });
+  return yago === 0 && velarJa === 0 && animBad === 0 && animChecked >= 6;
+})());
 check('更新弹窗限定首页且日志条目不重复', fs.readFileSync(path.join(base, 'version-update.js'), 'utf8').indexOf("_pg !== 'home.html'") !== -1 && (function () {
   const spans = fs.readFileSync(path.join(base, 'changelog.html'), 'utf8').match(/<span class="log-version">([^<]+)<\/span>/g) || [];
   return new Set(spans).size === spans.length;
