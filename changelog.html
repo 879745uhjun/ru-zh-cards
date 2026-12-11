@@ -14,7 +14,7 @@
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.8.1'];
+  var files = ['app-v3.css?v=2.9.27'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -67,10 +67,21 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.26</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.27</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.26</div>
+    <div class="log-current">Beta v2.9.27</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.9.27</span>
+      <span class="log-date">2026-12-11</span>
+    </div>
+    <h3 class="log-title">修复手机浏览器长期停留在旧版缓存</h3>
+    <ul>
+      <li>全站静态资产 URL 的版本号参数随每次发布统一更新（含 module-switch.css 本次补上参数），手机浏览器即使 Service Worker 未轮换到新版，也会因 URL 变化直接从网络获取新版样式与脚本，不再长时间停留在旧界面。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -1290,12 +1301,12 @@
 </main>
 </div>
 
-<script src="data/versions.js?v=2.8.1"></script>
-<script src="data/deploy.js?v=2.8.1"></script>
-<script src="changelog-ends.js?v=2.8.1"></script>
+<script src="data/versions.js?v=2.9.27"></script>
+<script src="data/deploy.js?v=2.9.27"></script>
+<script src="changelog-ends.js?v=2.9.27"></script>
 <script src="sidebar.js"></script>
-<script src="pwa.js?v=2.8.1"></script>
+<script src="pwa.js?v=2.9.27"></script>
 
-<script src="app-rail.js?v=2.9.8-railfix1"></script>
+<script src="app-rail.js?v=2.9.27-railfix1"></script>
 </body>
 </html>

@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.26",
+  "current": "2.9.27",
   "versions": [
+    {
+      "version": "2.9.27",
+      "label": "Beta v2.9.27",
+      "date": "2026-12-11",
+      "items": [
+        "全站静态资产 URL 的版本号参数随每次发布统一更新（含 module-switch.css 本次补上参数），手机浏览器即使 Service Worker 未轮换到新版，也会因 URL 变化直接从网络获取新版样式与脚本，不再长时间停留在旧界面。"
+      ]
+    },
     {
       "version": "2.9.26",
       "label": "Beta v2.9.26",
