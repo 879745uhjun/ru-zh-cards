@@ -343,3 +343,7 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page #focusToggle{padding:6px 9px}
   body.phrase-page #importBtn{padding:6px 11px}
 }
+/* 2.9.25b 竖屏再收：隐藏模块小眉题（标题保留） */
+@media (max-width:760px){
+  body.phrase-page .w-kicker{display:none}
+}

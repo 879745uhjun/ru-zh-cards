@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.25",
+  "current": "2.9.26",
   "versions": [
+    {
+      "version": "2.9.26",
+      "label": "Beta v2.9.26",
+      "date": "2026-12-11",
+      "items": [
+        "词组页手机竖屏隐藏模块小眉题（ФРАЗЫ · 词组模块），卡片正文顶部位置进一步上移至约 55% 视口高。"
+      ]
+    },
     {
       "version": "2.9.25",
       "label": "Beta v2.9.25",
