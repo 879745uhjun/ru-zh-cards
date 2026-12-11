@@ -144,6 +144,15 @@ body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
   html,body{height:100dvh}
 }
 </style>
+<style>
+/* 2.9.18 横屏短高度：取消固定高度与粘性页眉，整页自然滚动防顶部遮挡 */
+@media (max-height:520px){
+  html,body{height:auto;overflow:visible}
+  .w-main{overflow:visible}
+  .unit-header{position:static}
+  .w-layout{overflow:visible}
+}
+</style>
 </head>
 <body>
 <header class="unit-header">

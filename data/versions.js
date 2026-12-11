@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.17",
+  "current": "2.9.18",
   "versions": [
+    {
+      "version": "2.9.18",
+      "label": "Beta v2.9.18",
+      "date": "2026-12-11",
+      "items": [
+        "短高度横屏视口（≤520px 高）下取消三卡页固定高度与粘性页眉，改为整页自然滚动；横屏旋转后标题行不再被页眉遮挡、卡片内容不再被裁切。"
+      ]
+    },
     {
       "version": "2.9.17",
       "label": "Beta v2.9.17",
