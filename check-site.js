@@ -25,7 +25,7 @@ const LESSONS = [
   { id: 'lesson6', file: 'data/lesson6.js', key: 'RU_ZH_LESSON6', cards: 45 },
   { id: 'lesson7', file: 'data/lesson7.js', key: 'RU_ZH_LESSON7', cards: 46 },
   { id: 'lesson8', file: 'data/lesson8.js', key: 'RU_ZH_LESSON8', cards: 43 },
-  { id: 'lesson9', file: 'data/lesson9.js', key: 'RU_ZH_LESSON9', cards: 25 }
+  { id: 'lesson9', file: 'data/lesson9.js', key: 'RU_ZH_LESSON9', cards: 33 }
 ];
 
 const decks = [];
@@ -328,6 +328,10 @@ check('浏览器端隐藏全局快捷条且课本本课固定主区', msCss.inde
 check('双端统一：词组与辅助页恒定v3', ['book.html', 'index.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html', 'changelog.html', 'download.html'].every(function (f) {
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('var app = true;') !== -1;
 }));
+check('词组来源映射 441 键', (function () {
+  const m = load('data/phrase-sources.js', 'RU_PHRASE_SOURCES_EXTRA');
+  return !!m && Object.keys(m).length === 441;
+})());
 check('背卡页四档评分与统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('data-grade') !== -1 && fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8').indexOf('.grades4') !== -1);
 check('语法页左栏显示语法主题', fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('u.sections.map(function(s){return s.title;})') !== -1);
 check('全局设置三页共用同一键', ['words-page.js', 'grammar-page.js', 'app.js'].every(function (f) {

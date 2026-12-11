@@ -294,7 +294,8 @@
     var out = [];
     list.forEach(function (item) {
       if (!item || typeof item !== 'object') return;
-      var kind = String(item.kind || item.type || '').indexOf('对话') !== -1 ? '对话' : '课文';
+      var _kraw = String(item.kind || item.type || '');
+      var kind = _kraw.indexOf('替换') !== -1 ? '替换练习' : (_kraw.indexOf('对话') !== -1 ? '对话' : '课文');
       var source = {
         book: String(item.book || '新东方大学俄语（3）').trim(),
         unit: String(item.unit || item.lesson || '').trim(),
@@ -306,7 +307,8 @@
         pdfPage: item.pdfPage == null ? '' : String(item.pdfPage).trim(),
         text: String(item.text || '').trim(),
         textKey: String(item.textKey || '').trim(),
-        quote: String(item.quote || '').trim()
+        quote: String(item.quote || '').trim(),
+        tier: String(item.tier || 'exact').trim()
       };
       if (!source.unit && !source.title && !source.text && !source.textKey) return;
       out.push(source);
@@ -323,8 +325,9 @@
 
   function sourcesForRu(ru) {
     var map = window.RU_ZH_SOURCES || {};
+    var extra = window.RU_PHRASE_SOURCES_EXTRA || {};
     var key = cleanRu(ru).toLowerCase();
-    var found = map[key] || map[cleanRu(ru)] || [];
+    var found = (extra[key] || []).concat(map[key] || map[cleanRu(ru)] || []);
     return normalizeSources(found);
   }
 
@@ -1328,9 +1331,30 @@
         '<span class="rail-count">' + masteredIn(deck.cards) + '/' + deck.cards.length + '</span>' +
         '</button>';
     }).join('');
+    var _rh = document.querySelector('.rail-hint'); if (_rh) _rh.textContent = decks.length + ' 课';
   }
 
   // 右侧进度 + 学习进度按钮（方案 C 的右栏，专注模式下变成底部一排）
+  function renderSourcePanel(card) {
+    var panel = $('#sourcePanel');
+    var body = $('#sourceBody');
+    if (!panel || !body) return;
+    var showIt = !!card && (state.mode === 'both' || state.revealed || (state.quiz && state.quiz.revealed));
+    panel.style.display = showIt ? '' : 'none';
+    if (!showIt) return;
+    var sources = card.sources || [];
+    if (!sources.length) {
+      body.innerHTML = '<p class="src-empty">暂无来源</p>';
+      return;
+    }
+    body.innerHTML = sources.map(function (source) {
+      var passage = source.quote || sourceText(source) || '';
+      var tierLabel = source.tier === 'similar' ? '相近来源' : '来源';
+      return '<div class="src-item"><div class="src-kind">' + escapeHtml(tierLabel + ' · ' + sourceTypeLabel(source)) + '</div>' +
+        (passage ? '<p class="src-text">' + highlightSource(passage, card.ru) + '</p>' : '') +
+        '<div class="src-meta">' + escapeHtml(sourceKicker(source)) + '</div></div>';
+    }).join('');
+  }
   function renderCardSide(card) {
     var stats = $('#sideStats');
     var actions = $('#cardActions');
@@ -1595,7 +1619,7 @@
     if ((state.mode === 'both' || state.revealed) && !state.study) {
       body += noteHtml(card);
     }
-    body += cardActionsHtml(card);
+    // 评分行由 gradeRow 单独渲染（见 render）
     return body;
   }
 
@@ -1747,7 +1771,7 @@
   }
 
   function render() {
-    if (state.quiz) { renderRail(); renderCardSide(null); renderQuiz(); return; }
+    if (state.quiz) { renderRail(); renderCardSide(null); renderQuiz(); var _qc = state.quiz && state.quiz.items && state.quiz.items[state.quiz.index]; renderSourcePanel(_qc ? _qc.card : null); var _grQ = $('#gradeRow'); if (_grQ) _grQ.innerHTML = ''; return; }
     var deck = state.deck;
     var total = state.visible.length;
     var card = total ? state.visible[state.index] : null;
@@ -1818,8 +1842,10 @@
     renderFilterUI();
     renderRail();
     renderCardSide(card);
+    renderSourcePanel(card);
 
     if (!card) {
+      var _grE = $('#gradeRow'); if (_grE) _grE.innerHTML = '';
       cardBody.innerHTML = emptyStateHtml();
       cardBody.classList.remove('study-mode');
       saveUI();
@@ -1827,6 +1853,7 @@
     }
 
     cardBody.innerHTML = buildCardBodyHtml(card);
+    var _grEl = $('#gradeRow'); if (_grEl) _grEl.innerHTML = cardActionsHtml(card);
     cardBody.classList.toggle('study-mode', state.study);
     renderFit();
     saveUI();
@@ -2970,7 +2997,6 @@
     });
   }
   $('#editCardBtn').addEventListener('click', openEditModal);
-  $('#sourceBtn').addEventListener('click', openSourceModal);
   // 挖空按钮统一回到底部卡片顶栏（双端一致）
   {
     var webGap = $('#gapBtn');

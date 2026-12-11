@@ -91,8 +91,8 @@ try {
 
   <aside class="course-rail" id="courseRail" aria-label="课程列表">
     <div class="rail-head">
-      <span class="rail-title">课程</span>
-      <span class="rail-hint">掌握 / 全部</span>
+      <span class="rail-title">课次</span>
+      <span class="rail-hint" id="railHint"></span>
     </div>
     <nav class="rail-list" id="railList"></nav>
     <p class="rail-foot">按 <b>F</b> 进入专注模式<br>← → 翻页 · 空格看答案</p>
@@ -129,6 +129,8 @@ try {
       <div class="quiz-track" aria-hidden="true"><i id="quizFill"></i></div>
     </section>
 
+    <div class="stage-grid">
+      <div class="stage-main">
     <div class="toolbar" id="toolbar">
       <div class="filter-left">
         <label class="search-wrap">
@@ -153,7 +155,6 @@ try {
       <div class="card-top">
         <div class="card-top-left">
           <span class="card-index" id="cardIndex">NO.01</span>
-          <button type="button" class="mini-btn" id="sourceBtn">来源</button>
         </div>
         <div class="focus-modes" id="focusModes" role="tablist" aria-label="显示方式">
           <button type="button" data-mode="both" role="tab" aria-selected="true">对照</button>
@@ -166,16 +167,6 @@ try {
         </div>
       </div>
       <div class="card-body" id="cardBody"></div>
-      <aside class="card-side" id="cardSide" aria-label="学习进度">
-        <div class="side-stats" id="sideStats"></div>
-        <div class="side-actions">
-          <div id="cardActions"></div>
-          <button type="button" class="side-gap" id="gapBtn" aria-pressed="false" title="点击单词标记不记得的词，复习时挖空">挖空 <kbd class="kbd-hint">G</kbd></button>
-        </div>
-      </aside>
-      <div class="quiz-footer" id="quizFooter" hidden></div>
-    </article>
-
     <nav class="pager" aria-label="翻页">
       <button type="button" class="nav-btn" id="prevBtn"><span class="arrow">←</span><span class="nav-label">上一页</span><kbd class="kbd-hint nav-kbd">←</kbd></button>
       <div class="page-jump">
@@ -185,6 +176,18 @@ try {
       </div>
       <button type="button" class="nav-btn" id="nextBtn"><span class="nav-label">下一页</span><span class="arrow">→</span><kbd class="kbd-hint nav-kbd">→</kbd></button>
     </nav>
+      <div id="gradeRow"></div>
+
+      <div class="quiz-footer" id="quizFooter" hidden></div>
+    </article>
+
+  </div>
+  <aside class="stage-side" aria-label="本课相关">
+    <div class="box"><div class="side-stats" id="sideStats"></div></div>
+    <div class="box" id="sourcePanel"><h3>来源</h3><div id="sourceBody"></div></div>
+    <div aria-hidden="true" style="display:none"><div id="cardActions"></div><button type="button" class="side-gap" id="gapBtn" aria-pressed="false" title="点击单词标记不记得的词，复习时挖空">挖空 <kbd class="kbd-hint">G</kbd></button></div>
+  </aside>
+</div>
 
     <div class="hint-row">
       <p>← → 翻页 · 空格显示答案 · 1–4 评分（M 记得 · R 忘了） · F 专注模式 · 学习模式下点击单词看语法</p>
@@ -373,6 +376,7 @@ try {
 <script src="data/b2lesson12.js?v=2.8.19"></script>
 <script src="data/decks-source.js"></script>
 <script src="data/sources.js?v=2.8.19"></script>
+<script src="data/phrase-sources.js?v=2.8.19"></script>
 <script src="data/lemmas.js?v=2.8.19"></script>
 <script src="app.js?v=2.8.19"></script>
 <script src="global-search.js"></script>

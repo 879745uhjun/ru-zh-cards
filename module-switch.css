@@ -44,3 +44,45 @@ select.mini-sel{border:1px solid var(--line,#d8ccba);border-radius:999px;backgro
 body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
 @media (min-width:1181px){ body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr) 340px} }
 @media (max-width:1180px){ body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr)} }
+
+/* 背卡页模板对齐：左课次面板 / 中卡片 / 右来源盒 */
+body .stage-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:14px}
+body .stage-main{min-width:0}
+body .stage-main .card{margin-top:0}
+body .stage-side{display:grid;gap:14px;min-width:0}
+body .stage-side .box{background:var(--paper,#fffdf8);border:1px solid var(--line,#d8ccba);border-radius:16px;padding:16px 18px}
+body .stage-side .box h3{margin:0 0 10px;font:650 14px/1.2 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink,#1f2a38)}
+body .stage-side .side-stats{display:flex;gap:10px}
+body .stage-side .side-stat{flex:1;background:rgba(255,253,248,.85);border:1px solid var(--line,#d8ccba);border-radius:12px;padding:8px 12px}
+body .stage-side .side-stat b{display:block;font:650 17px Georgia,serif}
+body .stage-side .side-stat span{font-size:10px;color:var(--muted,#8b8072)}
+body .src-item{border-top:1px dashed #e3d8c6;padding-top:10px;margin-top:10px}
+body .src-item:first-child{border-top:0;padding-top:0;margin-top:0}
+body .src-kind{font-size:11px;font-weight:700;color:var(--accent-deep,#8d2a22);margin-bottom:5px}
+body .src-text{margin:0 0 5px;font-size:13px;line-height:1.75;color:#3e3a33}
+body .src-meta{font-size:11px;color:var(--muted,#8b8072)}
+body .src-empty{margin:0;font-size:13px;color:var(--muted,#8b8072)}
+body .course-rail{background:var(--paper,#fffdf8);border:1px solid var(--line,#d8ccba);border-radius:18px;overflow:hidden;padding:0}
+body .course-rail .rail-head{padding:14px 16px;border-bottom:1px solid var(--line-soft,#e8dfd1);font:700 12px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px}
+body .course-rail .rail-hint{color:var(--muted,#8b8072);font-weight:600}
+body .rail-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:0;border-bottom:1px solid #efe7d8;background:none;text-align:left;cursor:pointer}
+body .rail-item:hover{background:#fbf7ef}
+body .rail-item.active{background:#eef5f0}
+body .rail-item .rail-num{width:34px;height:34px;border-radius:10px;background:#f3eee4;border:1px solid #e3d8c6;display:grid;place-items:center;font:700 13px Georgia,serif;color:#6a5f4d;flex:none}
+body .rail-item.active .rail-num{background:#e4efe6;border-color:#c9dbc9;color:#2f6b4f}
+body .rail-item .rail-name{font:600 13px/1.35 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink,#1f2a38);min-width:0}
+body .rail-item .rail-count{margin-left:auto;font-size:11px;color:var(--muted,#8b8072);flex:none}
+@media (max-width:1180px){ body .stage-grid{grid-template-columns:minmax(0,1fr)} }
+/* 背卡页模板：工具条贴合卡片顶部，组成同一面板；翻页行收紧与卡片间距 */
+body .stage-main .toolbar{margin:14px 0 0;padding:10px 14px;background:var(--paper,#fffdf8);border:1px solid var(--line,#d8ccba);border-bottom:0;border-radius:18px 18px 0 0}
+body .stage-main .card{border-radius:0 0 22px 22px;margin-top:0}
+body .stage-main .pager{margin-top:10px}
+
+/* 翻页与评分行收进卡片内（与单词/语法页同位置） */
+body .card .pager{margin:0 20px;padding:12px 0 2px}
+body #gradeRow{padding:0 20px 20px}
+body #gradeRow .grades4{margin-top:10px}
+/* 背卡页卡片内布局：顶栏/正文/翻页/评分纵向排列（与单词页同序） */
+body .card{display:flex;flex-direction:column}
+body .card .pager{order:2;margin:0 20px;padding:12px 0 2px}
+body #gradeRow{order:3}
