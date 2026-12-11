@@ -196,7 +196,7 @@ check('书页可回到全部课本', bookHtmlB2.indexOf('全部课本') !== -1 &
 const homePath = path.join(base, 'home.html');
 check('整体首页 home.html 存在', fs.existsSync(homePath));
 const homeSrc = fs.existsSync(homePath) ? fs.readFileSync(homePath, 'utf8') : '';
-check('整体首页可进入书3 / 书2', homeSrc.includes('book.html?book=b3') && homeSrc.includes('book.html?book=b2'));
+check('整体首页可进入书3 / 书2', homeSrc.includes('modules.html?book=b3') && homeSrc.includes('modules.html?book=b2'));
 check('整体首页列出三本书', (homeSrc.match(/id: 'book[123]'/g) || []).length === 3);
 check('网页默认进入整体首页', fs.readFileSync(path.join(base, 'index.html'), 'utf8').includes("location.replace('home.html')"));
 check('离线缓存含整体首页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./home.html'"));

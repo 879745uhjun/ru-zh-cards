@@ -3,6 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 旧书页已退出主流程：直开时按所选书重定向到模块选择页（文件保留供内容断言/历史直达） */
+try {
+  var _bp = new URLSearchParams(location.search).get('book');
+  if (['b1', 'b2', 'b3'].indexOf(_bp) === -1) {
+    var _d = localStorage.getItem('ru-zh-cards-book-default-v1');
+    _bp = (['b1', 'b2', 'b3'].indexOf(_d) > -1) ? _d : 'b3';
+  }
+  location.replace('modules.html?book=' + _bp);
+} catch (e) {}
+</script>
 <title>书首页 · 俄汉记忆卡</title>
 <style>
 :root{
@@ -199,7 +210,7 @@ a{color:inherit}
   <div class="brand">
     <div class="brand-mark">Я</div>
     <div>
-      <div class="brand-name">俄汉记忆卡 <span class="brand-version">BETA v2.9.15</span></div>
+      <div class="brand-name">俄汉记忆卡 <span class="brand-version">BETA v2.9.16</span></div>
       <div class="brand-sub">СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</div>
     </div>
   </div>
@@ -269,7 +280,7 @@ a{color:inherit}
   </section>
 
   <footer class="foot">
-    <span>新东方大学俄语（3） · Beta v2.9.15</span>
+    <span>新东方大学俄语（3） · Beta v2.9.16</span>
     <span class="foot-links">
       <a href="changelog.html">更新日志</a>
       <a class="download-btn" href="download.html" title="下载 Windows / macOS 桌面版">桌面版下载</a>
