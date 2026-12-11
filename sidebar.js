@@ -9,8 +9,11 @@
 
   var isCard = page === 'index.html' || page === '';
   var isBook = page === 'book.html';
+  var _bk0 = params.get('book');
+  var bookOfDeck = (_bk0 === 'b1' || _bk0 === 'b2' || _bk0 === 'b3') ? _bk0 : (deck.indexOf('b2-') === 0 ? 'b2' : 'b3');
+  var modulesHref = 'modules.html?book=' + bookOfDeck;
   var backSource = document.getElementById('backLevelLink');
-  var backHref = isBook ? '' : (backSource ? backSource.getAttribute('href') : 'book.html');
+  var backHref = isBook ? '' : (backSource ? backSource.getAttribute('href') : modulesHref);
   var unitHref = 'unit.html?deck=' + encodeURIComponent(deck);
   var editToggle = document.getElementById('editToggle');
 
@@ -24,14 +27,14 @@
   }
 
   var html = '<span class="gs-caption">快捷</span>';
-  html += link(isBook ? 'book.html' : (backHref || 'book.html'), '←', '上一级', 'gsBack', ' gs-back' + (isBook ? ' is-disabled' : ''));
+  html += link(isBook ? modulesHref : (backHref || modulesHref), '←', '上一级', 'gsBack', ' gs-back' + (isBook ? ' is-disabled' : ''));
   html += '<span class="gs-divider" aria-hidden="true"></span>';
   html += '<span class="gs-page-group"><span class="gs-page-label">翻页</span>';
   html += '<button class="gs-btn gs-page" id="gsPrev" type="button"' + (isCard ? '' : ' disabled') + '><span class="gs-icon" aria-hidden="true">↑</span><span>上一页</span></button>';
   html += '<button class="gs-btn gs-page" id="gsNext" type="button"' + (isCard ? '' : ' disabled') + '><span class="gs-icon" aria-hidden="true">↓</span><span>下一页</span></button>';
   html += '</span>';
   html += '<span class="gs-divider" aria-hidden="true"></span>';
-  html += link('book.html', '⌂', '书首页', 'gsBook', page === 'book.html' ? ' active' : '');
+  html += link(modulesHref, '⌂', '板块首页', 'gsBook', page === 'book.html' ? ' active' : '');
   html += link('changelog.html', '≡', '日志', 'gsLog', page === 'changelog.html' ? ' active' : '');
   html += '<button class="gs-btn" id="gsEdit" type="button" aria-pressed="false"' + (editToggle ? '' : ' disabled') + '><span class="gs-icon" aria-hidden="true">✎</span><span>编辑</span></button>';
   sidebar.innerHTML = html;
@@ -72,7 +75,7 @@
         } else {
           gsBack.href = params.get('from') === 'unit'
             ? 'unit.html?deck=' + encodeURIComponent(deck)
-            : 'book.html';
+            : modulesHref;
         }
       }
     }

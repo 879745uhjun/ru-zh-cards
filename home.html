@@ -153,7 +153,16 @@ try {
     .startup{margin-top:14px}
     .pagefoot{margin-top:18px}
   }
+
+  .dl-btn{margin-left:auto;flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,253,248,.72);color:var(--accent-deep);font-size:12px;font-weight:600;text-decoration:none}
+  .dl-btn:hover{border-color:#dcc0b9}
+  .quick-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .quick-row a{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);
+    color:#344150;font-size:12.5px;font-weight:600;text-decoration:none}
+  .quick-row a:hover{background:#fff;border-color:#dcc0b9}
 </style>
+<link rel="stylesheet" href="version-update.css?v=2.8.19">
 </head>
 <body>
 <div class="wrap">
@@ -164,6 +173,7 @@ try {
       <div class="brand-name">俄汉记忆卡 <span class="ver" id="verBadge">BETA</span></div>
       <div class="brand-sub">СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</div>
     </div>
+    <a class="dl-btn" href="download.html">⬇ 桌面版下载</a>
   </div>
 
   <div class="hero">
@@ -188,6 +198,13 @@ try {
   </div>
 
   <div class="books-grid" id="books"></div>
+
+  <div class="quick-row" aria-label="快捷入口">
+    <a href="plan.html">学习计划</a>
+    <a href="index.html?review=1">错题本 <span id="reviewCountHome"></span></a>
+    <a href="index.html?quiz=1">随机抽查</a>
+    <a href="texts.html">课文文本 · Диалоги и Текст</a>
+  </div>
 
   <div class="pagefoot">
     <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
@@ -278,6 +295,21 @@ try {
     }
   ];
 
+  var _oldProgHome = {};
+  try { _oldProgHome = JSON.parse(localStorage.getItem('ru-zh-cards-progress-v0.2') || '{}') || {}; } catch (e) {}
+  function _masteredOf(key) {
+    var n = 0;
+    DECKS.forEach(function (d) {
+      if ((d.book || 'b3') !== key) return;
+      (d.cards || []).forEach(function (c) {
+        if (_oldProgHome[String(c.ru) + '\u0001' + String(c.zh || '')] === 'mastered') n++;
+      });
+    });
+    return n;
+  }
+  BOOKS[0].mastered = _masteredOf('b3');
+  BOOKS[1].mastered = _masteredOf('b2');
+
   var HOME_BOOK_KEY = 'ru-zh-cards-home-book-v1';
   var selectedBook = (function () {
     if (defBook) return defBook;
@@ -308,6 +340,7 @@ try {
     var stats = '<div class="stat"><b>' + b.lessons + '</b><span>课 LESSONS</span></div>';
     if (b.cards) stats += '<div class="stat"><b>' + b.cards + '</b><span>卡片 CARDS</span></div>';
     if (b.texts) stats += '<div class="stat"><b>' + b.texts + '</b><span>篇课文 TEXTS</span></div>';
+    if (b.mastered != null) stats += '<div class="stat"><b>' + b.mastered + '</b><span>已掌握 MASTERED</span></div>';
     var isDef = b.ok && b.key === defBook;
     var isSel = b.key === selectedBook;
     return '<' + tag + attrs + ' class="book ' + b.id + (b.ok ? '' : ' is-soon') + (isSel ? ' is-selected' : '') + '">' +
@@ -415,10 +448,12 @@ try {
       var now=Date.now();
       Object.keys(pr).forEach(function(k){ var r=pr[k]; if(!r) return; if(r.g>=3 && (!r.due||r.due>now)) done++; else if(r.due&&r.due<=now&&r.g<4) due++; else if(r.g===1) due++; });
     }catch(e){}
+    try{ var _rc=Object.keys(oldP||{}).filter(function(k){return oldP[k]==='review';}).length; var _e=document.getElementById('reviewCountHome'); if(_e&&_rc) _e.textContent='('+_rc+')'; }catch(e){}
     set('sDue', due); set('sDone', done);
   }catch(e){}
 })();
 </script>
+<script src="version-update.js?v=2.8.19"></script>
 <script src="pwa.js?v=2.8.19"></script>
 </body>
 </html>

@@ -1764,8 +1764,8 @@
     if (backLink) {
       backLink.href = from === 'unit'
         ? 'unit.html?deck=' + encodeURIComponent(state.deckId)
-        : 'book.html';
-      backLink.title = from === 'unit' ? '返回当前单元' : '返回书首页';
+        : 'modules.html?book=' + deckBook(state.deckId);
+      backLink.title = from === 'unit' ? '返回当前单元' : '返回板块选择';
     }
     var overviewLink = $('#overviewLink');
     if (overviewLink) overviewLink.href = 'unit.html?deck=' + encodeURIComponent(state.deckId) + '&from=card';
@@ -2880,7 +2880,7 @@
         '<button type="button" class="quiz-btn primary" data-quiz="again">再来一组</button>' +
         '<button type="button" class="quiz-btn ghost" data-quiz="settings">换题量</button>' +
         '<a class="quiz-btn ghost" href="index.html?review=1">看错题本</a>' +
-        '<a class="quiz-btn ghost" href="book.html">返回书首页</a>';
+        '<a class="quiz-btn ghost" href="modules.html?book=' + deckBook(state.deckId) + '">返回板块选择</a>';
       return;
     }
 
@@ -2926,7 +2926,7 @@
     else if (action === 'forget') quizAnswer(false);
     else if (action === 'skip') quizSkip();
     else if (action === 'again') window.location.reload();
-    else if (action === 'settings') window.location.href = 'book.html';
+    else if (action === 'settings') window.location.href = 'modules.html?book=' + currentBookKey();
   }
 
   function readFile(file) {

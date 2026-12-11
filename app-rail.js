@@ -22,7 +22,7 @@
   var currentDeck = params.get('deck') || '';
 
   var NAV = [
-    ['book.html', '书首页'],
+    ['home.html?pick=1', '首页'],
     ['index.html', '背卡片'],
     ['unit.html', '本课全部'],
     ['plan.html', '学习计划'],

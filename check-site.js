@@ -313,6 +313,13 @@ check('模块切换样式全站统一引用', ['words.html', 'grammar.html', 'bo
 }) && fs.existsSync(path.join(base, 'module-switch.css')));
 const msCss = fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8');
 check('顶栏不换行且切换组整组不拆', msCss.indexOf('flex-wrap:nowrap') !== -1 && msCss.indexOf('.top-actions .module-switch,.top-links .module-switch,.unit-controls .module-switch{flex:none}') !== -1 && msCss.indexOf('.top-actions .kbd-hint{display:none}') !== -1);
+check('浏览器端隐藏全局快捷条且课本本课固定主区', msCss.indexOf('html:not(.app-ui) .global-sidebar{display:none}') !== -1 && msCss.indexOf('body.fixed-main') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('modules.html?book=') !== -1);
+check('更新弹窗限定首页且日志条目不重复', fs.readFileSync(path.join(base, 'version-update.js'), 'utf8').indexOf("_pg !== 'home.html'") !== -1 && (function () {
+  const spans = fs.readFileSync(path.join(base, 'changelog.html'), 'utf8').match(/<span class="log-version">([^<]+)<\/span>/g) || [];
+  return new Set(spans).size === spans.length;
+})());
+check('新首页快捷入口齐全', ['plan.html', 'index.html?review=1', 'index.html?quiz=1', 'texts.html', 'dl-btn'].every(function (s) { return homeSrc.indexOf(s) !== -1; }));
+check('旧课本入口已改板块页', fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf("['home.html?pick=1', '首页']") !== -1 && fs.readFileSync(path.join(base, 'sidebar.js'), 'utf8').indexOf('modulesHref') !== -1);
 check('词组切换直达背卡页', ['words-page.js', 'grammar-page.js', 'book.html', 'index.html', 'unit.html'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
   return s.indexOf('index.html?deck=') !== -1 && s.indexOf('b2-1') !== -1 && s.indexOf('lesson1') !== -1;

@@ -2,6 +2,8 @@
   'use strict';
   if (document.getElementById('versionUpdateModal')) return;
   if (/changelog\.html$/i.test(location.pathname)) return;
+  var _pg = (location.pathname.split('/').pop() || '').toLowerCase();
+  if (_pg && _pg !== 'home.html') return;
 
   var DATA = window.RU_ZH_VERSIONS || {};
   var CURRENT = DATA.current;
@@ -53,7 +55,9 @@
   var seen = read(SEEN_KEY) || DEFAULT_SEEN;
   var muted = read(MUTE_KEY) === '1';
   if (muted || compareVersion(seen, CURRENT) >= 0) return;
-  var missed = VERSIONS.filter(function (item) { return compareVersion(item.version, seen) > 0; });
+  var missed = [];
+  var _seenV = {};
+  VERSIONS.forEach(function (item) { if (compareVersion(item.version, seen) > 0 && !_seenV[item.version]) { _seenV[item.version] = 1; missed.push(item); } });
   if (!missed.length) return;
 
   var modal = document.createElement('div');

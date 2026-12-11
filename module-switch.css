@@ -13,3 +13,12 @@
 .top-actions .btn{padding:7px 10px}
 .top-actions .kbd-hint{display:none}
 .mode-switch button{padding:7px 10px}
+
+/* 浏览器端隐藏全局快捷条，与单词/语法页页眉一致（应用端 app-ui 保留合并行为） */
+html:not(.app-ui) .global-sidebar{display:none}
+/* 课本/本课全部：主区域固定、内部滚动（桌面宽） */
+@media (min-width:981px){
+  body.fixed-main{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  body.fixed-main>.app-shell{flex:1;min-height:0}
+  body.fixed-main .page,body.fixed-main .unit-main{min-height:0;overflow-y:auto}
+}

@@ -31,7 +31,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="module-switch.css">
 </head>
-<body>
+<body class="fixed-main">
 <header class="unit-header">
   <div class="unit-brand">
     <div class="unit-mark">Я</div>
@@ -112,6 +112,7 @@
   if(w) w.setAttribute('href','words.html?book='+bk);
   if(ph) ph.setAttribute('href','index.html?deck='+(bk==='b2'?'b2-1':'lesson1'));
   if(g) g.setAttribute('href','grammar.html?book='+bk);
+  var bl=q.getElementById('backLevelLink'); if(bl) bl.href='modules.html?book='+bk;
 })();
 </script>
 </body>
