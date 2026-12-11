@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.27",
+  "current": "2.9.28",
   "versions": [
+    {
+      "version": "2.9.28",
+      "label": "Beta v2.9.28",
+      "date": "2026-12-11",
+      "items": [
+        "Service Worker 的页面导航请求改为 cache: no-cache 强制回源，配合每版递增的资产版本号参数，旧标签页在下一次导航即可取到新版页面，不再被 HTTP 缓存窗口截留。"
+      ]
+    },
     {
       "version": "2.9.27",
       "label": "Beta v2.9.27",

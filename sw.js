@@ -1,4 +1,4 @@
-const CACHE = 'ru-zh-cards-v2.9.27';
+const CACHE = 'ru-zh-cards-v2.9.28';
 const ASSETS = [
   './', './index.html', './home.html', './modules.html', './words.html', './grammar.html', './book.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
   './styles.css', './cards.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
@@ -32,7 +32,7 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).then(function (response) {
+    event.respondWith(fetch(event.request, { cache: 'no-cache' }).then(function (response) {
       var copy = response.clone();
       caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
       return response;

@@ -67,10 +67,21 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.27</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.28</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.27</div>
+    <div class="log-current">Beta v2.9.28</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.9.28</span>
+      <span class="log-date">2026-12-11</span>
+    </div>
+    <h3 class="log-title">导航请求强制回源校验，防手机旧版滞留</h3>
+    <ul>
+      <li>Service Worker 的页面导航请求改为 cache: no-cache 强制回源，配合每版递增的资产版本号参数，旧标签页在下一次导航即可取到新版页面，不再被 HTTP 缓存窗口截留。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">

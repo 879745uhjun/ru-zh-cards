@@ -219,6 +219,7 @@ check('板块页按 book 参数选模块', modulesSrc.indexOf('[?&]book=') !== -
   check(f + ' 内联脚本语法OK', ok);
 });
 check('离线缓存含板块页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./modules.html'"));
+check('SW导航网络优先策略在册', (function () { const s = fs.readFileSync(path.join(base, 'sw.js'), 'utf8'); return s.indexOf("mode === 'navigate'") !== -1 && s.indexOf("cache: 'no-cache'") !== -1 && s.indexOf('skipWaiting') !== -1 && s.indexOf('clients.claim') !== -1; })());
 
 // ---- 单词/语法页与统一进度、位置保存 ----
 const wordsBook = load('data/words-data.js', 'RU_WORDS_BOOK');
