@@ -1,6 +1,15 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.28",
+  "current": "2.9.29",
   "versions": [
+    {
+      "version": "2.9.29",
+      "label": "Beta v2.9.29",
+      "date": "2026-12-11",
+      "items": [
+        "Service Worker 导航请求在强制回源模式不可用时自动回退普通网络请求，两者皆失败才读缓存，避免误判离线。",
+        "各页剩余无版本号的 css/js 引用补上随版递增的版本参数（含 check-update.js），旧缓存自动绕过。"
+      ]
+    },
     {
       "version": "2.9.28",
       "label": "Beta v2.9.28",

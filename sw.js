@@ -1,4 +1,4 @@
-const CACHE = 'ru-zh-cards-v2.9.28';
+const CACHE = 'ru-zh-cards-v2.9.29';
 const ASSETS = [
   './', './index.html', './home.html', './modules.html', './words.html', './grammar.html', './book.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
   './styles.css', './cards.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
@@ -32,12 +32,16 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request, { cache: 'no-cache' }).then(function (response) {
+    var navFetch;
+    try { navFetch = fetch(event.request, { cache: 'no-cache' }); } catch (e) { navFetch = fetch(event.request); }
+    event.respondWith(navFetch.then(function (response) {
       var copy = response.clone();
       caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
       return response;
     }).catch(function () {
-      return caches.match(event.request).then(function (hit) { return hit || caches.match('./index.html'); });
+      return fetch(event.request).catch(function () {
+        return caches.match(event.request).then(function (hit) { return hit || caches.match('./index.html'); });
+      });
     }));
     return;
   }

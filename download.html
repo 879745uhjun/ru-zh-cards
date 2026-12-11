@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载桌面版 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.9.28">
-<link rel="stylesheet" href="sidebar.css?v=2.9.28">
+<link rel="stylesheet" href="unit.css?v=2.9.29">
+<link rel="stylesheet" href="sidebar.css?v=2.9.29">
 <script>
 /* 只有桌面应用（WebView2 的 app.local / macOS 壳的 app://ruzh）才加载 v3 界面 */
 (function () {
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.9.28'];
+  var files = ['app-v3.css?v=2.9.29'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -176,11 +176,11 @@
   </main>
 </div>
 
-<script src="sidebar.js?v=2.9.28"></script>
-<script src="app-rail.js?v=2.9.28-railfix1"></script>
-<script src="data/versions.js?v=2.9.28"></script>
-<script src="data/deploy.js?v=2.9.28"></script>
-<script src="pwa.js?v=2.9.28"></script>
+<script src="sidebar.js?v=2.9.29"></script>
+<script src="app-rail.js?v=2.9.29-railfix1"></script>
+<script src="data/versions.js?v=2.9.29"></script>
+<script src="data/deploy.js?v=2.9.29"></script>
+<script src="pwa.js?v=2.9.29"></script>
 
 </body>
 </html>

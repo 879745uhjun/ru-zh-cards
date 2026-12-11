@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css">
-<link rel="stylesheet" href="changelog.css">
-<link rel="stylesheet" href="sidebar.css">
+<link rel="stylesheet" href="unit.css?v=2.9.29>
+<link rel="stylesheet" href="changelog.css?v=2.9.29>
+<link rel="stylesheet" href="sidebar.css?v=2.9.29>
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -14,7 +14,7 @@
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.9.27'];
+  var files = ['app-v3.css?v=2.9.29'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -67,10 +67,22 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.28</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.29</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.28</div>
+    <div class="log-current">Beta v2.9.29</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.9.29</span>
+      <span class="log-date">2026-12-11</span>
+    </div>
+    <h3 class="log-title">导航回源安全兜底与剩余资产版本化</h3>
+    <ul>
+      <li>Service Worker 导航请求在强制回源模式不可用时自动回退普通网络请求，两者皆失败才读缓存，避免误判离线。</li>
+      <li>各页剩余无版本号的 css/js 引用补上随版递增的版本参数（含 check-update.js），旧缓存自动绕过。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -1312,12 +1324,12 @@
 </main>
 </div>
 
-<script src="data/versions.js?v=2.9.27"></script>
-<script src="data/deploy.js?v=2.9.27"></script>
-<script src="changelog-ends.js?v=2.9.27"></script>
-<script src="sidebar.js"></script>
-<script src="pwa.js?v=2.9.27"></script>
+<script src="data/versions.js?v=2.9.29"></script>
+<script src="data/deploy.js?v=2.9.29"></script>
+<script src="changelog-ends.js?v=2.9.29"></script>
+<script src="sidebar.js?v=2.9.29></script>
+<script src="pwa.js?v=2.9.29"></script>
 
-<script src="app-rail.js?v=2.9.27-railfix1"></script>
+<script src="app-rail.js?v=2.9.29-railfix1"></script>
 </body>
 </html>
