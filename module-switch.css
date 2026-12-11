@@ -22,3 +22,17 @@ html:not(.app-ui) .global-sidebar{display:none}
   body.fixed-main>.app-shell{flex:1;min-height:0}
   body.fixed-main .page,body.fixed-main .unit-main{min-height:0;overflow-y:auto}
 }
+
+/* 背卡四档评分行：与单词/语法页同款横排 */
+.grades4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.grade4{border:1px solid var(--line,#d8ccba);background:rgba(255,253,248,.85);border-radius:12px;padding:12px 8px;cursor:pointer;
+  font:600 13px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink-soft,#344150);
+  display:flex;flex-direction:column;gap:4px;align-items:center}
+.grade4 kbd{font:10.5px Consolas,monospace;color:var(--muted,#7d7367)}
+.grade4.active{background:#1f2a38;border-color:#1f2a38;color:#fff}
+.grade4.active kbd{color:#fff}
+.grade4.g1:hover{background:#fbeeec;border-color:#e0b4ad;color:#8f2b23}
+.grade4.g2:hover{background:#fdf3e2;border-color:#e3c9a0;color:#9a6b1f}
+.grade4.g3:hover{background:#eef6f0;border-color:#c9dbc9;color:#2f6b4f}
+.grade4.g4:hover{background:#e6f2e8;border-color:#b7ceb9;color:#245a3c}
+body .ru-block{justify-content:center}

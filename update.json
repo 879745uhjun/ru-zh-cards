@@ -1,9 +1,9 @@
 {
-  "version": "2.8.47",
-  "generatedAt": "2026-12-11T00:51:58.972Z",
+  "version": "2.8.48",
+  "generatedAt": "2026-12-11T01:00:26.793Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 81,
-  "totalSize": 2322877,
+  "totalSize": 2325686,
   "files": [
     {
       "path": "app-rail.js",
@@ -17,8 +17,8 @@
     },
     {
       "path": "app.js",
-      "size": 128584,
-      "sha1": "e6d03e1ebceac288478c67f225c119d0dbfcb37e"
+      "size": 129208,
+      "sha1": "cfd2401fb217318b1156dbd85c29e2ce4551d2d3"
     },
     {
       "path": "book.html",
@@ -37,8 +37,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 61717,
-      "sha1": "e043d009761320096d92e8e8b19e097aea1ff57f"
+      "size": 62422,
+      "sha1": "50384b0d4d1ba08d7b7f62ae44fafc6292b7af83"
     },
     {
       "path": "data/b2lesson1.js",
@@ -113,7 +113,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "e07135e832f2c987a398ddc42f17ad6eab4d3208"
+      "sha1": "e7f74e8af05d9fc93a3413bfc5100734046b75ef"
     },
     {
       "path": "data/extra-texts.js",
@@ -197,8 +197,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 45617,
-      "sha1": "05263d08fe63a987923a4996bf3a617269ad3b30"
+      "size": 46132,
+      "sha1": "1f88d5f36e20a10fa12b57f38ae90b364c0f9e51"
     },
     {
       "path": "data/word-forms.js",
@@ -277,8 +277,8 @@
     },
     {
       "path": "index.html",
-      "size": 20705,
-      "sha1": "b2fd70a2c4906b8fcee47de65c970b5f16c70e96"
+      "size": 20717,
+      "sha1": "0364ed3a180821058cec8120ffb892622b5bc62d"
     },
     {
       "path": "manifest.webmanifest",
@@ -287,8 +287,8 @@
     },
     {
       "path": "module-switch.css",
-      "size": 1577,
-      "sha1": "f780e9abd076336d6f196e9f6612badbdc4fb1c3"
+      "size": 2530,
+      "sha1": "11ff82a8436db0462d5b9d739f0188a29d78d3e2"
     },
     {
       "path": "modules.html",
@@ -358,7 +358,7 @@
     {
       "path": "sw.js",
       "size": 3235,
-      "sha1": "a365852d58e1498c678e96e102ff54a241186d75"
+      "sha1": "14f79b2047f1c6022dc0286b92914949b9b30cac"
     },
     {
       "path": "texts.css",

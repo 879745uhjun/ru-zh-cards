@@ -893,6 +893,8 @@
   }
 
   function statusOf(card) {
+    var rec = card ? loadUnifiedMap()['p:' + cardKey(card)] : null;
+    if (rec && rec.g) return rec.g >= 3 ? 'mastered' : 'review';
     return (card && state.progress[cardKey(card)]) || 'new';
   }
 
@@ -993,7 +995,8 @@
           }
         }
         var prev = uni['p:' + key] || {};
-        uni['p:' + key] = { g: status === 'mastered' ? 3 : 1, due: due, seen: prev.seen || 1, last: Date.now(), from: 'phrase-v0.2' };
+        var keepG = prev.g && ((status === 'mastered' && prev.g >= 3) || (status === 'review' && prev.g <= 2));
+        uni['p:' + key] = { g: keepG ? prev.g : (status === 'mastered' ? 3 : 1), due: keepG ? (prev.due || due) : due, seen: prev.seen || 1, last: Date.now(), from: 'phrase-v0.2' };
         changed = true;
       });
       if (changed) localStorage.setItem(UNIFIED_KEY, JSON.stringify(uni));
@@ -1341,7 +1344,7 @@
         '<div class="side-stat"><b>' + cards.length + '</b><span>本课词条</span></div>' +
         '<div class="side-stat"><b>' + masteredIn(cards) + '</b><span>已掌握</span></div>';
     }
-    if (actions) actions.innerHTML = card ? cardActionsHtml(card) : '';
+    if (actions) actions.innerHTML = '';
   }
 
   function applyRailState() {
@@ -1377,53 +1380,53 @@
     render();
   }
 
-  function cardActionsHtml(card) {
-    var status = statusOf(card);
-    return '<div class="card-actions">' +
-      '<span class="actions-label">学习进度</span>' +
-      '<button type="button" class="mark-btn' + (status === 'mastered' ? ' active' : '') + '" data-mark="mastered" aria-pressed="' + (status === 'mastered' ? 'true' : 'false') + '" title="再次点击取消标记">✓ 已掌握 <kbd class="kbd-hint">M</kbd></button>' +
-      '<button type="button" class="mark-btn' + (status === 'review' ? ' active' : '') + '" data-mark="review" aria-pressed="' + (status === 'review' ? 'true' : 'false') + '" title="再次点击取消标记">↻ 需复习 <kbd class="kbd-hint">R</kbd></button>' +
-      (dueLabel(card) ? '<span class="due-label">' + escapeHtml(dueLabel(card)) + '</span>' : '') +
-    '</div>';
+  function loadUnifiedMap() {
+    try { return JSON.parse(localStorage.getItem(UNIFIED_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
-
-  function markCard(status) {
+  function unifiedRecOf(card) {
+    if (!card) return null;
+    return loadUnifiedMap()['p:' + cardKey(card)] || null;
+  }
+  function cardActionsHtml(card) {
+    var rec = card ? unifiedRecOf(card) : null;
+    var cur = rec ? rec.g : 0;
+    var labels = ['忘了', '模糊', '记得', '轻松'];
+    var btns = labels.map(function (l, i) {
+      var g = i + 1;
+      return '<button type="button" class="grade4 g' + g + (cur === g ? ' active' : '') + '" data-grade="' + g + '">' + l + '<kbd>' + g + '</kbd></button>';
+    }).join('');
+    return '<div class="grades4" role="group" aria-label="学习进度四档评分">' + btns + '</div>';
+  }
+  function gradePhrase(g) {
     var card = currentCard();
     if (!card) return;
     var key = cardKey(card);
-    var previous = state.progress[key];
-    var oldSchedule = state.schedule[key];
-
-    if (previous === status) {
+    var uni = loadUnifiedMap();
+    var uk = 'p:' + key;
+    var prev = uni[uk] || {};
+    if (prev.g === g) {
+      delete uni[uk];
       delete state.progress[key];
       delete state.schedule[key];
-      showToast(status === 'mastered' ? '已取消“已掌握”标记' : '已取消“需复习”标记');
+      try { localStorage.setItem(UNIFIED_KEY, JSON.stringify(uni)); } catch (e) {}
+      saveProgress(); saveSchedule();
+      showToast('已取消评分标记');
     } else {
-      state.progress[key] = status;
-      if (status === 'mastered') {
-        var interval = Math.min(60, Math.max(7, ((oldSchedule && oldSchedule.interval) || 3) * 2));
-        state.schedule[key] = {
-          due: addDaysKey(interval),
-          interval: interval,
-          lapses: (oldSchedule && oldSchedule.lapses) || 0
-        };
-        showToast('已标记为已掌握，' + interval + ' 天后复习');
-      } else {
-        state.schedule[key] = {
-          due: todayKey(),
-          interval: 1,
-          lapses: ((oldSchedule && oldSchedule.lapses) || 0) + 1
-        };
-        showToast('已加入错题本，今天需要复习');
-      }
+      var add = [0, 10 / 1440, 1, 3, 14][g] || 1;
+      var due = Date.now() + add * 86400000;
+      uni[uk] = { g: g, due: due, seen: (prev.seen || 0) + 1, last: Date.now(), from: 'phrase-v0.2' };
+      try { localStorage.setItem(UNIFIED_KEY, JSON.stringify(uni)); } catch (e) {}
+      state.progress[key] = g >= 3 ? 'mastered' : 'review';
+      var d = new Date(due);
+      state.schedule[key] = { due: dateKey(d), interval: Math.max(1, Math.round(add)), lapses: g <= 2 ? ((state.schedule[key] && state.schedule[key].lapses) || 0) + 1 : ((state.schedule[key] && state.schedule[key].lapses) || 0) };
+      saveProgress(); saveSchedule();
+      showToast('已评分：' + ['', '忘了', '模糊', '记得', '轻松'][g]);
     }
-    saveProgress();
-    saveSchedule();
-    // 标记学习进度后直接显示原文，方便核对
     if (state.mode !== 'both') state.revealed = true;
     refreshVisible({ preferredKey: key, fallbackIndex: state.index });
     render();
   }
+  function markCard(status) { gradePhrase(status === 'mastered' ? 3 : 1); }
 
   function clearFilters() {
     state.query = '';
@@ -1595,7 +1598,7 @@
     if ((state.mode === 'both' || state.revealed) && !state.study) {
       body += noteHtml(card);
     }
-    if (!IS_APP) body += cardActionsHtml(card);
+    body += cardActionsHtml(card);
     return body;
   }
 
@@ -3157,6 +3160,12 @@
       return;
     }
 
+    var gr = event.target.closest('[data-grade]');
+    if (gr) {
+      event.preventDefault();
+      gradePhrase(Number(gr.dataset.grade));
+      return;
+    }
     var mark = event.target.closest('[data-mark]');
     if (mark) {
       event.preventDefault();
@@ -3288,7 +3297,8 @@
     }
 
     // 标记按钮保留默认行为（空格激活），其余按钮上按空格仍然显示/隐藏原文
-    if (event.target.closest('[data-mark]')) return;
+    if (event.target.closest('[data-mark], [data-grade]')) return;
+    if (['1', '2', '3', '4'].indexOf(event.key) !== -1) { event.preventDefault(); gradePhrase(Number(event.key)); return; }
     if (event.target.closest('button, a, [role="button"]') && event.key !== ' ' && event.key !== 'Spacebar') return;
 
     if (event.key === 'ArrowLeft') {
