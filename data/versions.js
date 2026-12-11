@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.31",
+  "current": "2.9.32",
   "versions": [
+    {
+      "version": "2.9.32",
+      "label": "Beta v2.9.32",
+      "date": "2026-12-11",
+      "items": [
+        "对话和课文页 ≤680px 时 hero 标题由 25px 降至 24px，与桌面端同档；选书态隐藏换书丸行（仅列表态显示）。"
+      ]
+    },
     {
       "version": "2.9.31",
       "label": "Beta v2.9.31",
