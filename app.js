@@ -3210,6 +3210,10 @@
       toggleReveal(true);
       return;
     }
+    if (event.target.closest('[data-grade]') && !event.target.closest('#cardBody')) {
+      gradePhrase(Number(event.target.closest('[data-grade]').dataset.grade));
+      return;
+    }
     if (event.target.closest('[data-clear-filters]')) {
       clearFilters();
       return;

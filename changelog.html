@@ -67,10 +67,22 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.13</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.14</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.13</div>
+    <div class="log-current">Beta v2.9.14</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.9.14</span>
+      <span class="log-date">2026-12-11</span>
+    </div>
+    <h3 class="log-title">多轮自动化测试发现并修复词组页鼠标评分失效</h3>
+    <ul>
+      <li>桌面与手机多轮切换测试（86 项断言全过）发现：词组页四档评分按钮位于卡片正文委托监听之外，鼠标点击不写入进度（此前仅键盘 1–4 可评分）。已在文档层补评分点击处理（卡片内按钮仍由原监听处理，不重复触发）。</li>
+      <li>测试覆盖：电脑浏览器端两轮全流程（选书、模块切换、课次/范围/方向/随机/搜索/翻页/显示答案/评分/课次栏/专注进出）、手机端 390 与 360 两宽各一轮、书页封面量测。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
