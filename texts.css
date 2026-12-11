@@ -1,7 +1,8 @@
-.texts-main{max-width:1020px;margin:0 auto;padding:30px 32px 60px;}
-.texts-hero h2{margin:6px 0 0;font-family:var(--zh);font-size:30px;font-weight:600;}
-.texts-hero p{margin:7px 0 0;color:var(--muted);font-size:11.5px;line-height:1.8;}
-.texts-list{display:flex;flex-direction:column;gap:30px;margin-top:24px;}
+.page-title-block{display:none}
+.texts-main{max-width:1020px;margin:0 auto;padding:18px 32px 48px;}
+.texts-hero h2{margin:2px 0 0;font-family:var(--zh);font-size:24px;font-weight:600;}
+.texts-hero p{margin:4px 0 0;color:var(--muted);font-size:11.5px;line-height:1.65;}
+.texts-list{display:flex;flex-direction:column;gap:30px;margin-top:16px;}
 .text-unit{padding-top:2px;}
 .text-unit + .text-unit{border-top:2px solid rgba(178,58,47,.18);padding-top:26px;}
 .text-unit-head{display:flex;align-items:flex-start;gap:14px;padding:0 2px 11px;}
@@ -26,7 +27,7 @@
 @media(max-width:680px){.texts-main{padding:22px 16px 44px}.texts-hero h2{font-size:25px}.text-item summary{padding:13px 14px}.text-item-title{font-size:18px}.text-body{padding:0 14px 16px}.text-body p{font-size:14px}}
 
 /* 文本库搜索 */
-.text-search{position:sticky;top:64px;z-index:20;margin:18px 0 0;padding:10px 0 12px;background:linear-gradient(180deg,rgba(236,228,215,.98) 70%,rgba(236,228,215,0));backdrop-filter:blur(4px)}
+.text-search{position:sticky;top:64px;z-index:20;margin:10px 0 0;padding:10px 0 12px;background:linear-gradient(180deg,rgba(236,228,215,.98) 70%,rgba(236,228,215,0));backdrop-filter:blur(4px)}
 .text-search-field{position:relative;max-width:560px;border:1px solid #d8cdbb;border-radius:999px;background:#fffdf8}
 .text-search-field:focus-within{border-color:#c9978d;box-shadow:0 0 0 3px rgba(178,58,47,.08)}
 .text-search-field input{width:100%;border:0;background:transparent;padding:12px 42px 12px 18px;font-size:14px;color:#1f2a38;outline:0;box-shadow:none;appearance:none;font-family:inherit}

@@ -146,6 +146,10 @@
         '<span class="texts-bookcard-meta">' + _counts[b] + ' 篇对话与课文</span></span><span class="texts-bookcard-arrow">→</span></a>';
     };
     list.innerHTML = '<div class="texts-bookpick">' + _card('b3', '3', '新东方大学俄语 · 第三册') + _card('b2', '2', '新东方大学俄语 · 第二册') + _card('b1', '1', '新东方大学俄语 · 第一册') + '</div>';
+    var _php = document.querySelector('.texts-hero p');
+    if (_php) _php.textContent = '先选一本书，再看对应课本的对话与课文。';
+    var _peb = document.querySelector('.texts-hero .unit-eyebrow');
+    if (_peb) _peb.textContent = 'ТЕКСТЫ · 3 КНИГИ';
     return;
   }
   (function () {
