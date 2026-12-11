@@ -56,7 +56,8 @@
     var box=document.getElementById('lessonList'); if(!box) return;
     box.innerHTML=UNITS.map(function(u){
       var due=(u.cards||[]).filter(function(c,i){ var k=GPRE+u.n+':'+(c._gi!=null?c._gi:i); return isDue(k)||(rec(k)&&rec(k).g===1); }).length;
-      return '<div class="w-lesson'+(u.n===state.lesson?' active':'')+'" data-ln="'+u.n+'"><div class="w-ln">'+u.n+'</div><div style="min-width:0"><div class="w-lt">第 '+u.n+' 课 · '+esc(u.title||'')+'</div><div class="w-lm">'+esc(u.ru||u.short||'')+' · '+((u.cards||[]).length)+' 题'+(due?(' · <span style="color:#8a5a1f">'+due+' 待复习</span>'):'')+'</div></div></div>';
+      var theme=(u.sections&&u.sections.length)?u.sections.map(function(s){return s.title;}).join('、'):(u.short||u.title||'');
+      return '<div class="w-lesson'+(u.n===state.lesson?' active':'')+'" data-ln="'+u.n+'"><div class="w-ln">'+u.n+'</div><div style="min-width:0"><div class="w-lt">第 '+u.n+' 课 · '+esc(theme)+'</div><div class="w-lm">'+((u.cards||[]).length)+' 题'+(due?(' · <span style="color:#8a5a1f">'+due+' 待复习</span>'):'')+'</div></div></div>';
     }).join('');
     box.querySelectorAll('.w-lesson').forEach(function(el){ el.addEventListener('click',function(){ state.lesson=Number(el.getAttribute('data-ln')); state.index=0; state.show=false; buildQueue(); render(); }); });
     var lc=document.getElementById('lessonCount'); if(lc) lc.textContent=UNITS.length+' 课';
