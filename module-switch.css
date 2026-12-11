@@ -198,3 +198,37 @@ body.phrase-page .w-counter{flex:none}
 /* 无全局条时（浏览器端）页眉不留46px空隙，与单词/语法页浏览器外观一致 */
 body.phrase-page:not(:has(.global-sidebar)){padding-top:0!important}
 body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
+
+/* ===== 手机端适配（2.9.8）：词组页 ≤760px 单列触控布局 ===== */
+@media (max-width:980px){
+  body.phrase-page .w-card-top,body.phrase-page .w-progress,body.phrase-page .w-pager,body.phrase-page #gradeRow{flex:none}
+  body.phrase-page .w-body{justify-content:flex-start}
+  body:not(.mode-focus).phrase-page .w-layout>section>.w-panel{display:block;overflow:visible}
+  body:not(.mode-focus).phrase-page .w-body{flex:none}
+  body.phrase-page .w-layout{display:block;overflow-y:auto}
+  body.phrase-page .w-layout>section,body.phrase-page .w-detail{margin-top:18px}
+}
+@media (max-width:760px){
+  body.phrase-page .unit-header{padding:10px 14px;gap:10px}
+  body.phrase-page .unit-brand p{font-size:8.5px;letter-spacing:.1em}
+  body.phrase-page .unit-controls{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+  body.phrase-page .unit-controls::-webkit-scrollbar{display:none}
+  body.phrase-page .unit-btn,body.phrase-page .module-switch a{flex:0 0 auto;min-height:38px}
+  body.phrase-page .ph-main{padding:8px 12px 10px}
+  body.phrase-page .w-card-top{padding:12px 14px}
+  body.phrase-page .w-pager{flex-wrap:wrap;padding:8px 14px 4px}
+  body.phrase-page #gradeRow{padding:6px 14px 16px}
+  body.phrase-page .grade4{min-height:48px}
+  body.phrase-page .w-btn{min-height:40px}
+  body.phrase-page .mini-sel,body.phrase-page .mini-input{font-size:16px;min-height:40px}
+  body.phrase-page .w-body{padding:20px 14px 10px}
+  body.phrase-page .card-body .word{font-size:clamp(28px,8.5vw,42px)}
+  body.phrase-page .rail-list{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;padding:6px 8px;gap:8px;flex:none}
+  body.phrase-page .rail-item{flex:0 0 auto;min-width:150px;max-width:78vw;border:1px solid #efe7d8;border-radius:12px}
+  body.phrase-page .rail-name,body.phrase-page .rail-sub{white-space:nowrap}
+  body.phrase-page .w-layout>aside.w-panel{flex:none}
+  body.phrase-page .w-box{padding:14px}
+}
+@supports (height:100dvh){
+  body.phrase-page{height:100dvh}
+}

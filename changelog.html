@@ -67,10 +67,23 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.7</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.8</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.7</div>
+    <div class="log-current">Beta v2.9.8</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.9.8</span>
+      <span class="log-date">2026-12-11</span>
+    </div>
+    <h3 class="log-title">代码库清理、版本号统一与手机端适配</h3>
+    <ul>
+      <li>清理无用文件：删除旧协调稿、过期重构计划、旧版发布脚本、本地书架跳转脚本（及 9 个页面的引用标签）、桌面旧版安装包与构建缓存；仍有引用的文件（课文来源 PDF、双侧栏脚本、发布链等）逐项核对后保留。</li>
+      <li>全站缓存参数与标题版本号由旧的 v2.8.19 统一更新为当前版本，词组卡页眉不再显示旧版本号。</li>
+      <li>手机端单独适配（≤760px）：单词 / 词组 / 语法三卡页改单列触控布局，课次栏横滑、按钮触控高度加大、输入框字号 16px 防 iOS 缩放、大字号卡片改用 clamp 并修复窄屏卡片被压扁重叠的问题。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -1063,7 +1076,7 @@
 <script src="changelog-ends.js?v=2.8.1"></script>
 <script src="sidebar.js"></script>
 <script src="pwa.js?v=2.8.1"></script>
-<script src="shelf.js"></script>
-<script src="app-rail.js?v=2.8.19-railfix1"></script>
+
+<script src="app-rail.js?v=2.9.8-railfix1"></script>
 </body>
 </html>
