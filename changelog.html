@@ -67,10 +67,23 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.19</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.20</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.19</div>
+    <div class="log-current">Beta v2.9.20</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.9.20</span>
+      <span class="log-date">2026-12-11</span>
+    </div>
+    <h3 class="log-title">代码库梳理优化：旧书页存根化与共享样式提取</h3>
+    <ul>
+      <li>旧书页（book.html）由 45KB 整页缩为重定向存根：课程列表走本课页、随机抽查走首页进入卡片页、文本与下载入口均已在新流程覆盖；直开书页按所选书直达模块页。</li>
+      <li>单词 / 语法两页重复的大段内联样式（固定布局、手机适配、横屏规则）提取为共享文件 cards.css 一份维护，页面特有规则保留在各页内联。</li>
+      <li>check-site 与浏览器冒烟测试同步更新断言口径（书页存根、文本页数据源、模块页入口）。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">

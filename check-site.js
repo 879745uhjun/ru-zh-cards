@@ -135,27 +135,26 @@ check('版本条目都有 items', (versions.versions || []).every(function (v) {
 }));
 
 check('文本页存在', fs.existsSync(path.join(base, 'texts.html')));
-check('书首页链接文本页', fs.readFileSync(path.join(base, 'book.html'), 'utf8').includes('texts.html'));
-check('不在书首页链接来源查询作为文本入口', !fs.readFileSync(path.join(base, 'book.html'), 'utf8').includes('text-module" href="sources.html"'));
+check('书页为重定向存根', fs.readFileSync(path.join(base, 'book.html'), 'utf8').includes("location.replace('modules.html?book='"));
+check('书页存根含回退链接', fs.readFileSync(path.join(base, 'book.html'), 'utf8').includes('modules.html?book=b3'));
 
 // 随机抽查入口与卡片页容器
 const bookHtml = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
 const indexHtml = fs.readFileSync(path.join(base, 'index.html'), 'utf8');
 const appJs = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
-check('书首页有随机抽查入口', bookHtml.includes('id="quizBtn"'));
+check('首页有随机抽查入口', fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('index.html?quiz=1'));
 const downloadHtml = fs.readFileSync(path.join(base, 'download.html'), 'utf8');
 check('下载页存在且有 Windows 入口', downloadHtml.includes('id="winDownloadBtn"'));
 check('下载页有 macOS 入口', downloadHtml.includes('id="macDownloadBtn"') && downloadHtml.includes('RuZhCards-mac.dmg'));
-check('书首页顶部有下载入口', bookHtml.includes('href="download.html"'));
+check('首页有桌面版下载入口', fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('download.html'));
 check('下载页已进 Service Worker 缓存', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes('./download.html'));
-check('抽查设置弹层含 20/50/100', bookHtml.includes('data-quiz-n="20"') && bookHtml.includes('data-quiz-n="50"') && bookHtml.includes('data-quiz-n="100"'));
-check('抽查弹层含俄汉与汉俄方向', bookHtml.includes('data-quiz-dir="ru"') && bookHtml.includes('data-quiz-dir="zh"'));
+check('抽查走卡片页quiz参数', appJs.includes("params.get('quiz')"));
 check('卡片页有抽查进度容器', indexHtml.includes('id="quizHud"') && indexHtml.includes('id="quizStep"'));
 check('app.js 支持 quiz 参数', appJs.includes('params.get(\'quiz\')') && appJs.includes('startQuiz'));
 check('删除状态键存在', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('ru-zh-cards-deleted-v1'));
 check('备份包含 deleted', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('deleted: loadDeleted()'));
 check('每课数据都挂在页面上', GUARD_HTML.filter(function (f) { return f !== 'single.html' && f !== 'download.html'; }).every(function (f) {
-  if (f === 'texts.html' || f === 'changelog.html' || f === 'modules.html' || f === 'home.html' || f === 'words.html' || f === 'grammar.html') return true;
+  if (f === 'texts.html' || f === 'changelog.html' || f === 'modules.html' || f === 'home.html' || f === 'words.html' || f === 'grammar.html' || f === 'book.html') return true;
   const source = fs.readFileSync(path.join(base, f), 'utf8');
   return source.includes('data/lesson6.js');
 }));
@@ -188,9 +187,7 @@ const decksSrc = fs.readFileSync(path.join(base, 'data/decks-source.js'), 'utf8'
 check('decks-source 注册了书2 的 11 个 deck', Array.from({ length: 12 }, (_, i) => `'b2-${i + 1}'`).every((id) => decksSrc.includes(id)));
 
 const bookHtmlB2 = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
-check('书页为单书视图（不再上下堆叠）', bookHtmlB2.indexOf('BOOK_META') !== -1 &&
-  bookHtmlB2.indexOf('book-group-head') === -1);
-check('书页可回到全部课本', bookHtmlB2.indexOf('全部课本') !== -1 && bookHtmlB2.indexOf('home.html') !== -1);
+check('书页存根无旧弹层与旧视图', bookHtmlB2.indexOf('id="quizBtn"') === -1 && bookHtmlB2.indexOf('BOOK_META') === -1);
 
 // ---- 整体首页（选书）与入口 ----
 const homePath = path.join(base, 'home.html');
@@ -260,7 +257,7 @@ const winSrc = fs.readFileSync(path.join(base, 'app-desktop/src/Program.cs'), 'u
 check('Windows 桌面端启动页为 home.html', winSrc.indexOf('/home.html"') !== -1 && winSrc.indexOf('/book.html"') === -1);
 const macSrc = fs.readFileSync(path.join(base, 'mac/main.js'), 'utf8');
 check('macOS 桌面端启动页为 home.html', macSrc.indexOf("app://ruzh/home.html") !== -1);
-check('书页引入了书2 数据', bookHtmlB2.includes('data/b2lesson1.js'));
+check('卡片页引入了书2 数据', indexHtml.includes('data/b2lesson1.js'));
 
 const swSrc = fs.readFileSync(path.join(base, 'sw.js'), 'utf8');
 check('离线缓存含书2 数据', swSrc.includes('./data/b2lesson11.js'));
@@ -286,8 +283,7 @@ const textUnits = [];
 mergedTexts.forEach(function (x) { if (x.unit && textUnits.indexOf(x.unit) === -1) textUnits.push(x.unit); });
 check('课文库篇数与两个数据源一致', textsSrc.includes(String(mergedTexts.length) + ' 篇'));
 check('课文库课数与两个数据源一致', textsSrc.includes(String(textUnits.length) + ' 课'));
-check('书页课文模块按两个数据源统计', bookHtmlB2.indexOf('applyTextsModule') !== -1 &&
-  bookHtmlB2.indexOf('RU_ZH_SOURCE_SECTIONS') !== -1 && bookHtmlB2.indexOf('RU_ZH_EXTRA_TEXTS') !== -1);
+check('文本页按两个数据源统计', textsSrc.includes('data/sources.js') && textsSrc.includes('data/extra-texts.js'));
 check('草稿首页已下线', !fs.existsSync(path.join(base, 'drafts', 'home.html')));
 
 // ---- 文案里不许复述统计数字（写死的课数/卡片数一定会和数据打架）----
@@ -318,14 +314,14 @@ check('选书页有启动模式开关', homeDefault.indexOf('ru-zh-cards-open-mo
   homeDefault.indexOf('startupSw') !== -1);
 check('设了默认课本会直接跳转', homeDefault.indexOf("location.replace('modules.html?book='") !== -1);
 check('默认书覆盖 b1/b2/b3 直达板块页', homeDefault.indexOf("db === 'b1' || db === 'b2' || db === 'b3'") !== -1);
-check('课本页书1隐藏词组与语法切换', fs.readFileSync(path.join(base, 'book.html'), 'utf8').indexOf("navBook==='b1'") !== -1);
-check('模块切换样式全站统一引用', ['words.html', 'grammar.html', 'book.html', 'index.html', 'unit.html'].every(function (f) {
+check('模块页书1隐藏词组卡', fs.readFileSync(path.join(base, 'modules.html'), 'utf8').indexOf("key==='b1'") !== -1);
+check('模块切换样式全站统一引用', ['words.html', 'grammar.html', 'index.html', 'unit.html'].every(function (f) {
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('module-switch.css') !== -1;
 }) && fs.existsSync(path.join(base, 'module-switch.css')));
 const msCss = fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8');
 check('顶栏不换行且切换组整组不拆', msCss.indexOf('flex-wrap:nowrap') !== -1 && msCss.indexOf('.top-actions .module-switch,.top-links .module-switch,.unit-controls .module-switch{flex:none}') !== -1 && msCss.indexOf('.top-actions .kbd-hint{display:none}') !== -1);
 check('浏览器端隐藏全局快捷条且课本本课固定主区', msCss.indexOf('html:not(.app-ui) .global-sidebar{display:none}') !== -1 && msCss.indexOf('body.fixed-main') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('modules.html?book=') !== -1);
-check('双端统一：词组与辅助页恒定v3', ['book.html', 'index.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html', 'changelog.html', 'download.html'].every(function (f) {
+check('双端统一：词组与辅助页恒定v3', ['index.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html', 'changelog.html', 'download.html'].every(function (f) {
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('var app = true;') !== -1;
 }));
 check('词组来源映射 441 键', (function () {
@@ -375,21 +371,21 @@ check('更新弹窗限定首页且日志条目不重复', fs.readFileSync(path.j
 })());
 check('新首页快捷入口齐全', ['plan.html', 'index.html?review=1', 'index.html?quiz=1', 'texts.html', 'dl-btn'].every(function (s) { return homeSrc.indexOf(s) !== -1; }));
 check('旧课本入口已改板块页', fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf("['home.html?pick=1', '首页']") !== -1 && fs.readFileSync(path.join(base, 'sidebar.js'), 'utf8').indexOf('modulesHref') !== -1);
-check('词组切换直达背卡页', ['words-page.js', 'grammar-page.js', 'book.html', 'index.html', 'unit.html'].every(function (f) {
+check('词组切换直达背卡页', ['words-page.js', 'grammar-page.js', 'index.html', 'unit.html'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
   return s.indexOf('index.html?deck=') !== -1 && s.indexOf('b2-1') !== -1 && s.indexOf('lesson1') !== -1;
 }));
 check('单词语法页词组按 data-mod 匹配', ['words.html', 'grammar.html'].every(function (f) {
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('data-mod="phrase"') !== -1;
 }) && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').indexOf("a.dataset.mod==='phrase'") !== -1 && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf("a.dataset.mod==='phrase'") !== -1);
-check('词组界面有模块切换导航', ['book.html', 'index.html', 'unit.html'].every(function (f) {
+check('词组界面有模块切换导航', ['index.html', 'unit.html'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
   return s.indexOf('module-switch') !== -1 && s.indexOf('words.html?book=') !== -1 && s.indexOf('grammar.html?book=') !== -1;
 }));
 check('选书页启动开关变量在渲染函数外（点击不失效）', homeDefault.indexOf("var DEF_KEY") !== -1 && homeDefault.indexOf("var DEF_KEY") < homeDefault.indexOf('function renderBooks'));
 const bookDefault = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
 check('书首页不再有旧的默认开关', bookDefault.indexOf('defaultToggle') === -1);
-check('书首页可回选书页并跳过跳转', bookDefault.indexOf('home.html?pick=1') !== -1);
+check('模块页可回选书页', fs.readFileSync(path.join(base, 'modules.html'), 'utf8').indexOf('home.html?pick=1') !== -1);
 
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');
 process.exit(failures ? 1 : 0);

@@ -234,19 +234,10 @@ function watch(target, label) {
 
     const book = await context.newPage();
     watch(book, 'book');
-    await book.goto(base + 'book.html', { waitUntil: 'load' });
+    await book.goto(base + 'book.html?book=b3', { waitUntil: 'load' });
+    check('书页直开重定向到模块页', book.url().includes('modules.html') && book.url().includes('book=b3'));
+    await book.goto(base + 'unit.html?deck=lesson6', { waitUntil: 'load' });
     if (await book.locator('#versionOk').count()) await book.click('#versionOk');
-    check('书首页有错题本按钮', await book.locator('#reviewBtn').count() === 1);
-    check('书首页有随机抽查按钮', await book.locator('#quizBtn').count() === 1);
-    await book.evaluate(() => { const d = document.getElementById('moreActions'); if (d) d.open = true; });
-    await book.click('#quizBtn');
-    check('抽查设置弹层可打开', await book.locator('#quizOverlay').isVisible());
-    check('抽查可选 20/50/100', await book.locator('#quizChoices [data-quiz-n]').count() === 4);
-    await book.click('#quizOverlay .quiz-close');
-    check('抽查设置弹层可关闭', !(await book.locator('#quizOverlay').isVisible()));
-
-    await book.evaluate(() => { if (window.openUnit) window.openUnit('lesson6'); });
-    await book.waitForTimeout(500);
     const gridTexts = await book.locator('.word-grid .word-ru').allTextContents();
     check('课内卡片无方括号残留', gridTexts.length > 0 && gridTexts.every(function (t) { return t.indexOf('[') === -1; }),
       String(gridTexts.filter(function (t) { return t.indexOf('[') !== -1; }).slice(0, 2).join(' / ')));

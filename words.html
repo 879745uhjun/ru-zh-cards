@@ -74,96 +74,10 @@ body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
 @media (max-width:980px){.w-layout{grid-template-columns:1fr}.w-detail{grid-template-columns:1fr}.w-extra{grid-template-columns:1fr}.w-word{font-size:48px}.w-stats{width:100%}}
 </style>
 
-<style>
-/* 主页面固定：整页不滚动，三栏各自内部滚动；页眉压缩 */
-html,body{height:100%;overflow:hidden}
-body{display:flex;flex-direction:column}
-header.unit-header{flex:none}
-.w-main{flex:1;min-height:0;width:100%;max-width:1320px;margin:0 auto;box-sizing:border-box;
-  display:flex;flex-direction:column;padding:10px 20px 12px}
-.w-head{flex:none;margin-bottom:10px}
-.w-head h2{font-size:22px}
-.w-sub{display:none}
-.w-stat{padding:6px 10px;min-width:72px}
-.w-stat b{font-size:16px}
-.w-layout{flex:1;min-height:0;align-items:stretch}
-.w-layout>aside.w-panel{display:flex;flex-direction:column;min-height:0}
-.w-lessons{flex:1;min-height:0;max-height:none;overflow-y:auto}
-.w-layout>section{min-height:0;display:flex}
-.w-layout>section>.w-panel{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
-.w-body{flex:1;min-height:0;padding-top:20px;padding-bottom:8px}
-.w-detail{overflow-y:auto;min-height:0;padding-right:4px;box-sizing:border-box}
-@media (max-width:1180px){
-  .w-layout{overflow-y:auto}
-  .w-detail{overflow:visible}
-  .w-lessons{max-height:40vh;flex:none}
-}
-@media (max-width:980px){
-  .w-layout{overflow-y:auto}
-  .w-lessons{max-height:34vh}
-}
-</style>
+<link rel="stylesheet" href="cards.css">
 <link rel="stylesheet" href="module-switch.css">
-
 <style>
-/* mobile298: 手机端适配（与词组页同口径，仅内容不同） */
-@media (max-width:980px){
-  .w-card-top,.w-progress,.w-pager,.w-grades{flex:none}
-  .w-body{justify-content:flex-start}
-  .w-layout>section>.w-panel{display:block;overflow:visible}
-  .w-body{flex:none}
-  .w-layout{display:block;overflow-y:auto}
-  .w-layout>section,.w-detail{margin-top:18px}
-}
-@media (max-width:760px){
-  .w-main{padding:8px 12px 10px}
-  .w-head h2{font-size:20px}
-  .w-stat{min-width:64px;padding:6px 8px}
-  .w-stat b{font-size:15px}
-  .unit-header{padding:10px 14px;gap:10px}
-  .unit-brand p{font-size:8.5px;letter-spacing:.1em}
-  .unit-controls{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
-  .unit-controls::-webkit-scrollbar{display:none}
-  .unit-btn,.module-switch a{flex:0 0 auto;min-height:38px;display:inline-flex;align-items:center}
-  .w-card-top{padding:12px 14px}
-  .w-pager{flex-wrap:wrap;padding:8px 14px 4px}
-  .w-grades{gap:8px;padding:12px 14px 16px}
-  .grade{min-height:48px}
-  .w-btn{min-height:40px}
-  .mini-sel,.mini-input{font-size:16px;min-height:40px}
-  .w-body{padding:20px 14px 10px}
-  .w-word{font-size:clamp(32px,10vw,48px)}
-  .w-meaning{font-size:22px}
-  .w-lessons{display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;padding:6px 8px;gap:8px}
-  .w-lesson{flex:0 0 auto;max-width:78vw;border:1px solid #efe7d8;border-radius:12px;padding:8px 12px}
-  .w-lesson .w-lt,.w-lesson .w-lm{white-space:nowrap}
-  .w-layout>aside.w-panel{flex:none}
-  .w-box{padding:14px}
-  input[type="search"],input[type="text"],select{font-size:16px}
-  .w-pager{flex-wrap:wrap}
-  .w-pager #revealBtn{order:4;flex:1 1 100%;justify-content:center;min-height:44px}
-  .w-pager #prevBtn,.w-pager #nextBtn{flex:1;justify-content:center;min-height:44px}
-  .w-grades{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .grade{min-width:0;padding:10px 2px}
-}
-@media (min-width:761px){
-  .w-box p,.w-box li{font-size:14px}
-  .chip{font-size:12px}
   #exBox p{font-size:14px!important}
-  .unit-brand p{font-size:10.5px}
-}
-@supports (height:100dvh){
-  html,body{height:100dvh}
-}
-</style>
-<style>
-/* 2.9.18 横屏短高度：取消固定高度与粘性页眉，整页自然滚动防顶部遮挡 */
-@media (max-height:520px){
-  html,body{height:auto;overflow:visible}
-  .w-main{overflow:visible}
-  .unit-header{position:static}
-  .w-layout{overflow:visible}
-}
 </style>
 </head>
 <body>

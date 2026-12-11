@@ -1,9 +1,9 @@
 {
-  "version": "2.9.19",
-  "generatedAt": "2026-12-11T11:49:37.436Z",
+  "version": "2.9.20",
+  "generatedAt": "2026-12-11T12:02:52.768Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
-  "fileCount": 84,
-  "totalSize": 3050978,
+  "fileCount": 85,
+  "totalSize": 3004160,
   "files": [
     {
       "path": "app-rail.js",
@@ -22,8 +22,13 @@
     },
     {
       "path": "book.html",
-      "size": 45701,
-      "sha1": "44870c2180a781b2589abae28023dfa8fa19da26"
+      "size": 734,
+      "sha1": "8f38c251a33ae781406119f8d66e0677639a0594"
+    },
+    {
+      "path": "cards.css",
+      "size": 3743,
+      "sha1": "6dcd0dfac53ae7190c2a253e5825a61720bb0b09"
     },
     {
       "path": "changelog-ends.js",
@@ -37,8 +42,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 79593,
-      "sha1": "3a45565f059b0c9b2c35fcccc12acf4056686a1f"
+      "size": 80478,
+      "sha1": "53e9dec12ddc9b1ef7a5d1660d6c9dc2783acafc"
     },
     {
       "path": "check-update.js",
@@ -118,7 +123,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "d2afb5e642c56659bd6b602292e5ef0b912d2b30"
+      "sha1": "d87b114c9b147b23a69c1b1478b4eb333105bb70"
     },
     {
       "path": "data/extra-texts.js",
@@ -207,8 +212,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 59370,
-      "sha1": "5ca360ed9112fb33ac624438e5cae285e3a9679e"
+      "size": 60052,
+      "sha1": "c40b1558772edd28b75632a4efbf7fbd4760a9a4"
     },
     {
       "path": "data/word-forms.js",
@@ -272,8 +277,8 @@
     },
     {
       "path": "grammar.html",
-      "size": 14474,
-      "sha1": "c0871d8c6aca3503a140c982d80fa62976071d52"
+      "size": 10886,
+      "sha1": "0ee4547b4a5c873363b849920e4feb1255f09d61"
     },
     {
       "path": "home.html",
@@ -298,7 +303,7 @@
     {
       "path": "index.html",
       "size": 20998,
-      "sha1": "a45e1e762864b7cc382a8e148e1ffa79fb0acdd4"
+      "sha1": "ab5fad5a3de7572fbacff3523276591ac2f41a9d"
     },
     {
       "path": "manifest.webmanifest",
@@ -372,8 +377,8 @@
     },
     {
       "path": "sw.js",
-      "size": 3340,
-      "sha1": "c42d64d024462e07ab0992236337702dfbe0c1d3"
+      "size": 3355,
+      "sha1": "31f50cf1ee56013c19a617d5050459fd6ed606b4"
     },
     {
       "path": "texts.css",
@@ -422,8 +427,8 @@
     },
     {
       "path": "words.html",
-      "size": 15537,
-      "sha1": "6f5fda26a5d82748c75ffaa1fa37f60408330032"
+      "size": 11949,
+      "sha1": "893597f14c212beab6ae8da8c58d46ff4ac70e2e"
     }
   ]
 }
