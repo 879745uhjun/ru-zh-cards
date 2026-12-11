@@ -1,9 +1,9 @@
 {
-  "version": "2.9.10",
-  "generatedAt": "2026-12-11T05:19:07.495Z",
+  "version": "2.9.11",
+  "generatedAt": "2026-12-11T05:23:41.272Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 83,
-  "totalSize": 3028678,
+  "totalSize": 3029867,
   "files": [
     {
       "path": "app-rail.js",
@@ -37,8 +37,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 73466,
-      "sha1": "0bb818947aa9f4d44e97301388cb6aaba7844bf3"
+      "size": 74115,
+      "sha1": "1437fff9bc5156ffcd1cbd39800a9d1d97cdb1dd"
     },
     {
       "path": "data/b2lesson1.js",
@@ -113,7 +113,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "444450c765ddf5c170f8dbed8b98e093cbe9282f"
+      "sha1": "14f6ab3c85e902afc221f80a6cb66dc1af433dc5"
     },
     {
       "path": "data/extra-texts.js",
@@ -202,8 +202,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 54894,
-      "sha1": "5d89eac426928aa1ac3b87fd5aaf7c8c9648c135"
+      "size": 55351,
+      "sha1": "eb54c8afed3c0a545d44c1107794ac53b76641ec"
     },
     {
       "path": "data/word-forms.js",
@@ -262,13 +262,13 @@
     },
     {
       "path": "grammar-page.js",
-      "size": 17125,
-      "sha1": "e555f616445d53d36856eafaa9144962311b1501"
+      "size": 17136,
+      "sha1": "a5b27723972db333e69b6730589d27d177388e52"
     },
     {
       "path": "grammar.html",
-      "size": 13594,
-      "sha1": "443867cc3fb090e94cc8f591dc294dfc2a810484"
+      "size": 13624,
+      "sha1": "989bb152fc7c98e1bcc0a4cf7ea94c5ab5bb95ec"
     },
     {
       "path": "home.html",
@@ -302,8 +302,8 @@
     },
     {
       "path": "module-switch.css",
-      "size": 20064,
-      "sha1": "5be90b52151377a8118bc2be34c39b1ce718ae09"
+      "size": 20106,
+      "sha1": "925a81c663b8b4064c2c63564b727bcfceb90901"
     },
     {
       "path": "modules.html",
@@ -368,7 +368,7 @@
     {
       "path": "sw.js",
       "size": 3319,
-      "sha1": "e69a02592f67c36dc9a6c1ef637137ac31b5b5ea"
+      "sha1": "9c51a1aa4cfa1bfe52b0fa89ab6780204643a1bd"
     },
     {
       "path": "texts.css",

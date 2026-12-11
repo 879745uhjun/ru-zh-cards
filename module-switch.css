@@ -236,5 +236,5 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
 @media (max-width:760px){
   body.phrase-page .unit-controls{flex-wrap:wrap;overflow:visible}
   body.phrase-page .module-switch{flex:1 1 100%;display:flex}
-  body.phrase-page .module-switch a{flex:1;text-align:center}
+  body.phrase-page .module-switch a{flex:1 1 0%;min-width:0;padding-inline:6px;text-align:center}
 }

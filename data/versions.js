@@ -1,6 +1,15 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.10",
+  "current": "2.9.11",
   "versions": [
+    {
+      "version": "2.9.11",
+      "label": "Beta v2.9.11",
+      "date": "2026-12-11",
+      "items": [
+        "语法卡题目长句在手机窄屏不再右端截断：内联样式改满宽，窄屏规则的 width/max-width/min-width 一并加 !important 压过内联样式，句子完整折行显示。",
+        "词组页窄屏模块导航丸加 flex 基准 0 与 min-width:0 并收紧内边距，390px 宽下四丸齐全可见。"
+      ]
+    },
     {
       "version": "2.9.10",
       "label": "Beta v2.9.10",
