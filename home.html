@@ -134,9 +134,13 @@ try {
   @media (max-width:900px){.progress-strip{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:900px){.books,.books-grid{grid-template-columns:1fr}}
   @media (max-width:620px){
-    .wrap{padding:22px 18px 44px}
+    .wrap{padding:22px 18px 44px;width:100%}
     .hero h1{font-size:26px}
     .books,.books-grid{grid-template-columns:1fr}
+    .brand{flex-wrap:wrap}
+    .brand-sub{letter-spacing:.08em}
+    .section-head{flex-wrap:wrap}
+    .hero p,.desc,.sub{overflow-wrap:break-word}
   }
   /* 内容一屏放得下的高度：固定整页，不上下滚动；矮窗口仍可滚动避免截断 */
   @media (min-height:820px) and (min-width:621px){

@@ -232,3 +232,9 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
 @supports (height:100dvh){
   body.phrase-page{height:100dvh}
 }
+/* 2.9.10 手机残留①：词组页窄屏页眉——模块导航整行均分，不横滑 */
+@media (max-width:760px){
+  body.phrase-page .unit-controls{flex-wrap:wrap;overflow:visible}
+  body.phrase-page .module-switch{flex:1 1 100%;display:flex}
+  body.phrase-page .module-switch a{flex:1;text-align:center}
+}

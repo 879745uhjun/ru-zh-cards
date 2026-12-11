@@ -707,8 +707,8 @@ body{padding-top:46px;}
 .version-ok{border:0;border-radius:999px;background:var(--accent);color:#fff;padding:9px 18px;font-size:10.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(178,58,47,.22)}
 .version-ok:hover{background:var(--accent-deep)}
 @media(max-width:620px){
- .version-modal{padding:0;align-items:end}
- .version-panel{width:100%;max-height:92vh;border-radius:22px 22px 0 0;border-bottom:0}
+ .version-modal{padding:14px;align-items:center}
+ .version-panel{width:min(620px,100%);max-height:84dvh;border-radius:22px}
  .version-head{padding:24px 20px 14px}
  .version-head h2{font-size:23px}
  .version-scroll{padding:16px 20px 2px}
@@ -11205,8 +11205,19 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 <script src="app-rail.js?v=2.9.8-railfix1"></script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.9",
+  "current": "2.9.10",
   "versions": [
+    {
+      "version": "2.9.10",
+      "label": "Beta v2.9.10",
+      "date": "2026-12-11",
+      "items": [
+        "词组页窄屏页眉：模块导航改为整行均分铺满（首页 / 单词 / 词组 / 语法四丸等宽），不再需要横滑。",
+        "语法卡长句窄屏满宽折行并缩小字号，不再在右端截断。",
+        "更新弹窗在手机上改居中对话框（四周留边、高度上限并内部滚动），不再盖满整个首屏。",
+        "首页 / 模块页窄屏品牌行允许换行、长文本折行，390px 宽度下内容不再被右裁切。"
+      ]
+    },
     {
       "version": "2.9.9",
       "label": "Beta v2.9.9",
