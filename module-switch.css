@@ -251,3 +251,21 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page #gradeRow .grades4{grid-template-columns:repeat(4,minmax(0,1fr))}
   body.phrase-page #gradeRow .grade4{min-width:0;padding:10px 2px}
 }
+/* 2.9.17 手机词组页去拥挤：页眉收紧+工具条分行（≤760） */
+@media (max-width:760px){
+  body.phrase-page .unit-header{padding:8px 12px;gap:8px}
+  body.phrase-page .gs-inline{display:none}
+  body.phrase-page .unit-controls{gap:8px}
+  body.phrase-page .unit-btn{min-height:34px;padding:6px 12px;font-size:12px}
+  body.phrase-page .module-switch a{min-height:36px}
+  body.phrase-page .w-card-top{padding:10px 12px}
+  body.phrase-page .mode-row{gap:6px}
+  body.phrase-page .mini-sel,body.phrase-page .mini-input{min-height:38px}
+  body.phrase-page #scopeSel{flex:1 1 38%;min-width:0}
+  body.phrase-page #dirSel{flex:1 1 38%;min-width:0}
+  body.phrase-page #searchInput{flex:1 1 52%;min-width:0}
+  body.phrase-page .ph-summary{display:none}
+  body.phrase-page .w-btn.ph-tool-btn{min-height:36px;font-size:12.5px;padding:6px 10px}
+  body.phrase-page .ph-link{font-size:12.5px;padding:6px 2px}
+  body.phrase-page .w-panel-h{padding:9px 14px}
+}
