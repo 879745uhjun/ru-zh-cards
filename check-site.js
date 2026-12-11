@@ -68,7 +68,7 @@ GUARD_HTML.forEach(function (file) {
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
 });
 const GUARD_DATA = ['data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js',
-  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/words-b2-data.js', 'data/word-forms.js', 'data/grammar-data.js', 'data/grammar-b2-data.js'];
+  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/words-b2-data.js', 'data/word-forms.js', 'data/grammar-data.js', 'data/grammar-b2-data.js', 'data/grammar-b1-data.js'];
 GUARD_DATA.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 200 && source.indexOf('window.') !== -1, source.length + 'B');
@@ -240,6 +240,11 @@ const grammarB2 = load('data/grammar-b2-data.js', 'GRAMMAR_B2_BOOK');
 let grammarB2Total = 0;
 if (grammarB2 && Array.isArray(grammarB2.units)) grammarB2.units.forEach(function (u) { grammarB2Total += (u.cards || []).length; });
 check('书2语法数据 81 题', grammarB2Total === 81, String(grammarB2Total));
+const grammarB1 = load('data/grammar-b1-data.js', 'GRAMMAR_B1_BOOK');
+let grammarB1Total = 0;
+if (grammarB1 && Array.isArray(grammarB1.units)) grammarB1.units.forEach(function (u) { grammarB1Total += (u.cards || []).length; });
+check('书1语法数据 118 题', grammarB1Total === 118, String(grammarB1Total));
+check('书1语法按 book 参数切换', fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').indexOf('data/grammar-b1-data.js') !== -1 && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('GRAMMAR_B1_BOOK') !== -1 && modulesSrc.indexOf('grammar.html?book=b1') !== -1);
 check('书2语法按 book 参数切换', fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-b2-data.js') && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').includes('GRAMMAR_B2_BOOK'));
 check('单词/语法页挂载各自数据', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-data.js') && fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-data.js'));
 check('词组进度镜像统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('syncUnifiedPhraseProgress') && fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('ru-zh-cards-progress-v0.2'));
