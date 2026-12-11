@@ -1326,9 +1326,9 @@
       return '<button type="button" class="rail-item' + (active ? ' active' : '') + '"' +
         ' data-deck="' + escapeHtml(deck.id) + '" aria-current="' + (active ? 'true' : 'false') + '"' +
         ' title="' + escapeHtml(deck.title) + ' · ' + deck.cards.length + ' 张">' +
-        '<span class="rail-num">' + pad(i + 1) + '</span>' +
-        '<span class="rail-name">' + escapeHtml(shortDeckTitle(deck.title)) + '</span>' +
-        '<span class="rail-count">' + masteredIn(deck.cards) + '/' + deck.cards.length + '</span>' +
+        '<span class="rail-num">' + (i + 1) + '</span>' +
+        '<span class="rail-text"><span class="rail-name">第 ' + (i + 1) + ' 课 · ' + escapeHtml(shortDeckTitle(deck.title)) + '</span>' +
+        '<span class="rail-sub">' + masteredIn(deck.cards) + ' / ' + deck.cards.length + ' 张</span></span>' +
         '</button>';
     }).join('');
     var _rh = document.querySelector('.rail-hint'); if (_rh) _rh.textContent = decks.length + ' 课';
@@ -1366,11 +1366,46 @@
         '<div class="side-stat"><b>' + cards.length + '</b><span>本课词条</span></div>' +
         '<div class="side-stat"><b>' + masteredIn(cards) + '</b><span>已掌握</span></div>';
     }
+    var _pt = $('#pStatTotal'), _pd = $('#pStatDue'), _pdn = $('#pStatDone'), _pn = $('#pStatNew');
+    if (_pt) {
+      var _all = [];
+      bookDecks().forEach(function (d) { _all = _all.concat(d.cards || []); });
+      var _due = 0, _doneN = 0, _fresh = 0;
+      _all.forEach(function (c) {
+        var rec = unifiedRecOf(c);
+        var done = statusOf(c) === 'mastered';
+        if (done) _doneN++;
+        else if (isDue(c) || (rec && rec.g === 1)) _due++;
+        if (!rec && !state.progress[cardKey(c)]) _fresh++;
+      });
+      _pt.textContent = _all.length;
+      if (_pd) _pd.textContent = _due;
+      if (_pdn) _pdn.textContent = _doneN;
+      if (_pn) _pn.textContent = _fresh;
+    }
+    renderPhraseList(card);
     if (actions) actions.innerHTML = '';
+  }
+
+  function renderPhraseList(card) {
+    var box = $('#phraseList');
+    if (!box) return;
+    var cards = (state.deck && state.deck.cards) || [];
+    var cnt = $('#phraseListCount');
+    if (cnt) cnt.textContent = cards.length + ' 张';
+    var curKey = card ? cardKey(card) : '';
+    var sig = (state.deckId || '') + '|' + curKey + '|' + cards.length;
+    if (box._sig === sig) return;
+    box._sig = sig;
+    box.innerHTML = cards.map(function (c) {
+      var plainRu = String(c.ru || '').replace(/\[([^\]])\]/g, '$1').replace(/[\[\]]/g, '').replace(/\u0301/g, '');
+      return '<button type="button" class="ph-item' + (cardKey(c) === curKey ? ' active' : '') + '" data-card-key="' + escapeHtml(cardKey(c)) + '"><span class="ph-ru">' + escapeHtml(plainRu) + '</span><span class="ph-zh">' + escapeHtml(c.zh || '') + '</span></button>';
+    }).join('');
   }
 
   function applyRailState() {
     document.body.classList.toggle('rail-hidden', !state.rail);
+    document.body.classList.toggle('hide-lesson-rail', !state.rail);
     var btn = $('#railToggle');
     if (btn) btn.setAttribute('aria-pressed', state.rail ? 'true' : 'false');
   }
@@ -1776,7 +1811,8 @@
     var total = state.visible.length;
     var card = total ? state.visible[state.index] : null;
 
-    $('#deckTag').textContent = (deck.tag ? deck.tag + ' · ' : '') + '共 ' + deck.cards.length + ' 张' +
+    var _deckHead = (deck.title || '').split('·')[0].trim();
+    $('#deckTag').textContent = (_deckHead ? _deckHead + ' · ' : '') + shortDeckTitle(deck.title) + ' · 共 ' + deck.cards.length + ' 张' +
       (total !== deck.cards.length ? ' · 显示 ' + total + ' 张' : '');
     $('#deckTitle').textContent = deck.title;
     var deckSelect = $('#deckSelect');
@@ -1791,8 +1827,8 @@
     }
     var overviewLink = $('#overviewLink');
     if (overviewLink) overviewLink.href = 'unit.html?deck=' + encodeURIComponent(state.deckId) + '&from=card';
-    $('#currentNum').textContent = total ? pad(state.index + 1) : '—';
-    $('#totalNum').textContent = pad(total);
+    $('#currentNum').textContent = total ? (state.index + 1) : '—';
+    $('#totalNum').textContent = total;
     $('#jumpTotal').textContent = total;
     var jumpInput = $('#jumpInput');
     jumpInput.max = Math.max(1, total);
@@ -1812,6 +1848,8 @@
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
 
+    var _dirSel = $('#dirSel');
+    if (_dirSel) _dirSel.value = state.mode;
     var studyBtn = $('#studyToggle');
     studyBtn.setAttribute('aria-pressed', state.study ? 'true' : 'false');
     studyBtn.title = state.study
@@ -1823,6 +1861,8 @@
     var editToggle = $('#editToggle');
     if (editToggle) editToggle.setAttribute('aria-pressed', state.editEnabled ? 'true' : 'false');
     $('#rehideBtn').hidden = !card || !(state.mode !== 'both' && state.revealed);
+    var _revealBtn = $('#revealBtn');
+    if (_revealBtn) _revealBtn.hidden = !(card && state.mode !== 'both' && !state.revealed);
     var gapBtn = $('#gapBtn');
     if (gapBtn) {
       gapBtn.setAttribute('aria-pressed', state.gapMode ? 'true' : 'false');
@@ -1837,7 +1877,7 @@
     $('#nextBtn').disabled = !total || (atLast && !nextLesson);
     $('#nextBtn').title = atLast && nextLesson ? '本课结束，继续到：' + nextLesson.title : '';
     var nextLabel = $('#nextBtn .nav-label');
-    if (nextLabel) nextLabel.textContent = atLast && nextLesson ? '下一课' : '下一页';
+    if (nextLabel) nextLabel.textContent = '下一个';
 
     renderFilterUI();
     renderRail();
@@ -2984,6 +3024,8 @@
     btn.addEventListener('click', function () { setMode(btn.dataset.mode); });
   });
 
+  var dirSelEl = $('#dirSel');
+  if (dirSelEl) dirSelEl.addEventListener('change', function () { setMode(this.value); });
   $('#studyToggle').addEventListener('click', toggleStudy);
   $('#importBtn').addEventListener('click', openModal);
   $('#closeModal').addEventListener('click', closeModal);
@@ -3049,6 +3091,23 @@
       var item = event.target.closest('.rail-item');
       if (!item) return;
       switchDeck(item.dataset.deck);
+    });
+  }
+  var phraseListEl = $('#phraseList');
+  if (phraseListEl) {
+    phraseListEl.addEventListener('click', function (event) {
+      var btn = event.target.closest('.ph-item');
+      if (!btn || !state.deck) return;
+      var keyVal = btn.dataset.cardKey;
+      var vi = state.visible.findIndex(function (c) { return cardKey(c) === keyVal; });
+      if (vi >= 0) { goTo(vi); return; }
+      applyScope('lesson');
+      var ss = $('#scopeSel');
+      if (ss) ss.value = 'lesson';
+      refreshVisible({ fallbackIndex: 0 });
+      render();
+      var vi2 = state.visible.findIndex(function (c) { return cardKey(c) === keyVal; });
+      if (vi2 >= 0) goTo(vi2);
     });
   }
   var railToggle = $('#railToggle');

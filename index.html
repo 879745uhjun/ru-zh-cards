@@ -35,166 +35,138 @@ try {
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="unit.css">
 <link rel="stylesheet" href="module-switch.css">
 </head>
-<body>
-<div class="page">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">Я</div>
-      <div class="brand-copy">
-        <div class="brand-line">
-          <h1>俄汉记忆卡</h1>
-          <span class="alpha-badge">BETA v2.8.19</span>
-        </div>
-        <p>СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</p>
-      </div>
+<body class="phrase-page">
+<header class="unit-header">
+  <div class="unit-brand">
+    <div class="unit-mark" aria-hidden="true">Я</div>
+    <div>
+      <h1>俄汉记忆卡</h1>
+      <p>СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</p>
     </div>
-
-    <div class="top-actions">
-      <div class="mode-switch" role="tablist" aria-label="学习模式">
-        <button type="button" data-mode="both" role="tab" class="active" aria-selected="true">对照</button>
-        <button type="button" data-mode="ru" role="tab">俄 → 汉</button>
-        <button type="button" data-mode="zh" role="tab">汉 → 俄</button>
-      </div>
-
-      <button type="button" class="btn study-btn" id="studyToggle" aria-pressed="false" title="默认显示语法；开启后点击单词才显示该词语法">
-        <span class="switch" aria-hidden="true"><span></span></span>
-        <span class="study-label">学习模式</span>
-        <kbd class="kbd-hint">S</kbd>
-      </button>
-
-      <button type="button" class="btn" id="railToggle" aria-pressed="true" title="显示 / 隐藏左侧课程栏">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h9M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        课程栏
-      </button>
-
-      <button type="button" class="btn" id="focusToggle" aria-pressed="false" title="专注背词：深色满屏，一次只看一个词（F）">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        专注
-        <kbd class="kbd-hint">F</kbd>
-      </button>
-
-      <button type="button" class="btn" id="fullscreenToggle" aria-pressed="false" title="全屏（F11）：隐藏菜单栏、铺满屏幕">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="fs-label">全屏</span>
-        <kbd class="kbd-hint">F11</kbd>
-      </button>
-
-      <button type="button" class="btn primary" id="importBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        导入内容
-      </button>
-      <nav class="module-switch" aria-label="模块切换"><a data-mod="home" href="home.html?pick=1">首页</a><a data-mod="words" href="#">单词</a><a data-mod="phrase" href="#" class="active">词组</a><a data-mod="grammar" href="#">语法</a></nav>
-    </div>
-  </header>
-
-  <aside class="course-rail" id="courseRail" aria-label="课程列表">
-    <div class="rail-head">
-      <span class="rail-title">课次</span>
-      <span class="rail-hint" id="railHint"></span>
-    </div>
-    <nav class="rail-list" id="railList"></nav>
-    <p class="rail-foot">按 <b>F</b> 进入专注模式<br>← → 翻页 · 空格看答案</p>
-  </aside>
-
-  <main class="stage">
-    <div class="meta-row">
-      <div class="meta-left">
-        <div class="deck-picker-row">
-          <span class="eyebrow" id="deckTag">第 4 课 · 50 张</span>
-          <label class="deck-select-wrap">
-            <span class="sr-only">选择课程</span>
-            <select id="deckSelect"></select>
-          </label>
-          <span class="plan-mode-badge" id="planModeBadge" hidden>学习计划</span>
-          <a class="deck-overview-link" id="overviewLink" href="unit.html">本课全部</a>
-          <a class="deck-overview-link" href="plan.html">学习计划</a>
-          <button type="button" id="editToggle" hidden aria-pressed="false"></button>
-        </div>
-        <h2 id="deckTitle">旅游与城市</h2>
-      </div>
-      <div class="counter" aria-label="卡片进度">
-        <span id="currentNum">01</span><span class="counter-slash">/</span><span id="totalNum">50</span>
-      </div>
-    </div>
-    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
-
-    <section class="quiz-hud" id="quizHud" hidden>
-      <div class="quiz-hud-row">
-        <span class="quiz-step" id="quizStep">第 1 / 20 题</span>
-        <span class="quiz-score" id="quizScore">✓ 0 · ✗ 0</span>
-        <a class="quiz-exit" id="quizExit" href="book.html">退出抽查</a>
-      </div>
-      <div class="quiz-track" aria-hidden="true"><i id="quizFill"></i></div>
-    </section>
-
-    <div class="stage-grid">
-      <div class="stage-main">
-    <div class="toolbar" id="toolbar">
-      <div class="filter-left">
-        <label class="search-wrap">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <input id="searchInput" type="search" placeholder="搜索俄语 / 中文" autocomplete="off" spellcheck="false">
-        </label>
-        <button type="button" class="deck-overview-link global-search-toggle" data-global-search aria-pressed="false">全书</button>
-      </div>
-      <div class="filter-right">
-        <button type="button" class="filter-btn" id="randomBtn" aria-pressed="false" title="随机打乱当前筛选结果">随机</button>
-        <select class="mini-sel" id="scopeSel" title="学习范围">
-          <option value="lesson">本课全部</option>
-          <option value="due">本课待复习</option>
-          <option value="new">本课未学习</option>
-          <option value="dueAll">全部待复习</option>
-        </select>
-        <span class="summary" id="progressSummary">已掌握 0 · 需复习 0</span>
-      </div>
-    </div>
-
-    <article class="card" id="card" aria-live="polite">
-      <div class="card-top">
-        <div class="card-top-left">
-          <span class="card-index" id="cardIndex">NO.01</span>
-        </div>
-        <div class="focus-modes" id="focusModes" role="tablist" aria-label="显示方式">
-          <button type="button" data-mode="both" role="tab" aria-selected="true">对照</button>
-          <button type="button" data-mode="ru" role="tab" aria-selected="false">俄 → 汉</button>
-          <button type="button" data-mode="zh" role="tab" aria-selected="false">汉 → 俄</button>
-        </div>
-        <div class="card-top-right">
-          <button type="button" class="mini-btn" id="editCardBtn">编辑</button>
-          <button type="button" class="mini-btn" id="rehideBtn" hidden>隐藏答案 <kbd class="kbd-hint">空格</kbd></button>
-        </div>
-      </div>
-      <div class="card-body" id="cardBody"></div>
-    <nav class="pager" aria-label="翻页">
-      <button type="button" class="nav-btn" id="prevBtn"><span class="arrow">←</span><span class="nav-label">上一页</span><kbd class="kbd-hint nav-kbd">←</kbd></button>
-      <div class="page-jump">
-        <label for="jumpInput" class="sr-only">跳到第几张</label>
-        <input id="jumpInput" type="number" min="1" max="50" value="1" inputmode="numeric">
-        <span class="page-total">/ <span id="jumpTotal">50</span></span>
-      </div>
-      <button type="button" class="nav-btn" id="nextBtn"><span class="nav-label">下一页</span><span class="arrow">→</span><kbd class="kbd-hint nav-kbd">→</kbd></button>
-    </nav>
-      <div id="gradeRow"></div>
-
-      <div class="quiz-footer" id="quizFooter" hidden></div>
-    </article>
-
   </div>
-  <aside class="stage-side" aria-label="本课相关">
-    <div class="box"><div class="side-stats" id="sideStats"></div></div>
-    <div class="box" id="sourcePanel"><h3>来源</h3><div id="sourceBody"></div></div>
-    <div aria-hidden="true" style="display:none"><div id="cardActions"></div><button type="button" class="side-gap" id="gapBtn" aria-pressed="false" title="点击单词标记不记得的词，复习时挖空">挖空 <kbd class="kbd-hint">G</kbd></button></div>
-  </aside>
-</div>
-
-    <div class="hint-row">
-      <p>← → 翻页 · 空格显示答案 · 1–4 评分（M 记得 · R 忘了） · F 专注模式 · 学习模式下点击单词看语法</p>
-      <p class="legend"><span class="legend-accent">а́</span> 重音 · <span class="legend-rule"></span> 逐词语法</p>
+  <div class="unit-controls">
+    <button type="button" class="unit-btn" id="focusToggle" aria-pressed="false" title="专注背词：深色满屏，一次只看一个词（F）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>专注</button>
+    <button type="button" class="unit-btn" id="fullscreenToggle" aria-pressed="false" title="全屏（F11）：隐藏菜单栏、铺满屏幕"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fs-label">全屏</span></button>
+    <button type="button" class="unit-btn primary" id="importBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      导入内容
+    </button>
+    <nav class="module-switch" aria-label="模块切换"><a data-mod="home" href="home.html?pick=1">首页</a><a data-mod="words" href="#">单词</a><a data-mod="phrase" href="#" class="active">词组</a><a data-mod="grammar" href="#">语法</a></nav>
+  </div>
+</header>
+<main class="w-main ph-main">
+  <div class="w-head">
+    <div>
+      <div class="w-kicker ph-kicker">ФРАЗЫ · 词组模块</div>
+      <h2 class="ph-title">词组背卡</h2>
+      <h2 id="deckTitle" hidden></h2>
     </div>
-  </main>
-</div>
+    <div class="w-stats">
+      <div class="w-stat"><b id="pStatTotal">0</b><span>词条</span></div>
+      <div class="w-stat"><b id="pStatDue">0</b><span>待复习</span></div>
+      <div class="w-stat"><b id="pStatDone">0</b><span>已掌握</span></div>
+      <div class="w-stat"><b id="pStatNew">0</b><span>未学习</span></div>
+    </div>
+  </div>
+  <div class="w-layout">
+    <aside class="w-panel phrase-rail" aria-label="课程列表">
+      <div class="w-panel-h"><span>课次</span><span class="rail-hint" id="railHint"></span></div>
+      <nav class="w-lessons rail-list" id="railList"></nav>
+    </aside>
+    <section>
+      <div class="w-panel card" id="card" aria-live="polite">
+        <section class="quiz-hud" id="quizHud" hidden>
+          <div class="quiz-hud-row">
+            <span class="quiz-step" id="quizStep">第 1 / 20 题</span>
+            <span class="quiz-score" id="quizScore">✓ 0 · ✗ 0</span>
+            <a class="quiz-exit" id="quizExit" href="book.html">退出抽查</a>
+          </div>
+          <div class="quiz-track" aria-hidden="true"><i id="quizFill"></i></div>
+        </section>
+        <div class="w-card-top">
+          <div>
+            <div class="w-tag" id="deckTag">第 1 课</div>
+            <div class="mode-row" style="margin-top:8px">
+              <label class="ph-tool-label">范围
+                <select class="mini-sel" id="scopeSel" title="学习范围">
+                  <option value="lesson">本课全部</option>
+                  <option value="due">本课待复习</option>
+                  <option value="new">本课未学习</option>
+                  <option value="dueAll">全部待复习</option>
+                </select>
+              </label>
+              <button type="button" class="w-btn ph-tool-btn" id="randomBtn" aria-pressed="false" title="随机打乱当前筛选结果">随机</button>
+              <select class="mini-sel" id="dirSel" title="学习方向"><option value="both">对照</option><option value="ru">俄 → 汉</option><option value="zh">汉 → 俄</option></select>
+              <input class="mini-input" id="searchInput" type="search" placeholder="搜索俄语 / 中文" autocomplete="off" spellcheck="false">
+              <button type="button" class="w-btn ph-tool-btn global-search-toggle" data-global-search aria-pressed="false" title="全书搜索">全书</button>
+              <button type="button" class="w-btn ph-tool-btn study-btn" id="studyToggle" aria-pressed="false" title="默认显示语法；开启后点击单词才显示该词语法">
+                <span class="switch" aria-hidden="true"><span></span></span>
+                <span class="study-label">学习模式</span>
+              </button>
+              <button type="button" class="w-btn ph-tool-btn" id="railToggle" aria-pressed="true" title="显示 / 隐藏左侧课程栏">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h9M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                课次栏
+              </button>
+              
+              
+              <span class="summary ph-summary" id="progressSummary">已掌握 0 · 需复习 0</span>
+              <span class="plan-mode-badge" id="planModeBadge" hidden>学习计划</span>
+              <a class="deck-overview-link ph-link" id="overviewLink" href="unit.html">本课全部</a>
+              <a class="deck-overview-link ph-link" href="plan.html">学习计划</a>
+              <button type="button" id="editToggle" hidden aria-pressed="false"></button>
+              <label class="deck-select-wrap"><span class="sr-only">选择课程</span><select id="deckSelect"></select></label>
+            </div>
+          </div>
+          <div class="w-counter" aria-label="卡片进度"><span id="currentNum">1</span><span class="counter-slash"> / </span><span id="totalNum">0</span></div>
+        </div>
+        <div class="w-progress" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="card-top">
+          <div class="card-top-left">
+            <span class="card-index" id="cardIndex">NO.01</span>
+          </div>
+          <div class="focus-modes" id="focusModes" role="tablist" aria-label="显示方式">
+            <button type="button" data-mode="both" role="tab" aria-selected="true">对照</button>
+            <button type="button" data-mode="ru" role="tab" aria-selected="false">俄 → 汉</button>
+            <button type="button" data-mode="zh" role="tab" aria-selected="false">汉 → 俄</button>
+          </div>
+          <div class="card-top-right">
+            <button type="button" class="mini-btn" id="editCardBtn">编辑</button>
+            <button type="button" class="mini-btn" id="rehideBtn" hidden>隐藏答案 <kbd class="kbd-hint">空格</kbd></button>
+          </div>
+        </div>
+        <div class="w-body card-body" id="cardBody"></div>
+        <nav class="w-pager pager" aria-label="翻页">
+          <button type="button" class="w-btn nav-btn" id="prevBtn"><span class="arrow">←</span><span class="nav-label">上一个</span></button>
+          <span class="page-jump">
+            <label for="jumpInput" class="sr-only">跳到第几张</label>
+            <input id="jumpInput" type="number" min="1" max="50" value="1" inputmode="numeric">
+            <span class="page-total">/ <span id="jumpTotal">50</span></span>
+          </span>
+          <button type="button" class="w-btn ph-reveal" id="revealBtn" data-reveal hidden>显示答案 <kbd>空格</kbd></button>
+          <button type="button" class="w-btn nav-btn" id="nextBtn"><span class="nav-label">下一个</span><span class="arrow">→</span></button>
+        </nav>
+        <div id="gradeRow"></div>
+        <div class="quiz-footer" id="quizFooter" hidden></div>
+      </div>
+    </section>
+    <aside class="w-detail" aria-label="详情">
+      <div class="w-box" id="sourcePanel"><h3>来源</h3><div id="sourceBody"></div></div>
+      <div class="w-box" id="phraseListBox">
+        <h3 class="ph-list-h"><span>本课词组列表（点选跳转）</span><span id="phraseListCount"></span></h3>
+        <div id="phraseList"></div>
+      </div>
+      <div class="box" id="sideStatsBox" hidden><div class="side-stats" id="sideStats"></div></div>
+      <div aria-hidden="true" style="display:none"><div id="cardActions"></div><button type="button" class="side-gap" id="gapBtn" aria-pressed="false" title="点击单词标记不记得的词，复习时挖空">挖空 <kbd class="kbd-hint">G</kbd></button></div>
+    </aside>
+  </div>
+  <div class="hint-row" hidden>
+    <p>← → 翻页 · 空格显示答案 · 1–4 评分（M 记得 · R 忘了） · F 专注模式 · 学习模式下点击单词看语法</p>
+    <p class="legend"><span class="legend-accent">а́</span> 重音 · <span class="legend-rule"></span> 逐词语法</p>
+  </div>
+</main>
 
 <div class="modal" id="importModal" hidden>
   <div class="modal-backdrop" data-close-modal></div>

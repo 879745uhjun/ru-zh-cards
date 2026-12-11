@@ -86,3 +86,115 @@ body #gradeRow .grades4{margin-top:10px}
 body .card{display:flex;flex-direction:column}
 body .card .pager{order:2;margin:0 20px;padding:12px 0 2px}
 body #gradeRow{order:3}
+
+/* ===== 词组页模板对齐（2.9.7）：与单词/语法页同一套 w- 界面，仅内容不同 ===== */
+body.phrase-page{height:100%;overflow:hidden;display:flex;flex-direction:column;padding-top:46px!important}
+body.phrase-page .ph-main{flex:1;min-height:0;width:100%;max-width:1320px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;padding:10px 20px 12px}
+body.phrase-page .w-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:10px;flex:none;flex-wrap:wrap}
+body.phrase-page .w-head h2.ph-title{margin:4px 0 0;font:650 22px/1.2 "Noto Serif SC","Songti SC",serif;color:var(--ink)}
+body.phrase-page .w-kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+body.phrase-page .w-stats{display:flex;gap:10px;flex-wrap:wrap}
+body.phrase-page .w-stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 10px;min-width:72px}
+body.phrase-page .w-stat b{display:block;font:650 16px/1 Georgia,serif;color:var(--ink)}
+body.phrase-page .w-stat span{font-size:10px;color:var(--muted);letter-spacing:.04em}
+body.phrase-page .w-layout{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:18px;align-items:stretch;flex:1;min-height:0}
+body.phrase-page .w-panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 24px rgba(31,42,56,.05);overflow:hidden}
+body.phrase-page .w-panel-h{padding:14px 16px;border-bottom:1px solid var(--line-soft,#e8dfd1);font:700 12px/1 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink-soft,#344150);display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none}
+body.phrase-page .w-layout>aside.w-panel{display:flex;flex-direction:column;min-height:0}
+body.phrase-page .rail-list{flex:1;min-height:0;overflow-y:auto;display:block}
+body.phrase-page .rail-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-bottom:1px solid #efe7d8;border-radius:0;background:none;text-align:left;cursor:pointer;box-shadow:none}
+body.phrase-page .rail-item:hover{background:#fbf7ef}
+body.phrase-page .rail-item.active{background:#eef5f0;box-shadow:none;font-weight:400}
+body.phrase-page .rail-num{width:34px;height:34px;border-radius:10px;background:#f3eee4;border:1px solid #e3d8c6;display:grid;place-items:center;font:700 13px/1 Georgia,serif;color:#6a5f4d;flex:none}
+body.phrase-page .rail-item.active .rail-num{background:#e4efe6;border-color:#c9dbc9;color:#2f6b4f}
+body.phrase-page .rail-text{display:flex;flex-direction:column;min-width:0}
+body.phrase-page .rail-name{font:600 13px/1.35 "Noto Serif SC",serif;color:var(--ink);white-space:normal;overflow:visible;text-overflow:clip}
+body.phrase-page .rail-sub{font-size:11px;color:var(--muted);margin-top:3px}
+body.phrase-page .rail-hint{color:var(--muted);font-weight:600;font-size:11px}
+body.phrase-page .w-layout>section{min-height:0;display:flex}
+body.phrase-page .w-layout>section>.w-panel{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+body.phrase-page .card{height:auto}
+body.phrase-page .w-card-top{padding:14px 22px;border-bottom:1px solid var(--line-soft,#e8dfd1);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;flex:none}
+body.phrase-page .w-tag{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+body.phrase-page .w-counter{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:4px}
+body.phrase-page .counter-slash{margin:0 2px}
+body.phrase-page .mode-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+body.phrase-page .ph-tool-label{font-size:11px;color:#7d7367;display:inline-flex;align-items:center;gap:6px}
+body.phrase-page .w-btn{border:1px solid #d8cdbb;background:rgba(255,253,248,.72);border-radius:999px;padding:7px 12px;font:600 12px "Segoe UI",sans-serif;color:#344150;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+body.phrase-page .w-btn:hover{background:#fff}
+body.phrase-page .w-btn[aria-pressed="true"]:not(.study-btn){background:#1f2a38;border-color:#1f2a38;color:#fff}
+body.phrase-page #railToggle{display:inline-flex}
+body.phrase-page .mode-switch{display:inline-flex;background:rgba(255,253,248,.72);border:1px solid #d8cdbb;border-radius:999px;padding:3px;gap:2px}
+body.phrase-page .mode-switch button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font:600 12px "Segoe UI",sans-serif;color:#344150;cursor:pointer}
+body.phrase-page .mode-switch button.active{background:#1f2a38;color:#fff}
+body.phrase-page .mini-sel{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 10px;font:600 11px "Segoe UI",sans-serif;color:var(--ink-soft)}
+body.phrase-page .mini-input{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 12px;font:600 11px "Segoe UI",sans-serif;color:var(--ink-soft);min-width:150px}
+body.phrase-page .ph-summary{font-size:11px;color:var(--muted)}
+body.phrase-page .ph-link{font-size:11px;color:var(--accent-deep);text-decoration:none;font-weight:600}
+body.phrase-page .ph-link:hover{text-decoration:underline}
+body.phrase-page .deck-select-wrap{display:none}
+body.phrase-page .w-progress{height:3px;background:#e8dfd1;flex:none}
+body.phrase-page .w-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+body.phrase-page .card-top{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px 22px 0;flex:none}
+body.phrase-page .card-top-left{display:none}
+body.phrase-page #focusModes{display:none}
+body.phrase-page .mini-btn{border:1px solid #d8cdbb;background:rgba(255,253,248,.72);border-radius:999px;padding:6px 12px;font:600 11px "Segoe UI",sans-serif;color:#344150;cursor:pointer}
+body.phrase-page .w-body{flex:1;min-height:0;padding:28px 28px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-y:auto}
+body.phrase-page .w-pager{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;color:#7d7367;font-size:12px;gap:10px;flex:none}
+body.phrase-page .w-pager .nav-btn{min-width:104px;justify-content:center}
+body.phrase-page .page-jump{display:inline-flex;align-items:center;gap:4px}
+body.phrase-page #jumpInput{width:52px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:5px 8px;font:600 12px "Segoe UI",sans-serif;text-align:center;color:var(--ink)}
+body.phrase-page .ph-reveal{background:var(--accent);border-color:var(--accent);color:#fff}
+body.phrase-page .ph-reveal:hover{background:var(--accent-deep)}
+body.phrase-page #revealBtn[hidden]{display:none!important}
+body.phrase-page #gradeRow{padding:6px 22px 20px;flex:none}
+body.phrase-page .w-detail{display:grid;grid-template-rows:auto minmax(0,1fr);gap:18px;min-width:0;overflow-y:auto;min-height:0;padding-right:4px;box-sizing:border-box}
+body.phrase-page .w-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+body.phrase-page .w-box h3{margin:0 0 12px;font:650 14px/1.2 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}
+body.phrase-page .ph-list-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+body.phrase-page #phraseListCount{font-size:11px;color:#7d7367;font-weight:600}
+body.phrase-page #phraseListBox{display:flex;flex-direction:column;min-height:0}
+body.phrase-page #phraseList{display:grid;grid-template-columns:1fr;gap:8px;flex:1;min-height:0;overflow:auto}
+body.phrase-page .ph-item{display:block;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,253,248,.85);border-radius:12px;padding:10px 12px;cursor:pointer}
+body.phrase-page .ph-item:hover{background:#fff}
+body.phrase-page .ph-item.active{background:#fbeeec;border-color:#e0b4ad}
+body.phrase-page .ph-ru{display:block;font-family:"Times New Roman",Cambria,serif;font-size:16px;color:var(--ink)}
+body.phrase-page .ph-zh{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+body.phrase-page #sideStatsBox{display:none}
+body.phrase-page .hint-row{display:none}
+body.phrase-page #studyToggle .kbd-hint,body.phrase-page #focusToggle .kbd-hint,body.phrase-page #fullscreenToggle .kbd-hint,body.phrase-page #gapBtn .kbd-hint,body.phrase-page #rehideBtn .kbd-hint{display:none}
+body.phrase-page .quiz-hud{flex:none}
+body.hide-lesson-rail.phrase-page .w-layout{grid-template-columns:minmax(0,1fr) 340px}
+body.mode-focus.phrase-page .unit-header,body.mode-focus.phrase-page .w-head,body.mode-focus.phrase-page .w-layout>aside,body.mode-focus.phrase-page .w-card-top,body.mode-focus.phrase-page .w-progress,body.mode-focus.phrase-page .quiz-hud{display:none!important}
+body.mode-focus.phrase-page .ph-main{max-width:none;height:100vh;padding:18px 22px 84px}
+body.mode-focus.phrase-page .w-layout{display:flex;flex-direction:column;flex:1;min-height:0}
+body.mode-focus.phrase-page .w-layout>section{flex:1;min-height:0}
+body.mode-focus.phrase-page #card{flex:1;border-color:rgba(255,255,255,.07);background:linear-gradient(180deg,#161c25,#11161d);color:#f3ebe0;box-shadow:0 30px 70px -40px #000}
+body.mode-focus.phrase-page #focusModes{display:inline-flex}
+body.mode-focus.phrase-page .card-top-left{display:block}
+body.mode-focus.phrase-page #gradeRow .grade4{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#f3ebe0}
+body.mode-focus.phrase-page #gradeRow .grade4 kbd{color:#9aa0a8}
+body.mode-focus.phrase-page #revealBtn{background:#f3ebe0;border-color:#f3ebe0;color:#11161d}
+@media (max-width:1180px){
+  body.phrase-page .w-layout{grid-template-columns:280px minmax(0,1fr);overflow-y:auto}
+  body.hide-lesson-rail.phrase-page .w-layout{grid-template-columns:minmax(0,1fr)}
+  body.phrase-page .w-detail{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:none;overflow:visible}
+  body.phrase-page #phraseListBox{grid-column:1/-1}
+  body.phrase-page .rail-list{max-height:40vh;flex:none}
+}
+@media (max-width:980px){
+  body.phrase-page .w-layout{grid-template-columns:1fr;overflow-y:auto}
+  body.phrase-page .w-detail{grid-template-columns:1fr;overflow:visible}
+  body.phrase-page .rail-list{max-height:34vh}
+  body.phrase-page .w-stats{width:100%}
+  body.phrase-page .w-body{padding:20px 16px 8px}
+}
+/* 2.9.7 对齐补正：页眉占位与工具条计数位置 */
+body.phrase-page .unit-header{flex:none}
+body.phrase-page .ph-main{overflow:hidden}
+body.phrase-page .w-card-top{flex-wrap:nowrap}
+body.phrase-page .w-card-top>div:first-child{min-width:0;flex:1}
+body.phrase-page .w-counter{flex:none}
+/* 无全局条时（浏览器端）页眉不留46px空隙，与单词/语法页浏览器外观一致 */
+body.phrase-page:not(:has(.global-sidebar)){padding-top:0!important}
+body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
