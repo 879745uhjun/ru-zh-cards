@@ -1,9 +1,9 @@
 {
   "version": "2.9.10",
-  "generatedAt": "2026-12-11T05:17:36.552Z",
+  "generatedAt": "2026-12-11T05:19:07.495Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 83,
-  "totalSize": 3028677,
+  "totalSize": 3028678,
   "files": [
     {
       "path": "app-rail.js",
@@ -112,8 +112,8 @@
     },
     {
       "path": "data/deploy.js",
-      "size": 414,
-      "sha1": "4f9e5c2d593aac598bd2e27d402383702d12df87"
+      "size": 415,
+      "sha1": "444450c765ddf5c170f8dbed8b98e093cbe9282f"
     },
     {
       "path": "data/extra-texts.js",
