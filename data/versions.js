@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.34",
+  "current": "2.9.35",
   "versions": [
+    {
+      "version": "2.9.35",
+      "label": "Beta v2.9.35",
+      "date": "2026-12-11",
+      "items": [
+        "本课全部、学习计划、来源查询、更新日志四页隐藏与页内主标题重复的外层标题块，仅保留页内标题，顶部不再叠放两遍。"
+      ]
+    },
     {
       "version": "2.9.34",
       "label": "Beta v2.9.34",
