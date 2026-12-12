@@ -1,6 +1,6 @@
 # 安卓 APK 封装清单（Capacitor 路线）
 
-> 状态：**环境未装、待开工**（2026-12-11 实测：本机无 JDK、无 Android SDK）。
+> 状态：**工具链已装、脚手架已打通，debug APK 已构建**（2026-12-12）。工具链在 `D:\\Tools\\jdk-21`（Microsoft OpenJDK 21.0.13.1）、`D:\\Tools\\android-sdk`（platforms 35/36、build-tools 35/36/37、platform-tools 37）、`D:\\Tools\\gradle-home`（含国内镜像 init.gradle）；用户级 JAVA_HOME/ANDROID_HOME 已设。Capacitor 9：appId=`com.ruzhcards.app`（数字开头段的备选 ID 被 Capacitor 校验拒绝）、compileSdk/targetSdk 36（androidx core 降至 1.17.1 适配稳定 SDK 通道）。首个 debug 包：`android/app/build/outputs/apk/debug/app-debug.apk`（5.5MB，badging 核验通过；versionName 仍 1.0，待与 web 版本同步脚本一起改）。
 > 路线与现有桌面壳一致：Windows=WinForms+WebView2、macOS=Electron，安卓用 Capacitor(WebView) 封装同一份网页资源。
 
 ## 1. 环境（一次性，约需 3–5 GB 磁盘，本机 C/D 盘空间充足）
@@ -14,11 +14,11 @@
 
 ```powershell
 npm i @capacitor/core @capacitor/cli @capacitor/android
-npx cap init "俄汉记忆卡" io.github.879745uhjun.ruzhcards --web-dir=www-staging
+npx cap init "俄汉记忆卡" com.ruzhcards.app --web-dir=android-www
 npx cap add android
 ```
 
-- `capacitor.config.ts`：appId=`io.github.879745uhjun.ruzhcards`、appName=`俄汉记忆卡`、webDir 指向 staging 目录；
+- `capacitor.config.ts`：appId=`com.ruzhcards.app`、appName=`俄汉记忆卡`、webDir 指向 staging 目录；
 - staging 准备脚本仿 `mac/prepare.mjs`：从仓库根目录拷网页文件（html/css/js/data/icons 等），**排除** `sources/*.pdf`（10MB，应用内链接改指线上，见下）与 `app-desktop/dist` 等构建产物；
 - 图标/启动图：由现有 `icons/icon-512.png`（再补 1024）派生各密度 mipmap 与 adaptive icon（前景+纯色背景）、启动页图。
 

@@ -35,6 +35,7 @@ const SKIP_PATHS = [
   /^mac\/node_modules\//,
   /^mac\/dist\//,
   /^data\/window\.txt$/,
+  /^package-lock\.json$/,
   /\.log$/
 ];
 
