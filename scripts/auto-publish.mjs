@@ -150,6 +150,14 @@ try {
   }
 }
 
+// 5.5) 安卓签名 APK（失败不阻断网页/桌面发布）
+try {
+  run(process.execPath, ['scripts/build-android-release.mjs']);
+  log('  安卓 APK ok');
+} catch (err) {
+  log('  安卓 APK 跳过/失败（非致命）：' + String(err.stderr || err.message).slice(-300));
+}
+
 // 6) 对齐双端状态（web = current），再推一次
 try {
   const deployPath = path.join(ROOT, 'data', 'deploy.js');

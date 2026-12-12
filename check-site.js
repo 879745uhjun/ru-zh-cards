@@ -54,7 +54,7 @@ check('同义卡已合并', decks.reduce(function (n, deck) {
 }, 0) >= 4);
 
 // 脏写守卫：任何源码文件被写成极小内容都直接失败
-const GUARD_JS = ['app.js', 'unit.js', 'plan.js', 'sources.js', 'texts.js', 'sidebar.js', 'global-search.js',
+const GUARD_JS = ['app.js', 'unit.js', 'plan.js', 'sources.js', 'texts.js', 'global-search.js',
   'version-update.js', 'pwa.js', 'sw.js', 'check-site.js', 'build-sources.js', 'build-single.js', 'build-version-data.js',
   'app-rail.js', 'words-page.js', 'grammar-page.js'];
 GUARD_JS.forEach(function (file) {
@@ -238,7 +238,7 @@ check('三本单词 id 全局唯一', [wordsBook, load('data/words-b1-data.js', 
 }));
 const wordsB1 = load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK');
 check('书1单词数据 711 词·17课', !!wordsB1 && Array.isArray(wordsB1.items) && wordsB1.items.length === 711 && Array.isArray(wordsB1.lessons) && wordsB1.lessons.length === 17, wordsB1 && wordsB1.items ? String(wordsB1.items.length) : 'none');
-check('书1单词例句 382 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 382 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 382);
+check('书1单词例句库 424 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 451 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 424);
 check('书1单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-b1-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B1_BOOK') && modulesSrc.includes('words.html?book=b1'));
 const wordsB2 = load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK');
 check('书2单词数据 859 词·12课', !!wordsB2 && Array.isArray(wordsB2.items) && wordsB2.items.length === 859 && Array.isArray(wordsB2.lessons) && wordsB2.lessons.length === 12, wordsB2 && wordsB2.items ? String(wordsB2.items.length) : 'none');
@@ -384,7 +384,7 @@ check('更新弹窗限定首页且日志条目不重复', fs.readFileSync(path.j
   return new Set(spans).size === spans.length;
 })());
 check('新首页快捷入口齐全', ['plan.html', 'index.html?review=1', 'index.html?quiz=1', 'texts.html', 'dl-btn'].every(function (s) { return homeSrc.indexOf(s) !== -1; }));
-check('旧课本入口已改板块页', fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf("['home.html?pick=1', '首页']") !== -1 && fs.readFileSync(path.join(base, 'sidebar.js'), 'utf8').indexOf('modulesHref') !== -1);
+check('旧课本入口已改板块页', fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf("['home.html?pick=1', '首页']") !== -1 && fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf('modulesHref') !== -1 && fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf('initGlobalSidebar') !== -1);
 check('词组切换直达背卡页', ['words-page.js', 'grammar-page.js', 'index.html', 'unit.html'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
   return s.indexOf('index.html?deck=') !== -1 && s.indexOf('b2-1') !== -1 && s.indexOf('lesson1') !== -1;
