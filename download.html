@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载桌面版 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.9.33">
-<link rel="stylesheet" href="sidebar.css?v=2.9.33">
+<link rel="stylesheet" href="unit.css?v=2.9.34">
+<link rel="stylesheet" href="sidebar.css?v=2.9.34">
 <script>
 /* 只有桌面应用（WebView2 的 app.local / macOS 壳的 app://ruzh）才加载 v3 界面 */
 (function () {
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.9.33'];
+  var files = ['app-v3.css?v=2.9.34'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -22,17 +22,17 @@
 })();
 </script>
 <style>
-  .dl-main{max-width:960px;margin:0 auto;padding:30px 32px 60px;}
+  .dl-main{max-width:960px;margin:0 auto;padding:18px 32px 48px;}
   /* 内容一屏放得下时固定整页，不上下滚动；矮窗口仍可滚动 */
   @media (min-height:760px) and (min-width:761px){ html,body{height:100%;overflow:hidden} }
   @media (max-height:920px){ .dl-main{padding-top:18px;padding-bottom:24px} .dl-head{margin-bottom:16px} }
-  .dl-head{margin-bottom:24px;}
-  .dl-head h2{margin:8px 0 0;font-size:26px;font-weight:650;letter-spacing:.01em;}
+  .dl-head{margin-bottom:14px;}
+  .dl-head h2{margin:2px 0 0;font-size:22px;font-weight:650;letter-spacing:.01em;}
   .dl-head p{margin:10px 0 0;color:var(--muted);font-size:12.5px;line-height:1.8;max-width:640px;}
-  .dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
   .dl-card{
-    display:flex;flex-direction:column;gap:14px;
-    padding:22px 22px 20px;border:1px solid rgba(216,205,187,.9);border-radius:18px;
+    display:flex;flex-direction:column;gap:10px;
+    padding:18px 20px 16px;border:1px solid rgba(216,205,187,.9);border-radius:18px;
     background:linear-gradient(180deg,rgba(255,255,255,.7),#fdf8ee);
     box-shadow:0 12px 30px -18px rgba(31,42,56,.3);
   }
@@ -82,7 +82,7 @@
     <a class="unit-btn primary" href="index.html?deck=lesson1">开始学习</a>
   </div>
 </header>
-<style>.page-title-block{max-width:1320px;margin:0 auto;padding:22px 32px 0}.page-title-block h2{margin:0;font:650 24px/1.25 "Noto Serif SC","Songti SC",serif}.page-title-block p{margin:6px 0 0;font-size:12px;color:var(--muted)}</style>
+<style>.page-title-block{max-width:1320px;margin:0 auto;padding:22px 32px 0}.page-title-block h2{margin:0;font:650 24px/1.25 "Noto Serif SC","Songti SC",serif}.page-title-block p{margin:6px 0 0;font-size:12px;color:var(--muted)}.page-title-block{display:none}</style>
 <div class="page-title-block"><h2>下载桌面版</h2><p>Windows / macOS / 手机（开发中）· 离线可用 · 自动更新</p></div>
 
 
@@ -176,11 +176,11 @@
   </main>
 </div>
 
-<script src="sidebar.js?v=2.9.33"></script>
-<script src="app-rail.js?v=2.9.33-railfix1"></script>
-<script src="data/versions.js?v=2.9.33"></script>
-<script src="data/deploy.js?v=2.9.33"></script>
-<script src="pwa.js?v=2.9.33"></script>
+<script src="sidebar.js?v=2.9.34"></script>
+<script src="app-rail.js?v=2.9.34-railfix1"></script>
+<script src="data/versions.js?v=2.9.34"></script>
+<script src="data/deploy.js?v=2.9.34"></script>
+<script src="pwa.js?v=2.9.34"></script>
 <script src="pwa-install.js"></script>
 
 </body>
