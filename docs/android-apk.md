@@ -1,6 +1,6 @@
 # 安卓 APK 封装清单（Capacitor 路线）
 
-> 状态：**工具链已装、脚手架已打通，debug APK 已构建**（2026-12-12）。工具链在 `D:\\Tools\\jdk-21`（Microsoft OpenJDK 21.0.13.1）、`D:\\Tools\\android-sdk`（platforms 35/36、build-tools 35/36/37、platform-tools 37）、`D:\\Tools\\gradle-home`（含国内镜像 init.gradle）；用户级 JAVA_HOME/ANDROID_HOME 已设。Capacitor 9：appId=`com.ruzhcards.app`（数字开头段的备选 ID 被 Capacitor 校验拒绝）、compileSdk/targetSdk 36（androidx core 降至 1.17.1 适配稳定 SDK 通道）。首个 debug 包：`android/app/build/outputs/apk/debug/app-debug.apk`（5.5MB，badging 核验通过；versionName 仍 1.0，待与 web 版本同步脚本一起改）。
+> 状态：**工具链已装、脚手架已打通，debug APK 已构建**（2026-12-12）。工具链在 `D:\\Tools\\jdk-21`（Microsoft OpenJDK 21.0.13.1）、`D:\\Tools\\android-sdk`（platforms 35/36、build-tools 35/36/37、platform-tools 37）、`D:\\Tools\\gradle-home`（含国内镜像 init.gradle）；用户级 JAVA_HOME/ANDROID_HOME 已设。Capacitor 9：appId=`com.ruzhcards.app`（数字开头段的备选 ID 被 Capacitor 校验拒绝）、compileSdk/targetSdk 36（androidx core 降至 1.17.1 适配稳定 SDK 通道）。首个 debug 包：`android/app/build/outputs/apk/debug/app-debug.apk`（5.5MB，badging 核验通过；versionName 仍 1.0，待与 web 版本同步脚本一起改）。MuMu 模拟器（900×1600 实例、横屏密度 240，CSS≈1067×600）实测通过：安装/启动/选书→模块→单词导航、显示释义、四档评分写入进度（已掌握计数更新）均正常；横屏矮高度卡面重叠问题已在网页端 2.9.36 修复（短高度阈值 520→640 改整页滚动），APK 重打包复装验证。
 > 路线与现有桌面壳一致：Windows=WinForms+WebView2、macOS=Electron，安卓用 Capacitor(WebView) 封装同一份网页资源。
 
 ## 1. 环境（一次性，约需 3–5 GB 磁盘，本机 C/D 盘空间充足）
