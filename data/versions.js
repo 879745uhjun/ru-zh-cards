@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.38",
+  "current": "2.9.39",
   "versions": [
+    {
+      "version": "2.9.39",
+      "label": "Beta v2.9.39",
+      "date": "2026-12-12",
+      "items": [
+        "下载页 Android 卡主按钮改为直接下载 APK 测试包（约 5.5MB，调试签名，与网页版同一套内容）；「添加到主屏幕」（PWA）保留为次按钮。正式签名版发布后替换本测试包。"
+      ]
+    },
     {
       "version": "2.9.38",
       "label": "Beta v2.9.38",
