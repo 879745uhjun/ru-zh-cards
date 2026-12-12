@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.35",
+  "current": "2.9.36",
   "versions": [
+    {
+      "version": "2.9.36",
+      "label": "Beta v2.9.36",
+      "date": "2026-12-12",
+      "items": [
+        "单词、词组、语法页的短高度自然滚动规则阈值由 520px 放宽到 640px：横屏手机与矮窗口下页面改为整页滚动，工具条不再被卡面大词压住。"
+      ]
+    },
     {
       "version": "2.9.35",
       "label": "Beta v2.9.35",
