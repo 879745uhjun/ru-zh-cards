@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>背单词竖屏融合示例稿（示意，未上线）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: #2b2620; padding: 18px 10px 22px; }
+  .phone {
+    width: 390px; max-width: 100%; margin: 0 auto; background: #eee7db;
+    border: 1px solid #d9cdb2; border-radius: 30px; overflow: hidden;
+    box-shadow: 0 18px 44px rgba(96, 74, 40, .18);
+    display: flex; flex-direction: column; min-height: 800px;
+  }
+  .appbar { display: flex; align-items: center; gap: 6px; padding: 12px 16px 8px; }
+  .appbar .ttl { font-size: 15px; font-weight: 650; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .appbar .ttl small { display: block; font-size: 11px; color: #8a7a5f; font-weight: 500; margin-top: 1px; }
+  .icobtn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid transparent; background: transparent; font-size: 19px; color: #5c4f38; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .icobtn:active { background: #e4d9c2; }
+  .progress { height: 4px; background: #e0d4ba; margin: 2px 16px 0; border-radius: 99px; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 2%; background: #b23a2f; border-radius: 99px; }
+  .prow { display: flex; align-items: center; padding: 7px 18px 0; font-size: 12.5px; color: #8a7a5f; }
+  .prow .cnt { font-weight: 650; color: #5c4f38; }
+  .prow .chip { margin-left: auto; background: #f3ecdd; border: 1px solid #e0d4ba; color: #7a6a4f; border-radius: 99px; padding: 3px 10px; font-size: 11.5px; }
+  .card { margin: 14px 16px 0; background: #fffdf8; border: 1px solid #e7ddc8; border-radius: 20px; padding: 18px 20px 20px; box-shadow: 0 10px 26px rgba(96,74,40,.09); }
+  .chips { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+  .chips span { background: #f5efdf; border: 1px solid #eadfca; color: #7a6a4f; font-size: 11.5px; border-radius: 99px; padding: 3px 10px; }
+  .word { font-family: Georgia, "Times New Roman", serif; font-size: 47px; line-height: 1.18; text-align: center; margin-top: 20px; letter-spacing: .01em; }
+  .word .st { color: #b23a2f; }
+  .pos { text-align: center; color: #8a7a5f; font-size: 13px; margin-top: 6px; }
+  .meaning { text-align: center; font-size: 22px; font-weight: 600; margin-top: 16px; }
+  .meaning .lab { display: block; font-size: 11px; font-weight: 500; color: #a08d68; letter-spacing: .18em; margin-bottom: 5px; }
+  .dash { border-top: 1.5px dashed #e0d4ba; margin: 18px 6px 14px; }
+  .exbox { background: #faf5ec; border: 1px solid #eee3cb; border-radius: 14px; padding: 13px 15px 11px; }
+  .exbox .lab { font-size: 11px; letter-spacing: .16em; color: #a08d68; font-weight: 650; margin-bottom: 7px; }
+  .exbox p { font-size: 15.5px; line-height: 1.62; font-family: Georgia, "Times New Roman", serif; }
+  .exbox b { color: #b23a2f; }
+  .exbox .more { display: inline-block; margin-top: 8px; font-size: 13px; color: #b23a2f; font-weight: 650; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .forms { margin-top: 14px; }
+  .forms .lab { display: flex; align-items: baseline; font-size: 11px; letter-spacing: .16em; color: #a08d68; font-weight: 650; }
+  .forms .lab a { margin-left: auto; letter-spacing: 0; font-size: 12.5px; color: #b23a2f; text-decoration: none; font-weight: 650; }
+  .forms table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+  .forms td, .forms th { padding: 6px 8px; border-bottom: 1px solid #f0e7d2; text-align: left; font-weight: 500; }
+  .forms th { color: #a08d68; font-size: 12px; font-weight: 600; }
+  .forms td:first-child { color: #8a7a5f; width: 52px; }
+  .forms .ru { font-family: Georgia, "Times New Roman", serif; }
+  .spacer { flex: 1; }
+  .bottomzone { padding: 10px 16px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(to top, #eee7db 82%, rgba(238,231,219,0)); }
+  .pager { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .pager .pbtn { flex: 1; min-height: 44px; border-radius: 99px; border: 1px solid #d9cdb2; background: #fffdf8; font-size: 14.5px; color: #5c4f38; font-weight: 600; }
+  .pager .pcount { font-size: 13px; color: #8a7a5f; font-weight: 650; min-width: 52px; text-align: center; }
+  .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .grade { min-height: 56px; border-radius: 14px; border: 1.5px solid #ddd2bd; background: #fffdf8; font-size: 16px; font-weight: 700; color: #5c4f38; }
+  .grade.g1 { border-color: #d99a8f; color: #b23a2f; background: #fdf3f1; }
+  .grade.g2 { border-color: #cfc09c; color: #8a7a4f; background: #fbf7ec; }
+  .grade.g3 { border-color: #9dbfa8; color: #3d7a52; background: #eef5ef; }
+  .grade.g4 { border-color: #ddd2bd; color: #6d5f45; }
+  .hint { text-align: center; font-size: 12px; color: #a08d68; margin-top: 10px; }
+  .caption { max-width: 390px; margin: 14px auto 0; font-size: 12.5px; line-height: 1.7; color: #8a7a5f; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="appbar">
+      <button class="icobtn" aria-label="上一级">‹</button>
+      <div class="ttl">第 1 课 · 外貌与性格<small>单词卡 · 生词与变形</small></div>
+      <button class="icobtn" aria-label="随机" title="随机">⇄</button>
+      <button class="icobtn" aria-label="设置" title="设置">⚙</button>
+    </div>
+    <div class="progress"><i></i></div>
+    <div class="prow"><span class="cnt">1 / 79</span><span class="chip">新词 · 未学习</span></div>
+
+    <div class="card">
+      <div class="chips"><span>名词</span><span>阴性</span><span>第 1 课</span></div>
+      <div class="word">внешн<span class="st">е́</span>шность</div>
+      <div class="pos">阴性名词 · 重音在第二音节</div>
+      <div class="meaning"><span class="lab">词典释义</span>外表；外貌</div>
+      <div class="dash"></div>
+      <div class="exbox">
+        <div class="lab">例句 · 课文原句</div>
+        <p>Но это не только потому, что мне нравится его <b>внешность</b>.</p>
+        <span class="more">展开全部例句（2）⌄</span>
+      </div>
+      <div class="forms">
+        <div class="lab">变形预览<a href="#" onclick="return false">全部变格 ›</a></div>
+        <table>
+          <tr><th></th><th>单数</th><th>复数</th></tr>
+          <tr><td>一格</td><td class="ru">вне́шность</td><td class="ru">вне́шности</td></tr>
+          <tr><td>二格</td><td class="ru">вне́шности</td><td class="ru">вне́шностей</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="bottomzone">
+      <div class="pager">
+        <button class="pbtn">← 上一张</button>
+        <span class="pcount">1 / 79</span>
+        <button class="pbtn">下一张 →</button>
+      </div>
+      <div class="grades">
+        <button class="grade g1">忘了</button>
+        <button class="grade g2">模糊</button>
+        <button class="grade g3">记得</button>
+        <button class="grade g4">轻松</button>
+      </div>
+      <div class="hint">点卡片翻面看释义 · 评分自动下一张</div>
+    </div>
+  </div>
+  <p class="caption">融合示例稿（未上线）：沉浸式整屏卡面（不背单词式）+ 点卡翻面看释义与例句（百词斩式）+ 底部固定四档评分拇指区（墨墨/AnkiMobile 式）+ 例句与变形默认收起、按需展开。课次/随机/设置收进顶部小入口，首屏只留当前词与操作。</p>
+</body>
+</html>

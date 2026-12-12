@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.40",
+  "current": "2.9.41",
   "versions": [
+    {
+      "version": "2.9.41",
+      "label": "Beta v2.9.41",
+      "date": "2026-12-12",
+      "items": [
+        "手机端解除 html 的整屏高度锁定并显式恢复纵向滚动传播，修复安卓应用/浏览器竖屏下页面滑不动的问题（横屏不受影响）。"
+      ]
+    },
     {
       "version": "2.9.40",
       "label": "Beta v2.9.40",

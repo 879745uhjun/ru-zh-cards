@@ -8,8 +8,13 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
+  html {
+    height: auto !important;
+    overflow-x: hidden !important;
+  }
   body {
     overflow-x: hidden !important;
+    overflow-y: visible !important;
     height: auto !important;
   }
   img, video { max-width: 100%; }
