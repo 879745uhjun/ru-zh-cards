@@ -1,7 +1,7 @@
-const CACHE = 'ru-zh-cards-v2.9.37';
+const CACHE = 'ru-zh-cards-v2.9.38';
 const ASSETS = [
   './', './index.html', './home.html', './modules.html', './words.html', './grammar.html', './book.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
-  './styles.css', './cards.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
+  './styles.css', './cards.css', './mobile.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
   './sidebar.css', './module-switch.css', './global-search.css', './version-update.css', './study-v3.css', './app-v3.css',
   './app.js', './check-update.js', './sidebar.js', './app-rail.js', './unit.js', './plan.js', './sources.js', './texts.js', './global-search.js', './version-update.js', './words-page.js', './grammar-page.js',
   './pwa.js', './pwa-install.js', './manifest.webmanifest', './favicon.svg', './favicon.ico',
