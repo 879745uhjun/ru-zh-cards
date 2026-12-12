@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.41",
+  "current": "2.9.42",
   "versions": [
+    {
+      "version": "2.9.42",
+      "label": "Beta v2.9.42",
+      "date": "2026-12-12",
+      "items": [
+        "竖屏无法滑动的根因是 html 整屏高度锁 + overflow:hidden 把页面困在不可滚动的容器里；本次解除高度锁并把横向防溢出改为 overflow-x: clip（只裁横向、不生成滚动容器），纵向恢复整页触摸滚动。"
+      ]
+    },
     {
       "version": "2.9.41",
       "label": "Beta v2.9.41",

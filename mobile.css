@@ -10,10 +10,11 @@
   }
   html {
     height: auto !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
   }
   body {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     overflow-y: visible !important;
     height: auto !important;
   }
