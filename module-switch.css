@@ -347,3 +347,11 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
 @media (max-width:760px){
   body.phrase-page .w-kicker{display:none}
 }
+/* 2.9.37 真机防溢出（词组页同口径） */
+body.phrase-page{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:760px){
+  body.phrase-page{overflow-x:hidden}
+  body.phrase-page .w-box,body.phrase-page .w-panel,body.phrase-page .w-card,body.phrase-page .w-detail>*,body.phrase-page .w-layout>*{min-width:0}
+  body.phrase-page .w-pager>*{min-width:0}
+  body.phrase-page .w-lesson .w-lt,body.phrase-page .w-lesson .w-lm{overflow:hidden;text-overflow:ellipsis}
+}

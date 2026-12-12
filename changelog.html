@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.9.36">
-<link rel="stylesheet" href="changelog.css?v=2.9.36">
-<link rel="stylesheet" href="sidebar.css?v=2.9.36">
+<link rel="stylesheet" href="unit.css?v=2.9.37">
+<link rel="stylesheet" href="changelog.css?v=2.9.37">
+<link rel="stylesheet" href="sidebar.css?v=2.9.37">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -14,7 +14,7 @@
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.9.36'];
+  var files = ['app-v3.css?v=2.9.37'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -67,10 +67,22 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.36</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.37</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.36</div>
+    <div class="log-current">Beta v2.9.37</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.9.37</span>
+      <span class="log-date">2026-12-12</span>
+    </div>
+    <h3 class="log-title">手机真机防溢出：关闭浏览器文本自动放大并封住横向溢出</h3>
+    <ul>
+      <li>三类卡片页在窄屏下禁用浏览器把正文字整体放大的自动文本调整（text-size-adjust:100%），并给卡片盒、面板与翻页行统一加可收缩约束与横向溢出封口，真机上评分按钮与翻页钮不再被切出屏外、页面不能横向平移错位。</li>
+      <li>课次条的课名与副题过长时以省略号截断。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -1403,12 +1415,12 @@
 </main>
 </div>
 
-<script src="data/versions.js?v=2.9.36"></script>
-<script src="data/deploy.js?v=2.9.36"></script>
-<script src="changelog-ends.js?v=2.9.36"></script>
-<script src="sidebar.js?v=2.9.36"></script>
-<script src="pwa.js?v=2.9.36"></script>
+<script src="data/versions.js?v=2.9.37"></script>
+<script src="data/deploy.js?v=2.9.37"></script>
+<script src="changelog-ends.js?v=2.9.37"></script>
+<script src="sidebar.js?v=2.9.37"></script>
+<script src="pwa.js?v=2.9.37"></script>
 
-<script src="app-rail.js?v=2.9.36-railfix1"></script>
+<script src="app-rail.js?v=2.9.37-railfix1"></script>
 </body>
 </html>

@@ -86,3 +86,11 @@ header.unit-header{flex:none}
   .unit-header{position:static}
   .w-layout{overflow:visible}
 }
+/* 2.9.37 真机防溢出：关浏览器文本自动放大 + 窄屏横向封口 + 长课名省略号 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:760px){
+  body{overflow-x:hidden}
+  .w-box,.w-panel,.w-card,.w-detail>*,.w-layout>*{min-width:0}
+  .w-pager>*{min-width:0}
+  .w-lesson .w-lt,.w-lesson .w-lm{overflow:hidden;text-overflow:ellipsis}
+}
