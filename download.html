@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载桌面版 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.9.32">
-<link rel="stylesheet" href="sidebar.css?v=2.9.32">
+<link rel="stylesheet" href="unit.css?v=2.9.33">
+<link rel="stylesheet" href="sidebar.css?v=2.9.33">
 <script>
 /* 只有桌面应用（WebView2 的 app.local / macOS 壳的 app://ruzh）才加载 v3 界面 */
 (function () {
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.9.32'];
+  var files = ['app-v3.css?v=2.9.33'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -92,7 +92,7 @@
     <div class="dl-head">
       <span class="unit-eyebrow">DESKTOP APP</span>
       <h2>下载桌面版</h2>
-      <p>桌面版把全部词库、课文和音频资源打包在一起，不依赖网络；内容和网页版同步更新。Windows 提供安装包，macOS 提供 dmg（Apple 芯片）与 zip（Intel）。手机端（Android / iOS）应用正在开发中，现阶段可直接用手机浏览器打开本站学习。</p>
+      <p>桌面版把全部词库、课文和音频资源打包在一起，不依赖网络；内容和网页版同步更新。Windows 提供安装包，macOS 提供 dmg（Apple 芯片）与 zip（Intel）。手机端现在即可把网页版安装到主屏幕（原生应用正在开发中）。</p>
     </div>
 
     <div class="dl-grid">
@@ -130,34 +130,34 @@
         </div>
       </section>
 
-      <section class="dl-card is-todo">
+      <section class="dl-card">
         <div class="dl-card-top">
           <span class="dl-os">Android</span>
-          <span class="dl-badge soft">正在开发中</span>
+          <span class="dl-badge">可安装</span>
         </div>
-        <p class="dl-desc">计划封装为安卓应用（APK 安装包），届时可直接安装到手机上离线使用。现在先用手机浏览器打开本站学习，或在浏览器菜单中「添加到主屏幕」，得到近似应用的体验。</p>
+        <p class="dl-desc">现在即可把网页版安装到手机桌面（PWA）：在安卓 Chrome 打开本站将提示安装应用，或从浏览器菜单「添加到主屏幕」；安装后可离线学习，内容自动更新。原生 APK 应用正在开发中。</p>
         <div class="dl-meta">
-          <span>Android（规划中）</span>
-          <span>APK 安装包</span>
+          <span>Android · 浏览器安装</span>
+          <span>PWA · 离线可用</span>
         </div>
         <div class="dl-actions">
-          <span class="dl-btn disabled" aria-disabled="true">正在开发中</span>
+          <button type="button" class="dl-btn" id="pwaInstallAndroid" data-pwa-install="android">添加到主屏幕</button>
           <a class="dl-btn ghost" href="home.html?pick=1">先用网页版</a>
         </div>
       </section>
 
-      <section class="dl-card is-todo">
+      <section class="dl-card">
         <div class="dl-card-top">
           <span class="dl-os">iOS</span>
-          <span class="dl-badge soft">正在开发中</span>
+          <span class="dl-badge soft">网页版可用</span>
         </div>
-        <p class="dl-desc">计划封装为 iOS 应用，经 TestFlight 或 App Store 分发。现在先用手机浏览器打开本站学习，或在 Safari 中「添加到主屏幕」，得到近似应用的体验。</p>
+        <p class="dl-desc">原生 iOS 应用正在开发中。现在可用 Safari 打开本站并添加到主屏幕（分享 → 添加到主屏幕），得到近似应用的体验。</p>
         <div class="dl-meta">
-          <span>iOS（规划中）</span>
-          <span>App Store / TestFlight</span>
+          <span>iOS · Safari 添加到主屏幕</span>
+          <span>网页版可用</span>
         </div>
         <div class="dl-actions">
-          <span class="dl-btn disabled" aria-disabled="true">正在开发中</span>
+          <button type="button" class="dl-btn" id="pwaInstallIos" data-pwa-install="ios">如何添加到主屏幕</button>
           <a class="dl-btn ghost" href="home.html?pick=1">先用网页版</a>
         </div>
       </section>
@@ -170,17 +170,18 @@
         <li>桌面版启动后会自动检查更新（读取站点根目录的 <code>update.json</code>），菜单「文件 → 检查更新…」也可以手动查。</li>
         <li>学习进度保存在本机的应用目录里，换电脑请用「导入内容 → 导出备份」带走。</li>
         <li>macOS 版发布前，Mac 上可以先用浏览器打开本站，Safari「添加到程序坞」/ Chrome「安装」都能得到一个独立窗口。</li>
-        <li>手机端应用（Android / iOS）正在开发中；现阶段可用手机浏览器打开本站，进度保存在浏览器本地存储里，清除浏览器数据会丢失，请用「导出备份」留存。</li>
+        <li>手机端：安卓可用浏览器「安装应用」/「添加到主屏幕」安装网页版（可离线学习）；iPhone 用 Safari「分享 → 添加到主屏幕」。原生 APK / iOS 应用正在开发中。进度保存在浏览器本地存储里，清除浏览器数据会丢失，请用「导出备份」留存。</li>
       </ul>
     </div>
   </main>
 </div>
 
-<script src="sidebar.js?v=2.9.32"></script>
-<script src="app-rail.js?v=2.9.32-railfix1"></script>
-<script src="data/versions.js?v=2.9.32"></script>
-<script src="data/deploy.js?v=2.9.32"></script>
-<script src="pwa.js?v=2.9.32"></script>
+<script src="sidebar.js?v=2.9.33"></script>
+<script src="app-rail.js?v=2.9.33-railfix1"></script>
+<script src="data/versions.js?v=2.9.33"></script>
+<script src="data/deploy.js?v=2.9.33"></script>
+<script src="pwa.js?v=2.9.33"></script>
+<script src="pwa-install.js"></script>
 
 </body>
 </html>

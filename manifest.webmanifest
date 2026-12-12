@@ -2,7 +2,7 @@
   "name": "俄汉记忆卡",
   "short_name": "俄汉记忆卡",
   "description": "俄汉对照记忆卡 · 重音与逐词语法",
-  "start_url": "./index.html?deck=lesson1",
+  "start_url": "./home.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ece4d7",

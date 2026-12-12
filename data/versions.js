@@ -1,6 +1,15 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.32",
+  "current": "2.9.33",
   "versions": [
+    {
+      "version": "2.9.33",
+      "label": "Beta v2.9.33",
+      "date": "2026-12-11",
+      "items": [
+        "Android 卡改为可安装入口：在安卓 Chrome 打开本站可经浏览器安装提示添加到桌面（离线可用、内容自动更新）；iOS 卡给出 Safari「分享 → 添加到主屏幕」的操作浮层。原生 APK / iOS 应用仍在开发中。",
+        "PWA 启动页改为首页（尊重「直接进入默认课本」设置）。"
+      ]
+    },
     {
       "version": "2.9.32",
       "label": "Beta v2.9.32",
