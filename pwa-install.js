@@ -74,4 +74,20 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
+  /* 应用内（Capacitor WebView）点 apk 直链不会触发下载：改写为 intent 跳转，
+     经系统浏览器打开同源链接后开始下载；普通浏览器保持直链。 */
+  var APK_INTENT = 'intent://879745uhjun.github.io/ru-zh-cards/download/RuZhCards-Android.apk#Intent;scheme=https;action=android.intent.action.VIEW;end';
+  function upgradeApkLinks() {
+    var native = false;
+    try { native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) {}
+    if (!native) return;
+    ['apkDownloadBtn', 'apkBrowserBtn'].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (a) { a.href = APK_INTENT; a.removeAttribute('target'); }
+    });
+    var b = document.getElementById('apkBrowserBtn');
+    if (b) b.textContent = '在浏览器中下载 APK';
+  }
+  upgradeApkLinks();
+  document.addEventListener('DOMContentLoaded', upgradeApkLinks);
 })();

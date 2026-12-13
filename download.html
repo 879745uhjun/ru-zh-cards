@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载桌面版 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.9.43">
-<link rel="stylesheet" href="sidebar.css?v=2.9.43">
+<link rel="stylesheet" href="unit.css?v=2.9.44">
+<link rel="stylesheet" href="sidebar.css?v=2.9.44">
 <script>
 /* 只有桌面应用（WebView2 的 app.local / macOS 壳的 app://ruzh）才加载 v3 界面 */
 (function () {
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.9.43'];
+  var files = ['app-v3.css?v=2.9.44'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -67,7 +67,7 @@
     .dl-grid{grid-template-columns:1fr;}
   }
 </style>
-<link rel="stylesheet" href="mobile.css?v=2.9.43">
+<link rel="stylesheet" href="mobile.css?v=2.9.44">
 </head>
 <body>
 <header class="unit-header">
@@ -142,8 +142,9 @@
           <span>约 5.5 MB · 测试版</span>
         </div>
         <div class="dl-actions">
-          <a class="dl-btn" href="download/RuZhCards-Android.apk">↓ 下载 APK（测试版）</a>
+          <a class="dl-btn" id="apkDownloadBtn" href="download/RuZhCards-Android.apk">↓ 下载 APK（测试版）</a>
           <button type="button" class="dl-btn ghost" id="pwaInstallAndroid" data-pwa-install="android">添加到主屏幕</button>
+          <a class="dl-btn ghost" id="apkBrowserBtn" href="https://879745uhjun.github.io/ru-zh-cards/download/RuZhCards-Android.apk" target="_blank" rel="noopener">在浏览器中打开下载</a>
         </div>
       </section>
 
@@ -177,10 +178,10 @@
   </main>
 </div>
 
-<script src="app-rail.js?v=2.9.43-railfix1"></script>
-<script src="data/versions.js?v=2.9.43"></script>
-<script src="data/deploy.js?v=2.9.43"></script>
-<script src="pwa.js?v=2.9.43"></script>
+<script src="app-rail.js?v=2.9.44-railfix1"></script>
+<script src="data/versions.js?v=2.9.44"></script>
+<script src="data/deploy.js?v=2.9.44"></script>
+<script src="pwa.js?v=2.9.44"></script>
 <script src="pwa-install.js"></script>
 
 </body>
