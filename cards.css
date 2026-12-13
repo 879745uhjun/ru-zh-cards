@@ -86,6 +86,13 @@ header.unit-header{flex:none}
   .unit-header{position:static}
   .w-layout{overflow:visible}
 }
+/* 2.9.50 窄宽+矮高：单列布局下同样改整页自然滚动 */
+@media (max-width:1180px) and (max-height:820px){
+  html,body{height:auto;overflow:visible}
+  .w-main{overflow:visible}
+  .unit-header{position:static}
+  .w-layout{overflow:visible}
+}
 /* 2.9.37 真机防溢出：关浏览器文本自动放大 + 窄屏横向封口 + 长课名省略号 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:760px){
