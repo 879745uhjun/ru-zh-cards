@@ -1,9 +1,9 @@
 {
-  "version": "2.9.48",
-  "generatedAt": "2026-12-13T01:35:11.859Z",
+  "version": "2.9.49",
+  "generatedAt": "2026-12-13T01:49:25.496Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 94,
-  "totalSize": 3358148,
+  "totalSize": 3359402,
   "files": [
     {
       "path": "app-rail.js",
@@ -47,8 +47,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 97409,
-      "sha1": "3e138d54c9aff1581a951d473135ddf8333022cd"
+      "size": 97935,
+      "sha1": "75e2573800463b348a8afc73d10e03b73d6a0de8"
     },
     {
       "path": "check-update.js",
@@ -128,7 +128,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "429c49d9a3d11d93bf1bf035813b2aba458278b3"
+      "sha1": "295b480fa92d73365094675660aa9bc532cc5949"
     },
     {
       "path": "data/extra-texts.js",
@@ -237,8 +237,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 71663,
-      "sha1": "153aaf988c5820de4d94e9bfae429f9425909793"
+      "size": 72008,
+      "sha1": "f7ac4bb63433f77676ac610194ed8f19c80c6eb7"
     },
     {
       "path": "data/word-forms.js",
@@ -272,13 +272,13 @@
     },
     {
       "path": "desktop.css",
-      "size": 3192,
-      "sha1": "beb3004c203331fda924ca7bb2d43ac9df243226"
+      "size": 3575,
+      "sha1": "a652b1f9f311c7c5bf7789194ae817f5776d7cfa"
     },
     {
       "path": "download.html",
       "size": 10517,
-      "sha1": "388118c7362405e171854602dc0c3b13fcde87fc"
+      "sha1": "e2fbbf507b08e1dea2b67c0c1969151cf437fc42"
     },
     {
       "path": "favicon.ico",
@@ -308,12 +308,12 @@
     {
       "path": "grammar.html",
       "size": 10969,
-      "sha1": "29f2dfe800d7ba4f43fa2a4ccff4cc391817d046"
+      "sha1": "ad9c95fc867cbecbfe59222f586b9fd8e4381f10"
     },
     {
       "path": "home.html",
       "size": 26558,
-      "sha1": "e7fb8ae51c6e0f2fe08c920de5e9f496fd6d60bc"
+      "sha1": "02b36814def69dd915575430db73faafda01b430"
     },
     {
       "path": "hub.html",
@@ -333,7 +333,7 @@
     {
       "path": "index.html",
       "size": 19571,
-      "sha1": "258088e3f0c6c1d4f650720db5e50f13638c89ef"
+      "sha1": "76108a1ae19d098cb3278c61d4a4527171d6451e"
     },
     {
       "path": "manifest.webmanifest",
@@ -353,7 +353,7 @@
     {
       "path": "modules.html",
       "size": 16335,
-      "sha1": "0aabd6ecb879f54776d32eb6323bec6537029b56"
+      "sha1": "82afa13098f5b61895603f6f25c65f550605c186"
     },
     {
       "path": "package-lock.json",
@@ -363,7 +363,7 @@
     {
       "path": "package.json",
       "size": 634,
-      "sha1": "6f4538735df3e8edb146cf17c47b1f838c285015"
+      "sha1": "c2c682992586f33d79053ac444e72f896eea0b45"
     },
     {
       "path": "plan.css",
@@ -373,7 +373,7 @@
     {
       "path": "plan.html",
       "size": 4166,
-      "sha1": "277fc4158b583d48862f75a0d2264e1b3b42cc29"
+      "sha1": "5e5912f4242348f59856ed3572e140384fa13f18"
     },
     {
       "path": "plan.js",
@@ -403,7 +403,7 @@
     {
       "path": "sources.html",
       "size": 3814,
-      "sha1": "798f460043fb108dc50f960ec13ab8db17af7b78"
+      "sha1": "544e9164bfe3f54c450df6f80f8115d357b4b76f"
     },
     {
       "path": "sources.js",
@@ -423,7 +423,7 @@
     {
       "path": "sw.js",
       "size": 3693,
-      "sha1": "637fbb9fe9d0b9b1be614b56deec1ff2a293a62a"
+      "sha1": "1ad4b593706af1136827b4e368ebab45dd710129"
     },
     {
       "path": "texts.css",
@@ -433,7 +433,7 @@
     {
       "path": "texts.html",
       "size": 5526,
-      "sha1": "2c137c08d22c7bc3e51c8498539804c2c5ef6c9d"
+      "sha1": "807eb08537accf0ab0b6f98a91bb74041f438291"
     },
     {
       "path": "texts.js",
@@ -448,7 +448,7 @@
     {
       "path": "unit.html",
       "size": 5325,
-      "sha1": "757e294cef0ab1430fcec7329ccd492336e2fcd4"
+      "sha1": "90cafedcfeb392d74136ec9be0fe9eb2073bf350"
     },
     {
       "path": "unit.js",
@@ -473,7 +473,7 @@
     {
       "path": "words.html",
       "size": 12059,
-      "sha1": "99fb72cbe52080f1ee9d45911099470e72c3829f"
+      "sha1": "0d2b6fb717711640225c1ed8f9b7ff0a4938854e"
     }
   ]
 }

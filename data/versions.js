@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.48",
+  "current": "2.9.49",
   "versions": [
+    {
+      "version": "2.9.49",
+      "label": "Beta v2.9.49",
+      "date": "2026-12-12",
+      "items": [
+        "电脑端字号由上版的大档回调到中间档（品牌 18px、页标题 24px、大词上限 76px、评分 15px 等），卡面单词下方语法注释同步放大到同一节奏；手机端保持不变。"
+      ]
+    },
     {
       "version": "2.9.48",
       "label": "Beta v2.9.48",
