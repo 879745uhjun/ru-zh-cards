@@ -224,4 +224,5 @@
   .w-tag { overflow-wrap: anywhere !important; }
   body.phrase-page .unit-brand h1 { font-size: 15px !important; }
   body.phrase-page .unit-controls .unit-btn { padding: 6px 8px !important; font-size: 12px !important; }
+  :focus-visible { outline: 2px solid var(--accent, #b23a2f) !important; outline-offset: 2px !important; }
 }

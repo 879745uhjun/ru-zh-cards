@@ -20,5 +20,41 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "单词卡",
+      "short_name": "单词",
+      "url": "words.html?book=b3",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "词组卡",
+      "short_name": "词组",
+      "url": "index.html?deck=lesson1",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "语法卡",
+      "short_name": "语法",
+      "url": "grammar.html?book=b3",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/shot-home.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "首页选书"
+    },
+    {
+      "src": "icons/shot-words.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "单词卡"
+    }
   ]
 }

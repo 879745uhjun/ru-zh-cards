@@ -15,6 +15,7 @@
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope})); }catch(e){} }
   (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(UNITS.some(function(u){return u.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
   var gs = loadGSet();
+  try { var _gp = new URLSearchParams(location.search); var _gl = _gp.get('lesson'); if (_gl) { var _gu = UNITS.find(function (u) { return String(u.n) === String(_gl) || String(u.lesson) === String(_gl); }); if (_gu) { state.lesson = _gu.n; state.scope = 'lesson'; var _gi = _gp.get('idx'); if (_gi !== null && !isNaN(+_gi)) state.index = +_gi; } } } catch (e) {}
   if(['lesson','due','new','dueAll'].indexOf(gs.scope)!==-1) state.scope=gs.scope;
   if(typeof gs.shuffle==='boolean') state.shuffle=gs.shuffle;
   if(['both','ru2zh','zh2ru'].indexOf(gs.displayMode)!==-1) state.dir=gs.displayMode;

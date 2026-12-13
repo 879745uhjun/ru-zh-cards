@@ -66,4 +66,5 @@
   .dl-desc { font-size: 15px !important; }
   .dl-btn { font-size: 15px !important; }
   body.phrase-page #focusModes button { font-size: 12.5px !important; padding: 7px 12px !important; }
+  :focus-visible { outline: 2px solid var(--accent, #b23a2f) !important; outline-offset: 2px !important; }
 }

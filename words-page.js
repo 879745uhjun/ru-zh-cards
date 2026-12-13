@@ -4,7 +4,20 @@
   var LESSONS = BOOK.lessons || [];
   var ITEMS = BOOK.items || [];
   var BANK = (function(){ var b=BOOK.bank||[]; var m={}; if(Array.isArray(b)){ b.forEach(function(x){ if(x&&x.id) m[x.id]=x; }); } else { m=b; } return m; })();
-  var FORMS = BOOK_PARAM==='b1' ? (window.RU_WORDS_B1_FORMS || {}) : (BOOK_PARAM==='b2' ? (window.RU_WORDS_B2_FORMS || {}) : (window.RU_WORDS_FORMS || {}));
+  var FORMS = {};
+  var _formsPromise = null;
+  function loadFormsForBook() {
+    if (_formsPromise) return _formsPromise;
+    var file = BOOK_PARAM === 'b1' ? 'data/words-b1-forms.js' : (BOOK_PARAM === 'b2' ? 'data/words-b2-forms.js' : 'data/word-forms.js');
+    _formsPromise = new Promise(function (res) {
+      var s = document.createElement('script');
+      s.src = file + '?v=2.9.51';
+      s.onload = function () { FORMS = BOOK_PARAM === 'b1' ? (window.RU_WORDS_B1_FORMS || {}) : (BOOK_PARAM === 'b2' ? (window.RU_WORDS_B2_FORMS || {}) : (window.RU_WORDS_FORMS || {})); res(); };
+      s.onerror = function () { res(); };
+      document.head.appendChild(s);
+    });
+    return _formsPromise;
+  }
   var KEY = 'ru-zh-unified-progress-v1';
   function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
@@ -17,6 +30,7 @@
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope,dir:state.dir})); }catch(e){} }
   (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(LESSONS.some(function(l){return l.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(p.dir==='ru2zh'||p.dir==='zh2ru') state.dir=p.dir; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
   var gs = loadGSet();
+  try { var _wp = new URLSearchParams(location.search).get('word'); if (_wp) { var _wi = ITEMS.findIndex(function (x) { return x.id === _wp; }); if (_wi >= 0) { state.scope = 'lesson'; state.lesson = ITEMS[_wi].l; state.index = ITEMS.filter(function (x) { return x.l === state.lesson; }).indexOf(ITEMS[_wi]); } } } catch (e) {}
   if(['lesson','due','new','dueAll'].indexOf(gs.scope)!==-1) state.scope = gs.scope;
   if(typeof gs.shuffle==='boolean') state.shuffle = gs.shuffle;
   if(gs.displayMode==='both'||gs.displayMode==='ru2zh'||gs.displayMode==='zh2ru') state.dir = gs.displayMode;
@@ -205,5 +219,5 @@
   }
   if(BOOK_PARAM==='b3'){ document.querySelectorAll('.module-switch a').forEach(function(a){ if(a.dataset.mod==='phrase') a.setAttribute('href','index.html?deck=lesson1'); }); }
   try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; var _sh=document.getElementById('shuffleChk'); if(_sh) _sh.checked=state.shuffle; if(dirEl) dirEl.value=state.dir; }catch(e){}
-  renderStats(); buildQueue(); render();
+  loadFormsForBook().then(function(){ renderStats(); buildQueue(); render(); });
 })();

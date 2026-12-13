@@ -351,7 +351,28 @@ check('背卡页范围下拉与四档评分', fs.readFileSync(path.join(base, 'i
 check('书1书2单词变形表', (function () {
   const f1 = load('data/words-b1-forms.js', 'RU_WORDS_B1_FORMS');
   const f2 = load('data/words-b2-forms.js', 'RU_WORDS_B2_FORMS');
-  return !!f1 && Object.keys(f1).length === 527 && !!f2 && Object.keys(f2).length === 609;
+  return !!f1 && Object.keys(f1).length === 537 && !!f2 && Object.keys(f2).length === 719;
+})());
+check('动词变位表完整性：人称与过去时格非空、重音至多一处、不定式与词条lemma一致', (function () {
+  const strip = s => String(s).replace(/\u0301/g, '');
+  const pairs = [['data/words-b1-data.js', 'RU_WORDS_B1_BOOK', 'data/words-b1-forms.js', 'RU_WORDS_B1_FORMS'], ['data/words-b2-data.js', 'RU_WORDS_B2_BOOK', 'data/words-b2-forms.js', 'RU_WORDS_B2_FORMS']];
+  let bad = 0, verbs = 0;
+  pairs.forEach(([bf, bk, ff, fk]) => {
+    const book = load(bf, bk), fm = load(ff, fk);
+    if (!book || !fm) return;
+    book.items.forEach(it => {
+      const f = fm[it.id]; if (!f || f.k !== 'v') return;
+      verbs++;
+      const cells = [];
+      (f.r || []).forEach(r => cells.push(r[1], r[2]));
+      ((f.p && f.p.r) || []).forEach(r => cells.push(r[1]));
+      if (cells.some(c => !c || !String(c).trim())) bad++;
+      if (cells.some(c => (String(c).match(/\u0301/g) || []).length > 1)) bad++;
+      const lem = strip(it.ru).replace(/[\[\]]/g, '').toLowerCase().split('//')[0].trim();
+      if (!f.i || strip(f.i).toLowerCase() !== lem) bad++;
+    });
+  });
+  return verbs >= 100 && bad === 0;
 })());
 check('变形表伪形零检：主格==lemma、形容词阳性四格∈{主格,二格}、形容词无-яго、颚音阳性二格非-я、动画样本四格=二格', (function () {
   const strip = s => String(s).replace(/\u0301/g, '');
@@ -364,6 +385,7 @@ check('变形表伪形零检：主格==lemma、形容词阳性四格∈{主格,�
     if (!book || !fm) return;
     book.items.forEach(it => {
       const f = fm[it.id]; if (!f) return;
+      if (f.k === 'v') return; // 动词变位表走下方专属完整性断言
       const pl = plain(it.ru);
       if (strip(f.r[0][1]).toLowerCase() !== pl) nomBad++;
       if (f.k === 'a') { const _acc = strip(f.r[3][1]).toLowerCase(); if (_acc !== strip(f.r[0][1]).toLowerCase() && _acc !== strip(f.r[1][1]).toLowerCase()) accBad++; }
