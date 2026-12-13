@@ -1,9 +1,9 @@
 {
-  "version": "2.9.42",
-  "generatedAt": "2026-12-12T12:16:30.688Z",
+  "version": "2.9.43",
+  "generatedAt": "2026-12-13T00:21:50.981Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 93,
-  "totalSize": 3348505,
+  "totalSize": 3350127,
   "files": [
     {
       "path": "app-rail.js",
@@ -47,8 +47,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 94126,
-      "sha1": "156d9107be2a6f24eaa11fb15d1efccf66c85bcd"
+      "size": 94645,
+      "sha1": "ec66c6c8a2e6ebb08c7fb911992563133da5b101"
     },
     {
       "path": "check-update.js",
@@ -128,7 +128,7 @@
     {
       "path": "data/deploy.js",
       "size": 415,
-      "sha1": "f53205e1a5b2062382336ab8e1879344578e9258"
+      "sha1": "9244d92688fa35bd02cfafba93643540c93b130b"
     },
     {
       "path": "data/extra-texts.js",
@@ -237,8 +237,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 69534,
-      "sha1": "dfdc93c8b6e76a30b195b2a4d1cfb5c8e9112f6e"
+      "size": 69860,
+      "sha1": "accce01dbe3ed9f71ffa2bbcaa6d9b3a4a2cfd68"
     },
     {
       "path": "data/word-forms.js",
@@ -273,7 +273,7 @@
     {
       "path": "download.html",
       "size": 10247,
-      "sha1": "20e1f51b620290c077018b998c47245d88e85a96"
+      "sha1": "f7c953f67cf7fa41320d92f5ace56364546cbcb4"
     },
     {
       "path": "favicon.ico",
@@ -303,12 +303,12 @@
     {
       "path": "grammar.html",
       "size": 11030,
-      "sha1": "cb48d29f913f8c06e0393d99c9f14c8e88e2c685"
+      "sha1": "a0c4ac6c8b3a62906f8397261e64283ddd4a4f22"
     },
     {
       "path": "home.html",
       "size": 26505,
-      "sha1": "dc4c9519a45bfb835184eee00589c5b4808e2973"
+      "sha1": "3767fb660caf0c41373d70e0b06a922964fe8aa0"
     },
     {
       "path": "hub.html",
@@ -328,7 +328,7 @@
     {
       "path": "index.html",
       "size": 21047,
-      "sha1": "280169ced9ca374dbc37cabedb0aef4684cc4337"
+      "sha1": "b579694da1ee9a8d6e0e93095b684e44371609f0"
     },
     {
       "path": "manifest.webmanifest",
@@ -337,8 +337,8 @@
     },
     {
       "path": "mobile.css",
-      "size": 13637,
-      "sha1": "def9f5a2f13066d9922cea0cb021eb74895f51a1"
+      "size": 14414,
+      "sha1": "934885097cc5fa636160e5291f4588c2933ed36a"
     },
     {
       "path": "module-switch.css",
@@ -348,7 +348,7 @@
     {
       "path": "modules.html",
       "size": 16282,
-      "sha1": "66fb268935a8ea052240c32bb457a55b4f32c9d3"
+      "sha1": "93a7f635154795b86a1a692f68202a98f3c3a927"
     },
     {
       "path": "package-lock.json",
@@ -358,7 +358,7 @@
     {
       "path": "package.json",
       "size": 634,
-      "sha1": "e4e669cc1f2ff059a6e6f2153a626a058d739d2a"
+      "sha1": "11c1c7852d4eb9f80885db7370a534fd57679cd7"
     },
     {
       "path": "plan.css",
@@ -368,7 +368,7 @@
     {
       "path": "plan.html",
       "size": 4113,
-      "sha1": "15a7eb0de2fe98cf7c70e9f683921f8ee1beb27f"
+      "sha1": "a40f386036851b40d92e54f8afcd5eddc5218b18"
     },
     {
       "path": "plan.js",
@@ -398,7 +398,7 @@
     {
       "path": "sources.html",
       "size": 3761,
-      "sha1": "6724a5b27ab1bc69976c6510639952106ee54925"
+      "sha1": "88b1da5504005d486257e111a9231157c05825ad"
     },
     {
       "path": "sources.js",
@@ -418,7 +418,7 @@
     {
       "path": "sw.js",
       "size": 3676,
-      "sha1": "48d901c853e08983f068b98948454833b8fa4b2c"
+      "sha1": "64d63be2d643a0af685180f087c66128c7dd3d5d"
     },
     {
       "path": "texts.css",
@@ -428,7 +428,7 @@
     {
       "path": "texts.html",
       "size": 5473,
-      "sha1": "8fcb4dc0cd5c45ed0508e02c8250c6ba0d0cbde0"
+      "sha1": "bf60edb586b36a7747481dc77787b0e5aa6e26b6"
     },
     {
       "path": "texts.js",
@@ -443,7 +443,7 @@
     {
       "path": "unit.html",
       "size": 5272,
-      "sha1": "f77255bf79bdd119b358de57499ec11df28b332f"
+      "sha1": "583b1c279082592d5ba975f4cabe00fbf4c28f80"
     },
     {
       "path": "unit.js",
@@ -468,7 +468,7 @@
     {
       "path": "words.html",
       "size": 12120,
-      "sha1": "60818a7a1f3b20320222069f1e37dc8ed450b36b"
+      "sha1": "938590ec92b34d9560debe788f3b53118d398270"
     }
   ]
 }

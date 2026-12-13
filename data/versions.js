@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.42",
+  "current": "2.9.43",
   "versions": [
+    {
+      "version": "2.9.43",
+      "label": "Beta v2.9.43",
+      "date": "2026-12-12",
+      "items": [
+        "单词/语法/词组页工具条在窄屏下强制换行：范围下拉可收缩、方向下拉整行、搜索框整行不越界，课名行可折行（320px 窄屏复验无横向溢出）。"
+      ]
+    },
     {
       "version": "2.9.42",
       "label": "Beta v2.9.42",

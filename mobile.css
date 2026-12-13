@@ -214,6 +214,14 @@
   .unit-controls:has(.module-switch) #filterInput { order: 5 !important; flex: 1 1 130px !important; min-width: 0 !important; }
   .unit-controls:has(.module-switch) .global-search-toggle { order: 6 !important; }
   .unit-controls:has(.module-switch) #printBtn { order: 7 !important; }
+  /* 工具条防溢出：label 包裹的下拉框必须能收缩，搜索框整行，课名可折行（2.9.43 真机修正） */
+  .mode-row, .w-tools, .ph-tools { flex-wrap: wrap !important; }
+  .mode-row > *, .w-tools > *, .ph-tools > * { min-width: 0 !important; }
+  .mode-row label { flex: 1 1 132px !important; min-width: 0 !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; }
+  .mode-row label select { flex: 1 !important; min-width: 0 !important; width: 100% !important; }
+  .mode-row .mini-input, .mode-row input[type="search"] { flex: 1 1 100% !important; min-width: 0 !important; max-width: 100% !important; }
+  .w-card-top > *, .w-head > * { min-width: 0 !important; }
+  .w-tag { overflow-wrap: anywhere !important; }
   body.phrase-page .unit-brand h1 { font-size: 15px !important; }
   body.phrase-page .unit-controls .unit-btn { padding: 6px 8px !important; font-size: 12px !important; }
 }
