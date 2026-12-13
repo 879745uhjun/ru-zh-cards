@@ -11,5 +11,6 @@
 .global-result-zh{display:block;color:var(--muted);font-size:10px;margin-top:1px;}
 .global-result-source{display:block;color:#9a6a35;font-size:8.5px;margin-top:2px;}
 .global-search-empty{padding:30px 16px;color:var(--muted);font-size:11px;text-align:center;}
-body.global-search-active .card,body.global-search-active .pager,body.global-search-active .hint{display:none!important;}
-body.global-search-active .unit-grid{display:none!important;}
+/* 2.9.46 搜索面板改底部浮层：主卡保持可见，不再被隐藏 */
+body.global-search-active .global-search-results{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;width:min(720px,calc(100vw - 32px));max-height:min(54vh,540px);overflow-y:auto;z-index:80;background:#fffdf9;}
+@media (max-width:760px){body.global-search-active .global-search-results{bottom:190px;max-height:46vh;}}

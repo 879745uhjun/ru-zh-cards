@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.45",
+  "current": "2.9.46",
   "versions": [
+    {
+      "version": "2.9.46",
+      "label": "Beta v2.9.46",
+      "date": "2026-12-12",
+      "items": [
+        "全书搜索打开时不再隐藏主卡；结果面板改为底部浮层（实色底），搜索时当前卡片与评分区保持可见，Esc 或再点全书关闭。"
+      ]
+    },
     {
       "version": "2.9.45",
       "label": "Beta v2.9.45",
