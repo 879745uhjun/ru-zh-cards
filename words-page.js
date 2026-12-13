@@ -186,7 +186,7 @@
   var dirEl=document.getElementById('dirSel'); if(dirEl){ dirEl.addEventListener('change', function(e){ state.dir=e.target.value; saveGSet({displayMode:state.dir}); state.show=false; render(); }); }
   var railEl=document.getElementById('railChk');
   if(railEl){ railEl.checked = gs.showRail!==false; railEl.addEventListener('change', function(e){ saveGSet({showRail:e.target.checked}); document.body.classList.toggle('hide-lesson-rail', !e.target.checked); }); }
-  document.body.classList.toggle('hide-lesson-rail', gs.showRail===false);
+  document.body.classList.remove('hide-lesson-rail');
   var searchEl=document.getElementById('searchInput');
   if(searchEl){ searchEl.addEventListener('input', function(e){ state.q=e.target.value.trim(); state.index=0; buildQueue(); render(); }); }
   document.querySelectorAll('.grade').forEach(function(btn){ btn.addEventListener('click', function(){ grade(Number(btn.getAttribute('data-g'))); }); });

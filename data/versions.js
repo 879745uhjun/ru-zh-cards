@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.44",
+  "current": "2.9.45",
   "versions": [
+    {
+      "version": "2.9.45",
+      "label": "Beta v2.9.45",
+      "date": "2026-12-12",
+      "items": [
+        "单词、语法、词组三页删除「课次栏」开关（勾选/按钮），左侧课次列表改为始终显示，不再出现误点收起与主卡挤压。"
+      ]
+    },
     {
       "version": "2.9.44",
       "label": "Beta v2.9.44",

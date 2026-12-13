@@ -165,7 +165,7 @@
     else if(e.key==='ArrowRight'){ next(1); }
     else if(e.key>='1'&&e.key<='4'){ grade(Number(e.key)); }
   });
-  try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; var _shInit=document.getElementById('shuffleChk'); if(_shInit) _shInit.checked=state.shuffle; var _dirInit=document.getElementById('dirSel'); if(_dirInit) _dirInit.value=state.dir; var _railInit=document.getElementById('railChk'); if(_railInit) _railInit.checked=(gs.showRail!==false); document.body.classList.toggle('hide-lesson-rail', gs.showRail===false); }catch(e){}
+  try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; var _shInit=document.getElementById('shuffleChk'); if(_shInit) _shInit.checked=state.shuffle; var _dirInit=document.getElementById('dirSel'); if(_dirInit) _dirInit.value=state.dir; var _railInit=document.getElementById('railChk'); if(_railInit) _railInit.checked=(gs.showRail!==false); document.body.classList.remove('hide-lesson-rail'); }catch(e){}
   if(BOOK_PARAM==='b2'){
     var _gsub=document.querySelector('.w-sub'); if(_gsub) _gsub.textContent='大学俄语 2 语法挖空：先填空，再看规则与例句出处。按四档间隔复习。';
     document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('words.html')!==-1) a.setAttribute('href','words.html?book=b2'); if(a.dataset.mod==='phrase') a.setAttribute('href','index.html?deck=b2-1'); if(h==='grammar.html') a.setAttribute('href','grammar.html?book=b2'); });

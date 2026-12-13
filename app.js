@@ -1404,8 +1404,8 @@
   }
 
   function applyRailState() {
-    document.body.classList.toggle('rail-hidden', !state.rail);
-    document.body.classList.toggle('hide-lesson-rail', !state.rail);
+    document.body.classList.remove('rail-hidden');
+    document.body.classList.remove('hide-lesson-rail');
     var btn = $('#railToggle');
     if (btn) btn.setAttribute('aria-pressed', state.rail ? 'true' : 'false');
   }
