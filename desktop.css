@@ -1,0 +1,62 @@
+/* 俄汉记忆卡 · 电脑端专用字号层（>760px）
+   与 mobile.css 完全隔离：本文件所有规则只在宽屏生效，手机端样式与字号一字不改。
+   字号整体上调一档（约 +20%），结构性覆盖用 !important 压过 JS 注入的旧样式表。 */
+@media (min-width: 761px) {
+  /* 页眉 */
+  .unit-brand h1 { font-size: 20px !important; }
+  .unit-brand p { font-size: 12px !important; }
+  .unit-mark { width: 44px !important; height: 44px !important; font-size: 24px !important; }
+  .mod-pill { font-size: 14px !important; min-height: 40px !important; }
+  .unit-btn, .check-update-btn { font-size: 13.5px !important; }
+  #verBadge { font-size: 11.5px !important; }
+
+  /* 卡片页 */
+  .w-head h2, .w-title { font-size: 26px !important; }
+  .w-kicker, .eyebrow { font-size: 12.5px !important; }
+  .w-stat .num, .w-stat b { font-size: 20px !important; }
+  .w-stat .lab, .w-stat span { font-size: 12px !important; }
+  .w-panel-h { font-size: 14.5px !important; }
+  .w-lt { font-size: 16px !important; }
+  .w-lm { font-size: 13px !important; }
+  .w-card select, .mini-sel, .mini-input { font-size: 14px !important; }
+  .mode-row label { font-size: 12.5px !important; }
+  .w-btn { font-size: 14px !important; }
+  .chip { font-size: 13px !important; }
+  .w-word { font-size: clamp(44px, 6.5vw, 84px) !important; }
+  .word { font-size: clamp(38px, 3.9vw, 56px) !important; }
+  .ru-variant .word { font-size: 26px !important; }
+  .card-body .zh-text { font-size: clamp(26px, 2.6vw, 34px) !important; }
+  .w-meaning { font-size: 22px !important; }
+  #qText { font-size: 23px !important; line-height: 1.6 !important; }
+  .w-pager .w-btn { min-height: 44px !important; }
+  .grade { font-size: 16px !important; min-height: 56px !important; }
+  .w-box h3 { font-size: 16.5px !important; }
+  .w-box p, .w-box li { font-size: 16.5px !important; line-height: 1.75 !important; }
+  table.formtbl td.ru { font-size: 18px !important; }
+  table.formtbl td { font-size: 16px !important; }
+  .w-body .tag, .w-body small { font-size: 12px !important; }
+  .ph-item .ph-ru { font-size: 18px !important; }
+  .ph-item .ph-zh { font-size: 13px !important; }
+
+  /* 首页 / 模块页 */
+  .hero h1 { font-size: 36px !important; }
+  .hero .sub, .hero-sub { font-size: 16px !important; }
+  .stat .num { font-size: 32px !important; }
+  .book .t { font-size: 23px !important; }
+  .book .desc { font-size: 15px !important; }
+  .section-head h2 { font-size: 26px !important; }
+
+  /* 模板页 */
+  .unit-meta h2, #deckTitle, .plan-intro h2, .source-hero h2, .texts-hero h2, .log-hero h2, .dl-head h2 {
+    font-size: 26px !important;
+  }
+  .unit-grid { font-size: 17px !important; }
+  .plan-units > * { font-size: 17px !important; }
+  .source-results p { font-size: 16px !important; }
+  .texts-list > *, .text-search-results > * { font-size: 17px !important; }
+  .log-title { font-size: 20px !important; }
+  .log-entry li { font-size: 16.5px !important; }
+  .dl-os { font-size: 22px !important; }
+  .dl-desc { font-size: 16px !important; }
+  .dl-btn { font-size: 15.5px !important; }
+}
