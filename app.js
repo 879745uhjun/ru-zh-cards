@@ -1827,8 +1827,6 @@
     }
     var overviewLink = $('#overviewLink');
     if (overviewLink) overviewLink.href = 'unit.html?deck=' + encodeURIComponent(state.deckId) + '&from=card';
-    $('#currentNum').textContent = total ? (state.index + 1) : '—';
-    $('#totalNum').textContent = total;
     $('#jumpTotal').textContent = total;
     var jumpInput = $('#jumpInput');
     jumpInput.max = Math.max(1, total);
@@ -1860,9 +1858,11 @@
     $('#editCardBtn').hidden = !card || !state.editEnabled;
     var editToggle = $('#editToggle');
     if (editToggle) editToggle.setAttribute('aria-pressed', state.editEnabled ? 'true' : 'false');
-    $('#rehideBtn').hidden = !card || !(state.mode !== 'both' && state.revealed);
     var _revealBtn = $('#revealBtn');
-    if (_revealBtn) _revealBtn.hidden = !(card && state.mode !== 'both' && !state.revealed);
+    if (_revealBtn) {
+      _revealBtn.hidden = !(card && state.mode !== 'both');
+      _revealBtn.innerHTML = state.revealed ? '隐藏答案 <kbd>空格</kbd>' : '显示答案 <kbd>空格</kbd>';
+    }
     var gapBtn = $('#gapBtn');
     if (gapBtn) {
       gapBtn.setAttribute('aria-pressed', state.gapMode ? 'true' : 'false');
@@ -3081,9 +3081,6 @@
   $('#renameDeckBtn').addEventListener('click', renameDeck);
   $('#deleteDeckBtn').addEventListener('click', deleteDeck);
 
-  $('#deckSelect').addEventListener('change', function () {
-    switchDeck(this.value);
-  });
 
   var railList = $('#railList');
   if (railList) {
@@ -3202,8 +3199,8 @@
       closeEditModal();
       return;
     }
-    if (event.target.closest('#rehideBtn')) {
-      toggleReveal(false);
+    if (event.target.closest('#revealBtn')) {
+      toggleReveal();
       return;
     }
     if (event.target.closest('[data-reveal]')) {

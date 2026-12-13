@@ -137,7 +137,9 @@ body.phrase-page .w-progress{height:3px;background:#e8dfd1;flex:none}
 body.phrase-page .w-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
 body.phrase-page .card-top{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px 22px 0;flex:none}
 body.phrase-page .card-top-left{display:none}
-body.phrase-page #focusModes{display:none}
+body.phrase-page #focusModes{display:inline-flex;gap:6px;align-items:center}
+body.phrase-page #focusModes button{border:1px solid #d8cdbb;background:rgba(255,253,248,.72);border-radius:999px;padding:6px 12px;font:600 12px "Segoe UI",sans-serif;color:#344150;cursor:pointer}
+body.phrase-page #focusModes button.active{background:var(--accent);border-color:var(--accent);color:#fff}
 body.phrase-page .mini-btn{border:1px solid #d8cdbb;background:rgba(255,253,248,.72);border-radius:999px;padding:6px 12px;font:600 11px "Segoe UI",sans-serif;color:#344150;cursor:pointer}
 body.phrase-page .w-body{flex:1;min-height:0;padding:28px 28px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-y:auto}
 body.phrase-page .w-pager{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;color:#7d7367;font-size:12px;gap:10px;flex:none}
