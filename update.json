@@ -1,9 +1,9 @@
 {
-  "version": "2.9.57",
-  "generatedAt": "2026-12-14T03:28:48.730Z",
+  "version": "2.9.58",
+  "generatedAt": "2026-12-14T08:04:25.747Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 98,
-  "totalSize": 3996094,
+  "totalSize": 4012956,
   "files": [
     {
       "path": "app-rail.js",
@@ -47,8 +47,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 102203,
-      "sha1": "e6214ab464d809d21e8602ab020575971922dad6"
+      "size": 102775,
+      "sha1": "67a2bbd71977255c6ae550a005f882b15b02ce65"
     },
     {
       "path": "check-update.js",
@@ -128,7 +128,7 @@
     {
       "path": "data/deploy.js",
       "size": 472,
-      "sha1": "55b79ebde277d7e86b810f362c8a153cc274bb80"
+      "sha1": "5867dfbbcf6effe0478b01d8fd376c7a5218bdde"
     },
     {
       "path": "data/extra-texts.js",
@@ -237,8 +237,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 75757,
-      "sha1": "f551daf8e05a9ee79ba7e82e25cec9e0735580d1"
+      "size": 76148,
+      "sha1": "9905932ecd7fd884627963f4ec986e9e28dec9f4"
     },
     {
       "path": "data/word-forms.js",
@@ -257,8 +257,8 @@
     },
     {
       "path": "data/words-b2-data.js",
-      "size": 110812,
-      "sha1": "b028179d5cfc3d7d8dddcbd8ac741911f94af047"
+      "size": 121282,
+      "sha1": "0e5139df04151cd0f7cd8ad1e7b87454cfcd94db"
     },
     {
       "path": "data/words-b2-forms.js",
@@ -267,8 +267,8 @@
     },
     {
       "path": "data/words-data.js",
-      "size": 282239,
-      "sha1": "ae56d62eb5550947565da342392138cd2aa454b5"
+      "size": 287668,
+      "sha1": "ab52f13a3db1cc0962f5478ff6caf8ba859ce2f1"
     },
     {
       "path": "desktop.css",
@@ -278,7 +278,7 @@
     {
       "path": "download.html",
       "size": 10517,
-      "sha1": "ab465e642099683f6bd62b3c2dc5d1d49c73d724"
+      "sha1": "5fec683e9510690b62b305b78e678821aaeccf64"
     },
     {
       "path": "favicon.ico",
@@ -308,12 +308,12 @@
     {
       "path": "grammar.html",
       "size": 11115,
-      "sha1": "c0838035542ed66270f6dcddf33f479fde373cac"
+      "sha1": "e8ec968c8c57ec37b97a2f4a9bdc676ffcd77e74"
     },
     {
       "path": "home.html",
       "size": 26367,
-      "sha1": "67173b1fb8c569b1f69050fc14176622d8ae45a7"
+      "sha1": "15032212eae0f126407fa28c21dbe0f07581e522"
     },
     {
       "path": "hub.html",
@@ -343,7 +343,7 @@
     {
       "path": "index.html",
       "size": 19659,
-      "sha1": "89362e9ca3c83a3e3b9257376c9d0c1d99f67fd9"
+      "sha1": "8bb21aa6613b3093535febab94d5daa3d797f6f9"
     },
     {
       "path": "keys-help.js",
@@ -368,7 +368,7 @@
     {
       "path": "modules.html",
       "size": 16335,
-      "sha1": "a9fb2689b2b87852a0701be4271d80b087891332"
+      "sha1": "a0f8bbd3e1e256a752b4988fd5096c39eda75b06"
     },
     {
       "path": "package-lock.json",
@@ -378,7 +378,7 @@
     {
       "path": "package.json",
       "size": 616,
-      "sha1": "86c55b3a87e7a4400782d9d0896a0d22cc8193e8"
+      "sha1": "4caefa200202bd80a816a5c53a7ff0bfea002a4f"
     },
     {
       "path": "plan.css",
@@ -388,7 +388,7 @@
     {
       "path": "plan.html",
       "size": 4166,
-      "sha1": "6e1dafc25c2a380d8c40c081769c0409f66d1af1"
+      "sha1": "78a918d3c1223e775323f42a1c287e2e3ee847bf"
     },
     {
       "path": "plan.js",
@@ -418,7 +418,7 @@
     {
       "path": "sources.html",
       "size": 3814,
-      "sha1": "898d4a76d42647ca4bdba94de0a8026847fcbdaa"
+      "sha1": "e84d1f94719e87831371e0fe863a02cca72b59f7"
     },
     {
       "path": "sources.js",
@@ -438,7 +438,7 @@
     {
       "path": "sw.js",
       "size": 3723,
-      "sha1": "5253f61b5cddf6f8ee021b01191950236ce8b9ca"
+      "sha1": "be9e762e926fccb660726be3b048c86bf1fd08b9"
     },
     {
       "path": "texts.css",
@@ -448,7 +448,7 @@
     {
       "path": "texts.html",
       "size": 5526,
-      "sha1": "46bd937e3d1a9393d520e15ded3f91a70b7d2503"
+      "sha1": "d6f0d585a004386a04563256d568515ac68a20c9"
     },
     {
       "path": "texts.js",
@@ -468,7 +468,7 @@
     {
       "path": "unit.html",
       "size": 5325,
-      "sha1": "51b60549a3182f56b36da47493dbf02918d9dce3"
+      "sha1": "8ef630b29691eb910150872b5a04fb9414b20b3f"
     },
     {
       "path": "unit.js",
@@ -493,7 +493,7 @@
     {
       "path": "words.html",
       "size": 11873,
-      "sha1": "092f064d6273f16b9fc401f17e57ffbcba1a4f25"
+      "sha1": "f29e40cb5223a96558f4aed8885902a5c4dbb082"
     }
   ]
 }
