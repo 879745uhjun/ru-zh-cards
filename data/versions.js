@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.51",
+  "current": "2.9.52",
   "versions": [
+    {
+      "version": "2.9.52",
+      "label": "Beta v2.9.52",
+      "date": "2026-12-12",
+      "items": [
+        "打包时剔除 WebView2 运行缓存、单文件页、构建脚本与安装截图；修复安卓 APK 误把自身下载包打进资源导致体积膨胀的问题，并开启资源收缩。各平台安装包自本版起更小，下载更快。"
+      ]
+    },
     {
       "version": "2.9.51",
       "label": "Beta v2.9.51",

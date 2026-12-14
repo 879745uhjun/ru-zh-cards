@@ -20,7 +20,7 @@ function copyDir(from, to) {
     const src = path.join(from, name.name);
     const dst = path.join(to, name.name);
     if (name.isDirectory()) copyDir(src, dst);
-    else fs.copyFileSync(src, dst);
+    else if (!/^shot-.*\.png$/i.test(name.name)) fs.copyFileSync(src, dst);
   }
 }
 

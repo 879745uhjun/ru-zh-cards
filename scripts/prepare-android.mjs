@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'android-www');
-const SKIP_DIRS = new Set(['android-www', 'android', 'app-desktop', 'mac', 'scripts', 'tests', 'docs', 'node_modules', '.github', '.git']);
-const SKIP_FILES = new Set(['single.html', 'package.json', 'package-lock.json', 'capacitor.config.ts']);
+const SKIP_DIRS = new Set(['android-www', 'android', 'app-desktop', 'mac', 'scripts', 'tests', 'docs', 'download', 'node_modules', '.github', '.git']);
+const SKIP_FILES = new Set(['single.html', 'package.json', 'package-lock.json', 'capacitor.config.ts', 'check-site.js', 'shot-home.png', 'shot-words.png']);
 
 function copyDir(src, dst, rel) {
   fs.mkdirSync(dst, { recursive: true });
@@ -20,6 +20,7 @@ function copyDir(src, dst, rel) {
       copyDir(s, d, r);
     } else if (ent.isFile()) {
       if (SKIP_FILES.has(ent.name)) continue;
+      if (/^build-.*\.(js|py)$/i.test(ent.name)) continue;
       if (ent.name.toLowerCase().endsWith('.pdf')) continue; // 课文 PDF 走线上（sources/*.pdf）
       if (ent.name.startsWith('.')) continue;
       fs.copyFileSync(s, d);

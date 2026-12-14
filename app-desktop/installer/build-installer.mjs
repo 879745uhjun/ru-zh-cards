@@ -35,11 +35,30 @@ fs.copyFileSync(path.join(root, 'update.json'), path.join(dist, 'www', 'update.j
 
 step('[2/4] 打包 payload.zip …');
 if (fs.existsSync(payload)) fs.unlinkSync(payload);
+// 先拷到暂存区并剔除运行缓存与无关大文件：WebView2用户数据(EBWebView)、单文件页、安装截图、根构建脚本、docs
+const stage = path.join(here, 'stage-payload');
+fs.rmSync(stage, { recursive: true, force: true });
+fs.cpSync(dist, stage, {
+  recursive: true,
+  filter: function (src) {
+    const rel = path.relative(dist, src);
+    if (!rel) return true;
+    const parts = rel.split(path.sep);
+    const base = parts[parts.length - 1];
+    if (parts.some(function (p) { return /\.exe\.WebView2$/i.test(p) || p === 'EBWebView'; })) return false;
+    if (base === 'single.html' || /^shot-.*\.png$/i.test(base)) return false;
+    if (parts[0] === 'www' && /^build-.*\.(js|py)$/i.test(base)) return false;
+    if (parts[0] === 'www' && base === 'check-site.js') return false;
+    if (parts[0] === 'www' && parts[1] === 'docs') return false;
+    return true;
+  }
+});
 execFileSync('powershell', [
   '-NoProfile', '-Command',
-  'Compress-Archive -Path ' + JSON.stringify(path.join(dist, '*')) +
+  'Compress-Archive -Path ' + JSON.stringify(path.join(stage, '*')) +
   ' -DestinationPath ' + JSON.stringify(payload) + ' -CompressionLevel Optimal -Force'
 ], { stdio: 'inherit' });
+fs.rmSync(stage, { recursive: true, force: true });
 if (!fs.existsSync(payload)) {
   console.error('[ERROR] 打包失败');
   process.exit(1);
