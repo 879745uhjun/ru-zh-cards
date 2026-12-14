@@ -238,7 +238,7 @@ check('三本单词 id 全局唯一', [wordsBook, load('data/words-b1-data.js', 
 }));
 const wordsB1 = load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK');
 check('书1单词数据 711 词·17课', !!wordsB1 && Array.isArray(wordsB1.items) && wordsB1.items.length === 711 && Array.isArray(wordsB1.lessons) && wordsB1.lessons.length === 17, wordsB1 && wordsB1.items ? String(wordsB1.items.length) : 'none');
-check('书1单词例句库 431 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 467 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 431);
+check('书1单词例句库 441 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 491 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 441);
 check('书1单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('data/words-b1-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B1_BOOK') && modulesSrc.includes('words.html?book=b1'));
 const wordsB2 = load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK');
 check('书2单词数据 859 词·12课', !!wordsB2 && Array.isArray(wordsB2.items) && wordsB2.items.length === 859 && Array.isArray(wordsB2.lessons) && wordsB2.lessons.length === 12, wordsB2 && wordsB2.items ? String(wordsB2.items.length) : 'none');
@@ -351,7 +351,7 @@ check('背卡页范围下拉与四档评分', fs.readFileSync(path.join(base, 'i
 check('书1书2单词变形表', (function () {
   const f1 = load('data/words-b1-forms.js', 'RU_WORDS_B1_FORMS');
   const f2 = load('data/words-b2-forms.js', 'RU_WORDS_B2_FORMS');
-  return !!f1 && Object.keys(f1).length === 571 && !!f2 && Object.keys(f2).length === 720;
+  return !!f1 && Object.keys(f1).length === 610 && !!f2 && Object.keys(f2).length === 800;
 })());
 check('动词变位表完整性：人称与过去时格非空、重音至多一处、不定式与词条lemma一致', (function () {
   const strip = s => String(s).replace(/\u0301/g, '');
@@ -373,6 +373,15 @@ check('动词变位表完整性：人称与过去时格非空、重音至多一�
     });
   });
   return verbs >= 100 && bad === 0;
+})());
+check('deploy 预计算计数与数据一致', (function () {
+  const dep = load('data/deploy.js', 'RU_ZH_DEPLOY');
+  if (!dep || !dep.counts) return false;
+  const w1 = load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK'), w2 = load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK'), w3 = load('data/words-data.js', 'RU_WORDS_BOOK');
+  const gsum = (B) => B && Array.isArray(B.units) ? B.units.reduce(function (s, u) { return s + ((u.cards || []).length); }, 0) : 0;
+  const gw = ((w1 && w1.items || []).length) + ((w2 && w2.items || []).length) + ((w3 && w3.items || []).length);
+  const gg = gsum(load('data/grammar-b1-data.js', 'GRAMMAR_B1_BOOK')) + gsum(load('data/grammar-b2-data.js', 'GRAMMAR_B2_BOOK')) + gsum(load('data/grammar-data.js', 'GRAMMAR_BOOK'));
+  return dep.counts.words === gw && dep.counts.grammar === gg;
 })());
 check('变形表伪形零检：主格==lemma、形容词阳性四格∈{主格,二格}、形容词无-яго、颚音阳性二格非-я、动画样本四格=二格', (function () {
   const strip = s => String(s).replace(/\u0301/g, '');

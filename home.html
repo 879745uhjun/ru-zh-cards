@@ -176,9 +176,9 @@ try {
     color:#344150;font-size:12.5px;font-weight:600;text-decoration:none}
   .quick-row a:hover{background:#fff;border-color:#dcc0b9}
 </style>
-<link rel="stylesheet" href="version-update.css?v=2.9.56">
-<link rel="stylesheet" href="mobile.css?v=2.9.56">
-<link rel="stylesheet" href="desktop.css?v=2.9.56">
+<link rel="stylesheet" href="version-update.css?v=2.9.57">
+<link rel="stylesheet" href="mobile.css?v=2.9.57">
+<link rel="stylesheet" href="desktop.css?v=2.9.57">
 </head>
 <body>
 <div class="wrap">
@@ -241,33 +241,33 @@ try {
 
 </div>
 
-<script src="data/versions.js?v=2.9.56"></script>
-<script src="check-update.js?v=2.9.56"></script>
-<script src="data/lesson1.js?v=2.9.56"></script>
-<script src="data/lesson2.js?v=2.9.56"></script>
-<script src="data/lesson3.js?v=2.9.56"></script>
-<script src="data/deck.js?v=2.9.56"></script>
-<script src="data/lesson5.js?v=2.9.56"></script>
-<script src="data/lesson6.js?v=2.9.56"></script>
-<script src="data/lesson7.js?v=2.9.56"></script>
-<script src="data/lesson8.js?v=2.9.56"></script>
-<script src="data/lesson9.js?v=2.9.56"></script>
-<script src="data/b2lesson1.js?v=2.9.56"></script>
-<script src="data/b2lesson2.js?v=2.9.56"></script>
-<script src="data/b2lesson3.js?v=2.9.56"></script>
-<script src="data/b2lesson4.js?v=2.9.56"></script>
-<script src="data/b2lesson5.js?v=2.9.56"></script>
-<script src="data/b2lesson6.js?v=2.9.56"></script>
-<script src="data/b2lesson7.js?v=2.9.56"></script>
-<script src="data/b2lesson8.js?v=2.9.56"></script>
-<script src="data/b2lesson9.js?v=2.9.56"></script>
-<script src="data/b2lesson10.js?v=2.9.56"></script>
-<script src="data/b2lesson11.js?v=2.9.56"></script>
-<script src="data/b2lesson12.js?v=2.9.56"></script>
-<script src="data/decks-source.js?v=2.9.56"></script>
-<script src="data/sources.js?v=2.9.56"></script>
-<script src="data/extra-texts.js?v=2.9.56"></script>
-<script src="data/deploy.js?v=2.9.56"></script>
+<script src="data/versions.js?v=2.9.57"></script>
+<script src="check-update.js?v=2.9.57"></script>
+<script src="data/lesson1.js?v=2.9.57"></script>
+<script src="data/lesson2.js?v=2.9.57"></script>
+<script src="data/lesson3.js?v=2.9.57"></script>
+<script src="data/deck.js?v=2.9.57"></script>
+<script src="data/lesson5.js?v=2.9.57"></script>
+<script src="data/lesson6.js?v=2.9.57"></script>
+<script src="data/lesson7.js?v=2.9.57"></script>
+<script src="data/lesson8.js?v=2.9.57"></script>
+<script src="data/lesson9.js?v=2.9.57"></script>
+<script src="data/b2lesson1.js?v=2.9.57"></script>
+<script src="data/b2lesson2.js?v=2.9.57"></script>
+<script src="data/b2lesson3.js?v=2.9.57"></script>
+<script src="data/b2lesson4.js?v=2.9.57"></script>
+<script src="data/b2lesson5.js?v=2.9.57"></script>
+<script src="data/b2lesson6.js?v=2.9.57"></script>
+<script src="data/b2lesson7.js?v=2.9.57"></script>
+<script src="data/b2lesson8.js?v=2.9.57"></script>
+<script src="data/b2lesson9.js?v=2.9.57"></script>
+<script src="data/b2lesson10.js?v=2.9.57"></script>
+<script src="data/b2lesson11.js?v=2.9.57"></script>
+<script src="data/b2lesson12.js?v=2.9.57"></script>
+<script src="data/decks-source.js?v=2.9.57"></script>
+<script src="data/sources.js?v=2.9.57"></script>
+<script src="data/extra-texts.js?v=2.9.57"></script>
+<script src="data/deploy.js?v=2.9.57"></script>
 <script>
 (function () {
   'use strict';
@@ -438,22 +438,20 @@ try {
   if (badge && cur) badge.textContent = 'BETA v' + cur;
 })();
 </script>
-<script src="data/words-data.js?v=2.9.56"></script>
-<script src="data/words-b1-data.js?v=2.9.56"></script>
-<script src="data/words-b2-data.js?v=2.9.56"></script>
-<script src="data/grammar-data.js?v=2.9.56"></script>
-<script src="data/grammar-b2-data.js?v=2.9.56"></script>
-<script src="data/grammar-b1-data.js?v=2.9.56"></script>
 <script>
 (function(){
   try{
-    var w=(window.RU_WORDS_BOOK&&window.RU_WORDS_BOOK.items||[]).length + ((window.RU_WORDS_B1_BOOK&&window.RU_WORDS_B1_BOOK.items)||[]).length + ((window.RU_WORDS_B2_BOOK&&window.RU_WORDS_B2_BOOK.items)||[]).length;
-    var units=(window.GRAMMAR_BOOK&&window.GRAMMAR_BOOK.units)||[];
-    var g=units.reduce(function(s,u){return s+((u.cards||[]).length);},0);
-    var unitsB2=(window.GRAMMAR_B2_BOOK&&window.GRAMMAR_B2_BOOK.units)||[];
-    g+=unitsB2.reduce(function(s,u){return s+((u.cards||[]).length);},0);
-    var unitsB1=(window.GRAMMAR_B1_BOOK&&window.GRAMMAR_B1_BOOK.units)||[];
-    g+=unitsB1.reduce(function(s,u){return s+((u.cards||[]).length);},0);
+    var _counts=(window.RU_ZH_DEPLOY&&window.RU_ZH_DEPLOY.counts)||{};
+    var w=_counts.words||((window.RU_WORDS_BOOK&&window.RU_WORDS_BOOK.items||[]).length + ((window.RU_WORDS_B1_BOOK&&window.RU_WORDS_B1_BOOK.items)||[]).length + ((window.RU_WORDS_B2_BOOK&&window.RU_WORDS_B2_BOOK.items)||[]).length);
+    var g=_counts.grammar;
+    if(!g){
+      var units=(window.GRAMMAR_BOOK&&window.GRAMMAR_BOOK.units)||[];
+      g=units.reduce(function(s,u){return s+((u.cards||[]).length);},0);
+      var unitsB2=(window.GRAMMAR_B2_BOOK&&window.GRAMMAR_B2_BOOK.units)||[];
+      g+=unitsB2.reduce(function(s,u){return s+((u.cards||[]).length);},0);
+      var unitsB1=(window.GRAMMAR_B1_BOOK&&window.GRAMMAR_B1_BOOK.units)||[];
+      g+=unitsB1.reduce(function(s,u){return s+((u.cards||[]).length);},0);
+    }
     // phrase count already computed above as b2.cards+b3.cards in the books script (same DECKS load); recompute defensively:
     var p=0;
     try{ var ds=(window.RU_ZH_DECKS_SOURCE?window.RU_ZH_DECKS_SOURCE.load():[]); p=ds.reduce(function(s,d){return s+(d.cards||[]).length;},0); }catch(e){}
@@ -480,7 +478,7 @@ try {
   }catch(e){}
 })();
 </script>
-<script src="version-update.js?v=2.9.56"></script>
-<script src="pwa.js?v=2.9.56"></script>
+<script src="version-update.js?v=2.9.57"></script>
+<script src="pwa.js?v=2.9.57"></script>
 </body>
 </html>

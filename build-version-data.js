@@ -39,6 +39,19 @@ try {
   deploy.webAt = pick('webAt') || '';
 } catch (err) { /* 首次生成 */ }
 deploy.app = data.current;
+// 预计算计数：首页统计直接读 deploy.counts，不再预载三本书数据文件
+try {
+  const vm = require('vm');
+  const loadWin = (file, name) => { const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(__dirname, file), 'utf8'), c); return c.window[name]; };
+  const gc = (B) => B && Array.isArray(B.units) ? B.units.reduce((s, u) => s + ((u.cards || []).length), 0) : 0;
+  deploy.counts = {
+    words: ((loadWin('data/words-data.js', 'RU_WORDS_BOOK') || {}).items || []).length
+      + ((loadWin('data/words-b1-data.js', 'RU_WORDS_B1_BOOK') || {}).items || []).length
+      + ((loadWin('data/words-b2-data.js', 'RU_WORDS_B2_BOOK') || {}).items || []).length,
+    grammar: gc(loadWin('data/grammar-data.js', 'GRAMMAR_BOOK')) + gc(loadWin('data/grammar-b1-data.js', 'GRAMMAR_B1_BOOK')) + gc(loadWin('data/grammar-b2-data.js', 'GRAMMAR_B2_BOOK'))
+  };
+} catch (err) { /* 计数失败则首页回退实时求和 */ }
+deploy.app = data.current;
 deploy.appAt = versions[0].date || '';
 fs.writeFileSync(deployPath,
   '/* 双端发布状态：app = 桌面应用最新打包版本，web = 线上（GitHub Pages）已发布版本。\n' +
