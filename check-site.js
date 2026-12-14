@@ -351,7 +351,7 @@ check('背卡页范围下拉与四档评分', fs.readFileSync(path.join(base, 'i
 check('书1书2单词变形表', (function () {
   const f1 = load('data/words-b1-forms.js', 'RU_WORDS_B1_FORMS');
   const f2 = load('data/words-b2-forms.js', 'RU_WORDS_B2_FORMS');
-  return !!f1 && Object.keys(f1).length === 537 && !!f2 && Object.keys(f2).length === 719;
+  return !!f1 && Object.keys(f1).length === 571 && !!f2 && Object.keys(f2).length === 720;
 })());
 check('动词变位表完整性：人称与过去时格非空、重音至多一处、不定式与词条lemma一致', (function () {
   const strip = s => String(s).replace(/\u0301/g, '');
