@@ -1847,7 +1847,7 @@
       : '开启学习模式：默认显示全部语法，开启后点击单词才显示';
     studyBtn.querySelector('.study-label').textContent = state.study ? '学习模式 · 开' : '学习模式';
 
-    $('#editCardBtn').hidden = !card || !state.editEnabled;
+    $('#editCardBtn').hidden = !card;
     var editToggle = $('#editToggle');
     if (editToggle) editToggle.setAttribute('aria-pressed', state.editEnabled ? 'true' : 'false');
     var _revealBtn = $('#revealBtn');
@@ -1999,6 +1999,10 @@
 
   var editLastFocus = null;
 
+  function shouldMarkStress(word) {
+    return !!(word && word.text && typeof word.stress === 'number' && word.stress >= 0 && word.stress < word.text.length);
+  }
+
   function ruWithStress(card) {
     return card.words.map(function (word) {
       if (word.punctOnly) return word.text;
@@ -2127,8 +2131,9 @@
     var card = currentCard();
     if (!card) return;
     if (!state.editEnabled) {
-      showToast('请先开启“编辑权限”');
-      return;
+      state.editEnabled = true;
+      saveUI();
+      showToast('编辑权限已开启');
     }
     editLastFocus = document.activeElement;
     $('#editRu').value = ruWithStress(card);
