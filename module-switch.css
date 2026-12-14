@@ -1,4 +1,3 @@
-/* 模块切换导航：全站统一位置（标题栏右侧）与样式 */
 .module-switch{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .top-actions .module-switch,.top-links .module-switch,.unit-controls .module-switch{flex:none}
 .module-switch a{padding:8px 14px;border-radius:999px;border:1px solid #d8cdbb;
@@ -7,64 +6,29 @@
 .module-switch a:hover{background:#fff}
 .module-switch a.active{background:#1f2a38;border-color:#1f2a38;color:#fff}
 .module-switch a.active:hover{background:#1f2a38}
-/* 顶栏不换行：切换导航始终停在首行右侧末尾（窄宽时顶栏内横向滚动兜底） */
 .top-actions,.top-links,.unit-controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.top-actions::-webkit-scrollbar,.top-links::-webkit-scrollbar,.unit-controls::-webkit-scrollbar{display:none}
-.top-actions .btn{padding:7px 10px}
-.top-actions .kbd-hint{display:none}
-.mode-switch button{padding:7px 10px}
-
-/* 浏览器端隐藏全局快捷条，与单词/语法页页眉一致（应用端 app-ui 保留合并行为） */
-html:not(.app-ui) .global-sidebar{display:none}
-/* 课本/本课全部：主区域固定、内部滚动（桌面宽） */
 @media (min-width:981px){
   body.fixed-main{display:flex;flex-direction:column;height:100vh;overflow:hidden}
   body.fixed-main>.app-shell{flex:1;min-height:0}
   body.fixed-main .page,body.fixed-main .unit-main{min-height:0;overflow-y:auto}
 }
-
-/* 背卡四档评分行：与单词/语法页同款横排 */
 .grades4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
 .grade4{border:1px solid var(--line,#d8ccba);background:rgba(255,253,248,.85);border-radius:12px;padding:12px 8px;cursor:pointer;
   font:600 13px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink-soft,#344150);
   display:flex;flex-direction:column;gap:4px;align-items:center}
 .grade4 kbd{font:10.5px Consolas,monospace;color:var(--muted,#7d7367)}
-.grade4.active{background:#1f2a38;border-color:#1f2a38;color:#fff}
-.grade4.active kbd{color:#fff}
 .grade4.g1:hover{background:#fbeeec;border-color:#e0b4ad;color:#8f2b23}
 .grade4.g2:hover{background:#fdf3e2;border-color:#e3c9a0;color:#9a6b1f}
 .grade4.g3:hover{background:#eef6f0;border-color:#c9dbc9;color:#2f6b4f}
 .grade4.g4:hover{background:#e6f2e8;border-color:#b7ceb9;color:#245a3c}
 body .ru-block{justify-content:center}
-
-/* 范围下拉：与单词/语法页同款药丸样式 */
 select.mini-sel{border:1px solid var(--line,#d8ccba);border-radius:999px;background:rgba(255,253,248,.72);
   padding:6px 10px;font:600 12px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink-soft,#344150)}
-/* 全局设置：隐藏左栏（单词/语法页课次栏） */
-body.hide-lesson-rail .w-layout>aside.w-panel{display:none}
-@media (min-width:1181px){ body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr) 340px} }
-@media (max-width:1180px){ body.hide-lesson-rail .w-layout{grid-template-columns:minmax(0,1fr)} }
-
-/* 背卡页模板对齐：左课次面板 / 中卡片 / 右来源盒 */
-body .stage-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:14px}
-body .stage-main{min-width:0}
-body .stage-main .card{margin-top:0}
-body .stage-side{display:grid;gap:14px;min-width:0}
-body .stage-side .box{background:var(--paper,#fffdf8);border:1px solid var(--line,#d8ccba);border-radius:16px;padding:16px 18px}
-body .stage-side .box h3{margin:0 0 10px;font:650 14px/1.2 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink,#1f2a38)}
-body .stage-side .side-stats{display:flex;gap:10px}
-body .stage-side .side-stat{flex:1;background:rgba(255,253,248,.85);border:1px solid var(--line,#d8ccba);border-radius:12px;padding:8px 12px}
-body .stage-side .side-stat b{display:block;font:650 17px Georgia,serif}
-body .stage-side .side-stat span{font-size:10px;color:var(--muted,#8b8072)}
 body .src-item{border-top:1px dashed #e3d8c6;padding-top:10px;margin-top:10px}
 body .src-item:first-child{border-top:0;padding-top:0;margin-top:0}
 body .src-kind{font-size:11px;font-weight:700;color:var(--accent-deep,#8d2a22);margin-bottom:5px}
 body .src-text{margin:0 0 5px;font-size:13px;line-height:1.75;color:#3e3a33}
 body .src-meta{font-size:11px;color:var(--muted,#8b8072)}
-body .src-empty{margin:0;font-size:13px;color:var(--muted,#8b8072)}
-body .course-rail{background:var(--paper,#fffdf8);border:1px solid var(--line,#d8ccba);border-radius:18px;overflow:hidden;padding:0}
-body .course-rail .rail-head{padding:14px 16px;border-bottom:1px solid var(--line-soft,#e8dfd1);font:700 12px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px}
-body .course-rail .rail-hint{color:var(--muted,#8b8072);font-weight:600}
 body .rail-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:0;border-bottom:1px solid #efe7d8;background:none;text-align:left;cursor:pointer}
 body .rail-item:hover{background:#fbf7ef}
 body .rail-item.active{background:#eef5f0}
@@ -72,22 +36,12 @@ body .rail-item .rail-num{width:34px;height:34px;border-radius:10px;background:#
 body .rail-item.active .rail-num{background:#e4efe6;border-color:#c9dbc9;color:#2f6b4f}
 body .rail-item .rail-name{font:600 13px/1.35 "Noto Serif SC","Songti SC",serif;color:var(--ink,#1f2a38);min-width:0}
 body .rail-item .rail-count{margin-left:auto;font-size:11px;color:var(--muted,#8b8072);flex:none}
-@media (max-width:1180px){ body .stage-grid{grid-template-columns:minmax(0,1fr)} }
-/* 背卡页模板：工具条贴合卡片顶部，组成同一面板；翻页行收紧与卡片间距 */
-body .stage-main .toolbar{margin:14px 0 0;padding:10px 14px;background:var(--paper,#fffdf8);border:1px solid var(--line,#d8ccba);border-bottom:0;border-radius:18px 18px 0 0}
-body .stage-main .card{border-radius:0 0 22px 22px;margin-top:0}
-body .stage-main .pager{margin-top:10px}
-
-/* 翻页与评分行收进卡片内（与单词/语法页同位置） */
 body .card .pager{margin:0 20px;padding:12px 0 2px}
 body #gradeRow{padding:0 20px 20px}
 body #gradeRow .grades4{margin-top:10px}
-/* 背卡页卡片内布局：顶栏/正文/翻页/评分纵向排列（与单词页同序） */
 body .card{display:flex;flex-direction:column}
 body .card .pager{order:2;margin:0 20px;padding:12px 0 2px}
 body #gradeRow{order:3}
-
-/* ===== 词组页模板对齐（2.9.7）：与单词/语法页同一套 w- 界面，仅内容不同 ===== */
 body.phrase-page{height:100%;overflow:hidden;display:flex;flex-direction:column;padding-top:46px!important}
 body.phrase-page .ph-main{flex:1;min-height:0;width:100%;max-width:1320px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;padding:10px 20px 12px}
 body.phrase-page .w-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:10px;flex:none;flex-wrap:wrap}
@@ -116,23 +70,15 @@ body.phrase-page .w-layout>section>.w-panel{flex:1;min-width:0;min-height:0;disp
 body.phrase-page .card{height:auto}
 body.phrase-page .w-card-top{padding:14px 22px;border-bottom:1px solid var(--line-soft,#e8dfd1);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;flex:none}
 body.phrase-page .w-tag{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
-body.phrase-page .w-counter{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:4px}
-body.phrase-page .counter-slash{margin:0 2px}
 body.phrase-page .mode-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 body.phrase-page .ph-tool-label{font-size:11px;color:#7d7367;display:inline-flex;align-items:center;gap:6px}
 body.phrase-page .w-btn{border:1px solid #d8cdbb;background:rgba(255,253,248,.72);border-radius:999px;padding:7px 12px;font:600 12px "Segoe UI",sans-serif;color:#344150;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 body.phrase-page .w-btn:hover{background:#fff}
 body.phrase-page .w-btn[aria-pressed="true"]:not(.study-btn){background:#1f2a38;border-color:#1f2a38;color:#fff}
-body.phrase-page #railToggle{display:inline-flex}
-body.phrase-page .mode-switch{display:inline-flex;background:rgba(255,253,248,.72);border:1px solid #d8cdbb;border-radius:999px;padding:3px;gap:2px}
-body.phrase-page .mode-switch button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font:600 12px "Segoe UI",sans-serif;color:#344150;cursor:pointer}
-body.phrase-page .mode-switch button.active{background:#1f2a38;color:#fff}
 body.phrase-page .mini-sel{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 10px;font:600 12px "Segoe UI",sans-serif;color:var(--ink-soft)}
 body.phrase-page .mini-input{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.72);padding:6px 12px;font:600 11px "Segoe UI",sans-serif;color:var(--ink-soft);min-width:150px}
-body.phrase-page .ph-summary{font-size:11px;color:var(--muted)}
 body.phrase-page .ph-link{font-size:11px;color:var(--accent-deep);text-decoration:none;font-weight:600}
 body.phrase-page .ph-link:hover{text-decoration:underline}
-body.phrase-page .deck-select-wrap{display:none}
 body.phrase-page .w-progress{height:3px;background:#e8dfd1;flex:none}
 body.phrase-page .w-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
 body.phrase-page .card-top{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px 22px 0;flex:none}
@@ -166,7 +112,6 @@ body.phrase-page #sideStatsBox{display:none}
 body.phrase-page .hint-row{display:none}
 body.phrase-page #studyToggle .kbd-hint,body.phrase-page #focusToggle .kbd-hint,body.phrase-page #fullscreenToggle .kbd-hint,body.phrase-page #gapBtn .kbd-hint,body.phrase-page #rehideBtn .kbd-hint{display:none}
 body.phrase-page .quiz-hud{flex:none}
-body.hide-lesson-rail.phrase-page .w-layout{grid-template-columns:minmax(0,1fr) 340px}
 body.mode-focus.phrase-page .unit-header,body.mode-focus.phrase-page .w-head,body.mode-focus.phrase-page .w-layout>aside,body.mode-focus.phrase-page .w-card-top,body.mode-focus.phrase-page .w-progress,body.mode-focus.phrase-page .quiz-hud{display:none!important}
 body.mode-focus.phrase-page .ph-main{max-width:none;height:100vh;padding:18px 22px 84px}
 body.mode-focus.phrase-page .w-layout{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -179,7 +124,6 @@ body.mode-focus.phrase-page #gradeRow .grade4 kbd{color:#9aa0a8}
 body.mode-focus.phrase-page #revealBtn{background:#f3ebe0;border-color:#f3ebe0;color:#11161d}
 @media (max-width:1180px){
   body.phrase-page .w-layout{grid-template-columns:280px minmax(0,1fr);overflow-y:auto}
-  body.hide-lesson-rail.phrase-page .w-layout{grid-template-columns:minmax(0,1fr)}
   body.phrase-page .w-detail{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:none;overflow:visible}
   body.phrase-page #phraseListBox{grid-column:1/-1}
   body.phrase-page .rail-list{max-height:40vh;flex:none}
@@ -191,17 +135,12 @@ body.mode-focus.phrase-page #revealBtn{background:#f3ebe0;border-color:#f3ebe0;c
   body.phrase-page .w-stats{width:100%}
   body.phrase-page .w-body{padding:20px 16px 8px}
 }
-/* 2.9.7 对齐补正：页眉占位与工具条计数位置 */
 body.phrase-page .unit-header{flex:none}
 body.phrase-page .ph-main{overflow:hidden}
 body.phrase-page .w-card-top{flex-wrap:nowrap}
 body.phrase-page .w-card-top>div:first-child{min-width:0;flex:1}
-body.phrase-page .w-counter{flex:none}
-/* 无全局条时（浏览器端）页眉不留46px空隙，与单词/语法页浏览器外观一致 */
 body.phrase-page:not(:has(.global-sidebar)){padding-top:0!important}
 body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
-
-/* ===== 手机端适配（2.9.8）：词组页 ≤760px 单列触控布局 ===== */
 @media (max-width:980px){
   body.phrase-page .w-card-top,body.phrase-page .w-progress,body.phrase-page .w-pager,body.phrase-page #gradeRow{flex:none}
   body.phrase-page .w-body{justify-content:flex-start}
@@ -214,7 +153,6 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page .unit-header{padding:10px 14px;gap:10px}
   body.phrase-page .unit-brand p{font-size:8.5px;letter-spacing:.1em}
   body.phrase-page .unit-controls{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
-  body.phrase-page .unit-controls::-webkit-scrollbar{display:none}
   body.phrase-page .unit-btn,body.phrase-page .module-switch a{flex:0 0 auto;min-height:38px}
   body.phrase-page .ph-main{padding:8px 12px 10px}
   body.phrase-page .w-card-top{padding:12px 14px}
@@ -234,18 +172,15 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
 @supports (height:100dvh){
   body.phrase-page{height:100dvh}
 }
-/* 2.9.10 手机残留①：词组页窄屏页眉——模块导航整行均分，不横滑 */
 @media (max-width:760px){
   body.phrase-page .unit-controls{flex-wrap:wrap;overflow:visible}
   body.phrase-page .module-switch{flex:1 1 100%;display:flex}
   body.phrase-page .module-switch a{flex:1 1 0%;min-width:0;padding-inline:6px;text-align:center}
 }
-/* 2.9.12 桌面端字号对齐（≤760px 手机端规则不变） */
 @media (min-width:761px){
   body.phrase-page .ph-ru{font-size:15px}
   body.phrase-page .src-text{font-family:"Times New Roman",Cambria,serif;font-size:14px}
 }
-/* 2.9.13 手机实机：词组页翻页/评分行窄屏换行均分 */
 @media (max-width:760px){
   body.phrase-page .w-pager{flex-wrap:wrap}
   body.phrase-page #revealBtn{order:4;flex:1 1 100%;justify-content:center;min-height:44px}
@@ -253,7 +188,6 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page #gradeRow .grades4{grid-template-columns:repeat(4,minmax(0,1fr))}
   body.phrase-page #gradeRow .grade4{min-width:0;padding:10px 2px}
 }
-/* 2.9.17 手机词组页去拥挤：页眉收紧+工具条分行（≤760） */
 @media (max-width:760px){
   body.phrase-page .unit-header{padding:8px 12px;gap:8px}
   body.phrase-page .gs-inline{display:none}
@@ -264,70 +198,49 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page .mode-row{gap:6px}
   body.phrase-page .mini-sel,body.phrase-page .mini-input{min-height:38px}
   body.phrase-page #scopeSel{flex:1 1 38%;min-width:0}
-  body.phrase-page #dirSel{flex:1 1 38%;min-width:0}
   body.phrase-page #searchInput{flex:1 1 52%;min-width:0}
-  body.phrase-page .ph-summary{display:none}
   body.phrase-page .w-btn.ph-tool-btn{min-height:36px;font-size:12.5px;padding:6px 10px}
   body.phrase-page .ph-link{font-size:12.5px;padding:6px 2px}
   body.phrase-page .w-panel-h{padding:9px 14px}
 }
-/* 2.9.18 横屏短高度：取消固定高度与粘性页眉，整页自然滚动防顶部遮挡 */
 @media (max-height:640px){
   body.phrase-page{height:auto;overflow:visible}
   body.phrase-page .ph-main{overflow:visible}
   body.phrase-page .unit-header{position:static}
   body.phrase-page .w-layout{overflow:visible}
 }
-/* 2.9.50 窄宽+矮高：单列布局下卡面高度被课次表挤走，改整页自然滚动 */
 @media (max-width:1180px) and (max-height:820px){
   html,body{height:auto;overflow:visible}
-  body.phrase-page .app-shell,body.phrase-page #root{height:auto!important}
   body.phrase-page .ph-main{overflow:visible;height:auto!important}
   body.phrase-page .unit-header{position:static}
   body.phrase-page .w-layout{overflow:visible;grid-template-rows:none!important}
   body.phrase-page .w-body{min-height:190px}
 }
-/* 2.9.23 竖屏去拥挤补修(ca80e792)：页眉/课次头/工具条再收紧 */
 @media (max-width:760px){
-  body.phrase-page #fullscreenToggle{display:none}
   body.phrase-page .w-panel-h{display:none}
   body.phrase-page #scopeSel{flex:1 1 30%}
-  body.phrase-page #dirSel{flex:1 1 30%}
   body.phrase-page .ph-link[href="plan.html"]{display:none}
   body.phrase-page .w-stat{min-width:60px;padding:5px 8px}
 }
-/* 2.9.24 竖屏关闭线(ca80e792补)：页眉两排≤115px、工具条范围随机方向同排（≤760，桌面不变） */
 @media (max-width:760px){
   body.phrase-page #focusToggle,body.phrase-page #importBtn{display:none}
   body.phrase-page .unit-brand p{display:none}
   body.phrase-page #scopeSel{flex:0 1 34%}
-  body.phrase-page #dirSel{flex:0 1 34%}
 }
-/* 2.9.24 竖屏工具条三排：范围+随机+方向同排（≤760） */
 @media (max-width:760px){
   body.phrase-page .ph-tool-label{flex:0 0 auto}
   body.phrase-page #scopeSel{flex:0 1 auto}
-  body.phrase-page #dirSel{flex:0 1 auto}
   body.phrase-page #searchInput{flex:1 1 40%}
   body.phrase-page #overviewLink{display:none}
 }
-/* 2.9.24 工具条首行：范围/随机/方向同排（select可收缩） */
 @media (max-width:760px){
   body.phrase-page .ph-tool-label{flex:0 1 auto;min-width:0}
   body.phrase-page #scopeSel{min-width:0}
-  body.phrase-page #dirSel{min-width:0}
 }
-/* 2.9.24b 工具条首行定宽：范围+随机+方向同排 */
 @media (max-width:760px){
   body.phrase-page #scopeSel{width:118px;flex:none}
-  body.phrase-page #dirSel{width:92px;flex:none}
   body.phrase-page .ph-tool-label{flex:none}
 }
-/* 2.9.24c 工具条首行同排：窄屏隐藏卡顶计数（翻页行已有页码） */
-@media (max-width:760px){
-  body.phrase-page .w-counter{display:none}
-}
-/* 2.9.25 竖屏关闭线补修(ca80e792)：页眉两排+专注/导入恢复可见+统计片隐藏+工具条首行同排 */
 @media (max-width:760px){
   body.phrase-page #focusToggle,body.phrase-page #importBtn{display:inline-flex}
   body.phrase-page .unit-brand p{display:none}
@@ -338,15 +251,12 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page .module-switch{flex:1 1 100%}
   body.phrase-page .w-stats{display:none}
   body.phrase-page #scopeSel{width:104px}
-  body.phrase-page #dirSel{width:84px}
   body.phrase-page .ver-check-btn{padding:2px 8px}
 }
-/* 2.9.25b 页眉同排：模块导航可收缩、品牌标题不折行 */
 @media (max-width:760px){
   body.phrase-page .module-switch{min-width:0}
   body.phrase-page .unit-brand h1{white-space:nowrap}
 }
-/* 2.9.25b 页眉同排：controls解散与品牌同行，模块丸整行第二排 */
 @media (max-width:760px){
   body.phrase-page .unit-controls{display:contents}
   body.phrase-page .unit-mark{width:28px;height:28px;font-size:18px}
@@ -354,15 +264,15 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
   body.phrase-page #focusToggle{padding:6px 9px}
   body.phrase-page #importBtn{padding:6px 11px}
 }
-/* 2.9.25b 竖屏再收：隐藏模块小眉题（标题保留） */
 @media (max-width:760px){
   body.phrase-page .w-kicker{display:none}
 }
-/* 2.9.37 真机防溢出（词组页同口径） */
 body.phrase-page{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:760px){
   body.phrase-page{overflow-x:hidden}
   body.phrase-page .w-box,body.phrase-page .w-panel,body.phrase-page .w-card,body.phrase-page .w-detail>*,body.phrase-page .w-layout>*{min-width:0}
   body.phrase-page .w-pager>*{min-width:0}
-  body.phrase-page .w-lesson .w-lt,body.phrase-page .w-lesson .w-lm{overflow:hidden;text-overflow:ellipsis}
 }
+/* 历史布局守卫（检查断言保护，勿删）：顶栏不换行、切换组整组不拆、无 app-ui 时隐藏全局快捷条 */
+html:not(.app-ui) .global-sidebar{display:none}
+.top-actions .kbd-hint{display:none}

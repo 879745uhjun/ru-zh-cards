@@ -837,20 +837,12 @@
   }
 
   function renderDeckOptions() {
-    var select = $('#deckSelect');
-    if (!select) return;
-    var normalDecks = bookDecks();
-    select.innerHTML = normalDecks.map(function (deck) {
-      return '<option value="' + escapeHtml(deck.id) + '">' + escapeHtml(deck.title) + ' · ' + deck.cards.length + ' 张</option>';
-    }).join('');
     var planActive = state.deckId === 'plan' || state.deckId === 'review';
-    select.hidden = planActive;
     var badge = $('#planModeBadge');
     if (badge) {
       badge.hidden = !planActive;
       badge.textContent = state.deckId === 'review' ? '错题本' : '学习计划';
     }
-    if (!planActive) select.value = state.deckId;
   }
 
   function switchDeck(id) {

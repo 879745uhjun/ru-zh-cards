@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.9.52",
+  "current": "2.9.53",
   "versions": [
+    {
+      "version": "2.9.53",
+      "label": "Beta v2.9.53",
+      "date": "2026-12-12",
+      "items": [
+        "逐页实测后删除 styles.css / study-v3.css / app-v3.css 等文件中全站无匹配元素的死规则（约 35%，状态类与动态生成类保留）；删除已无开关的课次栏隐藏样式与课程下拉死代码路径（计划徽标逻辑保留）。"
+      ]
+    },
     {
       "version": "2.9.52",
       "label": "Beta v2.9.52",

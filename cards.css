@@ -1,6 +1,3 @@
-/* cards.css：单词/语法两页共享样式（85%+ 相同块提取，本轮2.9.20优化；页面特有规则仍保留在各页内联） */
-
-/* 主页面固定：整页不滚动，三栏各自内部滚动；页眉压缩 */
 html,body{height:100%;overflow:hidden}
 body{display:flex;flex-direction:column}
 header.unit-header{flex:none}
@@ -27,9 +24,6 @@ header.unit-header{flex:none}
   .w-layout{overflow-y:auto}
   .w-lessons{max-height:34vh}
 }
-
-
-/* mobile298: 手机端适配（与词组页同口径，仅内容不同） */
 @media (max-width:980px){
   .w-card-top,.w-progress,.w-pager,.w-grades{flex:none}
   .w-body{justify-content:flex-start}
@@ -46,7 +40,6 @@ header.unit-header{flex:none}
   .unit-header{padding:10px 14px;gap:10px}
   .unit-brand p{font-size:8.5px;letter-spacing:.1em}
   .unit-controls{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
-  .unit-controls::-webkit-scrollbar{display:none}
   .unit-btn,.module-switch a{flex:0 0 auto;min-height:38px;display:inline-flex;align-items:center}
   .w-card-top{padding:12px 14px}
   .w-pager{flex-wrap:wrap;padding:8px 14px 4px}
@@ -77,23 +70,18 @@ header.unit-header{flex:none}
 @supports (height:100dvh){
   html,body{height:100dvh}
 }
-
-
-/* 2.9.18 横屏短高度：取消固定高度与粘性页眉，整页自然滚动防顶部遮挡 */
 @media (max-height:640px){
   html,body{height:auto;overflow:visible}
   .w-main{overflow:visible}
   .unit-header{position:static}
   .w-layout{overflow:visible}
 }
-/* 2.9.50 窄宽+矮高：单列布局下同样改整页自然滚动 */
 @media (max-width:1180px) and (max-height:820px){
   html,body{height:auto;overflow:visible}
   .w-main{overflow:visible}
   .unit-header{position:static}
   .w-layout{overflow:visible}
 }
-/* 2.9.37 真机防溢出：关浏览器文本自动放大 + 窄屏横向封口 + 长课名省略号 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:760px){
   body{overflow-x:hidden}

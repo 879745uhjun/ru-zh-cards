@@ -317,8 +317,8 @@ check('左侧课程栏按当前课本过滤', railSrc.indexOf('currentBook') !==
 check('左侧背卡片/本课全部带 deck 参数直达', railSrc.indexOf('navHref') !== -1 &&
   railSrc.indexOf("'index.html?deck='") !== -1 && railSrc.indexOf("'unit.html?deck='") !== -1);
 const appSrc = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
-check('学习页下拉与左栏按课本过滤', appSrc.indexOf('function bookDecks') !== -1 &&
-  appSrc.indexOf('var normalDecks = bookDecks();') !== -1);
+check('学习页左栏按课本过滤', appSrc.indexOf('function bookDecks') !== -1 &&
+  fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf('function currentBook') !== -1);
 
 // ---- 默认课本（默认打开本书）----
 const homeDefault = fs.readFileSync(path.join(base, 'home.html'), 'utf8');
