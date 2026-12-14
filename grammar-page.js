@@ -135,6 +135,7 @@
       + '</div>';
     body.innerHTML =
       '<p id="qText" style="font:600 28px/1.65 Times New Roman,Cambria,serif;color:#1f2a38;margin:0;width:100%;max-width:820px">'+sentenceWithBlank(c)+'</p>'
+      + '<p style="margin:10px 0 0"><button type="button" class="tts-btn" data-tts-text="'+esc(c.full||c.a||'')+'" aria-label="朗读句子">🔊 朗读句子</button></p>'
       + (c.hintNote?'<p style="font-size:12px;color:#8a7d6a;margin:12px 0 0">'+esc(c.hintNote)+'</p>':'')
       + '<div class="w-pos">'+chips.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div>'
       + '<div style="width:100%;max-width:820px;text-align:left;margin-top:22px">'+back+'</div>'

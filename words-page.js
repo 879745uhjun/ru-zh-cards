@@ -1,9 +1,29 @@
 (function(){
   var BOOK_PARAM = (new URLSearchParams(location.search).get('book')==='b1') ? 'b1' : ((new URLSearchParams(location.search).get('book')==='b2') ? 'b2' : 'b3');
-  var BOOK = BOOK_PARAM==='b1' ? (window.RU_WORDS_B1_BOOK || {lessons:[],items:[],bank:[]}) : (BOOK_PARAM==='b2' ? (window.RU_WORDS_B2_BOOK || {lessons:[],items:[],bank:[]}) : (window.RU_WORDS_BOOK || {lessons:[],items:[],bank:[]}));
-  var LESSONS = BOOK.lessons || [];
-  var ITEMS = BOOK.items || [];
-  var BANK = (function(){ var b=BOOK.bank||[]; var m={}; if(Array.isArray(b)){ b.forEach(function(x){ if(x&&x.id) m[x.id]=x; }); } else { m=b; } return m; })();
+  var BOOK = { lessons: [], items: [], bank: [] };
+  var LESSONS = [];
+  var ITEMS = [];
+  var BANK = {};
+  function initBookData() {
+    BOOK = BOOK_PARAM==='b1' ? (window.RU_WORDS_B1_BOOK || {lessons:[],items:[],bank:[]}) : (BOOK_PARAM==='b2' ? (window.RU_WORDS_B2_BOOK || {lessons:[],items:[],bank:[]}) : (window.RU_WORDS_BOOK || {lessons:[],items:[],bank:[]}));
+    LESSONS = BOOK.lessons || [];
+    ITEMS = BOOK.items || [];
+    var b = BOOK.bank || []; BANK = {};
+    if (Array.isArray(b)) { b.forEach(function(x){ if(x&&x.id) BANK[x.id]=x; }); } else { BANK = b; }
+  }
+  var _bookPromise = null;
+  function loadBookData() {
+    if (_bookPromise) return _bookPromise;
+    var file = BOOK_PARAM==='b1' ? 'data/words-b1-data.js' : (BOOK_PARAM==='b2' ? 'data/words-b2-data.js' : 'data/words-data.js');
+    _bookPromise = new Promise(function (res) {
+      var s = document.createElement('script');
+      s.src = file;
+      s.onload = function () { res(); };
+      s.onerror = function () { res(); };
+      document.head.appendChild(s);
+    });
+    return _bookPromise;
+  }
   var FORMS = {};
   var _formsPromise = null;
   function loadFormsForBook() {
@@ -11,7 +31,7 @@
     var file = BOOK_PARAM === 'b1' ? 'data/words-b1-forms.js' : (BOOK_PARAM === 'b2' ? 'data/words-b2-forms.js' : 'data/word-forms.js');
     _formsPromise = new Promise(function (res) {
       var s = document.createElement('script');
-      s.src = file + '?v=2.9.51';
+      s.src = file;
       s.onload = function () { FORMS = BOOK_PARAM === 'b1' ? (window.RU_WORDS_B1_FORMS || {}) : (BOOK_PARAM === 'b2' ? (window.RU_WORDS_B2_FORMS || {}) : (window.RU_WORDS_FORMS || {})); res(); };
       s.onerror = function () { res(); };
       document.head.appendChild(s);
@@ -28,9 +48,8 @@
   var state = { lesson: (LESSONS[0]&&LESSONS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'', dir:'ru2zh' };
   var POS_KEY = BOOK_PARAM==='b1' ? 'ru-zh-words-pos-v1-b1' : (BOOK_PARAM==='b2' ? 'ru-zh-words-pos-v1-b2' : 'ru-zh-words-pos-v1');
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope,dir:state.dir})); }catch(e){} }
-  (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(LESSONS.some(function(l){return l.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(p.dir==='ru2zh'||p.dir==='zh2ru') state.dir=p.dir; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
+  function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(LESSONS.some(function(l){return l.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(p.dir==='ru2zh'||p.dir==='zh2ru') state.dir=p.dir; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} }
   var gs = loadGSet();
-  try { var _wp = new URLSearchParams(location.search).get('word'); if (_wp) { var _wi = ITEMS.findIndex(function (x) { return x.id === _wp; }); if (_wi >= 0) { state.scope = 'lesson'; state.lesson = ITEMS[_wi].l; state.index = ITEMS.filter(function (x) { return x.l === state.lesson; }).indexOf(ITEMS[_wi]); } } } catch (e) {}
   if(['lesson','due','new','dueAll'].indexOf(gs.scope)!==-1) state.scope = gs.scope;
   if(typeof gs.shuffle==='boolean') state.shuffle = gs.shuffle;
   if(gs.displayMode==='both'||gs.displayMode==='ru2zh'||gs.displayMode==='zh2ru') state.dir = gs.displayMode;
@@ -119,7 +138,7 @@
           return (p.indexOf(needle)!==-1 || needle.indexOf(p.slice(0,Math.min(4,p.length)))!==-1)?'<span style="color:#b23a2f;font-weight:600">'+w+'</span>':w;
         });
       }
-      return '<p style="margin:0 0 10px;font-family:Times New Roman,Cambria,serif;font-size:17px;line-height:1.75;color:#1f2a38">'+safe+'</p>';
+      return '<p style="margin:0 0 10px;font-family:Times New Roman,Cambria,serif;font-size:17px;line-height:1.75;color:#1f2a38">'+safe+' <button type="button" class="tts-btn" data-tts-text="'+esc(String(ex.ru||''))+'" aria-label="朗读例句">🔊</button></p>';
     }).join('');
   }
   function renderWordList(){
@@ -179,6 +198,7 @@
       ? '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" style="font-family:Times New Roman,Cambria,serif;font-size:52px" title="'+(state.show?'':'点击显示俄语')+'">'+accentize(it.ru)+'</p>'
       : '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" title="'+(state.show?'':'点击显示释义')+'">'+esc(it.zh||'')+'</p>';
     document.getElementById('cardBody').innerHTML =
+      '<p style="margin:0 0 2px"><button type="button" class="tts-btn" data-tts-text="'+esc(String(it.ru||'').replace(/[\[\]]/g,''))+'" aria-label="朗读单词">🔊 朗读</button></p>'+
       frontHtml+
       '<div class="w-pos">'+chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div>'+
       backHtml+
@@ -215,9 +235,8 @@
   if(BOOK_PARAM==='b1'||BOOK_PARAM==='b2'){
     var _sub=document.querySelector('.w-sub'); if(_sub) _sub.textContent=(BOOK_PARAM==='b1'?'大学俄语 1':'大学俄语 2')+' 生词卡：重音与释义。按四档间隔复习（忘了/模糊/记得/轻松）。';
     document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(a.dataset.mod==='phrase'){ if(BOOK_PARAM==='b1') a.style.display='none'; else a.setAttribute('href','index.html?deck='+(BOOK_PARAM==='b2'?'b2-1':'lesson1')); } if(h==='words.html') a.setAttribute('href','words.html?book='+BOOK_PARAM); if(BOOK_PARAM==='b1'&&h.indexOf('grammar.html')!==-1) a.style.display='none'; if(BOOK_PARAM==='b2'&&h.indexOf('grammar.html')!==-1) a.setAttribute('href','grammar.html?book=b2'); });
-    if(BOOK_PARAM==='b2'){ var _ex=document.getElementById('exSection'); if(_ex) _ex.style.display='none'; }
   }
   if(BOOK_PARAM==='b3'){ document.querySelectorAll('.module-switch a').forEach(function(a){ if(a.dataset.mod==='phrase') a.setAttribute('href','index.html?deck=lesson1'); }); }
   try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; var _sh=document.getElementById('shuffleChk'); if(_sh) _sh.checked=state.shuffle; if(dirEl) dirEl.value=state.dir; }catch(e){}
-  loadFormsForBook().then(function(){ renderStats(); buildQueue(); render(); });
+  loadBookData().then(loadFormsForBook).then(function(){ initBookData(); restorePos(); try { var _wp = new URLSearchParams(location.search).get('word'); if (_wp) { var _wi = ITEMS.findIndex(function (x) { return x.id === _wp; }); if (_wi >= 0) { state.scope = 'lesson'; state.lesson = ITEMS[_wi].l; state.index = ITEMS.filter(function (x) { return x.l === state.lesson; }).indexOf(ITEMS[_wi]); } } } catch (e) {} renderStats(); buildQueue(); render(); });
 })();

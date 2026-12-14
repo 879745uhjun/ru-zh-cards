@@ -238,11 +238,11 @@ check('三本单词 id 全局唯一', [wordsBook, load('data/words-b1-data.js', 
 }));
 const wordsB1 = load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK');
 check('书1单词数据 711 词·17课', !!wordsB1 && Array.isArray(wordsB1.items) && wordsB1.items.length === 711 && Array.isArray(wordsB1.lessons) && wordsB1.lessons.length === 17, wordsB1 && wordsB1.items ? String(wordsB1.items.length) : 'none');
-check('书1单词例句库 424 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 451 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 424);
-check('书1单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-b1-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B1_BOOK') && modulesSrc.includes('words.html?book=b1'));
+check('书1单词例句库 431 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 467 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 431);
+check('书1单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('data/words-b1-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B1_BOOK') && modulesSrc.includes('words.html?book=b1'));
 const wordsB2 = load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK');
 check('书2单词数据 859 词·12课', !!wordsB2 && Array.isArray(wordsB2.items) && wordsB2.items.length === 859 && Array.isArray(wordsB2.lessons) && wordsB2.lessons.length === 12, wordsB2 && wordsB2.items ? String(wordsB2.items.length) : 'none');
-check('书2单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-b2-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B2_BOOK') && modulesSrc.includes('words.html?book=b2'));
+check('书2单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('data/words-b2-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B2_BOOK') && modulesSrc.includes('words.html?book=b2'));
 const grammarBook = load('data/grammar-data.js', 'GRAMMAR_BOOK');
 let grammarTotal = 0;
 if (grammarBook && Array.isArray(grammarBook.units)) grammarBook.units.forEach(function (u) { grammarTotal += (u.cards || []).length; });
@@ -257,7 +257,7 @@ if (grammarB1 && Array.isArray(grammarB1.units)) grammarB1.units.forEach(functio
 check('书1语法数据 162 题', grammarB1Total === 162, String(grammarB1Total));
 check('书1语法按 book 参数切换', fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').indexOf('data/grammar-b1-data.js') !== -1 && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('GRAMMAR_B1_BOOK') !== -1 && modulesSrc.indexOf('grammar.html?book=b1') !== -1);
 check('书2语法按 book 参数切换', fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-b2-data.js') && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').includes('GRAMMAR_B2_BOOK'));
-check('单词/语法页挂载各自数据', fs.readFileSync(path.join(base, 'words.html'), 'utf8').includes('data/words-data.js') && fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-data.js'));
+check('单词/语法页挂载各自数据', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('data/words-data.js') && fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-data.js'));
 check('词组进度镜像统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('syncUnifiedPhraseProgress') && fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('ru-zh-cards-progress-v0.2'));
 check('单词/语法页保存位置', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('ru-zh-words-pos-v1') && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').includes('ru-zh-grammar-pos-v1'));
 

@@ -1646,6 +1646,7 @@
     if ((state.mode === 'both' || state.revealed) && !state.study) {
       body += noteHtml(card);
     }
+    body += '<p style="margin-top:14px"><button type="button" class="tts-btn" data-tts-text="' + escapeHtml(card.ru || '') + '" aria-label="朗读词组">🔊 朗读</button></p>';
     // 评分行由 gradeRow 单独渲染（见 render）
     return body;
   }

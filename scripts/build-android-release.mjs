@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import os from 'node:os';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -24,7 +25,22 @@ function readSigning() {
   return out;
 }
 
-const sign = readSigning();
+let sign = {};
+if (process.env.RUZH_STORE_PASS) {
+  // CI 模式：密钥经环境变量/Secrets 注入（RUZH_KEYSTORE_B64 为 keystore 的 base64）
+  sign.RUZH_STORE_PASS = process.env.RUZH_STORE_PASS;
+  sign.RUZH_KEY_PASS = process.env.RUZH_KEY_PASS || process.env.RUZH_STORE_PASS;
+  sign.RUZH_ALIAS = process.env.RUZH_ALIAS || 'ruzhcards';
+  if (process.env.RUZH_KEYSTORE_B64) {
+    const ksPath = path.join(os.tmpdir(), 'ruzhcards-release.keystore');
+    fs.writeFileSync(ksPath, Buffer.from(process.env.RUZH_KEYSTORE_B64, 'base64'));
+    sign.RUZH_KEYSTORE = ksPath;
+  } else if (process.env.RUZH_KEYSTORE) {
+    sign.RUZH_KEYSTORE = process.env.RUZH_KEYSTORE;
+  }
+} else {
+  sign = readSigning();
+}
 const keystore = sign.RUZH_KEYSTORE || 'D:/Tools/ruzhcards-release.keystore';
 if (!fs.existsSync(keystore) || !sign.RUZH_STORE_PASS) {
   console.error('[android-release] 缺少签名材料（' + SIGN_FILE + '），跳过正式 APK 构建');

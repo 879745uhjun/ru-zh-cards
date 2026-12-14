@@ -98,14 +98,19 @@
       return;
     }
     var found = records.filter(function (record) { return record.text.indexOf(q) !== -1; });
+    var caps = { '单词': 30, '语法': 30, '词组': 80 };
+    var groups = ['单词', '语法', '词组'].map(function (tp) { return { type: tp, items: found.filter(function (r) { return r.type === tp; }) }; }).filter(function (g) { return g.items.length; });
+    function itemHtml(record) {
+      return '<a class="global-result" href="' + record.href + '">' +
+        '<span class="global-result-lesson">' + escapeHtml(record.type + ' · ' + record.label) + '</span>' +
+        '<span class="global-result-ru">' + escapeHtml(record.ru) + '</span>' +
+        '<span class="global-result-zh">' + escapeHtml(record.zh) + '</span>' +
+        (record.source ? '<span class="global-result-source">' + escapeHtml(record.source) + '</span>' : '') +
+      '</a>';
+    }
     panel.innerHTML = '<div class="global-search-count">全书结果 · ' + found.length + ' 条</div>' +
-      (found.length ? found.slice(0, 80).map(function (record) {
-        return '<a class="global-result" href="' + record.href + '">' +
-          '<span class="global-result-lesson">' + escapeHtml(record.type + ' · ' + record.label) + '</span>' +
-          '<span class="global-result-ru">' + escapeHtml(record.ru) + '</span>' +
-          '<span class="global-result-zh">' + escapeHtml(record.zh) + '</span>' +
-          (record.source ? '<span class="global-result-source">' + escapeHtml(record.source) + '</span>' : '') +
-        '</a>';
+      (found.length ? groups.map(function (g) {
+        return '<div class="global-search-count">' + g.type + ' · ' + g.items.length + ' 条</div>' + g.items.slice(0, caps[g.type]).map(itemHtml).join('');
       }).join('') : '<div class="global-search-empty">没有找到，换一个关键词试试。</div>');
   }
 
