@@ -36,6 +36,19 @@ namespace RuZhCards
         {
             // 高 DPI 感知（manifest 里也声明了，这里再兜一层）：不加的话 150% 缩放下整个界面会被位图放大而发虚
             try { SetProcessDpiAwarenessContext(new IntPtr(-4)); } catch (Exception) { }
+            // app.local 是 .local 域名，Windows 会先做 mDNS 解析并超时约 2 秒，导致每次切页都慢。
+            // 直接映射到本机地址，页面内容仍由 WebView2 的虚拟主机映射提供，地址与 localStorage 来源都不变。
+            try
+            {
+                string extra = Environment.GetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS") ?? "";
+                if (extra.IndexOf("host-resolver-rules", StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    Environment.SetEnvironmentVariable(
+                        "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS",
+                        (extra + " --host-resolver-rules=\"MAP app.local 127.0.0.1\"").Trim());
+                }
+            }
+            catch (Exception) { }
             // 高 DPI 感知：manifest 里也声明了，这里再兜一层（150% 缩放下不加会整体发虚）
             // (DPI 感知由 app.manifest 声明)
 

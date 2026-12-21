@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.9.58">
-<link rel="stylesheet" href="changelog.css?v=2.9.58">
-<link rel="stylesheet" href="sidebar.css?v=2.9.58">
+<link rel="stylesheet" href="unit.css?v=2.10.0">
+<link rel="stylesheet" href="changelog.css?v=2.10.0">
+<link rel="stylesheet" href="sidebar.css?v=2.10.0">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -14,7 +14,7 @@
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.9.58'];
+  var files = ['app-v3.css?v=2.10.0'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -41,8 +41,8 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="mobile.css?v=2.9.58">
-<link rel="stylesheet" href="desktop.css?v=2.9.58">
+<link rel="stylesheet" href="mobile.css?v=2.10.0">
+<link rel="stylesheet" href="desktop.css?v=2.10.0">
 </head>
 <body>
 <header class="unit-header">
@@ -50,7 +50,7 @@
     <div class="unit-mark">Я</div>
     <div>
       <h1>俄汉记忆卡</h1>
-      <p>СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</p>
+      <p>СЛОВА · ФРАЗЫ · ПЕРЕВОД · ГРАММАТИКА · 单词词组翻译语法</p>
     </div>
   </div>
   <div class="unit-controls">
@@ -69,10 +69,27 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.9.58</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.10.0</b>。</p>
     </div>
-    <div class="log-current">Beta v2.9.58</div>
+    <div class="log-current">Beta v2.10.0</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.10.0</span>
+      <span class="log-date">2026-12-21</span>
+    </div>
+    <h3 class="log-title">翻译卡上线、语法卡扩充与书3第10课词组，全量重音校对</h3>
+    <ul>
+      <li>新增翻译卡第四板块（书3 共283题：汉译俄与连词成句，含精读/语法两部分，老师答案93题、自译190题）；模块顺序统一为 单词→词组→翻译→语法，支持汉→俄 / 俄→汉 / 俄汉对照三种方向。</li>
+      <li>翻译卡支持挖空答案下划线、同义替换短语下划线、变体并列；详情栏来源统一显示为《大学俄语 3》第X课 · 练习N。</li>
+      <li>语法卡补入老师语法课件（被动形动词、副动词、集合数词等）147题，语法总数198→345，第7课新增记住类动词语法点。</li>
+      <li>新增书3第10课词组卡29张（课件 Урок 10 测验），词组总数393→422、10课；酸辣口味等按课文校正。</li>
+      <li>全量重音校对：修正第1–10课词组卡及语法/变形数据中的错重音、漏标、重音符号格式（如 настоящий、кулинарная、руководитель 等），ё 标注规范化。</li>
+      <li>修复书2单词释义21条 OCR 残留符号；修正桌面端页面切换约2秒延迟（app.local 本地解析）；变形表改为六格齐显并适配窄栏，首页/板块页底部不再裁切。</li>
+      <li>响应式复检 320–1920 九档宽度全部页面无横向溢出；同步更新离线单文件、本地应用与安卓安装包。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -1659,12 +1676,12 @@
 </main>
 </div>
 
-<script src="data/versions.js?v=2.9.58"></script>
-<script src="data/deploy.js?v=2.9.58"></script>
-<script src="changelog-ends.js?v=2.9.58"></script>
-<script src="pwa.js?v=2.9.58"></script>
+<script src="data/versions.js?v=2.10.0"></script>
+<script src="data/deploy.js?v=2.10.0"></script>
+<script src="changelog-ends.js?v=2.10.0"></script>
+<script src="pwa.js?v=2.10.0"></script>
 
-<script src="app-rail.js?v=2.9.58-railfix1"></script>
+<script src="app-rail.js?v=2.10.0-railfix1"></script>
 <script>
 (function(){var es=document.querySelectorAll('.log-entry');if(es.length<=10)return;es.forEach(function(e,i){if(i>=10)e.style.display='none';});var b=document.createElement('button');b.type='button';b.id='logShowAll';b.textContent='显示全部更新记录';b.style.cssText='display:block;margin:18px auto 4px;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--line,#d8ccba);background:#fffdf8;color:var(--accent-deep,#b23a2f);font-size:13px;font-weight:650;cursor:pointer';es[9].after(b);b.addEventListener('click',function(){es.forEach(function(e){e.style.display='';});b.remove();});})();
 </script>

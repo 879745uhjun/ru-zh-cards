@@ -115,10 +115,18 @@
     function table(h,r){
       var head='<tr>'+h.map(function(x){return '<th>'+esc(x)+'</th>';}).join('')+'</tr>';
       var body=r.map(function(row){return '<tr>'+row.map(function(cell,i){return i===0?'<th>'+esc(cell)+'</th>':'<td class="ru">'+esc(cell)+'</td>';}).join('')+'</tr>';}).join('');
-      return '<table class="formtbl">'+head+body+'</table>';
+      return '<div class="formtbl-wrap"><table class="formtbl" lang="ru">'+head+body+'</table></div>';
     }
+    function adjTable(r){
+      var shortG=['','阳','阴','中','复'];
+      return '<div class="form-adj" lang="ru">'+r.map(function(row){
+        var vals=row.slice(1).map(function(cell,i){ return '<span class="fval"><i>'+shortG[i+1]+'</i>'+esc(cell)+'</span>'; }).join('');
+        return '<div class="frow"><b class="fcase">'+esc(row[0])+'</b><div class="fvals">'+vals+'</div></div>';
+      }).join('')+'</div>';
+    }
+    var isAdj = form.k === 'a';
     var html='';
-    if(form.r && form.h) html += table(form.h, form.r);
+    if(form.r && form.h) html += isAdj ? adjTable(form.r) : table(form.h, form.r);
     if(form.p && form.p.r && form.p.h){ html += '<div style="margin-top:10px;font-size:11px;color:#7d7367;font-weight:700;letter-spacing:.04em">过去时</div>' + table(form.p.h, form.p.r); }
     if(form.i) html += '<p style="margin-top:10px;font-size:12px;color:#7d7367">不定式/原形：<span style="font-family:Times New Roman,serif;font-size:16px;color:#1f2a38">'+esc(form.i)+'</span></p>';
     return html || '<p class="empty-note" style="padding:0;text-align:left">这个词条暂无变形表。</p>';

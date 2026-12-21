@@ -25,7 +25,8 @@ const LESSONS = [
   { id: 'lesson6', file: 'data/lesson6.js', key: 'RU_ZH_LESSON6', cards: 45 },
   { id: 'lesson7', file: 'data/lesson7.js', key: 'RU_ZH_LESSON7', cards: 46 },
   { id: 'lesson8', file: 'data/lesson8.js', key: 'RU_ZH_LESSON8', cards: 43 },
-  { id: 'lesson9', file: 'data/lesson9.js', key: 'RU_ZH_LESSON9', cards: 33 }
+  { id: 'lesson9', file: 'data/lesson9.js', key: 'RU_ZH_LESSON9', cards: 33 },
+  { id: 'lesson10', file: 'data/lesson10.js', key: 'RU_ZH_LESSON10', cards: 29 }
 ];
 
 const decks = [];
@@ -68,7 +69,7 @@ GUARD_HTML.forEach(function (file) {
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
 });
 const GUARD_DATA = ['data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js',
-  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/words-b2-data.js', 'data/word-forms.js', 'data/grammar-data.js', 'data/grammar-b2-data.js', 'data/grammar-b1-data.js'];
+  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/lesson10.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/words-b2-data.js', 'data/word-forms.js', 'data/grammar-data.js', 'data/grammar-b2-data.js', 'data/grammar-b1-data.js'];
 GUARD_DATA.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 200 && source.indexOf('window.') !== -1, source.length + 'B');
@@ -246,7 +247,7 @@ check('书2单词页按 book 参数切换', fs.readFileSync(path.join(base, 'wor
 const grammarBook = load('data/grammar-data.js', 'GRAMMAR_BOOK');
 let grammarTotal = 0;
 if (grammarBook && Array.isArray(grammarBook.units)) grammarBook.units.forEach(function (u) { grammarTotal += (u.cards || []).length; });
-check('语法数据 198 题', grammarTotal === 198, String(grammarTotal));
+check('语法数据 345 题', grammarTotal === 345, String(grammarTotal));
 const grammarB2 = load('data/grammar-b2-data.js', 'GRAMMAR_B2_BOOK');
 let grammarB2Total = 0;
 if (grammarB2 && Array.isArray(grammarB2.units)) grammarB2.units.forEach(function (u) { grammarB2Total += (u.cards || []).length; });
@@ -338,9 +339,9 @@ check('浏览器端隐藏全局快捷条且课本本课固定主区', msCss.inde
 check('双端统一：词组与辅助页恒定v3', ['index.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html', 'changelog.html', 'download.html'].every(function (f) {
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('var app = true;') !== -1;
 }));
-check('词组来源映射 441 键', (function () {
+check('词组来源映射 468 键', (function () {
   const m = load('data/phrase-sources.js', 'RU_PHRASE_SOURCES_EXTRA');
-  return !!m && Object.keys(m).length === 441;
+  return !!m && Object.keys(m).length === 468;
 })());
 check('背卡页四档评分与统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('data-grade') !== -1 && fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8').indexOf('.grades4') !== -1);
 check('语法页左栏显示语法主题', fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('u.sections.map(function(s){return s.title;})') !== -1);
@@ -432,5 +433,27 @@ const bookDefault = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
 check('书首页不再有旧的默认开关', bookDefault.indexOf('defaultToggle') === -1);
 check('模块页可回选书页', fs.readFileSync(path.join(base, 'modules.html'), 'utf8').indexOf('home.html?pick=1') !== -1);
 
+check('翻译卡书3数据 283 题', (function () {
+  const T = load('data/translations-b3-data.js', 'RU_TRANSLATIONS_B3');
+  if (!T || !Array.isArray(T.items) || T.items.length !== 283) return false;
+  const ids = new Set(T.items.map(function (i) { return i.id; }));
+  if (ids.size !== 283) return false;
+  if (!T.items.every(function (i) { return i.ru && i.zh && i.l >= 1 && i.l <= 12; })) return false;
+  const lessons = new Set(T.items.map(function (i) { return i.l; }));
+  if (lessons.size !== 12) return false;
+  const teacher = T.items.filter(function (i) { return i.src === 'teacher'; }).length;
+  const order = T.items.filter(function (i) { return i.type === 'order'; }).length;
+  return teacher === 93 && order === 47;
+})());
+check('模块顺序 单词词组翻译语法', ['words.html', 'grammar.html', 'index.html', 'unit.html', 'translations.html'].every(function (f) {
+  const h = fs.readFileSync(path.join(base, f), 'utf8');
+  const iw = h.indexOf('data-mod="words"'), ip = h.indexOf('data-mod="phrase"'), it2 = h.indexOf('data-mod="trans"'), ig = h.indexOf('data-mod="grammar"');
+  return iw > -1 && ip > iw && it2 > ip && ig > it2;
+}));
+check('板块页翻译卡顺序与书3入口', (function () {
+  const h = fs.readFileSync(path.join(base, 'modules.html'), 'utf8');
+  const iw = h.indexOf('id="modWords"'), ip = h.indexOf('id="modPhrase"'), it2 = h.indexOf('id="modTrans"'), ig = h.indexOf('id="modGrammar"');
+  return iw > -1 && ip > iw && it2 > ip && ig > it2 && h.indexOf('translations.html?book=b3') > -1;
+})());
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');
 process.exit(failures ? 1 : 0);

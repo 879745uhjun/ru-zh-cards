@@ -22,6 +22,7 @@
     if (window.RU_ZH_LESSON7) list.push(Object.assign({ id: 'lesson7' }, window.RU_ZH_LESSON7));
     if (window.RU_ZH_LESSON8) list.push(Object.assign({ id: 'lesson8' }, window.RU_ZH_LESSON8));
     if (window.RU_ZH_LESSON9) list.push(Object.assign({ id: 'lesson9' }, window.RU_ZH_LESSON9));
+    if (window.RU_ZH_LESSON10) list.push(Object.assign({ id: 'lesson10' }, window.RU_ZH_LESSON10));
     /* ---- 大学俄语 2 · 11 课 ---- */
     if (window.RU_ZH_B2_LESSON1) list.push(Object.assign({ id: 'b2-1' }, window.RU_ZH_B2_LESSON1));
     if (window.RU_ZH_B2_LESSON2) list.push(Object.assign({ id: 'b2-2' }, window.RU_ZH_B2_LESSON2));

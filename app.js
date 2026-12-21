@@ -23,6 +23,7 @@
   var BUILTIN_LESSON7 = window.RU_ZH_LESSON7;
   var BUILTIN_LESSON8 = window.RU_ZH_LESSON8;
   var BUILTIN_LESSON9 = window.RU_ZH_LESSON9;
+  var BUILTIN_LESSON10 = window.RU_ZH_LESSON10;
   /* 大学俄语 2（11 课）*/
   var BUILTIN_B2_1 = window.RU_ZH_B2_LESSON1;
   var BUILTIN_B2_2 = window.RU_ZH_B2_LESSON2;
@@ -295,7 +296,7 @@
     list.forEach(function (item) {
       if (!item || typeof item !== 'object') return;
       var _kraw = String(item.kind || item.type || '');
-      var kind = _kraw.indexOf('替换') !== -1 ? '替换练习' : (_kraw.indexOf('对话') !== -1 ? '对话' : '课文');
+      var kind = _kraw.indexOf('替换') !== -1 ? '替换练习' : (_kraw.indexOf('对话') !== -1 ? '对话' : (_kraw.indexOf('课件') !== -1 ? '课件' : '课文'));
       var source = {
         book: String(item.book || '新东方大学俄语（3）').trim(),
         unit: String(item.unit || item.lesson || '').trim(),
@@ -641,6 +642,11 @@
       var lesson9 = Object.assign({}, BUILTIN_LESSON9);
       lesson9.id = 'lesson9';
       list.push(lesson9);
+    }
+    if (BUILTIN_LESSON10) {
+      var lesson10 = Object.assign({}, BUILTIN_LESSON10);
+      lesson10.id = 'lesson10';
+      list.push(lesson10);
     }
     if (BUILTIN_B2_1) {
       var b2_1 = Object.assign({}, BUILTIN_B2_1);

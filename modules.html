@@ -76,6 +76,7 @@
   .pagefoot .dot{color:#c8bba7}
   .mod-word .no{background:linear-gradient(150deg,#4f7a5f,#345241)}
   .mod-phrase .no{background:linear-gradient(150deg,#a8362c,#7d251e)}
+  .mod-trans .no{background:linear-gradient(150deg,#3f6d8e,#2c4f6b)}
   .mod-grammar .no{background:linear-gradient(150deg,#8a6a3a,#5f4522)}
   .book.mod-disabled{opacity:.62}
   .book.mod-disabled .foot-line{color:var(--muted)}
@@ -93,8 +94,9 @@
   }
   /* 内容一屏放得下的高度：固定整页，不上下滚动；矮窗口仍可滚动避免截断 */
   @media (min-height:820px) and (min-width:621px){
-    html,body{height:100%;overflow:hidden}
-    .wrap{height:100%;display:flex;flex-direction:column}
+    html{height:100%}
+    body{height:100%;overflow-y:auto}
+    .wrap{min-height:100%;display:flex;flex-direction:column}
   }
   @media (max-height:1040px){
     .wrap{padding-top:18px;padding-bottom:24px}
@@ -106,8 +108,8 @@
     .pagefoot{margin-top:18px}
   }
 </style>
-<link rel="stylesheet" href="mobile.css?v=2.9.58">
-<link rel="stylesheet" href="desktop.css?v=2.9.58">
+<link rel="stylesheet" href="mobile.css?v=2.10.0">
+<link rel="stylesheet" href="desktop.css?v=2.10.0">
 </head>
 <body>
 <div class="wrap">
@@ -116,7 +118,7 @@
     <div class="brand-mark">Я</div>
     <div>
       <div class="brand-name">俄汉记忆卡 <span class="ver" id="verBadge">BETA</span></div>
-      <div class="brand-sub">СЛОВА · ФРАЗЫ · ГРАММАТИКА · 单词词组语法</div>
+      <div class="brand-sub">СЛОВА · ФРАЗЫ · ПЕРЕВОД · ГРАММАТИКА · 单词词组翻译语法</div>
     </div>
     <a class="back-btn" id="modTextsLink" href="texts.html?book=b3">对话和课文</a>
     <a class="back-btn" href="plan.html">学习计划</a>
@@ -125,8 +127,8 @@
 
   <div class="hero">
     <div class="eyebrow">НОВЫЙ ВОСТОК · 学习台</div>
-    <h1>单词、词组、语法，一处学习</h1>
-    <p>围绕《大学俄语》整理三类卡片：单词看重音与变形，词组按课本背诵，语法做挖空与规则巩固。都在同一个应用里，进度保存在本机。</p>
+    <h1>单词、词组、翻译、语法，一处学习</h1>
+    <p>围绕《大学俄语》整理四类卡片：单词看重音与变形，词组按课本背诵，翻译做汉译俄与连词成句，语法做挖空与规则巩固。都在同一个应用里，进度保存在本机。</p>
   </div>
 
   <div class="section-head" id="modulesSection">
@@ -159,6 +161,16 @@
       <div class="stats" id="modPhraseStats"><div class="stat"><b>701</b><span>词组 PHRASES</span></div><div class="stat"><b>2</b><span>课本 BOOKS</span></div><div class="stat"><b>21</b><span>课 LESSONS</span></div></div>
       <div class="foot-line"><span id="modPhraseFoot">进入词组</span> <span class="arr" aria-hidden="true">→</span></div>
     </a>
+    <a class="book mod-trans" id="modTrans" href="translations.html?book=b3">
+      <div class="book-top">
+        <div class="no">П</div>
+        <div><div class="t">翻译</div><div class="ru">ПЕРЕВОД · 汉译俄与连词成句</div></div>
+        <span class="chip" id="modTransChip" style="border-color:#c3d5e2;color:#2f5a77;background:#eef4f8">已接入</span>
+      </div>
+      <p class="desc" id="modTransDesc">大学俄语 3 课本翻译题与连词成句：汉译俄 / 俄汉翻面对照，精读与语法两部分。</p>
+      <div class="stats" id="modTransStats"><div class="stat"><b>283</b><span>题 ITEMS</span></div><div class="stat"><b>44</b><span>练习 EXERCISES</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
+      <div class="foot-line"><span id="modTransFoot">进入翻译</span> <span class="arr" aria-hidden="true">→</span></div>
+    </a>
     <a class="book mod-grammar" id="modGrammar" href="grammar.html?book=b3">
       <div class="book-top">
         <div class="no">Г</div>
@@ -166,7 +178,7 @@
         <span class="chip" id="modGrammarChip" style="border-color:#e4d6bc;color:#7a5a2f;background:#faf5ea">已接入</span>
       </div>
       <p class="desc" id="modGrammarDesc">按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。</p>
-      <div class="stats" id="modGrammarStats"><div class="stat"><b>198</b><span>题 ITEMS</span></div><div class="stat"><b>24</b><span>语法点 POINTS</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
+      <div class="stats" id="modGrammarStats"><div class="stat"><b>345</b><span>题 ITEMS</span></div><div class="stat"><b>24</b><span>语法点 POINTS</span></div><div class="stat"><b>12</b><span>课 LESSONS</span></div></div>
       <div class="foot-line"><span id="modGrammarFoot">进入语法</span> <span class="arr" aria-hidden="true">→</span></div>
     </a>
   </div>
@@ -184,8 +196,8 @@
 
 </div>
 
-<script src="data/versions.js?v=2.9.58"></script>
-<script src="check-update.js?v=2.9.58"></script>
+<script src="data/versions.js?v=2.10.0"></script>
+<script src="check-update.js?v=2.10.0"></script>
 <script>
 (function () {
   'use strict';
@@ -194,15 +206,18 @@
   var MODS = {
     b3:{name:'大学俄语 3',
       words:{on:1,href:'words.html?book=b3',chip:'已接入',desc:'大学俄语 3 生词：逐词重音、词性释义、课文例句高亮，并保留变格 / 变位表。',stats:[['1022','词条 WORDS'],['888','例句 EXAMPLES'],['12','课 LESSONS']],foot:'进入单词'},
-      phrase:{on:1,href:'index.html?deck=lesson1',chip:'已接入',desc:'大学俄语 3 词组与句子，俄汉对照与互测。直达第 1 课背卡页，页内可切课。',stats:[['393','卡片 CARDS'],['9','课 LESSONS'],['36','篇课文 TEXTS']],foot:'进入词组'},
-      grammar:{on:1,href:'grammar.html?book=b3',chip:'已接入',desc:'按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。',stats:[['198','题 ITEMS'],['24','语法点 POINTS'],['12','课 LESSONS']],foot:'进入语法'}},
+      phrase:{on:1,href:'index.html?deck=lesson1',chip:'已接入',desc:'大学俄语 3 词组与句子，俄汉对照与互测。直达第 1 课背卡页，页内可切课。',stats:[['422','卡片 CARDS'],['10','课 LESSONS'],['36','篇课文 TEXTS']],foot:'进入词组'},
+      trans:{on:1,href:'translations.html?book=b3',chip:'已接入',desc:'大学俄语 3 课本翻译题与连词成句：汉译俄 / 俄汉翻面对照，精读与语法两部分。',stats:[['283','题 ITEMS'],['44','练习 EXERCISES'],['12','课 LESSONS']],foot:'进入翻译'},
+      grammar:{on:1,href:'grammar.html?book=b3',chip:'已接入',desc:'按语法点组织的挖空练习：先做题，再看规则、解析与易错点，巩固课本语法。',stats:[['345','题 ITEMS'],['24','语法点 POINTS'],['12','课 LESSONS']],foot:'进入语法'}},
     b2:{name:'大学俄语 2',
       words:{on:1,href:'words.html?book=b2',chip:'已接入',desc:'大学俄语 2 生词：附录 СЛОВАРЬ 重建 859 词（12 课），逐词重音与释义。',stats:[['859','词条 WORDS'],['12','课 LESSONS']],foot:'进入单词'},
       phrase:{on:1,href:'index.html?deck=b2-1',chip:'已接入',desc:'大学俄语 2 核心短语卡（docx 词组表 308 条）：直达第 1 课背卡页，页内可切课。',stats:[['308','卡片 CARDS'],['12','课 LESSONS']],foot:'进入词组'},
+      trans:{on:0,chip:'暂未收录',desc:'翻译卡目前仅收录大学俄语 3，书2 暂未接入。',stats:[['0','题 ITEMS']],foot:'暂未收录'},
       grammar:{on:1,href:'grammar.html?book=b2',chip:'已接入',desc:'大学俄语 2 语法挖空：例句摘自各课语法课件，先填空再看规则与出处。',stats:[['86','题 ITEMS'],['24','语法点 POINTS'],['12','课 LESSONS']],foot:'进入语法'}},
     b1:{name:'大学俄语 1',
       words:{on:1,href:'words.html?book=b1',chip:'已接入',desc:'大学俄语 1 生词：附录 СЛОВАРЬ 711 词（第1–17课，И–Я + А–И），逐词重音与释义。',stats:[['711','词条 WORDS'],['17','课 LESSONS']],foot:'进入单词'},
       phrase:{on:0,chip:'整理中',desc:'大学俄语 1 词组尚未做成卡片，等卡片做好后开放。',stats:[['—','卡片 CARDS'],['18','课 LESSONS']],foot:'词组整理中'},
+      trans:{on:0,chip:'暂未收录',desc:'翻译卡目前仅收录大学俄语 3，书1 暂未接入。',stats:[['0','题 ITEMS']],foot:'暂未收录'},
       grammar:{on:1,href:'grammar.html?book=b1',chip:'已接入',desc:'大学俄语 1 语法挖空：例句摘自各课语法节，先填空再看规则与出处。',stats:[['162','题 ITEMS'],['18','课 LESSONS']],foot:'进入语法'}}
   };
   function applyBook(key){
@@ -212,7 +227,7 @@
     var _mt=document.getElementById('modTextsLink'); if(_mt) _mt.href='texts.html?book='+key;
     var n=document.getElementById('selBookName'); if(n) n.textContent='· '+m.name;
     var sub=document.getElementById('modSub'); if(sub) sub.textContent='当前：'+m.name+'。没接入的模块会标“整理中”，不可进入。';
-    [['Words','words'],['Phrase','phrase'],['Grammar','grammar']].forEach(function(pair){
+    [['Words','words'],['Phrase','phrase'],['Trans','trans'],['Grammar','grammar']].forEach(function(pair){
       var card=document.getElementById('mod'+pair[0]); if(!card) return;
       var cfg=m[pair[1]];
       if(cfg.on){card.setAttribute('href',cfg.href);card.classList.remove('mod-disabled');}else{card.setAttribute('href','#');card.classList.add('mod-disabled');}
