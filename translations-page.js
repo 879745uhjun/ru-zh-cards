@@ -157,11 +157,6 @@
       + '<p style="margin:0;font-family:Times New Roman,Cambria,serif;font-size:17px;line-height:1.75;color:#1f2a38">'+renderRu(it)
       + ' <button type="button" class="tts-btn" data-tts-text="'+esc(plainRu(it.ru))+'" aria-label="朗读答案">🔊</button></p>';
     if(it.zhFull){ html += '<p style="margin:12px 0 4px;font-size:11px;font-weight:700;color:#7d7367;letter-spacing:.04em">中文译文</p><p style="margin:0;font-size:15px;line-height:1.7;color:#1f2a38">'+esc(it.zhFull)+'</p>'; }
-    var restVars = (Array.isArray(it.variants) ? it.variants : []).filter(function(v){ return !(v && typeof v==='object' && typeof v.s1==='number' && v.s2>v.s1); });
-    if(restVars.length){
-      html += '<p style="margin:12px 0 4px;font-size:11px;font-weight:700;color:#7d7367;letter-spacing:.04em">同义替换</p>'
-        + restVars.map(function(v){ return '<p style="margin:0 0 6px;font-family:Times New Roman,Cambria,serif;font-size:16px;line-height:1.65;color:#344150">'+(v && typeof v==='object' ? (v.from==='整句' ? '整句同义：'+accentize(v.to) : '把「'+esc(v.from)+'」换成「'+accentize(v.to)+'」') : accentize(String(v)))+'</p>'; }).join('');
-    }
     return html;
   }
   function renderWordList(){
@@ -189,7 +184,6 @@
     if(m){ m.className='w-meaning '+(visible?'':'hidden'); m.title=visible?'':'点击显示答案'; }
     var v=document.getElementById('variantsBox');
     if(v){ v.className='tr-variants'+(visible?'':' hidden'); v.title=visible?'':'翻面后显示同义替换'; }
-    var stp=document.getElementById('synTip'); if(stp && !visible) stp.style.display='none';
     var hint=document.querySelector('.w-hint');
     if(hint) hint.innerHTML = both ? '俄汉对照显示中 · <kbd>1</kbd>-<kbd>4</kbd> 评分并下一张 · <kbd>←</kbd><kbd>→</kbd> 切换' : (state.show?'<kbd>1</kbd>-<kbd>4</kbd> 评分并下一张 · <kbd>空格</kbd> 隐藏/显示 · <kbd>←</kbd><kbd>→</kbd> 切换':'点击答案或按 <kbd>空格</kbd> / 按钮显示答案');
     var rb=document.getElementById('revealBtn'); if(rb){ rb.innerHTML = both ? '俄汉对照' : (state.show?'隐藏答案':'显示答案')+' <kbd>空格</kbd>'; rb.disabled = both; }
@@ -209,19 +203,17 @@
       ? '<p class="w-meaning '+(visible?'':'hidden')+'" id="meaning" title="'+(visible?'':'点击显示中文')+'">'+esc(it.zh||'')+'</p>'
       : '<p class="w-meaning '+(visible?'':'hidden')+'" id="meaning" style="font-family:Times New Roman,Cambria,serif;font-size:clamp(19px,4vw,30px);line-height:1.5" title="'+(visible?'':'点击显示答案')+'">'+renderRu(it)+'</p>';
     var variantsHtml='';
-    var restVarsCard = (Array.isArray(it.variants) ? it.variants : []).filter(function(v){ return !(v && typeof v==='object' && typeof v.s1==='number' && v.s2>v.s1); });
+    var restVarsCard = (Array.isArray(it.variants) ? it.variants : []);
     if(restVarsCard.length){
       variantsHtml = '<div class="tr-variants'+(visible?'':' hidden')+'" id="variantsBox" title="'+(visible?'':'翻面后显示同义替换')+'">'
         + '<p class="tr-variant-lab">同义替换</p>'
-        + restVarsCard.map(function(v){ return '<p class="tr-variant">'+(v && typeof v==='object' ? (v.from==='整句' ? '整句同义：'+accentize(v.to) : '把「'+esc(v.from)+'」换成「'+accentize(v.to)+'」') : accentize(String(v)))+'</p>'; }).join('')
+        + restVarsCard.map(function(v){ var txt=(v && typeof v==='object') ? String(v.to||'') : String(v); return '<p class="tr-variant">'+accentize(txt)+'</p>'; }).join('')
         + '</div>';
     }
-    var synTip = partialVariants(it).length ? '<p class="tr-syn-tip" id="synTip" style="display:none"></p>' : '';
     return '<p style="margin:0 0 2px"><button type="button" class="tts-btn" data-tts-text="'+esc(plainRu(it.ru))+'" aria-label="朗读俄语答案">🔊 朗读</button></p>'
       + frontHtml
       + backHtml
       + (it.zhFull ? '<p class="tr-zhfull">中文：'+esc(it.zhFull)+'</p>' : '')
-      + synTip
       + variantsHtml
       + '<p class="w-hint">'+(both?'俄汉对照显示中 · <kbd>1</kbd>-<kbd>4</kbd> 评分并下一张 · <kbd>←</kbd><kbd>→</kbd> 切换':(state.show?'<kbd>1</kbd>-<kbd>4</kbd> 评分并下一张 · <kbd>空格</kbd> 隐藏/显示 · <kbd>←</kbd><kbd>→</kbd> 切换':'点击答案或按 <kbd>空格</kbd> / 按钮显示答案'))+'</p>';
   }
@@ -258,19 +250,58 @@
     document.getElementById('deckTag').textContent='第 '+state.lesson+' 课 · 翻译';
     document.getElementById('counter').textContent=(state.index+1)+' / '+list.length + (state.scope==='dueAll' ? '（全库待复习）' : (list.length!==total ? '（筛选自 '+total+'）' : ''));
     document.getElementById('pagerPos').textContent=(state.index+1)+' / '+list.length;
+    var _nb=document.getElementById('nextBtn');
+    if(_nb) _nb.title=(state.scope==='lesson' && !state.q && state.index===list.length-1 && state.lesson<LESSONS.length) ? ('本课结束，继续到：第 '+(state.lesson+1)+' 课') : '';
     document.getElementById('progBar').style.width=((state.index+1)/list.length*100)+'%';
     document.getElementById('cardBody').innerHTML = renderCard(it);
     var m=document.getElementById('meaning'); if(m) m.addEventListener('click', function(){ state.show=!state.show; renderCardOnly(); });
-    document.querySelectorAll('#cardBody .tr-syn').forEach(function(sp){ sp.addEventListener('click', function(ev){ ev.stopPropagation(); var tip=document.getElementById('synTip'); if(!tip) return; var alt=sp.getAttribute('data-alt')||''; var same=(tip.getAttribute('data-cur')===alt && tip.style.display!=='none'); tip.textContent=same?'':'同义替换：'+alt; tip.setAttribute('data-cur', alt); tip.style.display=same?'none':'block'; }); });
     renderWordList();
     document.getElementById('exBox').innerHTML = renderDetail(it);
     var rb=document.getElementById('revealBtn'); if(rb){ var _both=state.dir==='both'; rb.innerHTML = _both ? '俄汉对照' : (state.show?'隐藏答案':'显示答案')+' <kbd>空格</kbd>'; rb.disabled = _both; }
   }
-  function next(delta){ var list=state.queue; if(!list.length) return; state.index=(state.index+delta+list.length)%list.length; state.show=false; render(); }
+  function showNextLessonDialog(nextLesson){
+    return new Promise(function(resolve){
+      var wrap=document.createElement('div');
+      wrap.className='tr-dialog';
+      wrap.innerHTML='<div class="tr-dialog-backdrop" data-cancel></div>'
+        +'<section class="tr-dialog-panel" role="dialog" aria-modal="true" aria-label="下一课">'
+        +'<h3>下一课</h3>'
+        +'<p>「第 '+state.lesson+' 课」已结束，要接着看「第 '+nextLesson+' 课」吗？</p>'
+        +'<div class="tr-dialog-foot">'
+        +'<button type="button" class="w-btn" data-cancel>留在本课</button>'
+        +'<button type="button" class="w-btn primary" data-ok>继续到第 '+nextLesson+' 课</button>'
+        +'</div></section>';
+      document.body.appendChild(wrap);
+      var closed=false;
+      function close(ok){ if(closed) return; closed=true; document.removeEventListener('keydown', onKey, true); if(wrap.parentNode) wrap.parentNode.removeChild(wrap); resolve(ok); }
+      function onKey(e){
+        if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(false); }
+        else if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); close(true); }
+      }
+      wrap.addEventListener('click', function(e){
+        if(e.target.closest('[data-ok]')) close(true);
+        else if(e.target.closest('[data-cancel]')) close(false);
+      });
+      document.addEventListener('keydown', onKey, true);
+      var ok=wrap.querySelector('[data-ok]'); if(ok) setTimeout(function(){ ok.focus(); }, 20);
+    });
+  }
+  function next(delta, userNav){
+    var list=state.queue; if(!list.length) return;
+    if(delta>0 && userNav && state.index===list.length-1 && state.scope==='lesson' && !state.q && state.lesson<LESSONS.length){
+      var nextLesson=state.lesson+1;
+      showNextLessonDialog(nextLesson).then(function(ok){
+        if(!ok) return;
+        state.lesson=nextLesson; state.index=0; state.show=false; buildQueue(); render();
+      });
+      return;
+    }
+    state.index=(state.index+delta+list.length)%list.length; state.show=false; render();
+  }
   function grade(g){ var list=state.queue; if(!list.length) return; setGrade(list[state.index].id,g); if(state.scope==='due' || state.scope==='new' || state.scope==='dueAll'){ buildQueue(); state.show=false; render(); } else { next(1); } }
 
-  document.getElementById('prevBtn').addEventListener('click', function(){ next(-1); });
-  document.getElementById('nextBtn').addEventListener('click', function(){ next(1); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ next(-1, true); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ next(1, true); });
   document.getElementById('revealBtn').addEventListener('click', function(){ state.show=!state.show; renderCardOnly(); });
   document.getElementById('scopeSel').addEventListener('change', function(e){ state.scope=e.target.value; saveGSet({scope:state.scope}); state.index=0; state.show=false; buildQueue(); render(); });
   document.getElementById('shuffleChk').addEventListener('change', function(e){ state.shuffle=e.target.checked; saveGSet({shuffle:state.shuffle}); state.index=0; buildQueue(); render(); });
@@ -283,7 +314,7 @@
     if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'||e.target.isContentEditable)) return;
     if(e.key===' '){ e.preventDefault(); state.show=!state.show; renderCardOnly(); }
     else if(e.key==='ArrowLeft'){ next(-1); }
-    else if(e.key==='ArrowRight'){ next(1); }
+    else if(e.key==='ArrowRight'){ next(1, true); }
     else if(e.key>='1'&&e.key<='4'){ grade(Number(e.key)); }
   });
 

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eee7db">
 <title>翻译 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="styles.css?v=2.10.0">
-<link rel="stylesheet" href="unit.css?v=2.10.0">
-<link rel="stylesheet" href="app-v3.css?v=2.10.0">
+<link rel="stylesheet" href="styles.css?v=2.10.1">
+<link rel="stylesheet" href="unit.css?v=2.10.1">
+<link rel="stylesheet" href="app-v3.css?v=2.10.1">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
@@ -77,14 +77,14 @@ table.formtbl td.ru{font-family:"Times New Roman",Cambria,serif;font-size:16px;c
 @media (max-width:980px){.w-layout{grid-template-columns:1fr}.w-detail{grid-template-columns:1fr}.w-extra{grid-template-columns:1fr}.w-word{font-size:48px}.w-stats{width:100%}}
 </style>
 
-<link rel="stylesheet" href="cards.css?v=2.10.0">
-<link rel="stylesheet" href="module-switch.css?v=2.10.0">
+<link rel="stylesheet" href="cards.css?v=2.10.1">
+<link rel="stylesheet" href="module-switch.css?v=2.10.1">
 <style>
   #exBox p{font-size:14px!important}
 </style>
-<link rel="stylesheet" href="mobile.css?v=2.10.0">
-<link rel="stylesheet" href="desktop.css?v=2.10.0">
-<link rel="stylesheet" href="global-search.css?v=2.10.0">
+<link rel="stylesheet" href="mobile.css?v=2.10.1">
+<link rel="stylesheet" href="desktop.css?v=2.10.1">
+<link rel="stylesheet" href="global-search.css?v=2.10.1">
 <style>
 #cardBody .w-word{font-size:clamp(20px,2.6vw,27px) !important;}
 #cardBody .w-word.tr-order-front{font-size:clamp(18px,2.4vw,26px) !important;}
@@ -97,6 +97,15 @@ table.formtbl td.ru{font-family:"Times New Roman",Cambria,serif;font-size:16px;c
 .tr-syn-tip{margin:8px 0 0;font-size:14px;color:#b23a2f;text-align:center;font-family:"Times New Roman",Cambria,serif}
 #exBox .tr-syn{text-decoration:underline;text-decoration-style:dotted;text-decoration-color:#b23a2f;text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}
 #cardBody .tr-zhfull{font-size:16px;color:#6a5f52;text-align:center;margin-top:10px;line-height:1.6}
+
+/* 下一课确认弹窗 */
+.tr-dialog{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:18px}
+.tr-dialog-backdrop{position:absolute;inset:0;background:rgba(25,20,15,.42)}
+.tr-dialog-panel{position:relative;width:min(420px,100%);background:var(--paper,#fffdf8);border:1px solid var(--line,#e2d6c3);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.22);padding:20px 20px 16px}
+.tr-dialog-panel h3{margin:0 0 8px;font:650 16px/1.35 "Noto Serif SC","Songti SC",serif;color:#1f2a38}
+.tr-dialog-panel p{margin:0 0 16px;font-size:14px;line-height:1.75;color:#5f574c}
+.tr-dialog-foot{display:flex;gap:10px;justify-content:flex-end}
+.tr-dialog-foot .w-btn{flex:none}
 </style>
 </head>
 <body>
@@ -188,12 +197,12 @@ table.formtbl td.ru{font-family:"Times New Roman",Cambria,serif;font-size:16px;c
     </aside>
   </div>
 </main>
-<script src="translations-page.js?v=2.10.0"></script>
-<script src="global-search.js?v=2.10.0"></script>
-<script src="keys-help.js?v=2.10.0"></script>
-<script src="tts.js?v=2.10.0"></script>
-<script src="data/versions.js?v=2.10.0"></script>
-<script src="check-update.js?v=2.10.0"></script>
-<script src="pwa.js?v=2.10.0"></script>
+<script src="translations-page.js?v=2.10.1"></script>
+<script src="global-search.js?v=2.10.1"></script>
+<script src="keys-help.js?v=2.10.1"></script>
+<script src="tts.js?v=2.10.1"></script>
+<script src="data/versions.js?v=2.10.1"></script>
+<script src="check-update.js?v=2.10.1"></script>
+<script src="pwa.js?v=2.10.1"></script>
 </body>
 </html>

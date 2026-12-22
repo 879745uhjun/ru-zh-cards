@@ -24,18 +24,11 @@
   .w-btn { font-size: 13px !important; }
   .chip { font-size: 12.5px !important; }
   .w-word { font-size: clamp(42px, 6vw, 76px) !important; }
-  .word { font-size: clamp(35px, 3.5vw, 50px) !important; }
-  .ru-variant .word { font-size: 24px !important; }
-  .card-body .zh-text { font-size: clamp(24px, 2.4vw, 31px) !important; }
   .w-meaning { font-size: 20px !important; }
   #qText { font-size: 21px !important; line-height: 1.6 !important; }
   .w-pager .w-btn { min-height: 42px !important; }
   .grade { font-size: 15px !important; min-height: 52px !important; }
   /* 单词下方语法注释跟随放大 */
-  .grammar { font-size: 13px !important; max-width: 190px !important; }
-  .grammar .g-case-alt { font-size: 11.5px !important; }
-  .grammar-hint { font-size: 12px !important; }
-  .ru-variant .grammar { font-size: 11px !important; }
   .w-box h3 { font-size: 15.5px !important; }
   .w-box p, .w-box li { font-size: 15.5px !important; line-height: 1.72 !important; }
   table.formtbl td.ru { font-size: 17px !important; }
@@ -66,5 +59,16 @@
   .dl-desc { font-size: 15px !important; }
   .dl-btn { font-size: 15px !important; }
   body.phrase-page #focusModes button { font-size: 12.5px !important; padding: 7px 12px !important; }
+  /* 词组卡：固定上下锚点，切换卡片时俄语/中文/朗读按钮不跟着长短跳动 */
+  body.phrase-page:not(.mode-focus) .card-body{
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    padding-top:calc(112px * var(--fit,1)) !important;
+  }
+  body.phrase-page:not(.mode-focus) .card-body > .ru-block{
+    min-height:calc(230px * var(--fit,1)) !important;
+    align-content:flex-start !important;
+  }
   :focus-visible { outline: 2px solid var(--accent, #b23a2f) !important; outline-offset: 2px !important; }
 }

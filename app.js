@@ -97,6 +97,8 @@
   // ---------- 应用端弹窗（浏览器端继续用原生 confirm / prompt，保持原样） ----------
   function uiDialog(opts) {
     opts = opts || {};
+    // 已有弹窗时不再叠加第二个（避免重复点击“下一课”出现多个弹窗）
+    if (document.querySelector('.ui-dialog')) return Promise.resolve(false);
     var text = opts.text || '';
     var kind = opts.kind || 'confirm';
 
@@ -1689,9 +1691,10 @@
 
   function scaleNeededFor(probe, card, availHeight) {
     probe.innerHTML = buildCardBodyHtml(card);
-    var low = 0.55;
+    // 字号不再无限缩小：最低 0.8，长卡片改为卡内自然滚动，保证词组/中文/语法注释都清晰可读
+    var low = 0.8;
     var high = 1;
-    var best = 0.55;
+    var best = 0.8;
     for (var i = 0; i < 7; i++) {
       var mid = (low + high) / 2;
       probe.style.setProperty('--fit', mid.toFixed(2));
@@ -1792,7 +1795,7 @@
     var scale = deckFitScale();
     card.style.setProperty('--fit', scale.toFixed(2));
     var guard = 0;
-    while (body.scrollHeight > body.clientHeight + 2 && scale > 0.5 && guard < 10) {
+    while (body.scrollHeight > body.clientHeight + 2 && scale > 0.8 && guard < 10) {
       scale -= 0.02;
       card.style.setProperty('--fit', scale.toFixed(2));
       guard++;

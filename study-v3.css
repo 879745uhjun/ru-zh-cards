@@ -59,7 +59,7 @@
 }
 .side-stat span{display:block;margin-top:2px;color:var(--muted);font-size:9.5px;letter-spacing:.06em;}
 .card-body .word{font-size:clamp(34px,3.35vw,50px);}
-.card-body .zh-text{font-size:clamp(22px,2.15vw,29px);}
+.card-body .zh-text{font-size:clamp(21px,1.95vw,26px);}
 .card-body .ru-block{gap:14px 16px;}
 .card-body .grammar-wrap{margin-top:6px;}
 .card-body .zh-wrap{margin-top:16px;padding-top:14px;}
@@ -169,13 +169,13 @@ body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
   font-size:calc(clamp(34px,3.35vw,50px) * var(--fit,1));
 }
 .card-body .grammar{
-  font-size:calc(11.5px * var(--fit,1));
+  font-size:max(11px, calc(12px * var(--fit,1)));
 }
 .card-body .grammar .g-case-alt{
-  font-size:calc(10.5px * var(--fit,1));
+  font-size:max(10px, calc(10.5px * var(--fit,1)));
 }
 .card-body .zh-text{
-  font-size:calc(clamp(22px,2.15vw,29px) * var(--fit,1));
+  font-size:calc(clamp(21px,1.95vw,26px) * var(--fit,1));
 }
 .card-body .ru-block{
   gap:calc(14px * var(--fit,1)) 16px;
@@ -193,10 +193,12 @@ body.mode-focus .toast{background:#f3ebe0;color:#11161d;}
   padding:calc(11px * var(--fit,1)) calc(14px * var(--fit,1));
   font-size:calc(13px * var(--fit,1));
 }
-.card-body .note p{font-size:calc(13px * var(--fit,1));}
+.card-body .note p{font-size:max(11.5px, calc(13px * var(--fit,1)));}
 .card-body .zh-label{
-  font-size:calc(11.5px * var(--fit,1));
+  font-size:max(10px, calc(11.5px * var(--fit,1)));
 }
+.card-body .grammar-hint{font-size:max(10px, calc(11px * var(--fit,1)));}
+.card-body .note-label{font-size:max(10px, calc(10.5px * var(--fit,1)));}
 body.mode-focus .focus-modes{
   display:inline-flex;
   align-items:center;gap:2px;

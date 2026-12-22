@@ -324,3 +324,17 @@ body.quiz-mode .quiz-hud{display:block !important;}
 #focusToggle,
 #fullscreenToggle{display:none;}
 .focus-modes{display:none;}
+
+/* 应用内确认/输入弹窗（app.js uiDialog 动态生成，独立于页面 DOM） */
+.ui-dialog{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.ui-dialog-backdrop{position:absolute;inset:0;background:rgba(25,20,15,.45)}
+.ui-dialog-panel{position:relative;width:min(420px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--paper,#fffdf8);border:1px solid var(--line,#e2d6c3);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.22);padding:20px 20px 16px;color:var(--ink,#1f2a38)}
+.ui-dialog-title{margin:0 0 8px;font:650 17px/1.35 "Noto Serif SC","Songti SC",serif}
+.ui-dialog-text{margin:0 0 16px;font-size:14px;line-height:1.75;color:#5f574c}
+.ui-dialog-input{width:100%;box-sizing:border-box;border:1px solid var(--line,#e2d6c3);border-radius:10px;padding:9px 12px;font-size:14px;margin:-4px 0 14px}
+.ui-dialog-foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.ui-dialog-btn{padding:9px 14px;border-radius:999px;border:1px solid var(--line,#e2d6c3);background:rgba(255,253,248,.65);color:var(--ink,#1f2a38);font-weight:650;font-size:13px}
+.ui-dialog-btn.primary{background:var(--accent,#b23a2f);border-color:var(--accent,#b23a2f);color:#fff}
+.ui-dialog-btn.primary:hover{background:var(--accent-deep,#8f2b23);border-color:var(--accent-deep,#8f2b23)}
+.ui-dialog.is-danger .ui-dialog-btn.primary{background:#8f2b23;border-color:#8f2b23}
+@media (max-width:520px){.ui-dialog{padding:14px}.ui-dialog-panel{padding:16px 14px 12px}.ui-dialog-foot .ui-dialog-btn{flex:1 1 auto;text-align:center}}
