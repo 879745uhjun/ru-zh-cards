@@ -1,4 +1,4 @@
-const CACHE = 'ru-zh-cards-v2.10.2';
+const CACHE = 'ru-zh-cards-v2.10.3';
 const ASSETS = [
   './', './index.html', './home.html', './modules.html', './words.html', './grammar.html', './translations.html', './book.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
   './styles.css', './cards.css', './mobile.css', './desktop.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',

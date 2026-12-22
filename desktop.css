@@ -73,3 +73,67 @@
   }
   :focus-visible { outline: 2px solid var(--accent, #b23a2f) !important; outline-offset: 2px !important; }
 }
+
+/* 平板端（761–1180px 以及 1181–1366px 矮屏）：词组页改为自然滚动两栏布局，卡片不再被压扁 */
+@media (min-width: 761px) and (max-width: 1180px), (min-width: 1181px) and (max-width: 1366px) and (max-height: 900px) {
+  html, body.phrase-page { height: auto !important; overflow: visible !important; }
+  body.phrase-page { display: block !important; }
+  body.phrase-page .ph-main {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 18px 30px !important;
+    overflow: visible !important;
+  }
+  body.phrase-page .w-layout {
+    display: grid !important;
+    grid-template-columns: 240px minmax(0, 1fr) !important;
+    gap: 16px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    align-items: start !important;
+  }
+  body.phrase-page .w-layout > aside.w-panel {
+    position: sticky;
+    top: 68px;
+    align-self: start;
+    max-height: calc(100vh - 86px);
+    overflow: hidden;
+  }
+  body.phrase-page .rail-list { max-height: none !important; overflow-y: auto; }
+  body.phrase-page .w-layout > section { display: block !important; min-width: 0; min-height: 0; }
+  body.phrase-page #card {
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden;
+  }
+  body.phrase-page #cardBody {
+    flex: none !important;
+    min-height: 300px !important;
+    padding: 20px 24px 12px !important;
+    overflow: visible !important;
+  }
+  body.phrase-page #cardBody > * { flex: 0 0 auto !important; }
+  body.phrase-page .card-body > .ru-block {
+    min-height: 150px !important;
+    align-content: center !important;
+  }
+  body.phrase-page .w-detail {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+    overflow: visible !important;
+    padding-right: 0 !important;
+  }
+  body.phrase-page #sourcePanel, body.phrase-page .w-box { max-height: none; }
+  body.phrase-page #phraseList { max-height: 320px; }
+  body.phrase-page .w-card-top, body.phrase-page .card-top { padding-left: 18px; padding-right: 18px; }
+  body.phrase-page .w-pager { padding-left: 18px; padding-right: 18px; }
+  body.phrase-page #gradeRow { padding-left: 18px; padding-right: 18px; }
+}
