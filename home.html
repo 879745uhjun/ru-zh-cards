@@ -177,9 +177,9 @@ try {
     color:#344150;font-size:12.5px;font-weight:600;text-decoration:none}
   .quick-row a:hover{background:#fff;border-color:#dcc0b9}
 </style>
-<link rel="stylesheet" href="version-update.css?v=2.10.3">
-<link rel="stylesheet" href="mobile.css?v=2.10.3">
-<link rel="stylesheet" href="desktop.css?v=2.10.3">
+<link rel="stylesheet" href="version-update.css?v=2.10.4">
+<link rel="stylesheet" href="mobile.css?v=2.10.4">
+<link rel="stylesheet" href="desktop.css?v=2.10.4">
 </head>
 <body>
 <div class="wrap">
@@ -242,34 +242,34 @@ try {
 
 </div>
 
-<script src="data/versions.js?v=2.10.3"></script>
-<script src="check-update.js?v=2.10.3"></script>
-<script src="data/lesson1.js?v=2.10.3"></script>
-<script src="data/lesson2.js?v=2.10.3"></script>
-<script src="data/lesson3.js?v=2.10.3"></script>
-<script src="data/deck.js?v=2.10.3"></script>
-<script src="data/lesson5.js?v=2.10.3"></script>
-<script src="data/lesson6.js?v=2.10.3"></script>
-<script src="data/lesson7.js?v=2.10.3"></script>
-<script src="data/lesson8.js?v=2.10.3"></script>
-<script src="data/lesson9.js?v=2.10.3"></script>
-<script src="data/lesson10.js?v=2.10.3"></script>
-<script src="data/b2lesson1.js?v=2.10.3"></script>
-<script src="data/b2lesson2.js?v=2.10.3"></script>
-<script src="data/b2lesson3.js?v=2.10.3"></script>
-<script src="data/b2lesson4.js?v=2.10.3"></script>
-<script src="data/b2lesson5.js?v=2.10.3"></script>
-<script src="data/b2lesson6.js?v=2.10.3"></script>
-<script src="data/b2lesson7.js?v=2.10.3"></script>
-<script src="data/b2lesson8.js?v=2.10.3"></script>
-<script src="data/b2lesson9.js?v=2.10.3"></script>
-<script src="data/b2lesson10.js?v=2.10.3"></script>
-<script src="data/b2lesson11.js?v=2.10.3"></script>
-<script src="data/b2lesson12.js?v=2.10.3"></script>
-<script src="data/decks-source.js?v=2.10.3"></script>
-<script src="data/sources.js?v=2.10.3"></script>
-<script src="data/extra-texts.js?v=2.10.3"></script>
-<script src="data/deploy.js?v=2.10.3"></script>
+<script src="data/versions.js?v=2.10.4"></script>
+<script src="check-update.js?v=2.10.4"></script>
+<script src="data/lesson1.js?v=2.10.4"></script>
+<script src="data/lesson2.js?v=2.10.4"></script>
+<script src="data/lesson3.js?v=2.10.4"></script>
+<script src="data/deck.js?v=2.10.4"></script>
+<script src="data/lesson5.js?v=2.10.4"></script>
+<script src="data/lesson6.js?v=2.10.4"></script>
+<script src="data/lesson7.js?v=2.10.4"></script>
+<script src="data/lesson8.js?v=2.10.4"></script>
+<script src="data/lesson9.js?v=2.10.4"></script>
+<script src="data/lesson10.js?v=2.10.4"></script>
+<script src="data/b2lesson1.js?v=2.10.4"></script>
+<script src="data/b2lesson2.js?v=2.10.4"></script>
+<script src="data/b2lesson3.js?v=2.10.4"></script>
+<script src="data/b2lesson4.js?v=2.10.4"></script>
+<script src="data/b2lesson5.js?v=2.10.4"></script>
+<script src="data/b2lesson6.js?v=2.10.4"></script>
+<script src="data/b2lesson7.js?v=2.10.4"></script>
+<script src="data/b2lesson8.js?v=2.10.4"></script>
+<script src="data/b2lesson9.js?v=2.10.4"></script>
+<script src="data/b2lesson10.js?v=2.10.4"></script>
+<script src="data/b2lesson11.js?v=2.10.4"></script>
+<script src="data/b2lesson12.js?v=2.10.4"></script>
+<script src="data/decks-source.js?v=2.10.4"></script>
+<script src="data/sources.js?v=2.10.4"></script>
+<script src="data/extra-texts.js?v=2.10.4"></script>
+<script src="data/deploy.js?v=2.10.4"></script>
 <script>
 (function () {
   'use strict';
@@ -399,13 +399,12 @@ try {
   startup.className = 'startup' + (openMode === 'book' && defBook ? ' on' : '');
   startup.innerHTML =
     '<button type="button" class="sw" id="startupSw" aria-pressed="' +
-      (openMode === 'book' && defBook ? 'true' : 'false') + '"' +
-      (defBook ? '' : ' disabled') + '></button>' +
+      (openMode === 'book' && defBook ? 'true' : 'false') + '"></button>' +
     '<span class="startup-txt">启动时直接进入默认课本的板块选择' +
-      (defBook ? '：<b>' + bookName(defBook) + '</b>' : '') +
+      '：<b>' + (defBook ? bookName(defBook) : bookName(selectedBook)) + '</b>' +
       '<small>' + (defBook
         ? '关掉则每次先停在这一页选书；开启后打开直接到默认课本的板块选择页。想回来点板块页的「← 换一本书」。'
-        : '先在上面任意一本书上点「设为默认」，这个开关才会生效。') + '</small></span>';
+        : '开启时会把当前选中的书设为默认课本，并直接进入它的板块选择页。') + '</small></span>';
   document.getElementById('books').insertAdjacentElement('afterend', startup);
 
   document.getElementById('books').addEventListener('click', function (e) {
@@ -428,10 +427,18 @@ try {
   });
 
   startup.addEventListener('click', function () {
-    if (!defBook) return;
-    var next = (openMode === 'book') ? 'home' : 'book';
-    try { localStorage.setItem(MODE_KEY, next); } catch (e) {}
-    location.reload();
+    // 已开启时点击关闭；未开启时确保有默认书（没有就用当前选中的书）并直接进入板块页
+    if (openMode === 'book' && readDef()) {
+      try { localStorage.setItem(MODE_KEY, 'home'); } catch (e) {}
+      location.reload();
+      return;
+    }
+    var key = readDef() || selectedBook || 'b3';
+    try {
+      localStorage.setItem(DEF_KEY, key);
+      localStorage.setItem(MODE_KEY, 'book');
+    } catch (e) {}
+    location.href = 'modules.html?book=' + encodeURIComponent(key);
   });
 
   var V = window.RU_ZH_VERSIONS || {};
@@ -480,7 +487,7 @@ try {
   }catch(e){}
 })();
 </script>
-<script src="version-update.js?v=2.10.3"></script>
-<script src="pwa.js?v=2.10.3"></script>
+<script src="version-update.js?v=2.10.4"></script>
+<script src="pwa.js?v=2.10.4"></script>
 </body>
 </html>
