@@ -338,3 +338,15 @@ body.quiz-mode .quiz-hud{display:block !important;}
 .ui-dialog-btn.primary:hover{background:var(--accent-deep,#8f2b23);border-color:var(--accent-deep,#8f2b23)}
 .ui-dialog.is-danger .ui-dialog-btn.primary{background:#8f2b23;border-color:#8f2b23}
 @media (max-width:520px){.ui-dialog{padding:14px}.ui-dialog-panel{padding:16px 14px 12px}.ui-dialog-foot .ui-dialog-btn{flex:1 1 auto;text-align:center}}
+
+/* 词组卡隐藏状态（俄→汉 / 汉→俄 未显示答案时） */
+.hide-slot{margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 16px;max-width:520px;text-align:center;color:var(--ink-soft,#344150)}
+.hide-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--accent-soft,#f2ddd8);color:var(--accent,#b23a2f);flex:none}
+.hide-icon svg{width:34px !important;height:34px !important;display:block}
+.hide-copy{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hide-title{font:650 15px/1.4 "Noto Serif SC","Songti SC",serif;color:var(--ink,#1e2a37)}
+.hide-sub{margin:0;font-size:12px;line-height:1.65;color:var(--muted,#8b8072)}
+.reveal-btn{margin-top:2px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#d8ccba);background:rgba(255,253,248,.75);border-radius:999px;padding:8px 16px;font:600 12.5px "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink,#1e2a37);cursor:pointer}
+.reveal-btn:hover{background:#fff;border-color:#c9b79f}
+.reveal-btn kbd{font-family:var(--mono,Consolas,monospace);font-size:10px;border:1px solid rgba(0,0,0,.15);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted,#8b8072);background:transparent}
+@media (max-width:760px){.hide-slot{padding:14px 10px;gap:8px}.hide-icon{width:52px;height:52px;border-radius:15px}.hide-icon svg{width:28px !important;height:28px !important}.hide-title{font-size:14px}.hide-sub{font-size:11.5px}}

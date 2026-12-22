@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.10.5",
+  "current": "2.10.6",
   "versions": [
+    {
+      "version": "2.10.6",
+      "label": "Beta v2.10.6",
+      "date": "2026-12-22",
+      "items": [
+        "俄→汉 / 汉→俄 未显示答案时，遮罩占位图标不再以超大 SVG 裸露显示；恢复纸感样式：圆形浅底图标（34px）、隐藏标题与提示、显示按钮，桌面与手机尺寸协调。"
+      ]
+    },
     {
       "version": "2.10.5",
       "label": "Beta v2.10.5",
