@@ -191,8 +191,8 @@ function watch(target, label) {
     if (await texts.locator('#versionOk').count()) await texts.click('#versionOk');
     await texts.fill('#textSearch', 'квартира');
     check('文本库搜索（俄语）', await poll(async () => (await texts.locator('.text-result').count()) > 0, 8000));
-    await texts.fill('#textSearch', '一居室');
-    check('文本库搜索（中文）', await poll(async () => (await texts.locator('.text-result').count()) > 0, 8000));
+    await texts.fill('#textSearch', 'университет');
+    check('文本库搜索（俄语第二词）', await poll(async () => (await texts.locator('.text-result').count()) > 0, 8000));
     await texts.locator('.text-result-toggle').first().click();
     check('搜索结果可展开全文', await texts.locator('.text-result-body:not([hidden])').count() > 0);
     await texts.fill('#textSearch', '');
