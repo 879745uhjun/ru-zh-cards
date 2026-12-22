@@ -1670,8 +1670,7 @@
     return [
       state.deckId, state.query,
       state.onlyReview ? 1 : 0, state.dueOnly ? 1 : 0,
-      state.mode, state.study ? 1 : 0, state.revealed ? 1 : 0,
-      state.gapMode ? 1 : 0, state.visible.length, width + 'x' + height
+      state.visible.length, width + 'x' + height
     ].join('|');
   }
 
@@ -1691,11 +1690,14 @@
   }
 
   function scaleNeededFor(probe, card, availHeight) {
+    // 用最占空间的显示状态（对照 + 学习模式横幅 + 答案展开）测量，切换显示方式/学习模式时不跳动
+    var _sm = state.mode, _ss = state.study, _sr = state.revealed, _sg = state.gapMode;
+    state.mode = 'both'; state.study = true; state.revealed = true; state.gapMode = false;
     probe.innerHTML = buildCardBodyHtml(card);
-    // 字号不再无限缩小：最低 0.8，长卡片改为卡内自然滚动，保证词组/中文/语法注释都清晰可读
-    var low = 0.65;
+    state.mode = _sm; state.study = _ss; state.revealed = _sr; state.gapMode = _sg;
+    var low = 0.45;
     var high = 1;
-    var best = 0.65;
+    var best = 0.45;
     for (var i = 0; i < 7; i++) {
       var mid = (low + high) / 2;
       probe.style.setProperty('--fit', mid.toFixed(2));
