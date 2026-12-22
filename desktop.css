@@ -64,11 +64,12 @@
     display:flex !important;
     flex-direction:column !important;
     justify-content:flex-start !important;
-    padding-top:calc(112px * var(--fit,1)) !important;
+    padding-top:calc(108px * var(--fit,1)) !important;
   }
+  body.phrase-page:not(.mode-focus) .card-body > *{flex:0 0 auto !important}
   body.phrase-page:not(.mode-focus) .card-body > .ru-block{
-    min-height:calc(230px * var(--fit,1)) !important;
-    align-content:flex-start !important;
+    min-height:calc(315px * var(--fit,1)) !important;
+    align-content:center !important;
   }
   :focus-visible { outline: 2px solid var(--accent, #b23a2f) !important; outline-offset: 2px !important; }
 }
