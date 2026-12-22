@@ -65,6 +65,7 @@
     flex-direction:column !important;
     justify-content:flex-start !important;
     padding-top:calc(108px * var(--fit,1)) !important;
+    overflow-y:hidden !important;
   }
   body.phrase-page:not(.mode-focus) .card-body > *{flex:0 0 auto !important}
   body.phrase-page:not(.mode-focus) .card-body > .ru-block{

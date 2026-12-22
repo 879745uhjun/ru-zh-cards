@@ -1772,6 +1772,7 @@
     }
     if (_fitCache.sig === fitSignature()) {
       card.style.setProperty('--fit', _fitCache.scale.toFixed(2));
+      scheduleFit();
       return;
     }
     card.style.setProperty('--fit', '1');
@@ -1796,7 +1797,7 @@
     var scale = deckFitScale();
     card.style.setProperty('--fit', scale.toFixed(2));
     var guard = 0;
-    while (body.scrollHeight > body.clientHeight + 2 && scale > 0.65 && guard < 10) {
+    while (body.scrollHeight > body.clientHeight + 2 && scale > 0.45 && guard < 24) {
       scale -= 0.02;
       card.style.setProperty('--fit', scale.toFixed(2));
       guard++;
