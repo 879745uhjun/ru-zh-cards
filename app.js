@@ -1528,7 +1528,8 @@
   function grammarHtml(word) {
     var labels = word.grammar || [];
     if (!labels.length) {
-      return '<span class="grammar-wrap"><span class="grammar"><span class="g-empty">—</span></span></span>';
+      // 没有语法注释的词不再显示占位横线
+      return '';
     }
     var inner = labels.map(function (label) {
       var safe = String(label).split(/\s*·\s*/).map(function (part) {

@@ -68,7 +68,7 @@
   }
   body.phrase-page:not(.mode-focus) .card-body > *{flex:0 0 auto !important}
   body.phrase-page:not(.mode-focus) .card-body > .ru-block{
-    min-height:calc(315px * var(--fit,1)) !important;
+    min-height:calc(240px * var(--fit,1)) !important;
     align-content:center !important;
   }
   :focus-visible { outline: 2px solid var(--accent, #b23a2f) !important; outline-offset: 2px !important; }
