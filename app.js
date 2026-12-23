@@ -1640,9 +1640,6 @@
   function buildCardBodyHtml(card) {
     var body = '';
     var ruVisible = state.mode !== 'zh' || state.revealed;
-    if (state.study && ruVisible) {
-      body += '<div class="study-banner">学习模式：点击单词查看该词语法' + (card.note ? ' · 语法提示已隐藏' : '') + '</div>';
-    }
     if (state.mode === 'zh') {
       body += zhHtml(card, true);
       if (state.revealed) body += ruHtml(card, false);

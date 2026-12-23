@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.10.8",
+  "current": "2.10.9",
   "versions": [
+    {
+      "version": "2.10.9",
+      "label": "Beta v2.10.9",
+      "date": "2026-12-23",
+      "items": [
+        "学习模式下不再在卡片顶部显示「学习模式：点击单词查看该词语法」横幅；点击单词查看语法的功能保持不变，卡片更清爽。"
+      ]
+    },
     {
       "version": "2.10.8",
       "label": "Beta v2.10.8",

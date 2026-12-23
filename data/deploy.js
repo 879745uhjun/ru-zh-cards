@@ -2,9 +2,9 @@
    app 由 build-version-data.js 自动同步成当前版本；web 只在真正上线后手动或由发布方改。
    更新日志页面据此标注「本端是否有这条更新」。 */
 window.RU_ZH_DEPLOY = {
-  "app": "2.10.8",
+  "app": "2.10.9",
   "web": "2.10.8",
-  "appAt": "2026-12-22",
+  "appAt": "2026-12-23",
   "webAt": "2026-12-22",
   "counts": {
     "words": 2592,
