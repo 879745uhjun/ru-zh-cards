@@ -1772,7 +1772,8 @@
     }
     if (_fitCache.sig === fitSignature()) {
       card.style.setProperty('--fit', _fitCache.scale.toFixed(2));
-      scheduleFit();
+      // 同步把超长卡片再缩到能完整显示，避免先按大字号绘制、下一帧再缩小造成跳动
+      fitCard();
       return;
     }
     card.style.setProperty('--fit', '1');
@@ -1780,7 +1781,7 @@
       var scale = deckFitScale();
       var el = $('#card');
       if (el) el.style.setProperty('--fit', scale.toFixed(2));
-      scheduleFit();
+      fitCard();
     });
   }
 
