@@ -1692,9 +1692,10 @@
     state.mode = 'both'; state.study = true; state.revealed = true; state.gapMode = false;
     probe.innerHTML = buildCardBodyHtml(card);
     state.mode = _sm; state.study = _ss; state.revealed = _sr; state.gapMode = _sg;
-    var low = 0.45;
+    // 整课基准缩放不低于 0.78（字号不至于过小）；个别超长卡片再由 fitCard 单独缩小到能完整显示
+    var low = 0.78;
     var high = 1;
-    var best = 0.45;
+    var best = 0.78;
     for (var i = 0; i < 7; i++) {
       var mid = (low + high) / 2;
       probe.style.setProperty('--fit', mid.toFixed(2));
