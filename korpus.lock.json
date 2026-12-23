@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/879745uhjun/korpus",
+  "revision": "dc45dcf546d98828a9b28854480baeaf99f6b1f3",
+  "exporter": "tools/export_ru_zh_cards.py",
+  "output": "data",
+  "ownedByRuZhCards": [
+    "data/versions.js",
+    "data/deploy.js",
+    "data/decks-source.js",
+    "data/text-search.js",
+    "data/text-search-b1.js",
+    "data/text-search-b2.js"
+  ]
+}

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.10.11">
-<link rel="stylesheet" href="changelog.css?v=2.10.11">
-<link rel="stylesheet" href="sidebar.css?v=2.10.11">
+<link rel="stylesheet" href="unit.css?v=2.11.0">
+<link rel="stylesheet" href="changelog.css?v=2.11.0">
+<link rel="stylesheet" href="sidebar.css?v=2.11.0">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -14,7 +14,7 @@
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.10.11'];
+  var files = ['app-v3.css?v=2.11.0'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -41,8 +41,8 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="mobile.css?v=2.10.11">
-<link rel="stylesheet" href="desktop.css?v=2.10.11">
+<link rel="stylesheet" href="mobile.css?v=2.11.0">
+<link rel="stylesheet" href="desktop.css?v=2.11.0">
 </head>
 <body>
 <header class="unit-header">
@@ -69,10 +69,24 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.10.11</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.11.0</b>。</p>
     </div>
-    <div class="log-current">Beta v2.10.11</div>
+    <div class="log-current">Beta v2.11.0</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.11.0</span>
+      <span class="log-date">2026-12-23</span>
+    </div>
+    <h3 class="log-title">内容源切换到 korpus monorepo</h3>
+    <ul>
+      <li>俄语内容数据改由 korpus 导出生成并随仓库提交：新增 korpus.lock.json 固定来源版本，npm run korpus:sync 可从 korpus 重新生成 data/；ru-zh-cards 保留前端、PWA、桌面/安卓壳与版本部署数据。</li>
+      <li>单词与变形表更新：书1 711 词、书2 858 词、书3 1019 词；有例句的词书1 706、书2 827、书3 1000，并移除 4 条残片。</li>
+      <li>词组与来源同步：修正约 10 处重音和 4 处错字，约 25 条课文原句来源恢复显示；课文、翻译、语法卡内容同步 korpus。</li>
+      <li>check-site 的计数断言与变形表检查改为适配复数词（часы、брюки）和名词化形容词（курсовая）。学习进度键不变；4 张更正俄文的词组卡会重新开始。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -1806,12 +1820,12 @@
 </main>
 </div>
 
-<script src="data/versions.js?v=2.10.11"></script>
-<script src="data/deploy.js?v=2.10.11"></script>
-<script src="changelog-ends.js?v=2.10.11"></script>
-<script src="pwa.js?v=2.10.11"></script>
+<script src="data/versions.js?v=2.11.0"></script>
+<script src="data/deploy.js?v=2.11.0"></script>
+<script src="changelog-ends.js?v=2.11.0"></script>
+<script src="pwa.js?v=2.11.0"></script>
 
-<script src="app-rail.js?v=2.10.11-railfix1"></script>
+<script src="app-rail.js?v=2.11.0-railfix1"></script>
 <script>
 (function(){var es=document.querySelectorAll('.log-entry');if(es.length<=10)return;es.forEach(function(e,i){if(i>=10)e.style.display='none';});var b=document.createElement('button');b.type='button';b.id='logShowAll';b.textContent='显示全部更新记录';b.style.cssText='display:block;margin:18px auto 4px;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--line,#d8ccba);background:#fffdf8;color:var(--accent-deep,#b23a2f);font-size:13px;font-weight:650;cursor:pointer';es[9].after(b);b.addEventListener('click',function(){es.forEach(function(e){e.style.display='';});b.remove();});})();
 </script>

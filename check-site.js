@@ -231,7 +231,7 @@ check('全站资源引用引号闭合', (function () {
 
 // ---- 单词/语法页与统一进度、位置保存 ----
 const wordsBook = load('data/words-data.js', 'RU_WORDS_BOOK');
-check('单词数据 1022 词', !!wordsBook && Array.isArray(wordsBook.items) && wordsBook.items.length === 1022, wordsBook && wordsBook.items ? String(wordsBook.items.length) : 'none');
+check('单词数据 1019 词', !!wordsBook && Array.isArray(wordsBook.items) && wordsBook.items.length === 1019, wordsBook && wordsBook.items ? String(wordsBook.items.length) : 'none');
 check('三本单词 id 全局唯一', [wordsBook, load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK'), load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK')].every(function (b) {
   if (!b || !Array.isArray(b.items)) return false;
   const ids = b.items.map(function (i) { return i.id; });
@@ -239,10 +239,10 @@ check('三本单词 id 全局唯一', [wordsBook, load('data/words-b1-data.js', 
 }));
 const wordsB1 = load('data/words-b1-data.js', 'RU_WORDS_B1_BOOK');
 check('书1单词数据 711 词·17课', !!wordsB1 && Array.isArray(wordsB1.items) && wordsB1.items.length === 711 && Array.isArray(wordsB1.lessons) && wordsB1.lessons.length === 17, wordsB1 && wordsB1.items ? String(wordsB1.items.length) : 'none');
-check('书1单词例句库 441 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 491 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 441);
+check('书1单词例句库 892 条', !!wordsB1 && wordsB1.items.filter(function (i) { return Array.isArray(i.ex) && i.ex.length; }).length === 706 && Array.isArray(wordsB1.bank) && wordsB1.bank.length === 892);
 check('书1单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('data/words-b1-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B1_BOOK') && modulesSrc.includes('words.html?book=b1'));
 const wordsB2 = load('data/words-b2-data.js', 'RU_WORDS_B2_BOOK');
-check('书2单词数据 859 词·12课', !!wordsB2 && Array.isArray(wordsB2.items) && wordsB2.items.length === 859 && Array.isArray(wordsB2.lessons) && wordsB2.lessons.length === 12, wordsB2 && wordsB2.items ? String(wordsB2.items.length) : 'none');
+check('书2单词数据 858 词·12课', !!wordsB2 && Array.isArray(wordsB2.items) && wordsB2.items.length === 858 && Array.isArray(wordsB2.lessons) && wordsB2.lessons.length === 12, wordsB2 && wordsB2.items ? String(wordsB2.items.length) : 'none');
 check('书2单词页按 book 参数切换', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('data/words-b2-data.js') && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('RU_WORDS_B2_BOOK') && modulesSrc.includes('words.html?book=b2'));
 const grammarBook = load('data/grammar-data.js', 'GRAMMAR_BOOK');
 let grammarTotal = 0;
@@ -339,9 +339,9 @@ check('浏览器端隐藏全局快捷条且课本本课固定主区', msCss.inde
 check('双端统一：词组与辅助页恒定v3', ['index.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html', 'changelog.html', 'download.html'].every(function (f) {
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('var app = true;') !== -1;
 }));
-check('词组来源映射 468 键', (function () {
+check('词组来源映射 467 键', (function () {
   const m = load('data/phrase-sources.js', 'RU_PHRASE_SOURCES_EXTRA');
-  return !!m && Object.keys(m).length === 468;
+  return !!m && Object.keys(m).length === 467;
 })());
 check('背卡页四档评分与统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('data-grade') !== -1 && fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8').indexOf('.grades4') !== -1);
 check('语法页左栏显示语法主题', fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('u.sections.map(function(s){return s.title;})') !== -1);
@@ -352,7 +352,7 @@ check('背卡页范围下拉与四档评分', fs.readFileSync(path.join(base, 'i
 check('书1书2单词变形表', (function () {
   const f1 = load('data/words-b1-forms.js', 'RU_WORDS_B1_FORMS');
   const f2 = load('data/words-b2-forms.js', 'RU_WORDS_B2_FORMS');
-  return !!f1 && Object.keys(f1).length === 610 && !!f2 && Object.keys(f2).length === 800;
+  return !!f1 && Object.keys(f1).length === 508 && !!f2 && Object.keys(f2).length === 714;
 })());
 check('动词变位表完整性：人称与过去时格非空、重音至多一处、不定式与词条lemma一致', (function () {
   const strip = s => String(s).replace(/\u0301/g, '');
@@ -397,7 +397,14 @@ check('变形表伪形零检：主格==lemma、形容词阳性四格∈{主格,�
       const f = fm[it.id]; if (!f) return;
       if (f.k === 'v') return; // 动词变位表走下方专属完整性断言
       const pl = plain(it.ru);
-      if (strip(f.r[0][1]).toLowerCase() !== pl) nomBad++;
+      if (f.k === 'a') {
+        if (!f.r[0].slice(1).some(c => strip(c).toLowerCase() === pl)) nomBad++;
+      } else if (f.k === 'n') {
+        const nomCells = f.r[0].slice(1).map(c => strip(c).toLowerCase());
+        if (nomCells.every(c => c !== pl)) nomBad++;
+      } else {
+        if (strip(f.r[0][1]).toLowerCase() !== pl) nomBad++;
+      }
       if (f.k === 'a') { const _acc = strip(f.r[3][1]).toLowerCase(); if (_acc !== strip(f.r[0][1]).toLowerCase() && _acc !== strip(f.r[1][1]).toLowerCase()) accBad++; }
       if (f.k === 'a' && strip(JSON.stringify(f.r)).includes('яго')) yago++;
       if (f.k === 'n' && /[гкх]$/.test(pl) && strip(f.r[1][1]).endsWith('я')) velarJa++;
@@ -405,7 +412,8 @@ check('变形表伪形零检：主格==lemma、形容词阳性四格∈{主格,�
         animChecked++;
         const accSg = strip(f.r[3][1]), genSg = strip(f.r[1][1]), accPl = strip(f.r[3][2]), genPl = strip(f.r[1][2]);
         const aStemOk = /[ая]$/.test(pl); // -a词干阳性（мужчина）单数四格用-у形，复数须=二格
-        if (accPl !== genPl || (!aStemOk && accSg !== genSg)) animBad++;
+        const inCell = (x, cell) => String(cell || '').split('/').map(s => s.trim()).indexOf(x) !== -1;
+        if (!inCell(accPl, genPl) || (!aStemOk && !inCell(accSg, genSg))) animBad++;
       }
     });
   });
