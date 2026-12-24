@@ -139,6 +139,8 @@ function watch(target, label) {
     await page.goto(base + 'modules.html?book=b1');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base + 'words.html?book=b1');
+    await page.click('#revealBtn');
+    await page.click('#filterToggle');
     check('手机导航与评分按钮文字居中', await page.evaluate(() => [...document.querySelectorAll('.module-switch a, .grade')].filter(el => el.offsetWidth).every(el => {
       const range = document.createRange(); range.selectNodeContents(el);
       const text = [...range.getClientRects()].filter(r => r.width > 1), box = el.getBoundingClientRect();
@@ -152,8 +154,9 @@ function watch(target, label) {
       const shapes = [];
       for (const url of ['words.html?book=b3', 'index.html?deck=lesson1', 'grammar.html?book=b3', 'translations.html?book=b3']) {
         await page.goto(base + url);
-        await page.waitForSelector('.segmented button');
-        shapes.push(await page.evaluate(() => ['.module-switch', '#filterToggle', '.segmented', '#searchInput', '.study-tools .global-search-toggle', '#prevBtn', '#nextBtn', '[data-g="1"], [data-grade="1"]', '#cardBody .tts-btn'].map(s => {
+        await page.waitForSelector('.segmented button', { state: 'attached' });
+        await page.evaluate(() => { document.querySelector('#versionOk')?.click(); document.querySelector('#filterToggle').click(); });
+        shapes.push(await page.evaluate(() => ['.module-switch', '#filterToggle', '.segmented', '#searchInput', '.study-tools .global-search-toggle', '#prevBtn', '#nextBtn', '#cardBody .tts-btn'].map(s => {
           const el = document.querySelector(s), c = getComputedStyle(el);
           return s + ' ' + [Math.round(el.getBoundingClientRect().height), c.borderRadius, c.fontSize].join('/');
         }).join('\n')));
@@ -162,6 +165,31 @@ function watch(target, label) {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base + 'words.html?book=b1');
+    /* 默认不画线：首屏只允许复选框和填空横线有边 */
+    for (const url of ['home.html?pick=1', 'words.html?book=b3', 'index.html?deck=lesson1', 'texts.html?book=b3', 'plan.html', 'unit.html?deck=lesson1']) {
+      await page.goto(base + url);
+      await page.waitForTimeout(400);
+      const lines = await page.evaluate(() => {
+        document.querySelector('#versionOk')?.click();
+        const solid = color => { const m = color.match(/[\d.]+/g); return m && (m.length < 4 || +m[3] > .03); };
+        return [...document.querySelectorAll('body *')].filter(el => {
+          const box = el.getBoundingClientRect(), c = getComputedStyle(el);
+          if (box.width < 8 || !box.height || box.top > innerHeight || el.type === 'checkbox' || el.closest('#versionUpdateModal, .grammar-hint') || !el.checkVisibility()) return false;
+          return ['Top', 'Right', 'Bottom', 'Left'].some(s => parseFloat(c['border' + s + 'Width']) && c['border' + s + 'Style'] !== 'none' && solid(c['border' + s + 'Color']));
+        }).map(el => el.id || el.className || el.tagName);
+      });
+      check('首屏没有描边 ' + url, !lines.length, lines.slice(0, 4).join());
+    }
+    /* 专注模式的退出按钮要看得清 */
+    await page.goto(base + 'index.html?deck=lesson1');
+    await page.click('#filterToggle');
+    await page.click('#focusToggle');
+    await page.waitForTimeout(400);
+    check('专注模式退出按钮看得清', await page.evaluate(() => {
+      const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).map(Number); return (r * .3 + g * .6 + b * .1) / 255; };
+      return lum(getComputedStyle(document.querySelector('#focusToggle')).color) > .8 && lum(getComputedStyle(document.body).backgroundColor) < .2 && /, 0\)|transparent/.test(getComputedStyle(document.querySelector('.unit-header')).backgroundColor);
+    }));
+    await page.click('#focusToggle');
     /* 一屏里课名只出现一次 */
     for (const [url, name] of [['unit.html?deck=lesson1', '外貌与性格'], ['index.html?deck=lesson1', '外貌与性格']]) {
       await page.goto(base + url);
@@ -180,6 +208,20 @@ function watch(target, label) {
       return new Set([left('.unit-word'), left('.unit-grammar'), left('.unit-zh-text')]).size === 1;
     })));
     await page.goto(base + 'words.html?book=b1');
+    /* 一屏一件事：没看答案前，除了词就只有返回、选课、更多、朗读、前后翻页和「显示答案」 */
+    for (const url of ['words.html?book=b3', 'grammar.html?book=b3&lesson=2', 'translations.html?book=b3']) {
+      await page.goto(base + url);
+      await page.waitForTimeout(500);
+      const seen = await page.evaluate(() => { document.querySelector('#versionOk')?.click(); return [...document.querySelectorAll('button, a, select, input')].filter(el => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.getBoundingClientRect().top < innerHeight && !el.closest('#versionUpdateModal, #cardBody [data-gap-toggle]')).map(el => el.id || el.className || el.textContent); });
+      check('首屏控件不超过 7 个 ' + url, seen.length <= 7, seen.join());
+      await page.click('#revealBtn');
+      check('看答案后换成评分 ' + url, await page.isVisible('.w-grades') && !await page.isVisible('#revealBtn'));
+    }
+    await page.click('.bar-title');
+    await page.click('#lessonList .w-lesson:nth-child(3)');
+    check('标题里可以选课', (await page.innerText('.bar-title')).includes('第 3 课') && !await page.isVisible('#lessonList'));
+    await page.goto(base + 'words.html?book=b1');
+    await page.click('#filterToggle');
     check('搜索与全书按钮同一行', await page.evaluate(() => Math.abs(document.querySelector('#searchInput').getBoundingClientRect().top - document.querySelector('.study-tools .global-search-toggle').getBoundingClientRect().top) < 3));
     await page.goto(base + 'modules.html?book=b1');
     check('手机上第一册不出现词组入口', !await page.locator('#modPhrase').isVisible() && await page.locator('#modWords').isVisible());
@@ -222,6 +264,7 @@ function watch(target, label) {
     if (await page.locator('#versionOk').count()) await page.click('#versionOk');
     await page.waitForSelector('.card .word', { timeout: 15000 });
 
+    await page.click('#filterToggle');
     await page.fill('#searchInput', 'длинная');
     const ruSearch = await poll(async () => {
       const words = (await page.locator('.card .word').allTextContents()).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -249,6 +292,8 @@ function watch(target, label) {
     }, 5000));
     await page.click('[data-mode="both"]');
     await page.waitForTimeout(500);
+    await page.keyboard.press('Escape');
+    check('Esc 收起设置', !await page.isVisible('#studySheet'));
 
     const before = Number(await page.evaluate(() => document.getElementById('jumpInput')?.value));
     await page.click('#nextBtn');
@@ -329,6 +374,7 @@ function watch(target, label) {
       await page.locator('[data-gap-toggle]').nth(0).click();
       await page.locator('[data-gap-toggle]').nth(2).click();
     }
+    await page.click('#filterToggle');
     await page.click('#gapBtn');
     const blanks = await page.locator('.gap-blank').count();
     check('挖空训练可标记并挖空', chipCount >= 2 && blanks >= 2, 'chips=' + chipCount + ' blanks=' + blanks);
@@ -387,12 +433,14 @@ function watch(target, label) {
     await mp.waitForSelector('.card .word', { timeout: 15000 });
     const overflow = await mp.evaluate(() => ({ scroll: document.documentElement.scrollWidth, inner: window.innerWidth }));
     check('390px 无横向溢出', overflow.scroll <= overflow.inner + 1, overflow.scroll + '>' + overflow.inner);
+    await mp.click('#filterToggle');
     await mp.click('#focusToggle');
     check('手机专注模式保留退出入口', await mp.isVisible('#focusToggle') && (await mp.innerText('#focusToggle')).includes('退出'));
     await mp.click('#focusToggle', { timeout: 3000 });
     check('手机退出专注模式', !(await mp.locator('body.mode-focus').count()));
     await mp.goto(base + 'words.html?book=b1');
     await mp.waitForSelector('.wrow.active', { state: 'attached' });
+    await mp.click('#revealBtn');
     check('默认只显示例句', await mp.isVisible('#exBox') && !await mp.isVisible('#wordList'));
     const playback = await mp.evaluate(() => {
       const spoken = [];
@@ -420,12 +468,13 @@ function watch(target, label) {
     await mp.click('#filterToggle');
     check('第一册语法入口', await mp.isVisible('[data-mod="grammar"]') && (await mp.getAttribute('[data-mod="grammar"]', 'href')).endsWith('book=b1'));
     await mp.check('#shuffleChk');
-    await mp.click('#filterToggle');
+    await mp.keyboard.press('Escape');
     check('收起后显示随机状态', (await mp.innerText('#filterToggle')).includes('随机'));
     const first = await mp.getAttribute('.wrow.active', 'data-id');
     await mp.click('#nextBtn');
     await mp.click('#prevBtn');
     check('乱序前后切换保持顺序', first === await mp.getAttribute('.wrow.active', 'data-id'));
+    await mp.click('#filterToggle');
     await mp.click('[data-global-search]');
     await mp.fill('#searchInput', 'вне́шность');
     const target = mp.locator('.global-result[href*="words.html?book=b3"]').first();
