@@ -5,13 +5,11 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const here = fileURLToPath(new URL('.', import.meta.url)), out = fileURLToPath(new URL('../icons/scenes/', import.meta.url));
-const COVER = 480 / 224, PLATE = 4.2, TRAIN = 46 / 5.6;
+const COVER = 480 / 224;
 /* output, scene, width, samples, ratio, exposure, tile, defines */
 const jobs = [
-  ['emblem', 'emblem', 1024, 700, 1, 1, 240], ['compartment', 'compartment', 2000, 360, 2.1, 1.5, 120, 'CUTOUT=1'],
-  ['train', 'train', 2400, 260, TRAIN, 1, 240], ['train-run', 'train', 2400, 260, TRAIN, 1, 240, 'MOVING=1'], ['track', 'track', 1600, 260, 8, .5, 240],
+  ['emblem', 'emblem', 1024, 700, 1, 1, 240],
   ['neva', 'neva', 1200, 300, COVER, 1.05, 240], ['moscow', 'moscow', 1200, 220, COVER, 2.1, 240],
-  ...[[72, 1.25, 96], [80, .95, 96], [90, 1.15, 96], [36, .9, 24], [140, 1.25, 96], [120, .85, 96]].map(([n, e, t], i) => ['line-' + i, 'line', 1800, n, PLATE, e, t, `STOP=${i},STOPF=${i}.`]),
   ['birches', 'birches', 1080, 44, COVER, .8, 32]
 ];
 const only = process.argv.slice(2);

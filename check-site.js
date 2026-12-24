@@ -151,7 +151,13 @@ const downloadHtml = fs.readFileSync(path.join(base, 'download.html'), 'utf8');
 check('下载页存在且有 Windows 入口', downloadHtml.includes('id="winDownloadBtn"'));
 check('下载页有 macOS 入口', downloadHtml.includes('id="macDownloadBtn"') && downloadHtml.includes('RuZhCards-mac.dmg'));
 /* 品牌页的俄语是招牌，不是教材：不标重音，也不拆字上色 */
-check('品牌页俄语不标重音', ['brand.html', 'railway.js'].every(f => !/\u0301|\\u0301|<em>/.test(fs.readFileSync(path.join(base, f), 'utf8'))));
+{ /* 品牌页写的数量要跟词库一致 */
+  const brand = fs.readFileSync(path.join(base, 'brand.html'), 'utf8'), counts = fs.readFileSync(path.join(base, 'data/deploy.js'), 'utf8');
+  const count = key => (counts.match(new RegExp('"' + key + '": (\\d+)')) || [])[1];
+  check('品牌页数量与词库一致', brand.includes(count('words') + ' 个单词') && brand.includes(count('grammar') + ' 道填空') && brand.includes(count('translations') + ' 道翻译'));
+}
+check('首页封面和品牌页画面都能离线用', ['scenes/birches', 'scenes/neva', 'scenes/moscow', 'film/first-wide', 'film/first-tall', 'film/table-wide', 'film/table-tall'].every(f => fs.existsSync(path.join(base, 'icons', f + '.webp')) && fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes('./icons/' + f + '.webp')));
+check('品牌页俄语不标重音', ['brand.html'].every(f => !/\u0301|\\u0301|<em>/.test(fs.readFileSync(path.join(base, f), 'utf8'))));
 const capitalStress = fs.readdirSync(path.join(base, 'data')).filter(f => f.endsWith('.js') && f !== 'korpus-search.js' &&
   /(?<![А-Яа-яЁё\u0301])[А-ЯЁ]\u0301(?![А-ЯЁ])/.test(fs.readFileSync(path.join(base, 'data', f), 'utf8')));
 check('词首大写字母不标重音', !capitalStress.length, capitalStress.join());

@@ -108,36 +108,31 @@ function watch(target, label) {
     await page.selectOption('#defaultBook', '');
     check('清除默认课本时关闭直接启动', !await page.isChecked('#startupSw'));
 
-    // 品牌页的列车；首页只做工具，不载入氛围画面
-    check('首页不载入品牌画面', !await page.evaluate(() => document.querySelector('.rail-footer') || performance.getEntriesByType('resource').some(e => /compartment|line-|train/.test(e.name))));
+    // 品牌页的短片；首页只做工具，不载入氛围画面
+    check('首页不载入品牌画面', !await page.evaluate(() => performance.getEntriesByType('resource').some(e => /film\//.test(e.name))));
     await page.goto(base + 'brand.html');
+    check('短片放完前没有字', await page.evaluate(() => !document.documentElement.classList.contains('filming') || [...document.querySelectorAll('.masthead, .opening > *')].every(el => getComputedStyle(el).opacity === '0')));
+    check('短片里点不到看不见的按钮', await page.evaluate(() => !document.documentElement.classList.contains('filming') || getComputedStyle(document.querySelector('.start')).pointerEvents === 'none'));
+    await page.mouse.wheel(0, 40);
+    check('滑一下就跳过短片，文字出现', await page.waitForFunction(() => !document.documentElement.classList.contains('filming') && +getComputedStyle(document.querySelector('.start')).opacity > .95, null, { timeout: 6000 }).then(() => true, () => false));
     check('品牌页可进入首页', (await page.getAttribute('.start', 'href')) === 'home.html?pick=1');
-    await page.locator('.rail-view').scrollIntoViewIfNeeded();
-    check('列车自己发车', await page.waitForSelector('.rail-footer.running', { timeout: 6000 }).then(() => true, () => false));
-    await page.click('.rail-still');
-    await page.waitForFunction(() => !document.querySelector('.rail-footer.running'));
-    await page.evaluate(() => localStorage.removeItem('ru-zh-cards-station-v1'));
-    await page.reload();
-    await page.click('.rail-still');
-    check('暂停后画面停住', await page.evaluate(() => getComputedStyle(document.querySelector('.passing')).animationPlayState === 'paused'));
+    /* 开源版 Chromium 不带 H.264，放不了时应停在静止画面 */
+    const plays = await page.evaluate(() => !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"'));
+    if (plays) check('桌前的循环在放', await poll(() => page.evaluate(() => { const v = document.querySelector('.view'); return !v.paused && v.currentTime > 0; }), 6000));
+    if (plays) await page.click('.pause');
+    if (plays) check('暂停后画面停住', await page.evaluate(() => document.querySelector('.view').paused));
     check('俄语重音字体随应用加载', await page.evaluate(() => document.fonts.load('40px "Literata RU"', 'е\u0301').then(f => f.length > 0)));
-    await page.click('.rail-next');
-    await page.click('.rail-train', { force: true });
-    await page.waitForFunction(() => document.querySelector('.rail-status').textContent && !document.querySelector('.rail-footer.running'));
-    check('行驶中重复点击只前进一站', await page.locator('.rail-sign').count() === 1 && (await page.innerText('.rail-sign')).includes('1814'));
-    check('品牌页只有一个主按钮，站名不压画面', await page.evaluate(() => [...document.querySelectorAll('a, button')].filter(el => getComputedStyle(el).backgroundColor === 'rgb(201, 56, 45)').length === 1 && document.querySelector('.rail-sign').getBoundingClientRect().bottom <= document.querySelector('.rail-view').getBoundingClientRect().top + 1));
-    check('到站后换成该站画面', await page.evaluate(() => getComputedStyle(document.querySelector('.rail-plate')).backgroundImage.includes('line-1.webp')));
-    const missing = await page.evaluate(async () => {
-      const files = ['compartment', 'moscow', 'neva', 'birches', 'train', 'train-run', 'track', ...Array.from({ length: 6 }, (_, i) => 'line-' + i)];
-      const bad = await Promise.all(files.map(name => { const image = new Image(); image.src = 'icons/scenes/' + name + '.webp'; return image.decode().then(() => {
-        /* 显卡中途丢上下文会存下一张全黑的图 */
-        const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 40; c.height = 10; g.drawImage(image, 0, 0, 40, 10);
-        const d = g.getImageData(0, 0, 40, 10).data; return d.reduce((sum, v, i) => sum + (i % 4 < 3 ? v : 0), 0) / 1200 > 12 ? '' : name; }, () => name); }));
-      return bad.filter(Boolean);
-    });
-    check('渲染画面齐全', !missing.length, missing.join());
+    check('品牌页只有一个主按钮', await page.evaluate(() => [...document.querySelectorAll('a, button')].filter(el => getComputedStyle(el).backgroundColor === 'rgb(201, 56, 45)').length === 1));
+    await page.locator('.onward').scrollIntoViewIfNeeded();
+    check('滑到最后停在课文，可以开始学习', await poll(() => page.evaluate(() => { const box = document.querySelector('.onward').getBoundingClientRect(); return +getComputedStyle(document.querySelector('.onward')).opacity > .95 && box.bottom <= innerHeight; }), 6000));
+    await page.route('**/*.mp4', route => route.abort());
     await page.reload();
-    check('车站刷新后保留', (await page.innerText('.rail-sign')).includes('1814'));
+    check('短片加载不了时直接看到内容', await page.waitForFunction(() => +getComputedStyle(document.querySelector('.start')).opacity > .95 && !document.querySelector('.pause'), null, { timeout: 6000 }).then(() => true, () => false));
+    await page.unroute('**/*.mp4');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    check('减少动态时直接看到内容，不放短片', await page.evaluate(() => getComputedStyle(document.querySelector('.start')).opacity === '1' && [...document.querySelectorAll('video')].every(v => !v.currentSrc) && !document.querySelector('.pause')));
+    await page.emulateMedia({ reducedMotion: null });
     await page.goto(base + 'modules.html?book=b1');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base + 'words.html?book=b1');

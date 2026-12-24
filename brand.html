@@ -7,29 +7,62 @@
 <title>俄汉记忆卡 · 跟着《大学俄语》学俄语</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="tokens.css?v=2.18.1">
-<link rel="stylesheet" href="icons.css?v=2.18.1">
-<link rel="stylesheet" href="emblem.css?v=2.18.1">
-<link rel="stylesheet" href="railway.css?v=2.18.1">
-<link rel="stylesheet" href="brand.css?v=2.18.1">
+<link rel="stylesheet" href="tokens.css?v=2.19.0">
+<link rel="stylesheet" href="icons.css?v=2.19.0">
+<link rel="stylesheet" href="emblem.css?v=2.19.0">
+<link rel="stylesheet" href="brand.css?v=2.19.0">
+<script>
+/* 短片放完之前不出字；省流量、减少动态时直接停在桌前 */
+(function (d) { var c = navigator.connection || {}; if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !c.saveData && !/2g/.test(c.effectiveType || '')) d.classList.add('filming'); })(document.documentElement);
+</script>
 </head>
 <body data-page="brand">
 <header class="masthead"><a href="home.html?pick=1"><span class="emblem" aria-hidden="true"></span>俄汉记忆卡</a></header>
 <main>
-  <section class="opening">
-    <div class="seat" aria-hidden="true"><div class="cabin">
-      <div class="outside"><div class="passing"><i></i><i></i></div><canvas class="weather"></canvas></div>
-      <img alt="" src="icons/scenes/compartment.webp">
-      <div class="lamplight"></div><canvas class="steam"></canvas>
-    </div></div>
-    <h1 lang="ru">Учим русский</h1>
-    <p>跟着《大学俄语》前三册，背单词、词组和语法。</p>
-    <a class="start" href="home.html?pick=1">开始学习 <span data-icon="arrow-right" aria-hidden="true"></span></a>
-  </section>
-  <section id="railway" aria-label="西伯利亚铁路"></section>
+  <div class="journey">
+    <div class="stage" aria-hidden="true">
+      <div class="picture"><video class="view" muted playsinline loop preload="none"></video><video class="film" muted playsinline preload="none"></video></div>
+      <div class="shade"></div>
+    </div>
+    <section class="opening">
+      <h1 lang="ru">Учим русский</h1>
+      <p>跟着《大学俄语》前三册，背单词、词组和语法。</p>
+      <a class="start" href="home.html?pick=1">开始学习 <span data-icon="arrow-right" aria-hidden="true"></span></a>
+    </section>
+    <section class="chapter"><div>
+      <h2>单词</h2>
+      <p class="ru" lang="ru">поезд</p>
+      <p class="answer">火车，列车</p>
+      <p class="note">2588 个单词，都有重音和释义，变格变位可以直接查。</p>
+    </div></section>
+    <section class="chapter"><div>
+      <h2>词组</h2>
+      <p class="ru" lang="ru">высокоскоростной поезд</p>
+      <p class="answer">高铁</p>
+      <p class="note">按课背常用搭配，俄译汉、汉译俄都能练。</p>
+    </div></section>
+    <section class="chapter"><div>
+      <h2>语法</h2>
+      <p class="ru long" lang="ru">Мы спешили, <span class="blank"><span>боясь</span></span> опоздать на поезд.</p>
+      <p class="answer">我们很着急，因为担心赶不上火车。</p>
+      <p class="note">593 道填空题，每题都讲清楚用的是哪条规则。</p>
+    </div></section>
+    <section class="chapter"><div>
+      <h2>翻译</h2>
+      <p class="zh">我们走得很快，怕赶不上火车。</p>
+      <p class="answer ru long" lang="ru">Мы шли очень быстро, боясь опоздать на поезд.</p>
+      <p class="note">283 道翻译和连词成句，先自己想，再对答案。</p>
+    </div></section>
+    <section class="chapter"><div>
+      <h2>课文</h2>
+      <p class="ru long" lang="ru">Тогда мы закажем вам билет на высокоскоростной поезд.</p>
+      <p class="answer">那我们给您订一张高铁票。</p>
+      <p class="note">背过的词，回到课文和对话里再读一遍。</p>
+      <a class="onward" href="home.html?pick=1">开始学习 <span data-icon="arrow-right" aria-hidden="true"></span></a>
+    </div></section>
+  </div>
 </main>
-<script src="railway.js?v=2.18.1"></script>
-<script src="brand.js?v=2.18.1"></script>
-<script src="pwa.js?v=2.18.1"></script>
+<script src="brand.js?v=2.19.0"></script>
+<script src="pwa.js?v=2.19.0"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
-const CACHE = 'ru-zh-cards-v2.18.1-library';
+const CACHE = 'ru-zh-cards-v2.19.0-library';
 const ASSETS = [
   './', './index.html', './home.html', './brand.html', './modules.html', './words.html', './grammar.html', './translations.html', './book.html', './changelog.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
-  './icons.css', './railway.css', './brand.css', './emblem.css', './theme.css', './railway.js', './brand.js', './data/fonts/literata-cyrillic.woff2', './data/fonts/literata-latin.woff2', './tokens.css', './design.css', './styles.css', './cards.css', './mobile.css', './desktop.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
+  './icons.css', './brand.css', './emblem.css', './theme.css', './brand.js', './data/fonts/literata-cyrillic.woff2', './data/fonts/literata-latin.woff2', './tokens.css', './design.css', './styles.css', './cards.css', './mobile.css', './desktop.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
   './sidebar.css', './module-switch.css', './global-search.css', './version-update.css', './study-v3.css', './app-v3.css',
   './app.js', './check-update.js', './app-rail.js', './unit.js', './plan.js', './sources.js', './texts.js', './global-search.js', './study-ui.js', './page-bar.js', './keys-help.js', './tts.js', './version-update.js', './words-page.js', './grammar-page.js', './translations-page.js',
   './pwa.js', './pwa-install.js', './manifest.webmanifest', './favicon.svg', './favicon.ico',
-  './icons/icon-maskable.png', './icons/scenes/compartment.webp', './icons/scenes/train.webp', './icons/scenes/train-run.webp', './icons/scenes/track.webp', './icons/scenes/line-0.webp', './icons/scenes/line-1.webp', './icons/scenes/line-2.webp', './icons/scenes/line-3.webp', './icons/scenes/line-4.webp', './icons/scenes/line-5.webp',
+  './icons/icon-maskable.png', './icons/film/first-wide.webp', './icons/film/first-tall.webp', './icons/film/table-wide.webp', './icons/film/table-tall.webp', './icons/scenes/birches.webp', './icons/scenes/neva.webp', './icons/scenes/moscow.webp',
   './icons/icon-192.png', './icons/icon-512.png',
   './data/versions.js', './data/deploy.js', './changelog-ends.js', './data/deck.js', './data/lesson1.js', './data/lesson2.js', './data/lesson3.js',
   './data/lesson5.js', './data/lesson6.js', './data/lesson7.js', './data/lesson8.js', './data/lesson9.js', './data/lesson10.js',
@@ -45,6 +45,8 @@ self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   var url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
+  /* 短片分段请求，交给浏览器自己处理；断网时品牌页退回静止画面 */
+  if (/\.mp4$/.test(url.pathname)) return;
   if (event.request.mode === 'navigate') {
     var navFetch;
     try { navFetch = fetch(event.request, { cache: 'no-cache' }); } catch (e) { navFetch = fetch(event.request); }
