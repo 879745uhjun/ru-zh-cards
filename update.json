@@ -1,9 +1,9 @@
 {
   "version": "2.12.0",
-  "generatedAt": "2026-12-24T05:32:15.286Z",
+  "generatedAt": "2026-12-24T05:34:29.284Z",
   "base": "https://879745uhjun.github.io/ru-zh-cards/",
   "fileCount": 127,
-  "totalSize": 10969690,
+  "totalSize": 10969679,
   "files": [
     {
       "path": "app-rail.js",
@@ -32,8 +32,8 @@
     },
     {
       "path": "brand.html",
-      "size": 1868,
-      "sha1": "39baeaf2e74023b6ab3bcfa41d48972211c4e5d2"
+      "size": 1857,
+      "sha1": "4318cf0f4d7d3e5e345319e7ace511b58b8db778"
     },
     {
       "path": "capacitor.config.json",

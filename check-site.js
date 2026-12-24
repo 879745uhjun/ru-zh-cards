@@ -150,10 +150,14 @@ check('首页有随机抽查入口', fs.readFileSync(path.join(base, 'home.html'
 const downloadHtml = fs.readFileSync(path.join(base, 'download.html'), 'utf8');
 check('下载页存在且有 Windows 入口', downloadHtml.includes('id="winDownloadBtn"'));
 check('下载页有 macOS 入口', downloadHtml.includes('id="macDownloadBtn"') && downloadHtml.includes('RuZhCards-mac.dmg'));
-/* 手写的俄语标题也要按词库标重音（曾把 у́чим 标成 учи́м） */
+/* 手写的俄语标题按词库标重音（曾把 у́чим 标成 учи́м）；重音落在大写字母上时不标 */
 const brandTitle = (fs.readFileSync(path.join(base, 'brand.html'), 'utf8').match(/<h1 lang="ru">(.*?)<\/h1>/) || [])[1] || '';
 const stressBook = ['data/words-b1-forms.js', 'data/words-b2-forms.js', 'data/word-forms.js'].map(f => fs.readFileSync(path.join(base, f), 'utf8')).join('\n').toLowerCase();
-const wrongStress = brandTitle.replace(/<[^>]+>/g, '').toLowerCase().split(/\s+/).filter(word => !new RegExp('(^|[^а-яё\u0301])' + word + '(?![а-яё\u0301])').test(stressBook));
+const wrongStress = brandTitle.replace(/<[^>]+>/g, '').split(/\s+/).filter(word => {
+  if (/[А-ЯЁ]\u0301/.test(word)) return true;
+  const marked = /\u0301/.test(word) ? word : word.replace(/^[А-ЯЁ]/, '$&\u0301');
+  return !new RegExp('(^|[^а-яё\\u0301])' + marked.toLowerCase() + '(?![а-яё\\u0301])').test(stressBook);
+});
 check('品牌页俄语标题重音与词库一致', brandTitle && !wrongStress.length, wrongStress.join());
 check('首页有桌面版下载入口', fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('download.html'));
 check('下载页已进 Service Worker 缓存', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes('./download.html'));
