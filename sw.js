@@ -1,7 +1,7 @@
-const CACHE = 'ru-zh-cards-v2.12.2-library';
+const CACHE = 'ru-zh-cards-v2.12.3-library';
 const ASSETS = [
   './', './index.html', './home.html', './brand.html', './modules.html', './words.html', './grammar.html', './translations.html', './book.html', './changelog.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
-  './icons.css', './railway.css', './brand.css', './emblem.css', './theme.css', './railway.js', './tokens.css', './design.css', './styles.css', './cards.css', './mobile.css', './desktop.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
+  './icons.css', './railway.css', './brand.css', './emblem.css', './theme.css', './railway.js', './brand.js', './data/fonts/literata-cyrillic.woff2', './data/fonts/literata-latin.woff2', './tokens.css', './design.css', './styles.css', './cards.css', './mobile.css', './desktop.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
   './sidebar.css', './module-switch.css', './global-search.css', './version-update.css', './study-v3.css', './app-v3.css',
   './app.js', './check-update.js', './app-rail.js', './unit.js', './plan.js', './sources.js', './texts.js', './global-search.js', './study-ui.js', './keys-help.js', './tts.js', './version-update.js', './words-page.js', './grammar-page.js', './translations-page.js',
   './pwa.js', './pwa-install.js', './manifest.webmanifest', './favicon.svg', './favicon.ico',

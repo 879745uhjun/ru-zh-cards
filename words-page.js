@@ -134,7 +134,7 @@
     var html='';
     if(form.r && form.h) html += isAdj ? adjTable(form.r) : table(form.h, form.r);
     if(form.p && form.p.r && form.p.h){ html += '<div style="margin-top:10px;font-size:11px;color:#7d7367;font-weight:700;letter-spacing:.04em">过去时</div>' + table(form.p.h, form.p.r); }
-    if(form.i) html += '<p style="margin-top:10px;font-size:12px;color:#7d7367">不定式/原形：<span style="font-family:Times New Roman,serif;font-size:16px;color:#1f2a38">'+esc(form.i)+'</span></p>';
+    if(form.i) html += '<p style="margin-top:10px;font-size:12px;color:#7d7367">不定式/原形：<span style="font-family:var(--ru);font-size:16px;color:#1f2a38">'+esc(form.i)+'</span></p>';
     return html || '<p class="empty-note" style="padding:0;text-align:left">这个词条暂无变形表。</p>';
   }
   function renderExamples(it){
@@ -152,7 +152,7 @@
           return (p.indexOf(needle)!==-1 || needle.indexOf(p.slice(0,Math.min(4,p.length)))!==-1)?'<span style="color:#b23a2f;font-weight:600">'+w+'</span>':w;
         });
       }
-      return '<p style="margin:0 0 10px;font-family:Times New Roman,Cambria,serif;font-size:17px;line-height:1.75;color:#1f2a38"><span>'+safe+'</span>' + window.speechButton(ex.ru, '朗读例句') + '</p>';
+      return '<p style="margin:0 0 10px;font-family:var(--ru);font-size:17px;line-height:1.75;color:#1f2a38"><span>'+safe+'</span>' + window.speechButton(ex.ru, '朗读例句') + '</p>';
     }).join('');
   }
   function renderWordList(){
@@ -164,7 +164,7 @@
       var active=cur && cur.id===it.id;
       var dot=isDone(it.id)?'#3d7a52':(isDue(it.id)||(rec(it.id)&&rec(it.id).g===1)?'#b23a2f':'#d8cdbb');
       return '<button type="button" class="wrow'+(active?' active':'')+'" aria-current="'+(active?'true':'false')+'" data-id="'+esc(it.id)+'" style="text-align:left;width:100%;min-width:0;cursor:pointer">'
-        +'<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+dot+';margin-right:7px;vertical-align:2px"></span><span style="font:15px/1.2 Times New Roman,serif;color:#1f2a38">'+accentize(it.ru)+'</span>'
+        +'<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+dot+';margin-right:7px;vertical-align:2px"></span><span style="font:15px/1.2 var(--ru);color:#1f2a38">'+accentize(it.ru)+'</span>'
         +'<div style="font-size:11px;color:#7d7367;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(it.zh||'')+'</div></button>';
     }).join('');
     box.querySelectorAll('.wrow').forEach(function(el){ el.addEventListener('click', function(){
@@ -216,7 +216,7 @@
       ? '<p class="w-word" style="font-family:Noto Serif SC,Songti SC,serif;font-size:42px;line-height:1.4">'+esc(it.zh||'')+'</p>'
       : '<p class="w-word">'+accentize(it.ru)+'</p>';
     var backHtml = zh2ru
-      ? '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" style="font-family:Times New Roman,Cambria,serif;font-size:52px" title="'+(state.show?'':'点击显示俄语')+'">'+accentize(it.ru)+'</p>'
+      ? '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" style="font-family:var(--ru);font-size:52px" title="'+(state.show?'':'点击显示俄语')+'">'+accentize(it.ru)+'</p>'
       : '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" title="'+(state.show?'':'点击显示释义')+'">'+esc(it.zh||'')+'</p>';
     document.getElementById('cardBody').innerHTML =
       '<p style="margin:0 0 2px">' + window.speechButton(it.ru, '朗读单词', '朗读') + '</p>'+

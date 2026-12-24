@@ -32,7 +32,7 @@ body .src-meta{font-size:11px;color:var(--muted,#8b8072)}
 body .rail-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;border:0;border-bottom:1px solid #efe7d8;background:none;text-align:left;cursor:pointer}
 body .rail-item:hover{background:#fbf7ef}
 body .rail-item.active{background:#eef5f0}
-body .rail-item .rail-num{width:34px;height:34px;border-radius:10px;background:#f3eee4;border:1px solid #e3d8c6;display:grid;place-items:center;font:700 13px Georgia,serif;color:#6a5f4d;flex:none}
+body .rail-item .rail-num{width:34px;height:34px;border-radius:10px;background:#f3eee4;border:1px solid #e3d8c6;display:grid;place-items:center;font:700 13px var(--ru);color:#6a5f4d;flex:none}
 body .rail-item.active .rail-num{background:#e4efe6;border-color:#c9dbc9;color:#2f6b4f}
 body .rail-item .rail-name{font:600 13px/1.35 "Noto Serif SC","Songti SC",serif;color:var(--ink,#1f2a38);min-width:0}
 body .rail-item .rail-count{margin-left:auto;font-size:11px;color:var(--muted,#8b8072);flex:none}
@@ -49,7 +49,7 @@ body.phrase-page .w-head h2.ph-title{margin:4px 0 0;font:650 22px/1.2 "Noto Seri
 body.phrase-page .w-kicker{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
 body.phrase-page .w-stats{display:flex;gap:10px;flex-wrap:wrap}
 body.phrase-page .w-stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 10px;min-width:72px}
-body.phrase-page .w-stat b{display:block;font:650 16px/1 Georgia,serif;color:var(--ink)}
+body.phrase-page .w-stat b{display:block;font:650 16px/1 var(--ru);color:var(--ink)}
 body.phrase-page .w-stat span{font-size:10px;color:var(--muted);letter-spacing:.04em}
 body.phrase-page .w-layout{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:18px;align-items:stretch;flex:1;min-height:0}
 body.phrase-page .w-panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 24px rgba(31,42,56,.05);overflow:hidden}
@@ -59,7 +59,7 @@ body.phrase-page .rail-list{flex:1;min-height:0;overflow-y:auto;display:block}
 body.phrase-page .rail-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-bottom:1px solid #efe7d8;border-radius:0;background:none;text-align:left;cursor:pointer;box-shadow:none}
 body.phrase-page .rail-item:hover{background:#fbf7ef}
 body.phrase-page .rail-item.active{background:#eef5f0;box-shadow:none;font-weight:400}
-body.phrase-page .rail-num{width:34px;height:34px;border-radius:10px;background:#f3eee4;border:1px solid #e3d8c6;display:grid;place-items:center;font:700 13px/1 Georgia,serif;color:#6a5f4d;flex:none}
+body.phrase-page .rail-num{width:34px;height:34px;border-radius:10px;background:#f3eee4;border:1px solid #e3d8c6;display:grid;place-items:center;font:700 13px/1 var(--ru);color:#6a5f4d;flex:none}
 body.phrase-page .rail-item.active .rail-num{background:#e4efe6;border-color:#c9dbc9;color:#2f6b4f}
 body.phrase-page .rail-text{display:flex;flex-direction:column;min-width:0}
 body.phrase-page .rail-name{font:600 13px/1.35 "Noto Serif SC",serif;color:var(--ink);white-space:normal;overflow:visible;text-overflow:clip}
@@ -106,7 +106,7 @@ body.phrase-page #phraseList{display:grid;grid-template-columns:1fr;gap:8px;flex
 body.phrase-page .ph-item{display:block;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,253,248,.85);border-radius:12px;padding:10px 12px;cursor:pointer}
 body.phrase-page .ph-item:hover{background:#fff}
 body.phrase-page .ph-item.active{background:#fbeeec;border-color:#e0b4ad}
-body.phrase-page .ph-ru{display:block;font-family:"Times New Roman",Cambria,serif;font-size:16px;color:var(--ink)}
+body.phrase-page .ph-ru{display:block;font-family:var(--ru);font-size:16px;color:var(--ink)}
 body.phrase-page .ph-zh{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 body.phrase-page #sideStatsBox{display:none}
 body.phrase-page .hint-row{display:none}
@@ -179,7 +179,7 @@ body.phrase-page:not(:has(.global-sidebar)) .unit-header{top:0!important}
 }
 @media (min-width:761px){
   body.phrase-page .ph-ru{font-size:15px}
-  body.phrase-page .src-text{font-family:"Times New Roman",Cambria,serif;font-size:14px}
+  body.phrase-page .src-text{font-family:var(--ru);font-size:14px}
 }
 @media (max-width:760px){
   body.phrase-page .w-pager{flex-wrap:wrap}

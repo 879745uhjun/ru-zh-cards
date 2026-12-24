@@ -160,7 +160,7 @@
     html += '<p style="margin:12px 0 4px;font-size:11px;font-weight:700;color:#7d7367;letter-spacing:.04em">'+(it.type==='order'?'乱序单词':'中文题干')+'</p>'
       + '<p style="margin:0;font-size:15px;line-height:1.7;color:#1f2a38">'+esc(it.zh||'')+'</p>';
     html += '<p style="margin:12px 0 4px;font-size:11px;font-weight:700;color:#7d7367;letter-spacing:.04em">俄语答案</p>'
-      + '<p style="margin:0;font-family:Times New Roman,Cambria,serif;font-size:17px;line-height:1.75;color:#1f2a38">'+renderRu(it)
+      + '<p style="margin:0;font-family:var(--ru);font-size:17px;line-height:1.75;color:#1f2a38">'+renderRu(it)
       + ' ' + window.speechButton(plainRu(it.ru), '朗读答案') + '</p>';
     if(it.zhFull){ html += '<p style="margin:12px 0 4px;font-size:11px;font-weight:700;color:#7d7367;letter-spacing:.04em">中文译文</p><p style="margin:0;font-size:15px;line-height:1.7;color:#1f2a38">'+esc(it.zhFull)+'</p>'; }
     return html;
@@ -175,7 +175,7 @@
       var dot=isDone(it.id)?'#3d7a52':(isDue(it.id)||(rec(it.id)&&rec(it.id).g===1)?'#b23a2f':'#d8cdbb');
       return '<button type="button" class="wrow'+(active?' active':'')+'" aria-current="'+(active?'true':'false')+'" data-id="'+esc(it.id)+'" style="text-align:left;width:100%;min-width:0;cursor:pointer">'
         +'<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+dot+';margin-right:7px;vertical-align:2px"></span><span style="font-size:13px;color:#1f2a38">'+esc(it.zh||'')+'</span>'
-        +'<div style="font:14px/1.35 Times New Roman,serif;color:#7d7367;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+accentize(it.ru)+'</div></button>';
+        +'<div style="font:14px/1.35 var(--ru);color:#7d7367;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+accentize(it.ru)+'</div></button>';
     }).join('');
     box.querySelectorAll('.wrow').forEach(function(el){ el.addEventListener('click', function(){
       var id=el.getAttribute('data-id'); var idx=state.queue.findIndex(function(x){return x.id===id;});
@@ -203,11 +203,11 @@
     var frontHtml = frontIsRu
       ? '<p class="w-word" style="line-height:1.5">'+renderRu(it)+'</p>'
       : (isOrder
-        ? '<p class="w-word tr-order-front" style="font-family:Times New Roman,Cambria,serif;line-height:1.6">'+esc(it.zh||'')+'</p>'
+        ? '<p class="w-word tr-order-front" style="font-family:var(--ru);line-height:1.6">'+esc(it.zh||'')+'</p>'
         : '<p class="w-word" style="font-family:Noto Serif SC,Songti SC,serif;line-height:1.55">'+esc(it.zh||'')+'</p>');
     var backHtml = ru2zh
       ? '<p class="w-meaning '+(visible?'':'hidden')+'" id="meaning" title="'+(visible?'':'点击显示中文')+'">'+esc(it.zh||'')+'</p>'
-      : '<p class="w-meaning '+(visible?'':'hidden')+'" id="meaning" style="font-family:Times New Roman,Cambria,serif;font-size:clamp(19px,4vw,30px);line-height:1.5" title="'+(visible?'':'点击显示答案')+'">'+renderRu(it)+'</p>';
+      : '<p class="w-meaning '+(visible?'':'hidden')+'" id="meaning" style="font-family:var(--ru);font-size:clamp(19px,4vw,30px);line-height:1.5" title="'+(visible?'':'点击显示答案')+'">'+renderRu(it)+'</p>';
     var variantsHtml='';
     var restVarsCard = (Array.isArray(it.variants) ? it.variants : []);
     if(restVarsCard.length){

@@ -1,4 +1,7 @@
 /* Shared foundations. Keep the app independent of network fonts and external assets. */
+/* iOS 自带的 Georgia 不会把重音符号叠到字母上，会撑出一道缝，所以自带一款俄语字体（Literata，OFL）。 */
+@font-face { font-family: 'Literata RU'; font-weight: 200 900; font-display: swap; src: url(data/fonts/literata-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Literata RU'; font-weight: 200 900; font-display: swap; src: url(data/fonts/literata-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
 @media screen {
   :root {
     --gray-0: #ffffff;
@@ -51,7 +54,7 @@
 
     /* Type roles */
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    --ru: 'Times New Roman', Cambria, Georgia, 'Liberation Serif', serif;
+    --ru: 'Literata RU', 'Times New Roman', Cambria, Georgia, 'Liberation Serif', serif;
     --zh: var(--sans);
     --ru-serif: var(--ru);
     --zh-serif: var(--zh);
@@ -62,7 +65,7 @@
     --type-control: 500 14px/1.4 var(--sans);
     --type-label: 500 13px/1.4 var(--sans);
     --type-meta: 450 12px/1.5 var(--sans);
-    --type-word: 500 clamp(40px, 4.6vw, 68px)/1.25 var(--ru);
+    --type-word: 450 clamp(40px, 4.6vw, 68px)/1.25 var(--ru);
 
     --space-1: 4px;
     --space-2: 8px;

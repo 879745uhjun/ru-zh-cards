@@ -9,8 +9,24 @@ a:focus-visible { outline: 2px solid var(--stress); outline-offset: 4px; border-
 .masthead { position: absolute; z-index: 1; padding-block: 20px; } .masthead a { display: flex; align-items: center; gap: 12px; font: 650 17px/1.3 var(--sans); }
 .emblem { width: 40px; height: 40px; background: var(--emblem) center / contain no-repeat; }
 .opening { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: min(86vh, 58vw); padding-block: 120px 72px; }
-.opening::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(18 16 16 / 84%), rgb(18 16 16 / 46%) 36%, transparent 62%), linear-gradient(transparent 68%, var(--bg)), url(icons/scenes/compartment.webp) 50% 56% / cover; }
-.opening h1 { margin: 0; font: 500 clamp(44px, 5.6vw, 80px)/1.1 var(--ru); letter-spacing: -.015em; }
+.opening::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(18 16 16 / 80%), rgb(18 16 16 / 40%) 34%, transparent 58%), linear-gradient(transparent 68%, var(--bg)); }
+/* 车厢按 2.1:1 铺满开场，--x 决定窄屏裁到哪里；窗外镂空，风景在后面移动 */
+.seat { --x: 50%; position: absolute; z-index: -2; inset: 0; overflow: hidden; container-type: size; }
+.cabin { position: absolute; left: var(--x); top: 56%; width: max(100cqw, 210cqh); aspect-ratio: 2.1; translate: calc(var(--x) * -1) -56%; }
+.cabin > * { position: absolute; } .cabin > img { inset: 0; width: 100%; height: 100%; }
+.outside { left: 12%; top: 0; width: 58%; height: 62%; overflow: hidden; background: #46516f; }
+.passing { position: absolute; inset: 0 auto 0 0; height: 100%; display: flex; filter: brightness(.62) saturate(.9) blur(1.5px); }
+.passing i { flex: none; height: 100%; aspect-ratio: 4.18; background: url(icons/scenes/line-4.webp) 0 0 / 100% 100%; } .passing i + i { transform: scaleX(-1); margin-left: -1px; }
+.weather { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lamplight { left: 64%; top: -8%; width: 42%; height: 92%; background: radial-gradient(closest-side, rgb(255 168 78 / 34%), transparent); mix-blend-mode: screen; opacity: .7; }
+.steam { left: 60%; top: 10%; width: 15%; height: 44%; }
+@media (prefers-reduced-motion: no-preference) {
+  .passing { animation: passing 70s linear infinite; } @keyframes passing { to { transform: translateX(-50%); } }
+  .lamplight { animation: lamp 5s ease-in-out infinite; } @keyframes lamp { 0%, 100% { opacity: .62; } 38% { opacity: .9; } 46% { opacity: .74; } 60% { opacity: .86; } }
+  .cabin > img, .steam, .lamplight { will-change: transform; } .cabin > img { animation: sway 6.5s ease-in-out infinite; } @keyframes sway { 0%, 100% { transform: scale(1.012) translate(0, 0); } 30% { transform: scale(1.012) translate(.12%, .22%); } 65% { transform: scale(1.012) translate(-.14%, -.12%); } }
+  .still :is(.passing, .lamplight, .cabin > img), .offscreen :is(.passing, .lamplight, .cabin > img) { animation-play-state: paused; }
+}
+.opening h1 { margin: 0; font: 450 clamp(44px, 5.6vw, 80px)/1.1 var(--ru); letter-spacing: -.015em; }
 .opening p { margin: 16px 0 28px; font-size: 18px; color: #e6dfd4; }
 .start { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 8px; color: #fff; background: var(--accent); font: 560 16px/1.4 var(--sans); }
 .volumes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-block: 40px 24px; }
@@ -19,6 +35,9 @@ a:focus-visible { outline: 2px solid var(--stress); outline-offset: 4px; border-
 .rail-footer { margin-bottom: 0; }
 @media (hover: hover) and (pointer: fine) { .start:hover { background: #b22f25; } .volumes a:hover b { text-decoration: underline; text-underline-offset: 5px; } }
 @media (max-width: 760px) {
-  .opening { min-height: 78vh; padding-block: 110px 36px; } .opening::before { background: linear-gradient(transparent 34%, rgb(18 16 16 / 80%) 64%, var(--bg)), url(icons/scenes/compartment.webp) 80% 50% / cover; }
-  .volumes { grid-template-columns: 1fr; gap: 28px; }
+  .masthead { padding-block: 16px; }
+  .opening { min-height: min(76svh, 640px); padding-block: 110px 28px; } .opening::before { background: linear-gradient(rgb(18 16 16 / 30%), transparent 20%, transparent 40%, rgb(18 16 16 / 84%) 72%, var(--bg) 96%); }
+  .seat { --x: 69%; bottom: 14%; mask-image: linear-gradient(#000 62%, transparent 96%); -webkit-mask-image: linear-gradient(#000 62%, transparent 96%); }
+  .opening h1 { font-size: clamp(38px, 11vw, 48px); } .opening p { margin: 10px 0 22px; font-size: 16px; text-wrap: pretty; }
+  .volumes { grid-template-columns: 1fr; gap: 28px; padding-block: 20px 0; } .volumes img { margin-bottom: 10px; border-radius: 10px; }
 }

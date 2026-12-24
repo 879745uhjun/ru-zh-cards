@@ -5,7 +5,8 @@ let html = fs.readFileSync(path.join(base, 'index.html'), 'utf8');
 
 // Keep the same asset order as the study page, including its responsive styles.
 function readAsset(file) {
-  return fs.readFileSync(path.join(base, file), 'utf8');
+  return fs.readFileSync(path.join(base, file), 'utf8').replace(/url\((data\/fonts\/[^)]+)\)/g, (_, font) =>
+    'url(data:font/woff2;base64,' + fs.readFileSync(path.join(base, font)).toString('base64') + ')');
 }
 html = html.replace(/<script data-home-redirect>[\s\S]*?<\/script>/, '')
   .replace(/<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g, '')

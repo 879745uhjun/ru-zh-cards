@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.webp': 'image/webp',
+  '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2',
   '.pdf': 'application/pdf', '.webmanifest': 'application/manifest+json'
 };
 
@@ -111,6 +111,15 @@ function watch(target, label) {
     check('首页不载入品牌画面', !await page.evaluate(() => document.querySelector('.rail-footer') || performance.getEntriesByType('resource').some(e => /compartment|line-|train/.test(e.name))));
     await page.goto(base + 'brand.html');
     check('品牌页可进入首页', (await page.getAttribute('.start', 'href')) === 'home.html?pick=1');
+    await page.locator('.rail-view').scrollIntoViewIfNeeded();
+    check('列车自己发车', await page.waitForSelector('.rail-footer.running', { timeout: 6000 }).then(() => true, () => false));
+    await page.click('.rail-still');
+    await page.waitForFunction(() => !document.querySelector('.rail-footer.running'));
+    await page.evaluate(() => localStorage.removeItem('ru-zh-cards-station-v1'));
+    await page.reload();
+    await page.click('.rail-still');
+    check('暂停后画面停住', await page.evaluate(() => getComputedStyle(document.querySelector('.passing')).animationPlayState === 'paused'));
+    check('俄语重音字体随应用加载', await page.evaluate(() => document.fonts.load('40px "Literata RU"', 'е\u0301').then(f => f.length > 0)));
     await page.click('.rail-next');
     await page.click('.rail-train', { force: true });
     await page.waitForFunction(() => document.querySelector('.rail-status').textContent && !document.querySelector('.rail-footer.running'));
@@ -129,6 +138,16 @@ function watch(target, label) {
     check('车站刷新后保留', (await page.innerText('.rail-sign')).includes('1814'));
     await page.goto(base + 'modules.html?book=b1');
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + 'words.html?book=b1');
+    check('手机导航与评分按钮文字居中', await page.evaluate(() => [...document.querySelectorAll('.module-switch a, .grade')].filter(el => el.offsetWidth).every(el => {
+      const range = document.createRange(); range.selectNodeContents(el);
+      const text = [...range.getClientRects()].filter(r => r.width > 1), box = el.getBoundingClientRect();
+      const left = Math.min(...text.map(r => r.left)) - box.left, right = box.right - Math.max(...text.map(r => r.right));
+      const top = Math.min(...text.map(r => r.top)) - box.top, bottom = box.bottom - Math.max(...text.map(r => r.bottom));
+      return Math.abs(left - right) < 4 && Math.abs(top - bottom) < 5;
+    })));
+    check('搜索与全书按钮同一行', await page.evaluate(() => Math.abs(document.querySelector('#searchInput').getBoundingClientRect().top - document.querySelector('.study-tools .global-search-toggle').getBoundingClientRect().top) < 3));
+    await page.goto(base + 'modules.html?book=b1');
     check('手机上第一册不出现词组入口', !await page.locator('#modPhrase').isVisible() && await page.locator('#modWords').isVisible());
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(base + 'download.html');

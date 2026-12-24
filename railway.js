@@ -1,4 +1,4 @@
-/* 品牌页页脚列车：点一次开一站。画面由 scenes/ 的着色器渲染，动效用浏览器原生能力，离线可用。 */
+/* 品牌页页脚列车：自动逐站行驶，也可以点着开。画面由 scenes/ 的着色器渲染，动效用浏览器原生能力，离线可用。 */
 (function () {
   'use strict';
   var STATION_KEY = 'ru-zh-cards-station-v1';
@@ -35,7 +35,7 @@
       '<canvas class="rail-air" aria-hidden="true"></canvas>' +
       '<div class="rail-sign"></div></div>' +
       '<div class="rail-earth"><div class="rail-route"><button class="rail-next" type="button"><span></span><span data-icon="arrow-right" aria-hidden="true"></span></button>' +
-      '<ol aria-hidden="true">' + STATIONS.map(function () { return '<li></li>'; }).join('') + '</ol><span class="rail-status" role="status"></span></div></div>';
+      '<ol aria-hidden="true">' + STATIONS.map(function () { return '<li></li>'; }).join('') + '</ol><button class="rail-still" type="button" aria-pressed="false" aria-label="暂停动画"></button><span class="rail-status" role="status"></span></div></div>';
     foot.replaceWith(root);
     root.querySelector('.rail-earth').append(foot);
 
@@ -61,15 +61,17 @@
     describe();
 
     /* 发车：远景横向拉成动态模糊，换景后再收回来。只动 transform 和 opacity。 */
-    function depart() {
+    function depart(byHand) {
       if (running) return;
+      clearTimeout(timer);
       var from = index;
       index = (index + 1) % STATIONS.length;
       write(STATION_KEY, String(index));
       function arrive() {
         picture(now, index);
         describe();
-        q('.rail-status').textContent = '到站：' + plain(STATIONS[index].ru) + ' ' + STATIONS[index].zh;
+        /* 自动行驶时不打扰读屏 */
+        if (byHand) q('.rail-status').textContent = '到站：' + plain(STATIONS[index].ru) + ' ' + STATIONS[index].zh;
       }
       if (reduced.matches || !root.animate) { arrive(); return; }
       running = true;
@@ -94,10 +96,28 @@
         sign.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.23,1,.32,1)' });
         root.classList.remove('running');
         running = false;
+        plan(DWELL);
       }, function () { root.classList.remove('running'); running = false; });
     }
-    train.addEventListener('click', depart);
-    next.addEventListener('click', depart);
+    train.addEventListener('click', function () { depart(true); });
+    next.addEventListener('click', function () { depart(true); });
+
+    /* 自己开：看得见就停一会儿再走；切到后台、滑走或按暂停就等着 */
+    var DWELL = 4500, timer = 0, watched = false, still = false, stop = q('.rail-still');
+    function plan(delay) {
+      clearTimeout(timer);
+      if (watched && !still && !running && !document.hidden && !reduced.matches) timer = setTimeout(function () { depart(false); }, delay);
+    }
+    stop.hidden = reduced.matches;
+    stop.addEventListener('click', function () {
+      still = !still;
+      document.documentElement.classList.toggle('still', still);
+      stop.setAttribute('aria-pressed', still);
+      stop.setAttribute('aria-label', still ? '继续播放动画' : '暂停动画');
+      document.dispatchEvent(new Event('motionchange'));
+      plan(600);
+    });
+    document.addEventListener('visibilitychange', function () { plan(1500); });
 
     /* 蒸汽与落雪：离开视野就停 */
     var canvas = q('.rail-air'), ink = canvas.getContext('2d');
@@ -153,6 +173,10 @@
         fit(); last = 0; frame = requestAnimationFrame(draw);
         new Image().src = plate((index + 1) % STATIONS.length);
       }).observe(root);
+      new IntersectionObserver(function (entries) {
+        watched = entries[entries.length - 1].isIntersecting;
+        plan(1600);
+      }, { threshold: .4 }).observe(q('.rail-view'));
     }
   }
 
