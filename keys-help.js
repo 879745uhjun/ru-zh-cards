@@ -25,7 +25,7 @@
     var html = '<h2>键盘快捷键</h2><div class="kh-sub">输入框里打字时快捷键不生效；按 ? 随时打开本页。</div>';
     html += row('空格', '显示 / 隐藏答案');
     html += row('← →', '上一张 / 下一张');
-    html += row('1 – 4', '四档评分（忘了 / 模糊 / 记得 / 轻松），评完自动下一张');
+    html += row('1 – 4', '四档评分（忘了 / 模糊 / 记得 / 轻松），'+(phrase?'再按同一档可取消':'评完自动下一张'));
     if (phrase) {
       html += row('M', '标记：已掌握');
       html += row('R', '标记：需复习');
@@ -46,19 +46,32 @@
     modal.addEventListener('click', function (ev) { if (ev.target === modal) close(); });
     var btn = modal.querySelector('#khClose');
     if (btn) btn.addEventListener('click', close);
-    if (btn) btn.focus();
   }
-  function open() { if (!modal) build(); modal.style.display = ''; }
-  function close() { if (modal) modal.style.display = 'none'; }
+  var returnFocus;
+  function open() {
+    returnFocus = document.activeElement;
+    if (!modal) build();
+    modal.style.display = '';
+    modal.querySelector('#khClose').focus();
+  }
+  function close() {
+    modal.style.display = 'none';
+    if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+  }
   function isTyping(e) {
     var t = e.target;
     return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal && modal.style.display !== 'none') { close(); return; }
+    if (modal && modal.style.display !== 'none') {
+      e.stopPropagation();
+      if (e.key === 'Tab') e.preventDefault();
+      if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); close(); }
+      return;
+    }
     if (e.key === '?' && !isTyping(e) && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault();
-      if (modal && modal.style.display !== 'none') close(); else open();
+      open();
     }
   }, true);
   function injectButton() {
@@ -68,7 +81,8 @@
     b.type = 'button';
     b.className = 'unit-btn';
     b.id = 'keysHelpBtn';
-    b.textContent = '快捷键';
+    b.setAttribute('aria-label', '键盘快捷键');
+    b.innerHTML = '<span data-icon="keyboard" aria-hidden="true"></span> 快捷键';
     b.title = '键盘快捷键（?）';
     b.addEventListener('click', function () { open(); });
     host.appendChild(b);

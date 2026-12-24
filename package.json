@@ -1,9 +1,11 @@
 {
   "name": "ru-zh-cards",
-  "version": "2.11.0",
+  "version": "2.12.0",
   "private": true,
   "description": "俄汉记忆卡 — 大学俄语单词/词组/语法记忆卡（网页 + 桌面 + 安卓）",
   "scripts": {
+    "icons:build": "node scripts/build-icons.mjs",
+    "scenes:build": "node scenes/build.mjs",
     "android:prepare": "node scripts/prepare-android.mjs",
     "android:sync": "node scripts/prepare-android.mjs && npx cap sync android",
     "android:debug": "node scripts/prepare-android.mjs && npx cap sync android && cd android && gradlew.bat assembleDebug",
@@ -14,6 +16,7 @@
     "@capacitor/core": "^9.2.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0"
+    "@capacitor/cli": "^9.2.0",
+    "kubai-icons": "0.33.1"
   }
 }

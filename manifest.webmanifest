@@ -5,8 +5,8 @@
   "start_url": "./home.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ece4d7",
-  "theme_color": "#b23a2f",
+  "background_color": "#f6f4f1",
+  "theme_color": "#f6f4f1",
   "lang": "zh-CN",
   "icons": [
     {
@@ -17,8 +17,13 @@
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [

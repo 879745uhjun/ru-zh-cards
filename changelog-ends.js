@@ -66,7 +66,7 @@
       var cls = 'end-chip ' + (ok ? 'ok' : 'no') + (end === mine ? ' is-mine' : '');
       var title = label + (ends[end] ? ' v' + ends[end] : '') + (ok ? ' 已包含这一版' : ' 还没有这一版');
       return '<span class="' + cls + '" title="' + title + '">' +
-        (end === mine ? '本端·' : '') + label + ' ' + (ok ? '✓' : '✗') + '</span>';
+        (end === mine ? '本端·' : '') + label + ' ' + (ok ? '<span data-icon="check" aria-hidden="true"></span>' : '<span data-icon="x" aria-hidden="true"></span>') + '</span>';
     }
 
     var row = document.createElement('div');

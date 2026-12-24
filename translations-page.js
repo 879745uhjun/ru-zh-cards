@@ -103,8 +103,8 @@
   function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function matchesQ(it){
     if(!state.q) return true;
-    var q=state.q.toLowerCase();
-    return plainRu(it.ru).toLowerCase().indexOf(q)!==-1 || String(it.zh||'').toLowerCase().indexOf(q)!==-1;
+    var q=plainRu(state.q).toLowerCase().replace(/ё/g,'е');
+    return plainRu(it.ru).toLowerCase().replace(/ё/g,'е').indexOf(q)!==-1 || String(it.zh||'').toLowerCase().indexOf(q)!==-1;
   }
   function buildQueue(){
     var list = state.scope==='dueAll' ? ITEMS.slice() : lessonItems(state.lesson);
@@ -112,10 +112,15 @@
     if(state.scope==='new') list=list.filter(function(it){ return isNew(it.id); });
     if(state.scope==='dueAll') list=list.filter(function(it){ return isDue(it.id) || (rec(it.id)&&rec(it.id).g===1); });
     list=list.filter(matchesQ);
-    var sig = state.lesson+'|'+state.scope+'|'+state.q+'|'+(state.shuffle?'1':'0')+'|'+list.length;
-    if(state.shuffle && sig!==state._sig) list=shuffle(list);
-    state._sig=sig;
-    state.queue=list; if(state.index>=state.queue.length) state.index=0;
+    // Rendering a hint or switching cards must keep the same shuffled order.
+    if (state.shuffle) {
+      var signature = JSON.stringify(list.map(function (item) { return item.id; }));
+      list = signature === state._sig ? state.queue : shuffle(list);
+      state._sig = signature;
+    } else {
+      state._sig = '';
+    }
+    state.queue=list; if(!Number.isInteger(state.index)||state.index<0||state.index>=state.queue.length) state.index=0;
   }
   function renderStats(){
     var all=ITEMS, due=0, done=0, fresh=0;
@@ -133,7 +138,7 @@
       var items=lessonItems(l.n);
       var learned=items.filter(function(it){return !!rec(it.id);}).length;
       var due=items.filter(function(it){return isDue(it.id)||(rec(it.id)&&rec(it.id).g===1);}).length;
-      return '<div class="w-lesson'+active+'" data-ln="'+l.n+'"><div class="w-ln">'+l.n+'</div><div style="min-width:0"><div class="w-lt">第 '+l.n+' 课</div><div class="w-lm">'+(l.title?esc(l.title)+' · ':'')+items.length+' 题 · 已学 '+learned+(due?(' · <span style="color:#b23a2f">'+due+' 待复习</span>'):'')+'</div></div></div>';
+      return '<button type="button" class="w-lesson'+active+'" data-ln="'+l.n+'"><div class="w-ln">'+l.n+'</div><div style="min-width:0"><div class="w-lt">第 '+l.n+' 课</div><div class="w-lm">'+(l.title?esc(l.title)+' · ':'')+items.length+' 题 · 已学 '+learned+(due?(' · <span style="color:#b23a2f">'+due+' 待复习</span>'):'')+'</div></div></button>';
     }).join('');
     box.querySelectorAll('.w-lesson').forEach(function(el){ el.addEventListener('click', function(){ state.lesson=Number(el.getAttribute('data-ln')); state.index=0; state.show=false; buildQueue(); render(); }); });
     document.getElementById('lessonCount').textContent = LESSONS.length+' 课';
@@ -155,7 +160,7 @@
       + '<p style="margin:0;font-size:15px;line-height:1.7;color:#1f2a38">'+esc(it.zh||'')+'</p>';
     html += '<p style="margin:12px 0 4px;font-size:11px;font-weight:700;color:#7d7367;letter-spacing:.04em">俄语答案</p>'
       + '<p style="margin:0;font-family:Times New Roman,Cambria,serif;font-size:17px;line-height:1.75;color:#1f2a38">'+renderRu(it)
-      + ' <button type="button" class="tts-btn" data-tts-text="'+esc(plainRu(it.ru))+'" aria-label="朗读答案">🔊</button></p>';
+      + ' ' + window.speechButton(plainRu(it.ru), '朗读答案') + '</p>';
     if(it.zhFull){ html += '<p style="margin:12px 0 4px;font-size:11px;font-weight:700;color:#7d7367;letter-spacing:.04em">中文译文</p><p style="margin:0;font-size:15px;line-height:1.7;color:#1f2a38">'+esc(it.zhFull)+'</p>'; }
     return html;
   }
@@ -167,9 +172,9 @@
     box.innerHTML=list.map(function(it){
       var active=cur && cur.id===it.id;
       var dot=isDone(it.id)?'#3d7a52':(isDue(it.id)||(rec(it.id)&&rec(it.id).g===1)?'#b23a2f':'#d8cdbb');
-      return '<div class="wrow" data-id="'+esc(it.id)+'" style="padding:8px 10px;border:1px solid '+(active?'#b23a2f':'#eadfcd')+';border-radius:10px;background:'+(active?'#fbf1ef':'#fffaf2')+';cursor:pointer;min-width:0">'
+      return '<button type="button" class="wrow'+(active?' active':'')+'" aria-current="'+(active?'true':'false')+'" data-id="'+esc(it.id)+'" style="text-align:left;width:100%;min-width:0;cursor:pointer">'
         +'<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+dot+';margin-right:7px;vertical-align:2px"></span><span style="font-size:13px;color:#1f2a38">'+esc(it.zh||'')+'</span>'
-        +'<div style="font:14px/1.35 Times New Roman,serif;color:#7d7367;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+accentize(it.ru)+'</div></div>';
+        +'<div style="font:14px/1.35 Times New Roman,serif;color:#7d7367;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+accentize(it.ru)+'</div></button>';
     }).join('');
     box.querySelectorAll('.wrow').forEach(function(el){ el.addEventListener('click', function(){
       var id=el.getAttribute('data-id'); var idx=state.queue.findIndex(function(x){return x.id===id;});
@@ -210,7 +215,7 @@
         + restVarsCard.map(function(v){ var txt=(v && typeof v==='object') ? String(v.to||'') : String(v); return '<p class="tr-variant">'+accentize(txt)+'</p>'; }).join('')
         + '</div>';
     }
-    return '<p style="margin:0 0 2px"><button type="button" class="tts-btn" data-tts-text="'+esc(plainRu(it.ru))+'" aria-label="朗读俄语答案">🔊 朗读</button></p>'
+    return '<p style="margin:0 0 2px">' + window.speechButton(plainRu(it.ru), '朗读俄语答案', '朗读') + '</p>'
       + frontHtml
       + backHtml
       + (it.zhFull ? '<p class="tr-zhfull">中文：'+esc(it.zhFull)+'</p>' : '')
@@ -224,7 +229,7 @@
     if(box) box.innerHTML='<p class="empty-note" style="text-align:left;padding:16px">本书翻译卡暂未收录（目前仅书3）。</p>';
     var lc=document.getElementById('lessonCount'); if(lc) lc.textContent='';
     var dt=document.getElementById('deckTag'); if(dt) dt.textContent='翻译卡 · 书'+(BOOK_PARAM==='b1'?'1':'2');
-    document.getElementById('cardBody').innerHTML='<p class="empty-note">本书翻译卡暂未收录（目前仅书3）</p>';
+    document.getElementById('cardBody').innerHTML='<p class="empty-note">本册暂无翻译题。<a href="translations.html?book=b3">练习第三册翻译 <span data-icon="arrow-right" aria-hidden="true"></span></a></p>';
     var ex=document.getElementById('exBox'); if(ex) ex.innerHTML='<p class="empty-note" style="padding:0;text-align:left">本书翻译卡暂未收录（目前仅书3）。</p>';
     var wl=document.getElementById('wordList'); if(wl) wl.innerHTML='';
     var cnt=document.getElementById('listCount'); if(cnt) cnt.textContent='0 题';
@@ -243,11 +248,11 @@
       document.getElementById('counter').textContent='0 / 0'; document.getElementById('pagerPos').textContent='0 / 0';
       document.getElementById('progBar').style.width='0%'; renderWordList(); return;
     }
-    if(state.index>=list.length) state.index=0;
+    if(!Number.isInteger(state.index)||state.index<0||state.index>=list.length) state.index=0;
     savePos();
     var it=list[state.index];
     var total=lessonItems(state.lesson).length;
-    document.getElementById('deckTag').textContent='第 '+state.lesson+' 课 · 翻译';
+    document.getElementById('deckTag').textContent='第 '+it.l+' 课 · 翻译';
     document.getElementById('counter').textContent=(state.index+1)+' / '+list.length + (state.scope==='dueAll' ? '（全库待复习）' : (list.length!==total ? '（筛选自 '+total+'）' : ''));
     document.getElementById('pagerPos').textContent=(state.index+1)+' / '+list.length;
     var _nb=document.getElementById('nextBtn');
@@ -272,18 +277,34 @@
         +'<button type="button" class="w-btn primary" data-ok>继续到第 '+nextLesson+' 课</button>'
         +'</div></section>';
       document.body.appendChild(wrap);
+      var previousFocus = document.activeElement;
+      var cancel = wrap.querySelector('button[data-cancel]');
+      var ok = wrap.querySelector('[data-ok]');
       var closed=false;
-      function close(ok){ if(closed) return; closed=true; document.removeEventListener('keydown', onKey, true); if(wrap.parentNode) wrap.parentNode.removeChild(wrap); resolve(ok); }
-      function onKey(e){
-        if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(false); }
-        else if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); close(true); }
+      function close(confirmed) {
+        if (closed) return;
+        closed = true;
+        document.removeEventListener('keydown', onKey, true);
+        wrap.remove();
+        previousFocus.focus({ preventScroll: true });
+        resolve(confirmed);
+      }
+      function onKey(e) {
+        e.stopPropagation();
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          close(false);
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          (e.target === ok ? cancel : ok).focus();
+        }
       }
       wrap.addEventListener('click', function(e){
         if(e.target.closest('[data-ok]')) close(true);
         else if(e.target.closest('[data-cancel]')) close(false);
       });
       document.addEventListener('keydown', onKey, true);
-      var ok=wrap.querySelector('[data-ok]'); if(ok) setTimeout(function(){ ok.focus(); }, 20);
+      ok.focus();
     });
   }
   function next(delta, userNav){
@@ -304,13 +325,16 @@
   document.getElementById('nextBtn').addEventListener('click', function(){ next(1, true); });
   document.getElementById('revealBtn').addEventListener('click', function(){ state.show=!state.show; renderCardOnly(); });
   document.getElementById('scopeSel').addEventListener('change', function(e){ state.scope=e.target.value; saveGSet({scope:state.scope}); state.index=0; state.show=false; buildQueue(); render(); });
-  document.getElementById('shuffleChk').addEventListener('change', function(e){ state.shuffle=e.target.checked; saveGSet({shuffle:state.shuffle}); state.index=0; buildQueue(); render(); });
+  document.getElementById('shuffleChk').addEventListener('change', function(e){ state.shuffle=e.target.checked; saveGSet({shuffle:state.shuffle}); state.index=0; state.show=false; render(); });
   var dirEl=document.getElementById('dirSel'); if(dirEl){ dirEl.addEventListener('change', function(e){ state.dir=e.target.value; state.show=false; render(); }); }
   document.body.classList.remove('hide-lesson-rail');
   var searchEl=document.getElementById('searchInput');
-  if(searchEl){ searchEl.addEventListener('input', function(e){ state.q=e.target.value.trim(); state.index=0; buildQueue(); render(); }); }
+  if(searchEl){ searchEl.addEventListener('input', function(e){ state.q=e.target.value.trim(); state.index=0; state.show=false; render(); }); }
   document.querySelectorAll('.grade').forEach(function(btn){ btn.addEventListener('click', function(){ grade(Number(btn.getAttribute('data-g'))); }); });
   document.addEventListener('keydown', function(e){
+    if (e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || window.__globalSearchActive) return;
+    if (e.key === ' ' && e.target.closest('button, a')) return;
+    if (e.repeat && (e.key === ' ' || /^[1-4]$/.test(e.key))) return;
     if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'||e.target.isContentEditable)) return;
     if(e.key===' '){ e.preventDefault(); state.show=!state.show; renderCardOnly(); }
     else if(e.key==='ArrowLeft'){ next(-1); }

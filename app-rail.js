@@ -18,7 +18,7 @@
   // 学习页（index.html）自己就带课程栏，不重复加
   var page = (location.pathname.split('/').pop() || 'book.html').toLowerCase();
   // 学习页自己就带课程栏，不重复加；但顶部快捷条仍要融进头部
-  var skipRail = page === 'index.html';
+  var skipRail = page === 'index.html' || page === 'single.html';
 
   var params = new URLSearchParams(location.search);
   var currentDeck = params.get('deck') || '';
@@ -74,6 +74,13 @@
     return 'b3';
   }
 
+  window.addEventListener('deckchange', function () {
+    currentDeck = new URLSearchParams(location.search).get('deck');
+    var rail = document.getElementById('appRail');
+    if (rail) delete rail.dataset.filled;
+    build();
+  });
+
   function build() {
     // 页面里已经写好了 .app-shell + <aside id="appRail">，这里只负责填内容，
     // 不再把 <main> 搬来搬去（之前每次切页都会先错位再跳一下）。
@@ -102,6 +109,7 @@
     var list = allDecks.filter(function (d) { return bookOf(d.id) === book; });
     var targetDeck = currentDeck || (list[0] && list[0].id) || (book === 'b2' ? 'b2-1' : 'lesson1');
     function navHref(href) {
+      if (href === 'texts.html') return 'texts.html?book=' + book;
       if (href === 'index.html') return 'index.html?deck=' + encodeURIComponent(targetDeck);
       if (href === 'unit.html') return 'unit.html?deck=' + encodeURIComponent(targetDeck);
       if (href === 'book.html') return 'book.html?book=' + encodeURIComponent(book === 'b1' ? 'b3' : book);
@@ -204,19 +212,19 @@
     sidebar.setAttribute('aria-label', '全局工具栏');
     function gsLink(href, icon, label, id, extra) {
       return '<a class="gs-btn' + (extra || '') + '" id="' + id + '" href="' + href + '">' +
-        '<span class="gs-icon" aria-hidden="true">' + icon + '</span><span>' + label + '</span></a>';
+        '<span class="gs-icon" data-icon="' + icon + '" aria-hidden="true"></span><span>' + label + '</span></a>';
     }
     var html = '<span class="gs-caption">快捷</span>';
-    html += gsLink(gdIsBook ? modulesHref : (backHref || modulesHref), '←', '上一级', 'gsBack', ' gs-back' + (gdIsBook ? ' is-disabled' : ''));
+    html += gsLink(gdIsBook ? modulesHref : (backHref || modulesHref), 'arrow-left', '上一级', 'gsBack', ' gs-back' + (gdIsBook ? ' is-disabled' : ''));
     html += '<span class="gs-divider" aria-hidden="true"></span>';
     html += '<span class="gs-page-group"><span class="gs-page-label">翻页</span>';
-    html += '<button class="gs-btn gs-page" id="gsPrev" type="button"' + (gdIsCard ? '' : ' disabled') + '><span class="gs-icon" aria-hidden="true">↑</span><span>上一页</span></button>';
-    html += '<button class="gs-btn gs-page" id="gsNext" type="button"' + (gdIsCard ? '' : ' disabled') + '><span class="gs-icon" aria-hidden="true">↓</span><span>下一页</span></button>';
+    html += '<button class="gs-btn gs-page" id="gsPrev" type="button"' + (gdIsCard ? '' : ' disabled') + '><span class="gs-icon" data-icon="arrow-up" aria-hidden="true"></span><span>上一页</span></button>';
+    html += '<button class="gs-btn gs-page" id="gsNext" type="button"' + (gdIsCard ? '' : ' disabled') + '><span class="gs-icon" data-icon="arrow-down" aria-hidden="true"></span><span>下一页</span></button>';
     html += '</span>';
     html += '<span class="gs-divider" aria-hidden="true"></span>';
-    html += gsLink(modulesHref, '⌂', '板块首页', 'gsBook', gdPage === 'book.html' ? ' active' : '');
-    html += gsLink('changelog.html', '≡', '日志', 'gsLog', gdPage === 'changelog.html' ? ' active' : '');
-    html += '<button class="gs-btn" id="gsEdit" type="button" aria-pressed="false"' + (editToggle ? '' : ' disabled') + '><span class="gs-icon" aria-hidden="true">✎</span><span>编辑</span></button>';
+    html += gsLink(modulesHref, 'home', '板块首页', 'gsBook', gdPage === 'book.html' ? ' active' : '');
+    html += gsLink('changelog.html', 'file-text', '日志', 'gsLog', gdPage === 'changelog.html' ? ' active' : '');
+    html += '<button class="gs-btn" id="gsEdit" type="button" aria-pressed="false"' + (editToggle ? '' : ' disabled') + '><span class="gs-icon" data-icon="pencil" aria-hidden="true"></span><span>编辑</span></button>';
     sidebar.innerHTML = html;
     document.body.appendChild(sidebar);
     var gsBack = document.getElementById('gsBack');

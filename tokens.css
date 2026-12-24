@@ -1,0 +1,90 @@
+/* Shared foundations. Keep the app independent of network fonts and external assets. */
+@media screen {
+  :root {
+    --gray-0: #ffffff;
+    --gray-1: #faf9f8;
+    --gray-2: #f4f4f4;
+    --gray-3: #ebebeb;
+    --gray-4: #dedede;
+    --gray-5: #b5b5b5;
+    --gray-6: #696666;
+    --gray-7: #575757;
+    --gray-8: #383838;
+    --gray-9: #201d1c;
+    --red-1: #fff3f1;
+    --red-2: #ffe4df;
+    --red-3: #f7bcb3;
+    --red-4: #ee4939;
+    --red-5: #da3024;
+    --red-6: #c52b21;
+    --red-7: #a3241d;
+
+    /* Surfaces, text, actions and learning feedback */
+    --bg: var(--gray-1);
+    --paper: var(--gray-0);
+    --ink: var(--gray-9);
+    --ink-soft: var(--gray-8);
+    --soft: var(--gray-7);
+    --muted: var(--gray-6);
+    --line: var(--gray-4);
+    --line-soft: var(--gray-3);
+    --accent: var(--red-6);
+    --accent-deep: var(--red-7);
+    --accent-soft: var(--red-1);
+    --accent-line: var(--red-3);
+    --stress: var(--red-5);
+    --progress: var(--red-4);
+    --highlight: #fff1d6;
+    --danger: #ac3030;
+    --gold: #865500;
+    --ok: #156748;
+    --info: #3156a3;
+    --focus-bg: #121212;
+    --focus-panel: #202020;
+    --focus-ink: var(--gray-1);
+    --focus-muted: var(--gray-5);
+    --focus-accent: #ff897e;
+
+    --sky-moscow: #ffdcc4;
+    --sky-neva: #bedbe5;
+    --sky-birches: #ffe3a6;
+
+    /* Type roles */
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --ru: Georgia, 'Times New Roman', Cambria, 'Liberation Serif', serif;
+    --zh: var(--sans);
+    --ru-serif: var(--ru);
+    --zh-serif: var(--zh);
+    --mono: 'SFMono-Regular', Consolas, monospace;
+    --type-title: 650 clamp(28px, 3vw, 40px)/1.2 var(--sans);
+    --type-heading: 620 20px/1.4 var(--sans);
+    --type-body: 400 14px/1.6 var(--sans);
+    --type-control: 500 14px/1.4 var(--sans);
+    --type-label: 500 13px/1.4 var(--sans);
+    --type-meta: 450 12px/1.5 var(--sans);
+    --type-word: 500 clamp(40px, 4.6vw, 68px)/1.25 var(--ru);
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --gutter: clamp(16px, 3vw, 48px);
+    --radius-small: 6px;
+    --radius-control: 8px;
+    --radius-panel: 12px;
+    --icon-small: 16px;
+    --icon-medium: 20px;
+    --icon-large: 28px;
+    --control-height: 36px;
+    --touch-height: 44px;
+    --panel-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+    --elevated: 0 4px 16px rgb(0 0 0 / 6%), 0 1px 3px rgb(0 0 0 / 4%);
+    --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+    --ease-out: cubic-bezier(.2,.7,.3,1);
+    --duration-fast: 120ms;
+    --duration-enter: 180ms;
+  }
+}

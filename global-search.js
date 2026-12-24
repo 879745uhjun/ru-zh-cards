@@ -9,10 +9,31 @@
   panel.className = 'global-search-results';
   panel.hidden = true;
 
-  var anchor = document.querySelector('.toolbar') || document.querySelector('.unit-meta');
-  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
-  else (document.querySelector('main') || document.body).appendChild(panel);
+  panel.id = 'globalSearchResults';
+  panel.setAttribute('aria-label', '全书搜索结果');
+  document.body.appendChild(panel);
+  button.setAttribute('aria-controls', panel.id);
+  var placeholder = input.placeholder;
 
+  function positionResults() {
+    if (!active) return;
+    var viewport = window.visualViewport;
+    var top = viewport ? viewport.offsetTop : 0;
+    var bottom = top + (viewport ? viewport.height : window.innerHeight);
+    var rect = input.getBoundingClientRect();
+    var above = rect.top - top > bottom - rect.bottom;
+    var height = Math.min(520, Math.max(80, (above ? rect.top - top : bottom - rect.bottom) - 20));
+    panel.style.setProperty('--search-height', height + 'px');
+    panel.style.setProperty('--search-top', (above ? rect.top - height - 8 : rect.bottom + 8) + 'px');
+  }
+  window.addEventListener('resize', positionResults);
+  window.addEventListener('scroll', positionResults, { passive: true });
+  if (window.visualViewport) {
+    visualViewport.addEventListener('resize', positionResults);
+    visualViewport.addEventListener('scroll', positionResults);
+  }
+
+  var single = document.body.hasAttribute('data-offline-single');
   var records = null;
   var recordsPromise = null;
   function loadScript(src) {
@@ -32,7 +53,7 @@
       var decks = window.RU_ZH_DECKS_SOURCE ? window.RU_ZH_DECKS_SOURCE.load() : [];
       decks.filter(function (d) { return d.id !== 'plan'; }).forEach(function (deck) {
         deck.cards.forEach(function (card, index) {
-          out.push({ type: '词组', label: deck.title, ru: cleanRu(card.ru), zh: card.zh || '', source: sourceLabel(card), text: textOfCard(card, deck), href: 'index.html?deck=' + encodeURIComponent(deck.id) + '&card=' + (index + 1) });
+          out.push({ type: '词组', label: deck.title, ru: cleanRu(card.ru), zh: card.zh || '', source: sourceLabel(card), text: textOfCard(card, deck), href: (single ? location.pathname : 'index.html') + '?deck=' + encodeURIComponent(deck.id) + '&card=' + (index + 1) });
         });
       });
     } catch (e) {}
@@ -50,16 +71,28 @@
       units.forEach(function (g) {
         (g.cards || []).forEach(function (card, idx) {
           var disp = card.full || card.q || '';
-          out.push({ type: '语法', label: bn + ' · ' + (g.title || ''), ru: disp, zh: card.zh || '', source: '', text: ((card.q || '') + ' ' + (card.a || '') + ' ' + disp + ' ' + (card.zh || '') + ' ' + (card.rule || '') + ' ' + (card.hint || '') + ' ' + (g.title || '')).toLowerCase(), href: 'grammar.html?book=' + p[0] + '&lesson=' + g.lesson + '&idx=' + idx });
+          out.push({ type: '语法', label: bn + ' · ' + (g.title || ''), ru: disp, zh: card.zh || '', source: '', text: ((card.q || '') + ' ' + (card.a || '') + ' ' + disp + ' ' + (card.zh || '') + ' ' + (card.rule || '') + ' ' + (card.hint || '') + ' ' + (g.title || '')).toLowerCase(), href: 'grammar.html?book=' + p[0] + '&lesson=' + g.n + '&idx=' + idx });
         });
       });
     });
+    out.forEach(function (record) { record.text = normalize(record.text); });
     return out;
   }
   function ensureRecords() {
     if (records) return Promise.resolve(records);
     if (!recordsPromise) {
+      if (single) {
+        records = buildRecords();
+        return Promise.resolve(records);
+      }
       var jobs = [];
+      if (!window.RU_ZH_DECKS_SOURCE) {
+        jobs.push(loadScript('data/decks-source.js'), loadScript('data/deck.js'));
+        for (var n = 1; n <= 12; n++) {
+          jobs.push(loadScript('data/b2lesson' + n + '.js'));
+          if (n <= 10 && n !== 4) jobs.push(loadScript('data/lesson' + n + '.js'));
+        }
+      }
       if (!window.RU_WORDS_BOOK) jobs.push(loadScript('data/words-data.js'));
       if (!window.RU_WORDS_B1_BOOK) jobs.push(loadScript('data/words-b1-data.js'));
       if (!window.RU_WORDS_B2_BOOK) jobs.push(loadScript('data/words-b2-data.js'));
@@ -91,8 +124,13 @@
   }
 
 
+  function normalize(text) {
+    return cleanRu(text).trim().toLowerCase().replace(/\u0301/g, '').replace(/ё/g, 'е');
+  }
+
   function render(query) {
-    var q = String(query || '').trim().toLowerCase();
+    var q = normalize(query);
+    panel.scrollTop = 0;
     if (!q) {
       panel.innerHTML = '<div class="global-search-empty">输入俄语或中文，搜索全书。</div>';
       return;
@@ -114,6 +152,7 @@
       }).join('') : '<div class="global-search-empty">没有找到，换一个关键词试试。</div>');
   }
 
+  var localQuery = input.value;
   var active = false;
   function setActive(next) {
     active = next;
@@ -123,22 +162,32 @@
     button.setAttribute('aria-pressed', active ? 'true' : 'false');
     panel.hidden = !active;
     if (active) {
+      localQuery = input.value;
       input.placeholder = '搜索全书：俄语 / 中文 / 分类';
       ensureRecords().then(function () { render(input.value); });
       input.focus();
+      positionResults();
     } else {
-      input.placeholder = '搜索俄语 / 中文';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.placeholder = placeholder;
+      input.value = localQuery;
     }
   }
 
   button.addEventListener('click', function () { setActive(!active); });
-  input.addEventListener('input', function () {
-    if (!active || !records) return;
-    render(input.value);
-  });
+  input.addEventListener('input', function (event) {
+    if (!active) return;
+    event.stopImmediatePropagation();
+    if (records) render(input.value);
+  }, true);
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && active) setActive(false);
+    if (!active || event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopPropagation();
+    setActive(false);
+    input.focus();
+  }, true);
+  document.addEventListener('pointerdown', function (event) {
+    if (active && !panel.contains(event.target) && !button.contains(event.target) && event.target !== input) setActive(false);
   });
 
   var params = new URLSearchParams(location.search);

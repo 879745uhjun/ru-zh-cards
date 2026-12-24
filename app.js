@@ -993,8 +993,8 @@
           }
         }
         var prev = uni['p:' + key] || {};
-        var keepG = prev.g && ((status === 'mastered' && prev.g >= 3) || (status === 'review' && prev.g <= 2));
-        uni['p:' + key] = { g: keepG ? prev.g : (status === 'mastered' ? 3 : 1), due: keepG ? (prev.due || due) : due, seen: prev.seen || 1, last: Date.now(), from: 'phrase-v0.2' };
+        if (prev.g && prev.due && ((status === 'mastered' && prev.g >= 3) || (status === 'review' && prev.g <= 2))) return;
+        uni['p:' + key] = { g: status === 'mastered' ? 3 : 1, due: due, seen: prev.seen || 1, last: Date.now(), from: 'phrase-v0.2' };
         changed = true;
       });
       if (changed) localStorage.setItem(UNIFIED_KEY, JSON.stringify(uni));
@@ -1340,8 +1340,10 @@
     var body = $('#sourceBody');
     if (!panel || !body) return;
     var showIt = !!card && (state.mode === 'both' || state.revealed || (state.quiz && state.quiz.revealed));
-    panel.style.display = showIt ? '' : 'none';
-    if (!showIt) return;
+    if (!showIt) {
+      body.textContent = card ? '显示答案后可查看原文。' : '选中词组后可查看原文。';
+      return;
+    }
     var sources = card.sources || [];
     if (!sources.length) {
       body.innerHTML = '<p class="src-empty">暂无来源</p>';
@@ -1371,9 +1373,10 @@
       var _all = [];
       bookDecks().forEach(function (d) { _all = _all.concat(d.cards || []); });
       var _due = 0, _doneN = 0, _fresh = 0;
+      var unified = loadUnifiedMap();
       _all.forEach(function (c) {
-        var rec = unifiedRecOf(c);
-        var done = statusOf(c) === 'mastered';
+        var rec = unified['p:' + cardKey(c)];
+        var done = rec && rec.g ? rec.g >= 3 : state.progress[cardKey(c)] === 'mastered';
         if (done) _doneN++;
         else if (isDue(c) || (rec && rec.g === 1)) _due++;
         if (!rec && !state.progress[cardKey(c)]) _fresh++;
@@ -1432,7 +1435,12 @@
     }
     document.body.classList.toggle('mode-focus', state.focus);
     var btn = $('#focusToggle');
-    if (btn) btn.setAttribute('aria-pressed', state.focus ? 'true' : 'false');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(state.focus));
+      btn.querySelector('[data-icon]').dataset.icon = state.focus ? 'shrink' : 'expand';
+      btn.lastChild.textContent = state.focus ? '退出专注' : '专注';
+      btn.title = state.focus ? '退出专注（F）' : '专注背词（F）';
+    }
     render();
   }
 
@@ -1621,9 +1629,7 @@
       ? '根据中文回忆俄语表达 · 共 ' + count + ' 个词'
       : '先在心里翻译，再显示对照译文';
     var btn = isRu ? '显示俄语' : '显示中文';
-    var icon = isRu
-      ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h10M4 17.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17.5 14.2c1.4.8 2.5 1.8 2.5 1.8s-2.7 3.5-6 3.5c-.7 0-1.4-.14-2-.38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    var icon = isRu ? '<span data-icon="eye-off" aria-hidden="true"></span>' : '<span data-icon="align-left" aria-hidden="true"></span>';
     return '<div class="hide-slot ' + (isRu ? 'ru-hidden' : 'zh-hidden') + '">' +
       '<span class="hide-icon">' + icon + '</span>' +
       '<div class="hide-copy"><strong class="hide-title">' + title + '</strong><p class="hide-sub">' + sub + '</p></div>' +
@@ -1652,7 +1658,7 @@
     if ((state.mode === 'both' || state.revealed) && !state.study) {
       body += noteHtml(card);
     }
-    body += '<p style="margin-top:14px"><button type="button" class="tts-btn" data-tts-text="' + escapeHtml(card.ru || '') + '" aria-label="朗读词组">🔊 朗读</button></p>';
+    body += '<p style="margin-top:14px">' + window.speechButton(card.ru, '朗读词组', '朗读') + '</p>';
     // 评分行由 gradeRow 单独渲染（见 render）
     return body;
   }
@@ -2352,7 +2358,7 @@
       });
       if (warnings.length > 4) items.push('<li class="warn">还有 ' + (warnings.length - 4) + ' 条提示未显示</li>');
     }
-    if (!items.length) items.push('<li class="ok">✓ 校验通过，可以导入。</li>');
+    if (!items.length) items.push('<li class="ok"><span data-icon="check" aria-hidden="true"></span> 校验通过，可以导入。</li>');
 
     box.innerHTML = '<strong>校验结果：' + total + ' 张</strong>' +
       '<ul>' + items.join('') + '</ul>';
@@ -2939,7 +2945,7 @@
     var total = q.items.length;
     var answered = q.correct + q.wrong + q.skipped;
     $('#quizStep').textContent = q.finished ? '抽查完成' : '第 ' + (q.index + 1) + ' / ' + total + ' 题';
-    $('#quizScore').textContent = '✓ ' + q.correct + ' · ✗ ' + q.wrong + (q.skipped ? ' · – ' + q.skipped : '');
+    $('#quizScore').textContent = '答对 ' + q.correct + ' · 答错 ' + q.wrong + (q.skipped ? ' · 跳过 ' + q.skipped : '');
     $('#quizFill').style.width = Math.round((q.finished ? total : answered) / total * 100) + '%';
     $('#deckTag').textContent = '随机抽查 · 共 ' + total + ' 题';
     $('#deckTitle').textContent = state.deck.title;
@@ -3349,6 +3355,8 @@
       return;
     }
 
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || window.__globalSearchActive) return;
+    if (event.repeat && !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     var tag = (event.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || event.target.isContentEditable) return;
 
@@ -3392,10 +3400,8 @@
       return;
     }
 
-    // 标记按钮保留默认行为（空格激活），其余按钮上按空格仍然显示/隐藏原文
-    if (event.target.closest('[data-mark], [data-grade]')) return;
     if (['1', '2', '3', '4'].indexOf(event.key) !== -1) { event.preventDefault(); gradePhrase(Number(event.key)); return; }
-    if (event.target.closest('button, a, [role="button"]') && event.key !== ' ' && event.key !== 'Spacebar') return;
+    if (event.target.closest('button, a, [role="button"]') && (event.key === ' ' || event.key === 'Spacebar')) return;
 
     if (event.key === 'ArrowLeft') {
       event.preventDefault();

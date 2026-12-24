@@ -19,7 +19,6 @@
   var decks = window.RU_ZH_DECKS_SOURCE ? window.RU_ZH_DECKS_SOURCE.load() : [];
   var search = document.getElementById('sourceSearch');
   var results = document.getElementById('sourceResults');
-  var hint = document.getElementById('sourceHint');
   var total = document.getElementById('sourceTotal');
   var printBtn = document.getElementById('printBtn');
   var records = [];
@@ -141,12 +140,6 @@
         });
       });
     });
-    total.textContent = records.length + ' 条来源';
-    if (!records.length) {
-      hint.textContent = '还没有录入来源。把 PDF 原文整理进 data/sources.js 后，这里会显示查询结果。';
-    } else {
-      hint.textContent = '共 ' + records.length + ' 条来源；输入关键词缩小范围。';
-    }
     render();
   }
 
@@ -218,6 +211,7 @@
   function render() {
     var query = (search.value || '').trim().toLowerCase();
     var filtered = records.filter(function (record) { return matches(record, query); });
+    total.textContent = filtered.length + (query ? ' 条匹配' : ' 条来源');
     if (!filtered.length) {
       results.innerHTML = '<div class="source-empty"><strong>' + (records.length ? '没有匹配的来源' : '暂无来源') + '</strong>' +
         (records.length ? '换一个关键词试试。' : '等 PDF 原文录入后会显示在这里。') + '</div>';
@@ -234,19 +228,28 @@
           '<div class="source-result-ru">' + highlight(cleanRu(record.card.ru), query) + '</div>' +
           '<div class="source-result-zh">' + highlight(record.card.zh, query) + '</div>' +
         '</div><a class="unit-btn" href="' + href + '">打开卡片</a></div>' +
-        '<div class="source-route"><span class="source-kind">' + escapeHtml(typeLabel(source)) + '</span>' +
-          escapeHtml(route(source)) +
+        '<details class="source-context"' + (query ? ' open' : '') + '><summary>' + escapeHtml(route(source)) + ' · ' + escapeHtml(typeLabel(source)) + '</summary>' +
+        '<div class="source-route">' +
           (source.page ? '<span class="source-page">第 ' + escapeHtml(source.page) + ' 页</span>' : '') +
           (source.pdf ? '<a class="source-pdf" target="_blank" rel="noopener" href="' + escapeHtml(pdfHref(source.pdf, source.pdfPage)) + '">原 PDF · 第 ' + escapeHtml(source.pdfPage || '1') + ' 页</a>' : '') +
         '</div>' +
         (source.title ? '<div class="source-title" style="font-size:11px;color:#5f574c;margin-top:5px;">' + escapeHtml(source.title) + '</div>' : '') +
         '<blockquote class="source-quote">' + highlight(quote, needle) + '</blockquote>' +
         (full && full !== quote ? '<details class="source-more"><summary>查看对话 / 全文（OCR 初稿）</summary><blockquote class="source-quote full">' + paragraphs(full, needle) + '</blockquote></details>' : '') +
-      '</article>';
+      '</details></article>';
     }).join('');
   }
 
   search.addEventListener('input', render);
+  var collapsed = [];
+  window.addEventListener('beforeprint', function () {
+    collapsed = Array.from(results.querySelectorAll('.source-context:not([open])'));
+    collapsed.forEach(function (item) { item.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    collapsed.forEach(function (item) { item.open = false; });
+    collapsed = [];
+  });
   printBtn.addEventListener('click', function () { window.print(); });
   results.addEventListener('toggle', function (event) {
     if (!event.target.classList.contains('source-more') || !event.target.open) return;

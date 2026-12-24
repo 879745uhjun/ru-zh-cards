@@ -132,14 +132,11 @@
   .stat { padding: 12px 6px !important; text-align: center; }
   .stat .num { font-size: 20px !important; }
   .stat .lab { font-size: 10px !important; }
-  .texts-banner { padding: 16px !important; gap: 12px !important; border-radius: 14px !important; }
   .books-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
   .book { min-height: 92px !important; padding: 16px !important; border-radius: 14px !important; }
   .book .t { font-size: 19px !important; }
   .book .desc { font-size: 13px !important; line-height: 1.55 !important; }
   .section-head h2 { font-size: 22px !important; }
-  .quick-row { flex-wrap: wrap !important; gap: 8px !important; }
-  .quick-row .chip, .quick-row a, .quick-row button { min-height: 40px !important; display: inline-flex; align-items: center; }
   .pagefoot { padding: 20px 16px max(22px, env(safe-area-inset-bottom)) !important; }
 
   /* —— 模板页共用主区 —— */

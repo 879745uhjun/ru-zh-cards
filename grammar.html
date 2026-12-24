@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eee7db">
+<meta name="theme-color" content="#f6f4f1">
 <title>语法 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="styles.css?v=2.11.0">
-<link rel="stylesheet" href="unit.css?v=2.11.0">
-<link rel="stylesheet" href="app-v3.css?v=2.11.0">
+<link rel="stylesheet" href="styles.css?v=2.12.0">
+<link rel="stylesheet" href="unit.css?v=2.12.0">
+<link rel="stylesheet" href="app-v3.css?v=2.12.0">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
@@ -59,19 +59,24 @@
 @media (max-width:980px){.w-layout{grid-template-columns:1fr}.w-detail{grid-template-columns:1fr}.w-extra{grid-template-columns:1fr}.w-stats{width:100%}}
 </style>
 
-<link rel="stylesheet" href="cards.css?v=2.11.0">
-<link rel="stylesheet" href="module-switch.css?v=2.11.0">
+<link rel="stylesheet" href="cards.css?v=2.12.0">
+<link rel="stylesheet" href="module-switch.css?v=2.12.0">
 <style>
 
 
 @media (max-width:1180px){}
   #qText{font-size:clamp(20px,5.6vw,26px)!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow-wrap:break-word}
 </style>
-<link rel="stylesheet" href="mobile.css?v=2.11.0">
-<link rel="stylesheet" href="desktop.css?v=2.11.0">
-<link rel="stylesheet" href="global-search.css?v=2.11.0">
+<link rel="stylesheet" href="mobile.css?v=2.12.0">
+<link rel="stylesheet" href="desktop.css?v=2.12.0">
+<link rel="stylesheet" href="global-search.css?v=2.12.0">
+<link rel="stylesheet" href="tokens.css?v=2.12.0">
+<link rel="stylesheet" href="icons.css?v=2.12.0">
+<link rel="stylesheet" href="design.css?v=2.12.0">
+<link rel="stylesheet" href="emblem.css?v=2.12.0">
+<link rel="stylesheet" href="theme.css?v=2.12.0">
 </head>
-<body>
+<body data-page="grammar">
 <header class="unit-header">
   <div class="unit-brand">
     <div class="unit-mark">Я</div>
@@ -93,7 +98,6 @@
 <main class="w-main">
   <div class="w-head">
     <div>
-      <div class="w-kicker">ГРАММАТИКА · 语法模块</div>
       <h2>规则与挖空</h2>
       <p class="w-sub">大学俄语 3 语法挖空：先填空，再看规则、解析与易错。按四档间隔复习。</p>
     </div>
@@ -114,7 +118,13 @@
         <div class="w-card-top">
           <div>
             <div class="w-tag" id="deckTag">第 1 课</div>
-            <div class="mode-row" style="margin-top:8px">
+            <div class="study-tools">
+              <button type="button" id="filterToggle" aria-expanded="false" aria-controls="studyFilters"><span>学习设置</span><span data-icon="chevron-down" aria-hidden="true"></span></button>
+              <select class="mini-sel" id="dirSel" title="显示方式"><option value="both">对照</option><option value="ru2zh">俄 → 汉</option><option value="zh2ru">汉 → 俄</option></select>
+              <input class="mini-input" id="searchInput" aria-label="搜索卡片" type="search" placeholder="搜索句子/规则">
+              <button type="button" class="w-btn global-search-toggle" data-global-search aria-pressed="false" title="全书搜索">全书</button>
+            </div>
+            <div class="mode-row" id="studyFilters" hidden>
               <label style="font-size:11px;color:#7d7367">范围
                 <select class="mini-sel" id="scopeSel">
                   <option value="lesson">本课全部</option>
@@ -123,10 +133,7 @@
                   <option value="dueAll">全部待复习</option>
                 </select>
               </label>
-              <label style="font-size:11px;color:#7d7367"><input type="checkbox" id="shuffleChk"> 随机</label>
-              <select class="mini-sel" id="dirSel" title="显示方式"><option value="both">对照</option><option value="ru2zh">俄 → 汉</option><option value="zh2ru">汉 → 俄</option></select>
-              <input class="mini-input" id="searchInput" type="search" placeholder="搜索句子/规则">
-              <button type="button" class="w-btn global-search-toggle" data-global-search aria-pressed="false" title="全书搜索">全书</button>
+              <label style="font-size:11px;color:#7d7367"><input type="checkbox" id="shuffleChk" role="switch"> 随机</label>
             </div>
           </div>
           <div class="w-counter" id="counter">0 / 0</div>
@@ -134,10 +141,10 @@
         <div class="w-progress"><span id="progBar"></span></div>
         <div class="w-body" id="cardBody"><p class="empty-note">正在载入语法数据…</p></div>
         <div class="w-pager">
-          <button type="button" class="w-btn" id="prevBtn">← 上一个</button>
+          <button type="button" class="w-btn" id="prevBtn"><span data-icon="arrow-left" aria-hidden="true"></span> 上一个</button>
           <span id="pagerPos" style="min-width:64px;text-align:center">— / —</span>
           <button type="button" class="w-btn primary" id="revealBtn">显示答案 <kbd>空格</kbd></button>
-          <button type="button" class="w-btn" id="nextBtn">下一个 →</button>
+          <button type="button" class="w-btn" id="nextBtn">下一个 <span data-icon="arrow-right" aria-hidden="true"></span></button>
         </div>
         <div class="w-grades">
           <button class="grade g1" data-g="1">忘了<kbd>1</kbd></button>
@@ -148,23 +155,24 @@
       </div>
     </section>
     <aside class="w-detail" aria-label="详情">
-      <div class="w-box"><h3>本课语法概念</h3><div id="conceptBox"><p class="empty-note" style="padding:0;text-align:left">选择题目后显示本课概念与要点。</p></div></div>
-      <div class="w-box">
+      <div class="w-box" data-reference="语法要点"><h3>本课语法概念</h3><div id="conceptBox"><p class="empty-note" style="padding:0;text-align:left">选择题目后显示本课概念与要点。</p></div></div>
+      <div class="w-box" data-reference="本课题目">
         <h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>本课题目列表（点选跳转）</span><span id="listCount" style="font-size:11px;color:#7d7367;font-weight:600"></span></h3>
         <div id="cardList" style="max-height:520px;overflow:auto;display:grid;grid-template-columns:1fr;gap:8px"></div>
       </div>
     </aside>
   </div>
 </main>
-<script src="data/grammar-data.js?v=2.11.0"></script>
-<script src="data/grammar-b2-data.js?v=2.11.0"></script>
-<script src="data/grammar-b1-data.js?v=2.11.0"></script>
-<script src="grammar-page.js?v=2.11.0"></script>
-<script src="global-search.js?v=2.11.0"></script>
-<script src="keys-help.js?v=2.11.0"></script>
-<script src="tts.js?v=2.11.0"></script>
-<script src="data/versions.js?v=2.11.0"></script>
-<script src="check-update.js?v=2.11.0"></script>
-<script src="pwa.js?v=2.11.0"></script>
+<script src="data/grammar-data.js?v=2.12.0"></script>
+<script src="data/grammar-b2-data.js?v=2.12.0"></script>
+<script src="data/grammar-b1-data.js?v=2.12.0"></script>
+<script src="tts.js?v=2.12.0"></script>
+<script src="grammar-page.js?v=2.12.0"></script>
+<script src="global-search.js?v=2.12.0"></script>
+<script src="study-ui.js?v=2.12.0"></script>
+<script src="keys-help.js?v=2.12.0"></script>
+<script src="data/versions.js?v=2.12.0"></script>
+<script src="check-update.js?v=2.12.0"></script>
+<script src="pwa.js?v=2.12.0"></script>
 </body>
 </html>

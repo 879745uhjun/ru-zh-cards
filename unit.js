@@ -208,6 +208,10 @@
   }
 
 
+  function searchText(text) {
+    return String(text || '').toLowerCase().replace(/[\[\]\u0301]/g, '').replace(/ё/g, 'е');
+  }
+
   function render() {
     var deck = getDeckFromUrl();
     if (!deck) {
@@ -217,19 +221,27 @@
     deckSelect.value = deck.id;
     titleEl.textContent = deck.title || '未命名课程';
     tagEl.textContent = (deck.tag || '课程') + ' · 本课全部';
-    var q = (filterInput.value || '').trim().toLowerCase();
+    var q = searchText(filterInput.value).trim();
     var cards = deck.cards.map(function (card, i) { return { card: card, i: i }; }).filter(function (item) {
       if (!q) return true;
-      return (item.card.ru + ' ' + item.card.zh + ' ' + item.card.tag).toLowerCase().indexOf(q) !== -1;
+      return searchText([item.card.ru, item.card.zh, item.card.tag].join(' ')).indexOf(q) !== -1;
     });
     countEl.textContent = cards.length + ' / ' + deck.cards.length + ' 张';
     grid.innerHTML = cards.map(function (item) { return cardHtml(item.card, item.i); }).join('');
     empty.hidden = cards.length > 0;
     var from = new URLSearchParams(location.search).get('from');
+    var book = deck.id.startsWith('b2-') ? 'b2' : 'b3';
+    document.querySelectorAll('.module-switch [data-mod]').forEach(function (a) {
+      var mod = a.dataset.mod;
+      if (mod === 'phrase') a.href = 'index.html?deck=' + encodeURIComponent(deck.id);
+      if (mod === 'words' || mod === 'grammar' || mod === 'trans') {
+        a.href = (mod === 'trans' ? 'translations' : mod) + '.html?book=' + book;
+      }
+    });
     if (backLevelLink) {
       backLevelLink.href = from === 'card'
         ? 'index.html?deck=' + encodeURIComponent(deck.id)
-        : 'book.html';
+        : 'modules.html?book=' + book;
       backLevelLink.title = '返回上一级';
     }
     if (startStudy) startStudy.href = 'index.html?deck=' + encodeURIComponent(deck.id) + '&from=unit';
@@ -249,6 +261,7 @@
     history.replaceState(null, '', url);
     filterInput.value = '';
     render();
+    window.dispatchEvent(new Event('deckchange'));
   });
   filterInput.addEventListener('input', render);
   grid.addEventListener('click', function (event) {

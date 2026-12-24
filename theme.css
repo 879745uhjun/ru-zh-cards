@@ -1,0 +1,66 @@
+/* 应用界面：浅底、少装饰、只求清楚。彩色只标重音、主按钮和进度；氛围画面放在 brand.html。 */
+@media screen {
+  /* ---- 徽章与字标 ---- */
+  body[data-page] :is(.brand-mark, .unit-mark) { width: 38px !important; height: 38px !important; font-size: 0 !important; border-radius: 0; background: var(--emblem) center / contain no-repeat; }
+  body[data-page] :is(.unit-brand h1, .brand-name) { font: 650 17px/1.3 var(--sans) !important; letter-spacing: .01em; }
+  body[data-page] .unit-brand p { display: none; }
+  body[data-page] :is(.ver, .unit-brand .ver, .ver-check-btn) { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none; color: var(--muted); font: 450 12px/1.4 var(--sans); letter-spacing: 0; }
+  body[data-page] .ver-check-btn { margin-left: 10px; padding: 6px 0 !important; }
+  body[data-page] .ver-check-btn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---- 学习与阅读页 ---- */
+  body[data-page] { --bg: #f6f4f1; }
+  body[data-page] :is(.rail-count, .text-item-arrow) { color: var(--muted) !important; }
+  body[data-page] > .pagefoot { display: flex; flex-wrap: wrap; gap: 6px 20px; max-width: 1460px; margin: 56px auto 0; padding: 20px var(--gutter) 28px; box-sizing: border-box; border-top: 1px solid var(--line-soft); font: var(--type-meta); color: var(--muted); }
+  body[data-page] > .pagefoot a { color: var(--ink-soft); text-decoration: none; }
+  body[data-page=texts] .texts-bookcard { display: grid !important; grid-template-columns: 1fr auto; gap: 0; padding: 0 0 var(--space-4) !important; overflow: hidden; }
+  .texts-bookcard img { grid-column: 1/3; display: block; width: 100%; aspect-ratio: 480 / 224; object-fit: cover; margin-bottom: var(--space-4); }
+  .texts-bookcard-body { padding-left: var(--space-4); } .texts-bookcard-arrow { align-self: center; margin-right: var(--space-4); }
+  body[data-page=texts] .texts-bookcard-name { font: 660 19px/1.4 var(--sans); }
+
+  /* ---- 首页 ---- */
+  body:is([data-page=home], [data-page=modules]) { background: var(--bg); }
+  body[data-page=home] .wrap .hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding: 14px 0 22px; }
+  .wrap .hero h1 { font: 680 28px/1.3 var(--sans); letter-spacing: -.02em; }
+  .hero .progress-strip { gap: 36px; } .hero .progress-strip b { font: 620 24px/1.3 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+
+  .wrap .books-grid { gap: 18px; }
+  body:is([data-page=home], [data-page=modules]) .wrap .book { border: 0; border-radius: 12px !important; background: var(--paper); box-shadow: 0 0 0 1px rgb(32 24 18 / 7%), 0 1px 2px rgb(32 24 18 / 4%); transition: box-shadow 160ms ease; }
+  body[data-page=home] .wrap .book-info { border: 0; padding: 18px 20px 20px; }
+  .wrap .book .t { font: 650 19px/1.35 var(--sans) !important; letter-spacing: -.01em; }
+  .wrap .book .desc { font-size: 14px !important; line-height: 1.6; color: var(--soft); }
+  body[data-page] .wrap .book .stat :is(b, span) { font-size: 13px; color: var(--soft); }
+  .book progress { height: 4px; }
+
+  .wrap .library-tools { gap: 12px; padding: 0; margin-top: 18px; background: none; border-radius: 0; }
+  .wrap .library-tools a { justify-content: flex-start; min-height: 56px; padding: 0 18px; border-radius: 12px; color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgb(32 24 18 / 7%); font: 560 15px/1.4 var(--sans); transition: box-shadow 160ms ease; }
+  .wrap .library-tools small { margin-left: auto; }
+  .wrap .pagefoot { margin-top: 48px; padding: 20px 0 0; border-top: 1px solid var(--line-soft); }
+
+  .wrap .pagefoot .dot { display: none; }
+
+  /* ---- 模块页 ---- */
+  body[data-page=modules] .wrap #modulesSection { min-height: 0; margin: 8px 0 18px; padding: 0; background: none; overflow: visible; border-radius: 0; gap: 24px; }
+  #modulesSection::after { position: static; order: 2; flex: 0 1 460px; width: auto; max-width: none; height: 170px; aspect-ratio: auto; border-radius: 12px; background: var(--scene) 50% 46% / cover; mask-image: none; }
+  .wrap #modulesSection #moduleTitle { font: 680 34px/1.25 var(--sans); letter-spacing: -.02em; }
+  body[data-page=modules] .wrap .book { padding: 20px !important; }
+  .demo { display: flex; align-items: center; height: 48px; margin-bottom: 14px; color: var(--ink); font: 500 32px/1 var(--ru); }
+  .demo .o { position: relative; } .demo .o::after { content: ''; position: absolute; left: 50%; top: -2px; width: 3px; height: 9px; border-radius: 1px; background: var(--stress); transform: rotate(32deg); }
+  .demo .piece + .piece { margin-left: .28em; padding-bottom: 2px; border-bottom: 2px solid var(--stress); }
+  .demo .slash { margin: 0 .3em; color: var(--muted); } .demo .ending { color: var(--stress); }
+  .wrap .book.mod-disabled { background: transparent !important; } .mod-disabled .demo { opacity: .45; }
+}
+@media (hover: hover) and (pointer: fine) {
+  body:is([data-page=home], [data-page=modules]) .wrap .book:not(.mod-disabled):hover, .wrap .library-tools a:hover { color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgb(32 24 18 / 18%), 0 6px 18px -8px rgb(32 24 18 / 18%); }
+  body[data-page] .pagefoot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media screen and (max-width: 760px) {
+  body[data-page] :is(.brand-mark, .unit-mark) { width: 34px !important; height: 34px !important; }
+  body[data-page=home] .wrap .hero { padding: 4px 0 16px; } .wrap .hero h1 { font-size: 24px; }
+  body[data-page=home] .progress-strip { justify-content: flex-start !important; gap: 32px !important; padding: 0 !important; }
+  .wrap .books-grid { gap: 10px; } body[data-page=home] .wrap .cover { width: 30%; } body[data-page=home] .wrap .book-info { padding: 14px; border-radius: 0; } body[data-page=home] .wrap .book .stat :is(b, span) { font-size: 12px; } body[data-page=home] .wrap .book .stats { gap: 4px 7px !important; flex-wrap: nowrap; }
+  .wrap .library-tools { gap: 8px; } .wrap .library-tools a { min-height: 48px; padding: 0 12px; font-size: 14px; }
+  body[data-page=modules] .wrap #modulesSection { margin: 0 0 14px; gap: 14px; } #modulesSection::after { flex: 0 0 40%; height: 104px; }
+  .wrap #modulesSection #moduleTitle { font-size: 24px; }
+  body[data-page=modules] .wrap .book { padding: 16px !important; } .demo { height: 38px; margin-bottom: 8px; font-size: 26px; }
+}

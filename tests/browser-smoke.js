@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.webp': 'image/webp',
   '.pdf': 'application/pdf', '.webmanifest': 'application/manifest+json'
 };
 
@@ -66,12 +66,7 @@ function watch(target, label) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const page = await context.newPage();
     watch(page, 'card');
-    await page.goto(base + 'index.html?deck=lesson1', { waitUntil: 'load' });
-    await page.waitForSelector('.card .word', { timeout: 15000 });
-
-    check('页面标题', (await page.title()).includes('俄汉记忆卡'));
-    check('卡片已渲染', await page.locator('.card .word').count() > 0);
-
+    await page.goto(base + 'home.html?pick=1', { waitUntil: 'load' });
     if (await page.locator('#versionUpdateModal').count()) {
       check('版本弹窗出现', true);
       await page.click('#versionOk');
@@ -80,10 +75,66 @@ function watch(target, label) {
       check('版本弹窗出现', false, '首次访问未弹出版本说明');
     }
 
-    // 课程数量从页面数据推导
-    const deckInfo = await page.evaluate(() => ({ lessons: document.querySelectorAll('.w-lesson').length }));
-    check('课次列表有 9 课', deckInfo.lessons === 9, String(deckInfo.lessons));
+    await page.goto(base + 'index.html?deck=lesson1', { waitUntil: 'load' });
+    await page.waitForSelector('.card .word', { timeout: 15000 });
 
+    check('页面标题', (await page.title()).includes('俄汉记忆卡'));
+    check('卡片已渲染', await page.locator('.card .word').count() > 0);
+
+    const deckInfo = await page.evaluate(() => ({
+      expected: window.RU_ZH_DECKS_SOURCE.load().filter(d => d.id.startsWith('lesson')).map(d => d.id),
+      actual: Array.from(document.querySelectorAll('#railList .rail-item'), el => el.dataset.deck)
+    }));
+    check('第三册课次列表完整', deckInfo.expected.includes('lesson10') && deckInfo.expected.join() === deckInfo.actual.join(), deckInfo.actual.join());
+
+    await page.click('[data-grade="4"]');
+    const progressKey = 'ru-zh-unified-progress-v1';
+    const beforeHome = await page.evaluate(key => localStorage.getItem(key), progressKey);
+    await page.goto(base + 'home.html?pick=1');
+    const afterHome = await page.evaluate(key => localStorage.getItem(key), progressKey);
+    check('返回首页保留词组评分与到期时间', Object.values(JSON.parse(beforeHome)).some(item => item.g === 4) && beforeHome === afterHome);
+    const totals = await page.locator('.book .stat:nth-child(2) b').allTextContents();
+    check('分册卡片数量与总数一致', totals.length === 3 && totals.reduce((sum, n) => sum + Number(n), 0) === Number(await page.innerText('#sTotal')));
+
+    check('三册课本整卡可进入', await page.locator('#books > a[href*="modules.html?book="]').count() === 3);
+    await page.click('.startup-trigger');
+    await page.selectOption('#defaultBook', 'b2');
+    await page.click('#startupSw');
+    await page.waitForURL('**/modules.html?book=b2');
+    await page.goto(base + 'home.html?pick=1');
+    await page.click('.startup-trigger');
+    check('默认课本和启动方式跨页保存', await page.inputValue('#defaultBook') === 'b2' && await page.isChecked('#startupSw'));
+    await page.selectOption('#defaultBook', '');
+    check('清除默认课本时关闭直接启动', !await page.isChecked('#startupSw'));
+
+    // 品牌页的列车；首页只做工具，不载入氛围画面
+    check('首页不载入品牌画面', !await page.evaluate(() => document.querySelector('.rail-footer') || performance.getEntriesByType('resource').some(e => /compartment|line-|train/.test(e.name))));
+    await page.goto(base + 'brand.html');
+    check('品牌页可进入首页', (await page.getAttribute('.start', 'href')) === 'home.html?pick=1');
+    await page.click('.rail-next');
+    await page.click('.rail-train', { force: true });
+    await page.waitForFunction(() => document.querySelector('.rail-status').textContent && !document.querySelector('.rail-footer.running'));
+    check('行驶中重复点击只前进一站', await page.locator('.rail-sign').count() === 1 && (await page.innerText('.rail-sign')).includes('1814'));
+    check('到站后换成该站画面', await page.evaluate(() => getComputedStyle(document.querySelector('.rail-plate')).backgroundImage.includes('line-1.webp')));
+    const missing = await page.evaluate(async () => {
+      const files = ['compartment', 'moscow', 'neva', 'birches', 'train', 'train-run', 'track', ...Array.from({ length: 6 }, (_, i) => 'line-' + i)];
+      const bad = await Promise.all(files.map(name => { const image = new Image(); image.src = 'icons/scenes/' + name + '.webp'; return image.decode().then(() => {
+        /* 显卡中途丢上下文会存下一张全黑的图 */
+        const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 40; c.height = 10; g.drawImage(image, 0, 0, 40, 10);
+        const d = g.getImageData(0, 0, 40, 10).data; return d.reduce((sum, v, i) => sum + (i % 4 < 3 ? v : 0), 0) / 1200 > 12 ? '' : name; }, () => name); }));
+      return bad.filter(Boolean);
+    });
+    check('渲染画面齐全', !missing.length, missing.join());
+    await page.reload();
+    check('车站刷新后保留', (await page.innerText('.rail-sign')).includes('1814'));
+    await page.goto(base + 'modules.html?book=b1');
+    await page.setViewportSize({ width: 390, height: 844 });
+    check('手机上第一册不出现词组入口', !await page.locator('#modPhrase').isVisible() && await page.locator('#modWords').isVisible());
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(base + 'download.html');
+    await page.evaluate(() => scrollTo(0, 1e5));
+    check('下载页可以滚到底', await page.evaluate(() => scrollY > 0 && document.querySelector('.pagefoot').getBoundingClientRect().bottom <= innerHeight + 1));
+    await page.setViewportSize({ width: 1440, height: 1000 });
 
     // 第 6 课卡片
     await page.goto(base + 'index.html?deck=lesson6&card=1', { waitUntil: 'load' });
@@ -238,9 +289,12 @@ function watch(target, label) {
     check('书页直开重定向到模块页', book.url().includes('modules.html') && book.url().includes('book=b3'));
     await book.goto(base + 'unit.html?deck=lesson6', { waitUntil: 'load' });
     if (await book.locator('#versionOk').count()) await book.click('#versionOk');
-    const gridTexts = await book.locator('.word-grid .word-ru').allTextContents();
+    const gridTexts = await book.locator('#unitGrid .unit-ru .unit-word').allTextContents();
     check('课内卡片无方括号残留', gridTexts.length > 0 && gridTexts.every(function (t) { return t.indexOf('[') === -1; }),
       String(gridTexts.filter(function (t) { return t.indexOf('[') !== -1; }).slice(0, 2).join(' / ')));
+
+    await book.selectOption('#deckSelect', 'b2-1');
+    check('整课切换后进入对应词组', (await book.getAttribute('[data-mod="phrase"]', 'href')).endsWith('deck=b2-1'));
 
     const single = await context.newPage();
     watch(single, 'single');
@@ -279,6 +333,56 @@ function watch(target, label) {
     await mp.waitForSelector('.card .word', { timeout: 15000 });
     const overflow = await mp.evaluate(() => ({ scroll: document.documentElement.scrollWidth, inner: window.innerWidth }));
     check('390px 无横向溢出', overflow.scroll <= overflow.inner + 1, overflow.scroll + '>' + overflow.inner);
+    await mp.click('#focusToggle');
+    check('手机专注模式保留退出入口', await mp.isVisible('#focusToggle') && (await mp.innerText('#focusToggle')).includes('退出'));
+    await mp.click('#focusToggle', { timeout: 3000 });
+    check('手机退出专注模式', !(await mp.locator('body.mode-focus').count()));
+    await mp.goto(base + 'words.html?book=b1');
+    await mp.waitForSelector('.wrow.active', { state: 'attached' });
+    check('默认只显示例句', await mp.isVisible('#exBox') && !await mp.isVisible('#wordList'));
+    const playback = await mp.evaluate(() => {
+      const spoken = [];
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+        cancel() {}, getVoices() { return []; }, speak(utterance) { spoken.push(utterance); }
+      } });
+      const button = document.querySelector('#cardBody .tts-btn');
+      const icon = button.querySelector('[data-icon]');
+      const loaded = getComputedStyle(icon).maskImage.includes('data:image/svg+xml');
+      button.click();
+      spoken[0].onstart();
+      button.click();
+      spoken[1].onstart();
+      spoken[0].onend();
+      const playing = icon.dataset.icon === 'audio-lines';
+      spoken[1].onend();
+      delete window.speechSynthesis;
+      return loaded && playing && icon.dataset.icon === 'volume-2';
+    });
+    check('朗读图标与连续播放状态同步', playback);
+    await mp.click('[aria-controls="formSection"]');
+    check('切换到词形', await mp.isVisible('#formBox') && !await mp.isVisible('#exBox'));
+    await mp.click('.reference-picker button:last-child');
+    check('切换本课列表', await mp.isVisible('.wrow.active'));
+    await mp.click('#filterToggle');
+    check('第一册语法入口', await mp.isVisible('[data-mod="grammar"]') && (await mp.getAttribute('[data-mod="grammar"]', 'href')).endsWith('book=b1'));
+    await mp.check('#shuffleChk');
+    await mp.click('#filterToggle');
+    check('收起后显示随机状态', (await mp.innerText('#filterToggle')).includes('随机'));
+    const first = await mp.getAttribute('.wrow.active', 'data-id');
+    await mp.click('#nextBtn');
+    await mp.click('#prevBtn');
+    check('乱序前后切换保持顺序', first === await mp.getAttribute('.wrow.active', 'data-id'));
+    await mp.click('[data-global-search]');
+    await mp.fill('#searchInput', 'вне́шность');
+    const target = mp.locator('.global-result[href*="words.html?book=b3"]').first();
+    await target.waitFor({ timeout: 8000 });
+    const targetId = new URL(await target.getAttribute('href'), base).searchParams.get('word');
+    check('全书搜索保留当前卡片', first === await mp.getAttribute('.wrow.active', 'data-id'));
+    await target.click();
+    await mp.waitForURL('**/words.html?book=b3&word=*');
+    check('带重音搜索后跳转到乱序中的目标单词', targetId === await mp.getAttribute('.wrow.active', 'data-id'));
+    await mp.goto(base + 'grammar.html?book=b3&lesson=2&idx=3');
+    check('乱序下语法链接定位到指定题目', await mp.getAttribute('.grow.active', 'data-i') === '3');
     await mobile.close();
     await context.close();
   } finally {

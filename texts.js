@@ -135,10 +135,10 @@
     if (_sw) _sw.style.display = 'none';
     var _counts = { b1: (window.RU_ZH_TEXTS_B1_SECTIONS || []).length, b2: (window.RU_ZH_TEXTS_B2_SECTIONS || []).length, b3: sections.length };
     var _card = function (b, num, sub) {
-      return '<a class="texts-bookcard" href="texts.html?book=' + b + '"><span class="texts-bookcard-num">' + num + '</span>' +
+      return '<a class="texts-bookcard" href="texts.html?book=' + b + '"><img alt="" src="icons/scenes/' + { b3: 'moscow', b2: 'neva', b1: 'birches' }[b] + '.webp">' +
         '<span class="texts-bookcard-body"><span class="texts-bookcard-name">大学俄语 ' + num + '</span>' +
         '<span class="texts-bookcard-sub">' + sub + '</span>' +
-        '<span class="texts-bookcard-meta">' + _counts[b] + ' 篇对话与课文</span></span><span class="texts-bookcard-arrow">→</span></a>';
+        '<span class="texts-bookcard-meta">' + _counts[b] + ' 篇对话与课文</span></span><span class="texts-bookcard-arrow" data-icon="arrow-right" aria-hidden="true"></span></a>';
     };
     list.innerHTML = '<div class="texts-bookpick">' + _card('b3', '3', '新东方大学俄语 · 第三册') + _card('b2', '2', '新东方大学俄语 · 第二册') + _card('b1', '1', '新东方大学俄语 · 第一册') + '</div>';
     var _php = document.querySelector('.texts-hero p');
@@ -154,7 +154,7 @@
     var _pt = document.querySelector('.page-title-block p');
     if (_pt) _pt.textContent = _uc + ' 课 · ' + sections.length + ' 篇对话与课文';
     var _hp = document.querySelector('.texts-hero p');
-    if (_hp && BOOK !== 'b3') _hp.textContent = '按课次整理 ' + _uc + ' 课 ' + sections.length + ' 篇对话与课文（俄语原文）。展开查看全文。';
+    if (_hp) _hp.textContent = _uc + ' 课 · ' + sections.length + ' 篇对话与课文';
     var _eb = document.querySelector('.texts-hero .unit-eyebrow');
     if (_eb) _eb.textContent = 'ТЕКСТЫ · ' + _uc + ' УРОКОВ';
     var _bs = document.getElementById('bookSwitch');

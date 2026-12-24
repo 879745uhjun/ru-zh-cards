@@ -150,6 +150,11 @@ check('首页有随机抽查入口', fs.readFileSync(path.join(base, 'home.html'
 const downloadHtml = fs.readFileSync(path.join(base, 'download.html'), 'utf8');
 check('下载页存在且有 Windows 入口', downloadHtml.includes('id="winDownloadBtn"'));
 check('下载页有 macOS 入口', downloadHtml.includes('id="macDownloadBtn"') && downloadHtml.includes('RuZhCards-mac.dmg'));
+/* 手写的俄语标题也要按词库标重音（曾把 у́чим 标成 учи́м） */
+const brandTitle = (fs.readFileSync(path.join(base, 'brand.html'), 'utf8').match(/<h1 lang="ru">(.*?)<\/h1>/) || [])[1] || '';
+const stressBook = ['data/words-b1-forms.js', 'data/words-b2-forms.js', 'data/word-forms.js'].map(f => fs.readFileSync(path.join(base, f), 'utf8')).join('\n').toLowerCase();
+const wrongStress = brandTitle.replace(/<[^>]+>/g, '').toLowerCase().split(/\s+/).filter(word => !new RegExp('(^|[^а-яё\u0301])' + word + '(?![а-яё\u0301])').test(stressBook));
+check('品牌页俄语标题重音与词库一致', brandTitle && !wrongStress.length, wrongStress.join());
 check('首页有桌面版下载入口', fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('download.html'));
 check('下载页已进 Service Worker 缓存', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes('./download.html'));
 check('抽查走卡片页quiz参数', appJs.includes("params.get('quiz')"));
@@ -198,7 +203,7 @@ const homePath = path.join(base, 'home.html');
 check('整体首页 home.html 存在', fs.existsSync(homePath));
 const homeSrc = fs.existsSync(homePath) ? fs.readFileSync(homePath, 'utf8') : '';
 check('整体首页可进入书3 / 书2', homeSrc.includes('modules.html?book=b3') && homeSrc.includes('modules.html?book=b2'));
-check('整体首页列出三本书', (homeSrc.match(/id: 'book[123]'/g) || []).length === 3);
+check('整体首页列出三本书', ['b1', 'b2', 'b3'].every(key => homeSrc.includes("key: '" + key + "'") && homeSrc.includes('modules.html?book=' + key)));
 check('网页默认进入整体首页', fs.readFileSync(path.join(base, 'index.html'), 'utf8').includes("location.replace('home.html')"));
 check('离线缓存含整体首页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./home.html'"));
 
@@ -326,7 +331,7 @@ check('学习页左栏按课本过滤', appSrc.indexOf('function bookDecks') !==
 
 // ---- 默认课本（默认打开本书）----
 const homeDefault = fs.readFileSync(path.join(base, 'home.html'), 'utf8');
-check('选书页可设默认课本', homeDefault.indexOf('data-def=') !== -1 &&
+check('选书页可设默认课本', homeDefault.includes('id="defaultBook"') && homeDefault.includes('localStorage.setItem(DEF_KEY, picker.value)') &&
   homeDefault.indexOf('ru-zh-cards-book-default-v1') !== -1);
 check('选书页有启动模式开关', homeDefault.indexOf('ru-zh-cards-open-mode-v1') !== -1 &&
   homeDefault.indexOf('startupSw') !== -1);
@@ -428,8 +433,9 @@ check('更新弹窗限定首页且日志条目不重复', fs.readFileSync(path.j
 })());
 check('新首页快捷入口齐全', ['plan.html', 'index.html?review=1', 'index.html?quiz=1', 'texts.html', 'dl-btn'].every(function (s) { return homeSrc.indexOf(s) !== -1; }));
 check('旧课本入口已改板块页', fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf("['home.html?pick=1', '首页']") !== -1 && fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf('modulesHref') !== -1 && fs.readFileSync(path.join(base, 'app-rail.js'), 'utf8').indexOf('initGlobalSidebar') !== -1);
-check('词组切换直达背卡页', ['words-page.js', 'grammar-page.js', 'index.html', 'unit.html'].every(function (f) {
+check('词组切换直达背卡页', ['words-page.js', 'grammar-page.js', 'index.html', 'unit.js'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
+  if (f === 'unit.js') return s.includes("'index.html?deck=' + encodeURIComponent(deck.id)");
   return s.indexOf('index.html?deck=') !== -1 && s.indexOf('b2-1') !== -1 && s.indexOf('lesson1') !== -1;
 }));
 check('单词语法页词组按 data-mod 匹配', ['words.html', 'grammar.html'].every(function (f) {
@@ -437,6 +443,7 @@ check('单词语法页词组按 data-mod 匹配', ['words.html', 'grammar.html']
 }) && fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').indexOf("a.dataset.mod==='phrase'") !== -1 && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf("a.dataset.mod==='phrase'") !== -1);
 check('词组界面有模块切换导航', ['index.html', 'unit.html'].every(function (f) {
   const s = fs.readFileSync(path.join(base, f), 'utf8');
+  if (f === 'unit.html') return ['words', 'phrase', 'trans', 'grammar'].every(mod => s.includes('data-mod="' + mod + '"'));
   return s.indexOf('module-switch') !== -1 && s.indexOf('words.html?book=') !== -1 && s.indexOf('grammar.html?book=') !== -1;
 }));
 check('选书页启动开关变量在渲染函数外（点击不失效）', homeDefault.indexOf("var DEF_KEY") !== -1 && homeDefault.indexOf("var DEF_KEY") < homeDefault.indexOf('function renderBooks'));

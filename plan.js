@@ -191,10 +191,10 @@
     planCount.textContent = count + ' 张';
     startBtn.disabled = count === 0;
     planHint.textContent = mode === 'custom'
-      ? '勾选到具体词组；单元勾选框会全选/取消该单元。'
+      ? '逐个选择词组，也可以勾选整课。'
       : mode === 'review'
-        ? '只取已标记“需复习”或今天到期 的卡片。'
-        : '按所选单元的顺序，从第 1 课到第 5 课。';
+        ? '只学习标记为「需复习」或已到期的卡片。'
+        : '按课次顺序学习勾选的内容。';
     updateUnitChecks();
   }
 

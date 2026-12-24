@@ -67,24 +67,20 @@
     '<div class="version-backdrop" data-version-close></div>' +
     '<section class="version-panel" role="dialog" aria-modal="true" aria-labelledby="versionUpdateTitle">' +
       '<header class="version-head">' +
-        '<button class="version-close" type="button" data-version-close aria-label="关闭">×</button>' +
-        '<span class="version-eyebrow">WHAT\'S NEW · 更新记录</span>' +
-        '<span class="version-badge">新版本已更新</span>' +
-        '<h2 id="versionUpdateTitle">' + esc(missed[0].label) + '</h2>' +
-        '<p>本次共更新 ' + missed.length + ' 个版本，最近一次 ' + esc(missed[0].date) + '。</p>' +
-        endsLine() +
+        '<button class="version-close" type="button" data-version-close aria-label="关闭"><span data-icon="x" aria-hidden="true"></span></button>' +
+        '<h2 id="versionUpdateTitle">已更新至 ' + esc(missed[0].label) + '</h2>' +
+        '<p>' + esc(missed[0].date) + '</p>' +
       '</header>' +
       '<div class="version-scroll">' +
-        missed.map(function (item, index) {
-          return '<article class="version-item' + (index === 0 ? ' current' : '') + '">' +
-            '<div class="version-item-head">' +
-              (index === 0 ? '<span class="version-now">最新</span>' : '') +
-              '<strong>' + esc(item.label) + '</strong>' +
-              '<time>' + esc(item.date) + '</time>' +
-            '</div>' +
-            '<ul>' + (item.items || []).map(function (text) { return '<li>' + esc(text) + '</li>'; }).join('') + '</ul>' +
-          '</article>';
-        }).join('') +
+        '<details><summary>查看本次更新内容</summary>' +
+          endsLine() +
+          missed.map(function (item) {
+            return '<article class="version-item">' +
+              (missed.length > 1 ? '<h3>' + esc(item.label) + '</h3>' : '') +
+              '<ul>' + (item.items || []).map(function (text) { return '<li>' + esc(text) + '</li>'; }).join('') + '</ul>' +
+            '</article>';
+          }).join('') +
+        '</details>' +
       '</div>' +
       '<footer class="version-foot">' +
         '<label class="version-remember"><input type="checkbox" id="versionRemember"> 以后不再自动弹出</label>' +
@@ -95,11 +91,14 @@
       '</footer>' +
     '</section>';
 
+  var previousFocus = document.activeElement;
+  var overflow = document.body.style.overflow;
   function close(remember) {
     write(SEEN_KEY, CURRENT);
     if (remember) write(MUTE_KEY, '1');
     modal.remove();
-    document.body.style.overflow = '';
+    document.body.style.overflow = overflow;
+    previousFocus.focus({ preventScroll: true });
   }
 
   document.body.appendChild(modal);
@@ -110,7 +109,16 @@
   modal.querySelectorAll('[data-version-close]').forEach(function (el) {
     el.addEventListener('click', function () { close(remember && remember.checked); });
   });
-  document.addEventListener('keydown', function (event) {
+  modal.querySelector('#versionOk').focus({ preventScroll: true });
+  modal.addEventListener('keydown', function (event) {
+    if (event.key === 'Tab') {
+      var first = modal.querySelector('.version-close');
+      var last = modal.querySelector('#versionOk');
+      if (event.target === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
     if (event.key === 'Escape' && document.getElementById('versionUpdateModal')) {
       close(remember && remember.checked);
     }

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载桌面版 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.11.0">
-<link rel="stylesheet" href="sidebar.css?v=2.11.0">
+<link rel="stylesheet" href="unit.css?v=2.12.0">
+<link rel="stylesheet" href="sidebar.css?v=2.12.0">
 <script>
 /* 只有桌面应用（WebView2 的 app.local / macOS 壳的 app://ruzh）才加载 v3 界面 */
 (function () {
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.11.0'];
+  var files = ['app-v3.css?v=2.12.0'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -23,8 +23,6 @@
 </script>
 <style>
   .dl-main{max-width:960px;margin:0 auto;padding:18px 32px 48px;}
-  /* 内容一屏放得下时固定整页，不上下滚动；矮窗口仍可滚动 */
-  @media (min-height:760px) and (min-width:761px){ html,body{height:100%;overflow:hidden} }
   @media (max-height:920px){ .dl-main{padding-top:18px;padding-bottom:24px} .dl-head{margin-bottom:16px} }
   .dl-head{margin-bottom:14px;}
   .dl-head h2{margin:2px 0 0;font-size:22px;font-weight:650;letter-spacing:.01em;}
@@ -67,10 +65,15 @@
     .dl-grid{grid-template-columns:1fr;}
   }
 </style>
-<link rel="stylesheet" href="mobile.css?v=2.11.0">
-<link rel="stylesheet" href="desktop.css?v=2.11.0">
+<link rel="stylesheet" href="mobile.css?v=2.12.0">
+<link rel="stylesheet" href="desktop.css?v=2.12.0">
+<link rel="stylesheet" href="tokens.css?v=2.12.0">
+<link rel="stylesheet" href="icons.css?v=2.12.0">
+<link rel="stylesheet" href="design.css?v=2.12.0">
+<link rel="stylesheet" href="emblem.css?v=2.12.0">
+<link rel="stylesheet" href="theme.css?v=2.12.0">
 </head>
-<body>
+<body data-page="download">
 <header class="unit-header">
   <div class="unit-brand">
     <div class="unit-mark">Я</div>
@@ -80,7 +83,7 @@
     </div>
   </div>
   <div class="unit-controls">
-    <a class="unit-btn" id="backLevelLink" href="book.html" title="返回书首页">← 书首页</a>
+    <a class="unit-btn" id="backLevelLink" href="book.html" title="返回书首页"><span data-icon="arrow-left" aria-hidden="true"></span> 书首页</a>
     <a class="unit-btn primary" href="index.html?deck=lesson1">开始学习</a>
   </div>
 </header>
@@ -110,7 +113,7 @@
           <span>需要 WebView2 运行时</span>
         </div>
         <div class="dl-actions">
-          <a class="dl-btn" id="winDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-Setup.exe" target="_blank" rel="noopener">⬇ 下载安装包</a>
+          <a class="dl-btn" id="winDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-Setup.exe" target="_blank" rel="noopener"><span data-icon="download" aria-hidden="true"></span> 下载安装包</a>
           <a class="dl-btn ghost" href="https://github.com/879745uhjun/ru-zh-cards/releases" target="_blank" rel="noopener">查看所有版本</a>
         </div>
       </section>
@@ -127,7 +130,7 @@
           <span>未签名</span>
         </div>
         <div class="dl-actions">
-          <a class="dl-btn" id="macDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac.dmg" target="_blank" rel="noopener">⬇ 下载 dmg（Apple 芯片）</a>
+          <a class="dl-btn" id="macDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac.dmg" target="_blank" rel="noopener"><span data-icon="download" aria-hidden="true"></span> 下载 dmg（Apple 芯片）</a>
           <a class="dl-btn ghost" id="macZipBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac-intel.zip" target="_blank" rel="noopener">zip（Intel）</a>
         </div>
       </section>
@@ -143,7 +146,7 @@
           <span>约 5.5 MB · 测试版</span>
         </div>
         <div class="dl-actions">
-          <a class="dl-btn" id="apkDownloadBtn" href="download/RuZhCards-Android.apk">↓ 下载 APK（测试版）</a>
+          <a class="dl-btn" id="apkDownloadBtn" href="download/RuZhCards-Android.apk"><span data-icon="download" aria-hidden="true"></span> 下载 APK（测试版）</a>
           <button type="button" class="dl-btn ghost" id="pwaInstallAndroid" data-pwa-install="android">添加到主屏幕</button>
           <a class="dl-btn ghost" id="apkBrowserBtn" href="https://879745uhjun.github.io/ru-zh-cards/download/RuZhCards-Android.apk" target="_blank" rel="noopener">在浏览器中打开下载</a>
         </div>
@@ -179,10 +182,16 @@
   </main>
 </div>
 
-<script src="app-rail.js?v=2.11.0-railfix1"></script>
-<script src="data/versions.js?v=2.11.0"></script>
-<script src="data/deploy.js?v=2.11.0"></script>
-<script src="pwa.js?v=2.11.0"></script>
+<div class="pagefoot">
+  <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
+  <a href="home.html?pick=1">首页</a>
+  <a href="changelog.html">更新日志</a>
+  <a href="sources.html">来源查询</a>
+</div>
+<script src="app-rail.js?v=2.12.0-railfix1"></script>
+<script src="data/versions.js?v=2.12.0"></script>
+<script src="data/deploy.js?v=2.12.0"></script>
+<script src="pwa.js?v=2.12.0"></script>
 <script src="pwa-install.js"></script>
 
 </body>
