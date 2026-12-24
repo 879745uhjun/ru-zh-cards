@@ -231,7 +231,7 @@
     results.hidden = false;
     list.hidden = true;
     clearBtn.hidden = false;
-    hint.textContent = '找到 ' + hits.length + ' 篇；俄语按词形还原匹配，中文按词组和生词释义匹配';
+    hint.textContent = '找到 ' + hits.length + ' 篇';
     if (!hits.length) {
       results.innerHTML = '<p class="text-search-empty">没有找到包含“' + escapeHtml(query) + '”的对话或课文。</p>';
       return;
@@ -244,7 +244,7 @@
     results.innerHTML = '';
     list.hidden = false;
     clearBtn.hidden = true;
-    hint.textContent = BOOK && BOOK !== 'b3' ? '支持俄语词形变化：输入 длинная 也能找到 длинные（仅搜索当前书）' : '支持俄语词形变化：输入 длинная 也能找到 длинные';
+    hint.textContent = '';
   }
 
   results.addEventListener('click', function (event) {

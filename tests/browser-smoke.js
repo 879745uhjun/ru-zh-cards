@@ -162,6 +162,18 @@ function watch(target, label) {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base + 'words.html?book=b1');
+    /* 一屏里课名只出现一次 */
+    for (const [url, name] of [['unit.html?deck=lesson1', '外貌与性格'], ['index.html?deck=lesson1', '外貌与性格']]) {
+      await page.goto(base + url);
+      await page.waitForTimeout(300);
+      const times = await page.evaluate(text => {
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n, count = 0;
+        while ((n = walk.nextNode())) { const el = n.parentElement; if (el.closest('option, script, #versionUpdateModal') || !n.data.includes(text)) continue; if (el.checkVisibility() && el.getBoundingClientRect().width > 1) count++; }
+        const select = document.querySelector('#deckSelect'); if (select && select.checkVisibility()) count++;
+        return count;
+      }, name);
+      check('课名只出现一次 ' + url, times === 1, String(times));
+    }
     await page.goto(base + 'unit.html?deck=lesson1');
     check('本课全部：俄语、语法、中文左边对齐', await page.evaluate(() => [...document.querySelectorAll('.unit-card')].slice(0, 12).every(card => {
       const left = s => Math.round(card.querySelector(s).getBoundingClientRect().left);

@@ -233,3 +233,46 @@
   body[data-page] .w-layout .w-lessons > *:not(#x):not(#y) { border-radius: 12px; }
 }
 @media screen and (max-width: 360px) { body[data-page] .study-tools :is(#filterToggle, .segmented):not(#x) { flex: 1 1 100%; } body[data-page] .segmented button { flex: 1; } body[data-page=index] .ver-check-btn { display: none; } }
+
+/* ==== 一屏里同一件事只说一次（DEC-11） ====
+   已经由导航、课次条、分段切换、页码说明的，不再另写标题、说明和计数。 */
+@media screen {
+  /* 页头：检查更新只留在首页 */
+  body[data-page]:not([data-page=home]) :is(.ver, .ver-check-btn),
+  /* 俄文小标题、页面说明、版本重复 */
+  body[data-page] :is(.unit-eyebrow, .texts-hero p, .text-search-hint:empty, .dl-head p, .log-hero h2 ~ p:not(.log-ends-summary), .log-current, #planHint, .plan-unit-sub),
+  /* 学习页：页名看导航，课名看课次，进度看页码 */
+  body[data-page] .w-head h2, body[data-page] .w-stats .w-stat:is(:first-child, :last-child),
+  body[data-page] .w-card-top :is(#deckTag, #counter), body[data-page] .w-layout :is(.w-ln, .rail-num),
+  body[data-page=words] #cardBody .w-pos .chip:last-child, body[data-page=grammar] #cardBody .w-pos .chip:first-child,
+  body[data-page] #cardBody .w-hint, body[data-page] .reference-picker button span, body[data-page=index] .src-meta,
+  /* 课文条目：标题已经写了是哪一篇 */
+  body[data-page] :is(.text-item-route, .text-item-meta, .text-unit-head p, .texts-bookcard-sub),
+  /* 首页与模块页：数字留最有用的 */
+  body[data-page=home] .book .desc, body[data-page=home] .book .stat:nth-child(3), body[data-page=home] .pagefoot > span,
+  body[data-page=modules] :is(.book .ru, .book:not(.mod-disabled) .desc, .book .stat:not(:first-child), .all-progress, .pagefoot > span, .back-btn:not(#modTextsLink)),
+  body[data-page] > .pagefoot > span,
+  /* 本课全部：下拉框就是标题 */
+  body[data-page=unit] .unit-meta, body[data-page=unit] .unit-g-case-alt { display: none !important; }
+
+  body[data-page] .w-head { justify-content: flex-end; margin-bottom: 12px !important; } body[data-page] .w-stats { width: auto !important; max-width: none; margin-left: auto; }
+  body[data-page] .w-card-top .study-tools { margin-top: 0; }
+  body[data-page=unit] .unit-select-label { font-size: 0; } body[data-page=unit] #deckSelect:not(#x) { font: 650 16px/1.3 var(--sans) !important; }
+  body[data-page=unit] .unit-g-line { display: inline; } body[data-page=unit] .unit-g-line + .unit-g-line::before { content: ' '; } body[data-page=unit] .unit-grammar:not(#x) { display: block; }
+  /* 计划和课文目录也是一张列表，细线分行 */
+  body[data-page] .plan-units:not(#x), body[data-page] .text-unit-items:not(#x) { display: block !important; overflow: hidden; border: var(--card-edge); border-radius: 12px; background: var(--paper); }
+  body[data-page] .plan-units > .plan-unit:not(#x):not(#y), body[data-page] .text-unit-items > .text-item:not(#x):not(#y) { margin: 0 !important; border: 0 !important; border-radius: 0 !important; }
+  body[data-page] .plan-units > .plan-unit + .plan-unit:not(#x):not(#y), body[data-page] .text-unit-items > .text-item + .text-item:not(#x):not(#y) { border-top: var(--card-edge) !important; }
+  body[data-page] .texts-list > .text-unit:not(#x) { border: 0; } body[data-page] .texts-list > .text-unit + .text-unit:not(#x) { margin-top: 24px; padding-top: 0 !important; } body[data-page] .text-unit-head { padding: 0 0 8px; }
+  body[data-page] .text-item summary { min-height: 56px; box-sizing: border-box; padding-block: 12px !important; } body[data-page] .text-item-title { margin: 0; }
+
+  body[data-page=home] .wrap .book .stats { margin-top: 8px; }
+}
+@media screen and (max-width: 760px) {
+  body[data-page] .w-head { display: none !important; }
+  body[data-page=modules] .wrap > .brand:not(#x) > div:nth-child(2) { flex: 1 1 auto; } body[data-page=modules] .brand #modTextsLink:not(#x) { flex: none; }
+  body[data-page=modules] .wrap .book:not([style*=none]):not(#x) { grid-template: "top demo" auto "stats demo" auto / 1fr auto !important; gap: 2px 12px; align-items: center; } body[data-page=modules] .wrap .book.mod-disabled:not(#x) { grid-template: "top demo" auto "desc demo" auto / 1fr auto !important; }
+  body[data-page=unit] #printBtn:not(#x) { display: none !important; } body[data-page=home] .library-tools #textCount { display: none; }
+  body[data-page=unit] .unit-select-label:not(#x) { gap: 0 !important; }
+  body[data-page] .w-layout .w-lessons > *:not(#x):not(#y) { height: 52px !important; }
+}
