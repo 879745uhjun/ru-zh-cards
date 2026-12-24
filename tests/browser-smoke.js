@@ -173,7 +173,7 @@ function watch(target, label) {
       check('首屏控件有限 ' + url, count <= limit, String(count));
     }
     /* 默认不画线：首屏只允许复选框和填空横线有边 */
-    for (const url of ['home.html?pick=1', 'words.html?book=b3', 'index.html?deck=lesson1', 'texts.html?book=b3', 'plan.html', 'unit.html?deck=lesson1']) {
+    for (const url of ['home.html?pick=1', 'words.html?book=b3', 'index.html?deck=lesson1', 'texts.html?book=b3', 'plan.html', 'unit.html?deck=lesson1', 'modules.html?book=b3', 'sources.html', 'download.html', 'changelog.html']) {
       await page.goto(base + url);
       await page.waitForTimeout(400);
       const lines = await page.evaluate(() => {
@@ -232,10 +232,18 @@ function watch(target, label) {
     check('搜索与全书按钮同一行', await page.evaluate(() => Math.abs(document.querySelector('#searchInput').getBoundingClientRect().top - document.querySelector('.study-tools .global-search-toggle').getBoundingClientRect().top) < 3));
     await page.goto(base + 'modules.html?book=b1');
     check('手机上第一册不出现词组入口', !await page.locator('#modPhrase').isVisible() && await page.locator('#modWords').isVisible());
+    check('选模块页不放点不开的入口', await page.evaluate(() => [...document.querySelectorAll('.module-list a')].filter(a => a.checkVisibility()).every(a => a.getAttribute('href'))) && !await page.locator('#modTrans').isVisible());
+    await page.click('.bar-title');
+    await page.click('#bookSwitch [data-b="b2"]');
+    await page.waitForURL('**/modules.html?book=b2');
+    check('标题里换一册', (await page.innerText('.bar-title')).trim() === '大学俄语 2' && await page.locator('#modPhrase').isVisible());
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(base + 'download.html');
+    check('下载页只摆一个主按钮', await page.locator('.page-primary:visible').count() === 1);
+    await page.click('#dlOthers [data-os="win"]');
+    check('下载页可换其他设备', await page.isVisible('#winDownloadBtn') && await page.locator('.page-primary:visible').count() === 1);
     await page.evaluate(() => scrollTo(0, 1e5));
-    check('下载页可以滚到底', await page.evaluate(() => scrollY > 0 && document.querySelector('.pagefoot').getBoundingClientRect().bottom <= innerHeight + 1));
+    check('下载页可以滚到底', await page.evaluate(() => document.querySelector('.dl-foot').getBoundingClientRect().bottom <= innerHeight + 1));
     await page.setViewportSize({ width: 1440, height: 1000 });
 
     // 第 6 课卡片
@@ -405,6 +413,7 @@ function watch(target, label) {
     watch(sourcePage, 'sources');
     await sourcePage.goto(base + 'sources.html', { waitUntil: 'load' });
     if (await sourcePage.locator('#versionOk').count()) await sourcePage.click('#versionOk');
+    check('没查之前不铺结果', await sourcePage.locator('.source-result').count() === 0);
     await sourcePage.fill('#sourceSearch', 'длинная');
     check('来源页词形还原', await poll(async () => (await sourcePage.locator('.source-result').count()) > 0, 8000));
     await sourcePage.fill('#sourceSearch', '长发');
@@ -443,7 +452,15 @@ function watch(target, label) {
     check('课内卡片无方括号残留', gridTexts.length > 0 && gridTexts.every(function (t) { return t.indexOf('[') === -1; }),
       String(gridTexts.filter(function (t) { return t.indexOf('[') !== -1; }).slice(0, 2).join(' / ')));
 
-    await book.selectOption('#deckSelect', 'b2-1');
+    await book.click('.bar-title');
+    await book.click('#deckSheet [data-deck="lesson7"]');
+    check('标题里换课', book.url().includes('deck=lesson7') && (await book.getAttribute('#startStudy', 'href')).includes('lesson7'));
+    await book.goto(base + 'unit.html?deck=b2-1', { waitUntil: 'load' });
+    if (await book.locator('#versionOk').count()) await book.click('#versionOk');
+    await book.click('#moreBtn');
+    await book.fill('#filterInput', 'zzzz');
+    check('本课筛选', await book.locator('.unit-card').count() === 0 && await book.locator('#empty').evaluate(el => !el.hidden));
+    await book.fill('#filterInput', '');
     check('整课切换后进入对应词组', (await book.getAttribute('[data-mod="phrase"]', 'href')).endsWith('deck=b2-1'));
 
     const single = await context.newPage();

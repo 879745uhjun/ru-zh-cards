@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>来源查询 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.16.1">
-<link rel="stylesheet" href="sources.css?v=2.16.1">
-<link rel="stylesheet" href="sidebar.css?v=2.16.1">
+<title>查出处 · 俄汉记忆卡</title>
+<link rel="stylesheet" href="unit.css?v=2.17.0">
+<link rel="stylesheet" href="sources.css?v=2.17.0">
+<link rel="stylesheet" href="sidebar.css?v=2.17.0">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -14,7 +14,7 @@
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.16.1'];
+  var files = ['app-v3.css?v=2.17.0'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -27,74 +27,43 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="mobile.css?v=2.16.1">
-<link rel="stylesheet" href="desktop.css?v=2.16.1">
-<link rel="stylesheet" href="tokens.css?v=2.16.1">
-<link rel="stylesheet" href="icons.css?v=2.16.1">
-<link rel="stylesheet" href="design.css?v=2.16.1">
-<link rel="stylesheet" href="emblem.css?v=2.16.1">
-<link rel="stylesheet" href="theme.css?v=2.16.1">
+<link rel="stylesheet" href="mobile.css?v=2.17.0">
+<link rel="stylesheet" href="desktop.css?v=2.17.0">
+<link rel="stylesheet" href="tokens.css?v=2.17.0">
+<link rel="stylesheet" href="icons.css?v=2.17.0">
+<link rel="stylesheet" href="design.css?v=2.17.0">
+<link rel="stylesheet" href="emblem.css?v=2.17.0">
+<link rel="stylesheet" href="theme.css?v=2.17.0">
 </head>
 <body data-page="sources">
-<header class="unit-header">
-  <div class="unit-brand">
-    <div class="unit-mark">Я</div>
-    <div>
-      <h1>俄汉记忆卡</h1>
-      <p>СЛОВА · ФРАЗЫ · ПЕРЕВОД · ГРАММАТИКА · 单词词组翻译语法</p>
-    </div>
-  </div>
-  <div class="unit-controls">
-    <a class="unit-btn" id="backLevelLink" href="book.html"><span data-icon="arrow-left" aria-hidden="true"></span> 上一级</a>
-    <button class="unit-btn primary" id="printBtn" type="button"><span data-icon="printer" aria-hidden="true"></span> 打印结果</button>
-  </div>
-</header>
-<style>.page-title-block{max-width:1320px;margin:0 auto;padding:22px 32px 0}.page-title-block h2{margin:0;font:650 24px/1.25 "Noto Serif SC","Songti SC",serif}.page-title-block p{margin:6px 0 0;font-size:12px;color:var(--muted)}.page-title-block{display:none}</style>
-<div class="page-title-block"><h2>来源查询</h2><p>按词组 / 句子查原课文与对话</p></div>
-
-
-<div class="app-shell">
-  <aside class="app-rail" id="appRail" aria-label="快捷导航"></aside>
-  <main class="source-main">
-  <div class="source-hero">
-    <div>
-      <span class="unit-eyebrow">SOURCE INDEX</span>
-      <h2>查这个词从哪里来</h2>
-    </div>
-    <div class="source-total" id="sourceTotal" aria-live="polite">0 条来源</div>
-  </div>
+<header class="unit-header"></header>
+<main class="source-main">
   <label class="source-search">
     <span data-icon="search" aria-hidden="true"></span>
-    <input id="sourceSearch" type="search" placeholder="输入俄语 / 中文 / 课文标题" autocomplete="off">
+    <input id="sourceSearch" type="search" placeholder="俄语、中文或课文标题" aria-label="查一个词的出处" autocomplete="off">
   </label>
+  <p class="source-total" id="sourceTotal" role="status"></p>
   <div class="source-results" id="sourceResults"></div>
+  <p class="page-go quiet"><button id="printBtn" type="button" hidden>打印结果</button></p>
 </main>
-</div>
+<script src="page-bar.js?v=2.17.0"></script>
+<script src="data/deck.js?v=2.17.0"></script>
+<script src="data/lesson1.js?v=2.17.0"></script>
+<script src="data/lesson2.js?v=2.17.0"></script>
+<script src="data/lesson3.js?v=2.17.0"></script>
+<script src="data/lesson5.js?v=2.17.0"></script>
+<script src="data/lesson6.js?v=2.17.0"></script>
+<script src="data/lesson7.js?v=2.17.0"></script>
+<script src="data/lesson8.js?v=2.17.0"></script>
+<script src="data/lesson9.js?v=2.17.0"></script>
+<script src="data/lesson10.js?v=2.17.0"></script>
+<script src="data/decks-source.js?v=2.17.0"></script>
+<script src="data/sources.js?v=2.17.0"></script>
+<script src="data/lemmas.js?v=2.17.0"></script>
+<script src="sources.js?v=2.17.0"></script>
+<script src="data/versions.js?v=2.17.0"></script>
+<script src="data/deploy.js?v=2.17.0"></script>
+<script src="pwa.js?v=2.17.0"></script>
 
-<div class="pagefoot">
-  <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
-  <a href="home.html?pick=1">首页</a>
-  <a href="changelog.html">更新日志</a>
-  <a href="download.html">桌面版下载</a>
-</div>
-<script src="data/deck.js?v=2.16.1"></script>
-<script src="data/lesson1.js?v=2.16.1"></script>
-<script src="data/lesson2.js?v=2.16.1"></script>
-<script src="data/lesson3.js?v=2.16.1"></script>
-<script src="data/lesson5.js?v=2.16.1"></script>
-<script src="data/lesson6.js?v=2.16.1"></script>
-<script src="data/lesson7.js?v=2.16.1"></script>
-<script src="data/lesson8.js?v=2.16.1"></script>
-<script src="data/lesson9.js?v=2.16.1"></script>
-<script src="data/lesson10.js?v=2.16.1"></script>
-<script src="data/decks-source.js?v=2.16.1"></script>
-<script src="data/sources.js?v=2.16.1"></script>
-<script src="data/lemmas.js?v=2.16.1"></script>
-<script src="sources.js?v=2.16.1"></script>
-<script src="data/versions.js?v=2.16.1"></script>
-<script src="data/deploy.js?v=2.16.1"></script>
-<script src="pwa.js?v=2.16.1"></script>
-
-<script src="app-rail.js?v=2.16.1-railfix1"></script>
 </body>
 </html>

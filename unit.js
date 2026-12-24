@@ -13,15 +13,13 @@
 
   var DECKS = window.RU_ZH_DECKS_SOURCE ? window.RU_ZH_DECKS_SOURCE.load() : [];
 
-  var deckSelect = document.getElementById('deckSelect');
-  var titleEl = document.getElementById('deckTitle');
-  var tagEl = document.getElementById('deckTag');
-  var countEl = document.getElementById('count');
+  var deckSheet = document.getElementById('deckSheet');
+  var bar = window.pageBar({ back: 'modules.html', titleSheet: deckSheet, action: { id: 'moreBtn', label: '更多', icon: 'more', sheet: document.getElementById('unitSheet') } });
   var grid = document.getElementById('unitGrid');
   var empty = document.getElementById('empty');
   var filterInput = document.getElementById('filterInput');
   var printBtn = document.getElementById('printBtn');
-  var backLevelLink = document.getElementById('backLevelLink');
+  var backLevelLink = bar.element.querySelector('.bar-back');
   var startStudy = document.getElementById('startStudy');
 
   function escapeHtml(value) {
@@ -218,18 +216,16 @@
   function render() {
     var deck = getDeckFromUrl();
     if (!deck) {
-      titleEl.textContent = '没有课程数据';
+      bar.title('没有课程数据');
       return;
     }
-    deckSelect.value = deck.id;
-    titleEl.textContent = deck.title || '未命名课程';
-    tagEl.textContent = (deck.tag || '课程') + ' · 本课全部';
+    bar.title(deck.title || '未命名课程');
+    fillDecks(deck);
     var q = searchText(filterInput.value).trim();
     var cards = deck.cards.map(function (card, i) { return { card: card, i: i }; }).filter(function (item) {
       if (!q) return true;
       return searchText([item.card.ru, item.card.zh, item.card.tag].join(' ')).indexOf(q) !== -1;
     });
-    countEl.textContent = cards.length + ' / ' + deck.cards.length + ' 张';
     grid.innerHTML = cards.map(function (item) { return cardHtml(item.card, item.i); }).join('');
     empty.hidden = cards.length > 0;
     var from = new URLSearchParams(location.search).get('from');
@@ -245,26 +241,33 @@
       backLevelLink.href = from === 'card'
         ? 'index.html?deck=' + encodeURIComponent(deck.id)
         : 'modules.html?book=' + book;
-      backLevelLink.title = '返回上一级';
     }
     if (startStudy) startStudy.href = 'index.html?deck=' + encodeURIComponent(deck.id) + '&from=unit';
     history.replaceState(null, '', '?deck=' + encodeURIComponent(deck.id) + (from ? '&from=' + encodeURIComponent(from) : ''));
   }
 
-  function fillSelect() {
-    deckSelect.innerHTML = DECKS.map(function (deck) {
-      return '<option value="' + escapeHtml(deck.id) + '">' + escapeHtml(deck.title) + ' · ' + deck.cards.length + ' 张</option>';
+  /* 只列同一册的课 */
+  function fillDecks(current) {
+    var book = current.id.startsWith('b2-') ? 'b2' : 'b3';
+    deckSheet.innerHTML = DECKS.filter(function (deck) { return (deck.id.startsWith('b2-') ? 'b2' : 'b3') === book; }).map(function (deck) {
+      return '<button type="button" data-deck="' + escapeHtml(deck.id) + '"' + (deck === current ? ' aria-current="page"' : '') + '>' + escapeHtml(deck.title) + '</button>';
     }).join('');
   }
-
-  fillSelect();
-  deckSelect.addEventListener('change', function () {
+  deckSheet.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-deck]');
+    if (!button) return;
     var url = new URL(location.href);
-    url.searchParams.set('deck', deckSelect.value);
+    url.searchParams.set('deck', button.dataset.deck);
     history.replaceState(null, '', url);
     filterInput.value = '';
+    bar.close();
     render();
+    scrollTo(0, 0);
     window.dispatchEvent(new Event('deckchange'));
+  });
+  window.addEventListener('load', function () {
+    var found = document.getElementById('globalSearchResults');
+    if (found) document.querySelector('#unitSheet .study-tools').after(found);
   });
   filterInput.addEventListener('input', render);
   grid.addEventListener('click', function (event) {
@@ -281,6 +284,6 @@
     event.preventDefault();
     card.click();
   });
-  printBtn.addEventListener('click', function () { window.print(); });
+  printBtn.addEventListener('click', function () { bar.close(); window.print(); });
   render();
 })();

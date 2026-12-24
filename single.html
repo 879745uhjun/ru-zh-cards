@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4f1">
-<title>俄汉记忆卡 · Beta v2.16.1 · 单文件版</title>
+<title>俄汉记忆卡 · Beta v2.17.0 · 单文件版</title>
 
 <style>
 :root{
@@ -2831,9 +2831,9 @@ SOFTWARE.
   body[data-page=unit] .unit-ru { gap: 12px 24px; } body[data-page=unit] .unit-token { align-items: flex-start; }
   body[data-page=unit] :is(.unit-word, .unit-punct):not(#x) { padding: 0; font: 450 24px/32px var(--ru); }
   body[data-page=unit] .unit-grammar:not(#x) { align-items: flex-start; max-width: 160px; margin: 2px 0 0; font: 450 12px/18px var(--sans); text-align: left; color: var(--muted); }
-  body[data-page=unit] .app-shell :is(.unit-g-case, .unit-g-case-alt):not(#x) { font: inherit; font-size: inherit !important; } body[data-page=unit] .unit-g-case { color: var(--accent); }
+  body[data-page=unit] .unit-main :is(.unit-g-case, .unit-g-case-alt):not(#x) { font: inherit; font-size: inherit !important; } body[data-page=unit] .unit-g-case { color: var(--accent); }
   body[data-page=unit] .unit-zh:not(#x) { display: block; margin: 0; padding: 0; border: 0; } body[data-page=unit] .unit-zh-text:not(#x) { margin: 0; color: var(--ink); font: 500 17px/32px var(--sans); }
-  body[data-page=unit] .app-shell .unit-note:not(#x) { margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--soft); font: 450 13px/20px var(--sans); }
+  body[data-page=unit] .unit-main .unit-note:not(#x) { margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--soft); font: 450 13px/20px var(--sans); }
   body[data-page=unit] .unit-variants { grid-column: 2; margin: 0; }
 
   /* 同一套去装饰的规矩用到词组卡和课文目录 */
@@ -3006,7 +3006,7 @@ SOFTWARE.
 }
 @media screen and (max-width: 760px) {
   /* 整个屏幕就是一张卡 */
-  body:has(.study-sheet):not(.mode-focus) { --bg: var(--paper); background: var(--paper) !important; }
+  body:is(:has(.study-sheet), [data-page=sources], [data-page=download], [data-page=changelog]):not(.mode-focus) { --bg: var(--paper); background: var(--paper) !important; }
   body:has(.study-sheet):not(.mode-focus) .unit-header:not(#x) { position: sticky !important; top: 0; z-index: 60; padding: 8px 8px !important; }
   body:has(.study-sheet):not(.mode-focus) .unit-header > :is(.unit-brand, .unit-controls):not(#x):not(#y) { display: none !important; }
   body:has(.study-sheet):not(.mode-focus) .study-bar { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; width: 100%; }
@@ -3033,14 +3033,14 @@ SOFTWARE.
 
 /* ==== 首页、课文、学习计划：一页一件事（DEC-14） ==== */
 @media screen {
-  body:is([data-page=home], [data-page=texts], [data-page=plan]) { --bg: #fbfaf8; background: var(--bg) !important; }
-  body:is([data-page=home], [data-page=texts], [data-page=plan]) .unit-header:not(#x):not(#y) { position: sticky !important; top: 0; z-index: 60; display: block !important; padding: 8px !important; background: var(--bg); }
-  body:is([data-page=home], [data-page=texts], [data-page=plan]) .study-bar { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; max-width: 720px; margin: 0 auto; }
+  body:is([data-page=home], [data-page=texts], [data-page=plan], [data-page=modules], [data-page=unit], [data-page=sources], [data-page=download], [data-page=changelog]) { --bg: #fbfaf8; background: var(--bg) !important; }
+  body:is([data-page=home], [data-page=texts], [data-page=plan], [data-page=modules], [data-page=unit], [data-page=sources], [data-page=download], [data-page=changelog]) .unit-header:not(#x):not(#y) { position: sticky !important; top: 0; z-index: 60; display: block !important; padding: 8px !important; background: var(--bg); }
+  body:is([data-page=home], [data-page=texts], [data-page=plan], [data-page=modules], [data-page=unit], [data-page=sources], [data-page=download], [data-page=changelog]) .study-bar { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; max-width: 720px; margin: 0 auto; }
   .bar-back, .bar-action, .bar-mark { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ink); } .bar-action { justify-self: end; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } :is(.bar-back, .bar-action) [data-icon] { width: 20px; height: 20px; }
   body[data-page] .bar-title:not(#x) { display: flex; align-items: center; gap: 4px; min-width: 0; height: 44px; margin: 0; padding: 0 8px; border: 0; background: none; color: var(--ink); font: 600 16px/1.3 var(--sans); } .bar-title > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .bar-title [data-icon] { flex: none; color: var(--muted); } button.bar-title { cursor: pointer; }
   [data-icon=more] { -webkit-mask: none !important; mask: none !important; background: radial-gradient(circle, currentColor 1.8px, transparent 2.3px) 0 50% / 33.33% 6px repeat-x !important; }
   body[data-page] .bar-mark .unit-mark:not(#x) { width: 32px !important; height: 32px !important; }
-  body:is([data-page=home], [data-page=texts], [data-page=plan]) > main:not(#x):not(#y) { display: block; box-sizing: border-box; width: 100%; max-width: 720px !important; margin: 0 auto !important; padding: 16px 24px 64px !important; }
+  body:is([data-page=home], [data-page=texts], [data-page=plan], [data-page=modules], [data-page=unit], [data-page=sources], [data-page=download], [data-page=changelog]) > main:not(#x):not(#y) { display: block; box-sizing: border-box; width: 100%; max-width: 720px !important; margin: 0 auto !important; padding: 16px 24px 64px !important; }
 
   /* 面板里的列表 */
   .sheet-list { display: grid; } body[data-page] .sheet-list > :is(a, button, label) { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); font: 500 16px/1.4 var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
@@ -3076,18 +3076,64 @@ SOFTWARE.
   .plan-start { position: sticky; bottom: 0; margin-top: 16px; padding: 16px 0 max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 28%); } body[data-page=plan] #startBtn:disabled { color: var(--muted) !important; background: rgb(70 50 35 / 8%) !important; }
 }
 @media screen and (max-width: 760px) {
-  body:is([data-page=home], [data-page=texts], [data-page=plan]) > main:not(#x):not(#y) { padding: 8px 20px 40px !important; }
+  body:is([data-page=home], [data-page=texts], [data-page=plan], [data-page=modules], [data-page=unit], [data-page=sources], [data-page=download], [data-page=changelog]) > main:not(#x):not(#y) { padding: 8px 20px 40px !important; }
   .study-sheet:is(.from-title, .from-action):not([hidden]) { left: 0; right: 0; width: auto; transform: none; }
   .resume img { aspect-ratio: 4 / 3; } body[data-page=home] .wrap .books-grid:not(#x) { gap: 12px !important; } body[data-page=home] .wrap .book .t:not(#x) { font-size: 14px !important; }
   .shelf-title { margin-top: 40px; }
 }
 @media screen {
   body[data-page=home] .book :is(.arr, .stats, progress):not(#x):not(#y):not(#z) { display: none !important; }
-  body:is([data-page=home], [data-page=texts], [data-page=plan]) [hidden]:not(#x):not(#y):not(#z) { display: none !important; }
+  body:is([data-page=home], [data-page=texts], [data-page=plan], [data-page=modules], [data-page=unit], [data-page=sources], [data-page=download], [data-page=changelog]) [hidden]:not(#x):not(#y):not(#z) { display: none !important; }
   body[data-page=home] #startupOptions:not(#x) { display: grid; gap: 0; margin: 0; padding: 0; } body[data-page=home] #startupOptions label:not(#x) { width: 100%; justify-content: space-between; } body[data-page=home] #defaultBook:not(#x):not(#y) { height: 40px; min-height: 0; padding: 0 12px !important; border: 0; border-radius: var(--ctl-r) !important; background-color: var(--fill) !important; }
   body[data-page=home] .sheet-links :is(a, .ver, .ver-check-btn):not(#x):not(#y):not(#z) { flex: none; width: auto !important; text-decoration: none; }
   body[data-page=texts] .texts-list:not(#x) { display: block; margin: 0; padding: 0; } body[data-page=texts] .texts-list > .text-unit:not(#x):not(#y) { min-height: 0; margin: 0 0 28px !important; padding: 0 !important; }
   body[data-page=plan] :is(.plan-cards, .plan-card-check):not(#x) { border: 0 !important; background: none !important; } body[data-page=plan] .plan-cards { padding: 0 0 16px 38px; } body[data-page=plan] .plan-card-check:not(#x) { align-items: center; gap: 12px; min-height: 48px; padding: 4px 0; } body[data-page=plan] .plan-card-source { display: none !important; } body[data-page=plan] .plan-card-ru { font: 450 17px/1.4 var(--ru); } body[data-page=plan] .plan-card-zh { font: 450 13px/1.4 var(--sans); color: var(--muted); }
+}
+
+/* ==== 其余页面也是一页一件事（DEC-15） ==== */
+@media screen {
+  /* 选模块：五行大字，点哪行练哪样 */
+  .module-list { display: grid; } .module-list a:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; color: var(--ink); text-decoration: none; font: 600 24px/1.3 var(--sans); }
+  .module-list .demo:not(#x) { display: block; height: auto; margin: 0; color: var(--muted); font: 450 22px/1.4 var(--ru); } .module-list em { font-style: normal; color: var(--stress); }
+
+  /* 页尾动作 */
+  .page-go { margin: 40px 0 0; text-align: center; } body[data-page] :is(.page-go a, .page-primary):not(#x):not(#y) { display: flex !important; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; max-width: 420px; height: 52px !important; margin: 0 auto; border: 0 !important; border-radius: 16px !important; color: #fff !important; background: var(--accent) !important; font: 600 16px/1 var(--sans) !important; text-decoration: none; }
+  .page-go.quiet button, .dl-os-panel p button, .dl-others button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: 500 15px/1.4 var(--sans); cursor: pointer; }
+
+  /* 本课全部：正文直接在页面上 */
+  body[data-page=unit] .unit-grid:not(#x):not(#y) { padding: 0; border: 0 !important; background: none; } body[data-page=unit] .unit-card:not(#x):not(#y):not(#z) { padding-inline: 0 !important; }
+  body[data-page=unit] .study-sheet .module-switch:not(#x):not(#y) { display: flex !important; margin: 0; } body[data-page=unit] .study-sheet .module-switch a:not(#x) { flex: 1; padding: 0 2px !important; }
+  #deckSheet { gap: 0; } body[data-page=unit] .study-sheet #filterInput:not(#x) { flex: 1 1 0; width: 0; height: 44px !important; }
+
+  /* 查出处 */
+  body[data-page] input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; }
+  body[data-page=sources] .source-search:not(#x):not(#y) { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; max-width: none; height: 52px; margin: 0; padding: 0 16px; border: 0 !important; border-radius: 16px; background: var(--fill); } body[data-page=sources] #sourceSearch:not(#x) { flex: 1; min-width: 0; height: 100%; min-height: 0 !important; padding: 0; border: 0; background: none; color: var(--ink); font: 450 17px/1.4 var(--sans) !important; }
+  body[data-page=sources] .source-total:not(#x) { margin: 12px 0 0; color: var(--muted); font: 450 13px/1.6 var(--sans); } body[data-page=sources] .source-results:not(#x):not(#y) { display: block; margin: 0; padding: 0; background: none; }
+  body[data-page=sources] .source-result:not(#x):not(#y):not(#z) { margin: 32px 0 0 !important; padding: 0 !important; background: none !important; } body[data-page=sources] .source-result-ru:not(#x) { color: var(--ink); font: 500 22px/1.4 var(--ru); text-decoration: none; } body[data-page=sources] .source-result-zh:not(#x) { margin: 2px 0 0; color: var(--soft); font: 450 15px/1.6 var(--sans); }
+  body[data-page=sources] .source-quote:not(#x):not(#y) { max-height: none; margin: 12px 0 0; padding: 0; border: 0; background: none; color: var(--ink); font: 450 17px/1.7 var(--ru); } .source-place { margin: 4px 0 0; } body[data-page=sources] :is(.source-place, .source-place a, .source-more summary):not(#x) { color: var(--muted); font: 450 13px/32px var(--sans); text-decoration: none; } .source-more { margin: 0; } .source-more summary { cursor: pointer; }
+
+  /* 下载 */
+  .dl-os-panel { padding-top: 24px; text-align: center; } .dl-os-panel p, .dl-foot { margin: 16px auto 0; max-width: 30em; color: var(--soft); font: 450 15px/1.7 var(--sans); } .dl-main :is(p, details) a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; } .dl-os-panel details { margin-top: 16px; } .dl-os-panel summary { min-height: 44px; color: var(--muted); font: 500 15px/44px var(--sans); cursor: pointer; } .dl-os-panel code { overflow-wrap: anywhere; font: 450 13px/1.7 var(--mono); }
+  .dl-others { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 56px; } .dl-others button { color: var(--ink); } .dl-foot { text-align: center; color: var(--muted); font-size: 13px; }
+
+  .log-ends { margin: 0 0 32px; color: var(--muted); font: 450 13px/1.6 var(--sans); } .log-ends a { color: var(--accent); }
+  body[data-page=changelog] #logShowAll:not(#x) { display: block; min-height: 44px; margin: 0 auto; border-radius: 12px; padding: 0 12px; border: 0; background: none; color: var(--ink); font: 500 15px/1.4 var(--sans); cursor: pointer; }
+
+  /* 更新日志：先说改了什么，版本和日期靠后 */
+  body[data-page=changelog] .log-entry:not(#x):not(#y):not(#z) { display: flex; flex-direction: column; margin: 0 0 40px !important; } body[data-page=changelog] .log-entry[style*=none]:not(#x):not(#y):not(#z) { display: none; } .log-entry .log-title { order: -1; } body[data-page=changelog] .log-title:not(#x) { margin: 0; font: 600 20px/1.4 var(--sans); }
+  body[data-page=changelog] :is(.log-entry-head, .log-version, .log-date):not(#x) { margin: 0; color: var(--muted); font: 450 13px/1.6 var(--sans); letter-spacing: 0; } body[data-page=changelog] .log-entry-head { display: flex; gap: 8px; margin-top: 4px; } body[data-page=changelog] .log-entry ul { margin: 12px 0 0; padding-left: 1.2em; color: var(--soft); } body[data-page=changelog] .log-entry li:not(#x) { font: 450 16px/1.7 var(--sans) !important; }
+}
+@media (hover: hover) and (pointer: fine) { .module-list a:hover > span:first-child, body[data-page=sources] .source-result-ru:not(#x):hover, a.text-item:not(#x):not(#y):not(#z):hover { color: var(--accent) !important; } }
+@media print { .unit-header, .study-sheet, .sheet-backdrop, .page-go, .source-search { display: none !important; } }
+@media (max-width: 760px) { body[data-page=unit] .study-sheet .sheet-list:has(#printBtn) { display: none; } }
+@media print {
+  /* 本课全部打印成一张干净的清单 */
+  body[data-page=unit] .unit-grid:not(#x):not(#y) { display: block !important; padding: 0; background: none; }
+  body[data-page=unit] .unit-card:not(#x):not(#y):not(#z) { display: grid !important; grid-template-columns: 24px 1fr 38%; gap: 0 12px; min-height: 0; margin: 0 0 12pt; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; break-inside: avoid; }
+  body[data-page=unit] .unit-card > *:not(#x):not(#y) { margin: 0; padding: 0; border: 0; } body[data-page=unit] .unit-num:not(#x):not(#y) { color: #666; background: none; font: 450 9pt/1.8 var(--sans); }
+  body[data-page=unit] .unit-note:not(#x):not(#y) { margin: 2pt 0 0; padding: 0; border: 0; background: none; } body[data-page=unit] .unit-zh:not(#x):not(#y) { display: block; }
+  body[data-page=unit] .unit-variants:not(#x):not(#y) { grid-column: 2; } body[data-page=unit] .unit-zh:not(#x):not(#y) { grid-column: 3; grid-row: 1; }
+  body[data-page=sources] .source-result:not(#x):not(#y):not(#z) { margin: 0 0 14pt; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; break-inside: avoid; } body[data-page=sources] .source-quote:not(#x):not(#y) { margin: 4pt 0; padding: 0; border: 0; background: none; } body[data-page=sources] .source-result a { color: inherit; text-decoration: none; } body[data-page=sources] :is(.source-place, .source-total):not(#x) { margin: 0; color: #666; font: 450 9pt/1.6 var(--sans); } .source-more:not([open]) { display: none; }
 }
 
 </style>
@@ -3360,7 +3406,7 @@ SOFTWARE.
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.16.1">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.17.0">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -7795,8 +7841,21 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 </script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.16.1",
+  "current": "2.17.0",
   "versions": [
+    {
+      "version": "2.17.0",
+      "label": "Beta v2.17.0",
+      "date": "2026-12-24",
+      "items": [
+        "选模块页只列单词、词组、翻译、语法、课文，点标题换一册；这一册没有的练法不再显示。",
+        "本课全部只留词组列表，点标题换课，读到末尾可以直接背这一课；筛选、全书搜索和打印收进右上角「⋯」。",
+        "来源查询改名查出处，输入后才列出结果，每条直接给出原句和页码。",
+        "下载页自动显示当前设备的版本，其他设备在下面切换。",
+        "更新日志先写改了什么，开头一行说明你用的版本是否最新。",
+        "打印本课全部和查出处时，去掉了框线和底色。"
+      ]
+    },
     {
       "version": "2.16.1",
       "label": "Beta v2.16.1",
@@ -9314,8 +9373,8 @@ window.RU_ZH_VERSIONS = {
    app 由 build-version-data.js 自动同步成当前版本；web 只在真正上线后手动或由发布方改。
    更新日志页面据此标注「本端是否有这条更新」。 */
 window.RU_ZH_DEPLOY = {
-  "app": "2.16.1",
-  "web": "2.16.1",
+  "app": "2.17.0",
+  "web": "2.17.0",
   "appAt": "2026-12-24",
   "webAt": "2026-12-24",
   "counts": {

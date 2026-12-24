@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本课全部 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.16.1">
-<link rel="stylesheet" href="global-search.css?v=2.16.1">
-<link rel="stylesheet" href="sidebar.css?v=2.16.1">
+<link rel="stylesheet" href="unit.css?v=2.17.0">
+<link rel="stylesheet" href="global-search.css?v=2.17.0">
+<link rel="stylesheet" href="sidebar.css?v=2.17.0">
 <script>
 /* 双端统一：桌面应用与浏览器端加载同一套 v3 界面（界面同步）。 */
 (function () {
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.16.1'];
+  var files = ['app-v3.css?v=2.17.0'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -26,85 +26,62 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="module-switch.css?v=2.16.1">
-<link rel="stylesheet" href="mobile.css?v=2.16.1">
-<link rel="stylesheet" href="desktop.css?v=2.16.1">
-<link rel="stylesheet" href="tokens.css?v=2.16.1">
-<link rel="stylesheet" href="icons.css?v=2.16.1">
-<link rel="stylesheet" href="design.css?v=2.16.1">
-<link rel="stylesheet" href="emblem.css?v=2.16.1">
-<link rel="stylesheet" href="theme.css?v=2.16.1">
+<link rel="stylesheet" href="module-switch.css?v=2.17.0">
+<link rel="stylesheet" href="mobile.css?v=2.17.0">
+<link rel="stylesheet" href="desktop.css?v=2.17.0">
+<link rel="stylesheet" href="tokens.css?v=2.17.0">
+<link rel="stylesheet" href="icons.css?v=2.17.0">
+<link rel="stylesheet" href="design.css?v=2.17.0">
+<link rel="stylesheet" href="emblem.css?v=2.17.0">
+<link rel="stylesheet" href="theme.css?v=2.17.0">
 </head>
-<body class="fixed-main" data-page="unit">
-<header class="unit-header">
-  <div class="unit-brand">
-    <div class="unit-mark">Я</div>
-    <div>
-      <h1>俄汉记忆卡</h1>
-      <p>СЛОВА · ФРАЗЫ · ПЕРЕВОД · ГРАММАТИКА · 单词词组翻译语法</p>
-    </div>
-  </div>
-  <div class="unit-controls">
-    <a class="unit-btn" id="backLevelLink" href="book.html" title="返回上一级"><span data-icon="arrow-left" aria-hidden="true"></span> 上一级</a>
-    <label class="unit-select-label">课程
-      <select id="deckSelect"></select>
-    </label>
-    <input id="filterInput" class="unit-search" type="search" placeholder="筛选俄语 / 中文 / 分类">
-    <button type="button" class="unit-btn global-search-toggle" data-global-search aria-pressed="false">全书</button>
-    <a class="unit-btn primary" id="startStudy" href="index.html">开始学习</a>
-    <button id="printBtn" class="unit-btn" type="button"><span data-icon="printer" aria-hidden="true"></span> 打印</button><nav class="module-switch" aria-label="模块切换"><a data-mod="home" href="home.html?pick=1">首页</a><a data-mod="words" href="#">单词</a><a data-mod="phrase" href="#" class="active">词组</a><a data-mod="trans" href="#">翻译</a><a data-mod="grammar" href="#">语法</a></nav>
-  </div>
-</header>
-<style>.page-title-block{max-width:1320px;margin:0 auto;padding:22px 32px 0}.page-title-block h2{margin:0;font:650 24px/1.25 "Noto Serif SC","Songti SC",serif}.page-title-block p{margin:6px 0 0;font-size:12px;color:var(--muted)}.page-title-block{display:none}</style>
-<div class="page-title-block"><h2>本课全部</h2><p>本课全部内容 · 重音 / 语法 / 中文</p></div>
-
-
-<div class="app-shell">
-  <aside class="app-rail" id="appRail" aria-label="快捷导航"></aside>
-  <main class="unit-main">
-  <div class="unit-meta">
-    <div>
-      <span class="unit-eyebrow" id="deckTag">课程</span>
-      <h2 id="deckTitle">加载中…</h2>
-    </div>
-    <div class="unit-count" id="count"></div>
-  </div>
+<body data-page="unit">
+<header class="unit-header"></header>
+<main class="unit-main">
   <div class="unit-grid" id="unitGrid"></div>
-  <div class="unit-empty" id="empty" hidden>没有匹配的卡片。</div>
+  <p class="unit-empty" id="empty" hidden>没有匹配的词组。</p>
+  <p class="page-go"><a id="startStudy" href="index.html">背这一课</a></p>
 </main>
+<div class="sheet-list" id="deckSheet" hidden></div>
+<div id="unitSheet" role="dialog" aria-label="更多" hidden>
+  <div class="study-tools">
+    <input id="filterInput" type="search" placeholder="筛选俄语 / 中文" aria-label="筛选本课">
+    <button type="button" class="unit-btn global-search-toggle" data-global-search aria-pressed="false">全书</button>
+  </div>
+  <div class="sheet-list"><button id="printBtn" type="button">打印</button></div>
+  <nav class="module-switch" aria-label="模块切换"><a data-mod="home" href="home.html?pick=1">首页</a><a data-mod="words" href="#">单词</a><a data-mod="phrase" href="#" class="active">词组</a><a data-mod="trans" href="#">翻译</a><a data-mod="grammar" href="#">语法</a></nav>
 </div>
+<script src="page-bar.js?v=2.17.0"></script>
+<script src="data/deck.js?v=2.17.0"></script>
+<script src="data/lesson1.js?v=2.17.0"></script>
+<script src="data/lesson2.js?v=2.17.0"></script>
+<script src="data/lesson3.js?v=2.17.0"></script>
+<script src="data/lesson5.js?v=2.17.0"></script>
+<script src="data/lesson6.js?v=2.17.0"></script>
+<script src="data/lesson7.js?v=2.17.0"></script>
+<script src="data/lesson8.js?v=2.17.0"></script>
+<script src="data/lesson9.js?v=2.17.0"></script>
+<script src="data/lesson10.js?v=2.17.0"></script>
+<script src="data/b2lesson1.js?v=2.17.0"></script>
+<script src="data/b2lesson2.js?v=2.17.0"></script>
+<script src="data/b2lesson3.js?v=2.17.0"></script>
+<script src="data/b2lesson4.js?v=2.17.0"></script>
+<script src="data/b2lesson5.js?v=2.17.0"></script>
+<script src="data/b2lesson6.js?v=2.17.0"></script>
+<script src="data/b2lesson7.js?v=2.17.0"></script>
+<script src="data/b2lesson8.js?v=2.17.0"></script>
+<script src="data/b2lesson9.js?v=2.17.0"></script>
+<script src="data/b2lesson10.js?v=2.17.0"></script>
+<script src="data/b2lesson11.js?v=2.17.0"></script>
+<script src="data/b2lesson12.js?v=2.17.0"></script>
+<script src="data/decks-source.js?v=2.17.0"></script>
+<script src="data/sources.js?v=2.17.0"></script>
+<script src="unit.js?v=2.17.0"></script>
+<script src="global-search.js?v=2.17.0"></script>
+<script src="data/versions.js?v=2.17.0"></script>
+<script src="data/deploy.js?v=2.17.0"></script>
+<script src="pwa.js?v=2.17.0"></script>
 
-<script src="data/deck.js?v=2.16.1"></script>
-<script src="data/lesson1.js?v=2.16.1"></script>
-<script src="data/lesson2.js?v=2.16.1"></script>
-<script src="data/lesson3.js?v=2.16.1"></script>
-<script src="data/lesson5.js?v=2.16.1"></script>
-<script src="data/lesson6.js?v=2.16.1"></script>
-<script src="data/lesson7.js?v=2.16.1"></script>
-<script src="data/lesson8.js?v=2.16.1"></script>
-<script src="data/lesson9.js?v=2.16.1"></script>
-<script src="data/lesson10.js?v=2.16.1"></script>
-<script src="data/b2lesson1.js?v=2.16.1"></script>
-<script src="data/b2lesson2.js?v=2.16.1"></script>
-<script src="data/b2lesson3.js?v=2.16.1"></script>
-<script src="data/b2lesson4.js?v=2.16.1"></script>
-<script src="data/b2lesson5.js?v=2.16.1"></script>
-<script src="data/b2lesson6.js?v=2.16.1"></script>
-<script src="data/b2lesson7.js?v=2.16.1"></script>
-<script src="data/b2lesson8.js?v=2.16.1"></script>
-<script src="data/b2lesson9.js?v=2.16.1"></script>
-<script src="data/b2lesson10.js?v=2.16.1"></script>
-<script src="data/b2lesson11.js?v=2.16.1"></script>
-<script src="data/b2lesson12.js?v=2.16.1"></script>
-<script src="data/decks-source.js?v=2.16.1"></script>
-<script src="data/sources.js?v=2.16.1"></script>
-<script src="unit.js?v=2.16.1"></script>
-<script src="global-search.js?v=2.16.1"></script>
-<script src="data/versions.js?v=2.16.1"></script>
-<script src="data/deploy.js?v=2.16.1"></script>
-<script src="pwa.js?v=2.16.1"></script>
-
-<script src="app-rail.js?v=2.16.1-railfix1"></script>
 
 </body>
 </html>

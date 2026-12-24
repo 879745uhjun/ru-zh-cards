@@ -16,6 +16,7 @@
   }
 
 
+  window.pageBar({ back: 'home.html?pick=1' }).title('查出处');
   var decks = window.RU_ZH_DECKS_SOURCE ? window.RU_ZH_DECKS_SOURCE.load() : [];
   var search = document.getElementById('sourceSearch');
   var results = document.getElementById('sourceResults');
@@ -210,46 +211,30 @@
 
   function render() {
     var query = (search.value || '').trim().toLowerCase();
-    var filtered = records.filter(function (record) { return matches(record, query); });
-    total.textContent = filtered.length + (query ? ' 条匹配' : ' 条来源');
-    if (!filtered.length) {
-      results.innerHTML = '<div class="source-empty"><strong>' + (records.length ? '没有匹配的来源' : '暂无来源') + '</strong>' +
-        (records.length ? '换一个关键词试试。' : '等 PDF 原文录入后会显示在这里。') + '</div>';
-      return;
-    }
+    /* 没输入就什么都不列，等着查 */
+    var filtered = query ? records.filter(function (record) { return matches(record, query); }) : [];
+    total.textContent = !query ? '' : filtered.length ? '找到 ' + filtered.length + ' 处' : '没有找到，换个词试试';
+    printBtn.hidden = !filtered.length;
     results.innerHTML = filtered.map(function (record) {
       var source = record.source;
       var needle = cleanRu(record.card.ru);
       var full = sourceText(source);
       var quote = source.quote || full || '';
       var href = 'index.html?deck=' + encodeURIComponent(record.deck.id) + '&card=' + (record.index + 1);
+      var place = (source.unit ? source.unit + ' · ' : '') + typeLabel(source);
       return '<article class="source-result">' +
-        '<div class="source-result-head"><div class="source-result-card">' +
-          '<div class="source-result-ru">' + highlight(cleanRu(record.card.ru), query) + '</div>' +
-          '<div class="source-result-zh">' + highlight(record.card.zh, query) + '</div>' +
-        '</div><a class="unit-btn" href="' + href + '">打开卡片</a></div>' +
-        '<details class="source-context"' + (query ? ' open' : '') + '><summary>' + escapeHtml(route(source)) + ' · ' + escapeHtml(typeLabel(source)) + '</summary>' +
-        '<div class="source-route">' +
-          (source.page ? '<span class="source-page">第 ' + escapeHtml(source.page) + ' 页</span>' : '') +
-          (source.pdf ? '<a class="source-pdf" target="_blank" rel="noopener" href="' + escapeHtml(pdfHref(source.pdf, source.pdfPage)) + '">原 PDF · 第 ' + escapeHtml(source.pdfPage || '1') + ' 页</a>' : '') +
-        '</div>' +
-        (source.title ? '<div class="source-title" style="font-size:11px;color:#5f574c;margin-top:5px;">' + escapeHtml(source.title) + '</div>' : '') +
-        '<blockquote class="source-quote">' + highlight(quote, needle) + '</blockquote>' +
-        (full && full !== quote ? '<details class="source-more"><summary>查看对话 / 全文（OCR 初稿）</summary><blockquote class="source-quote full">' + paragraphs(full, needle) + '</blockquote></details>' : '') +
-      '</details></article>';
+        '<a class="source-result-ru" href="' + href + '">' + highlight(cleanRu(record.card.ru), query) + '</a>' +
+        '<div class="source-result-zh">' + highlight(record.card.zh, query) + '</div>' +
+        '<blockquote class="source-quote" lang="ru">' + highlight(quote, needle) + '</blockquote>' +
+        '<p class="source-place">' + (source.pdf
+          ? '<a target="_blank" rel="noopener" href="' + escapeHtml(pdfHref(source.pdf, source.pdfPage)) + '">' + escapeHtml(place) + '，原书' + (source.page ? '第 ' + escapeHtml(source.page) + ' 页' : '') + '</a>'
+          : escapeHtml(place)) + '</p>' +
+        (full && full !== quote ? '<details class="source-more"><summary>看全文</summary><blockquote class="source-quote full" lang="ru">' + paragraphs(full, needle) + '</blockquote></details>' : '') +
+      '</article>';
     }).join('');
   }
 
   search.addEventListener('input', render);
-  var collapsed = [];
-  window.addEventListener('beforeprint', function () {
-    collapsed = Array.from(results.querySelectorAll('.source-context:not([open])'));
-    collapsed.forEach(function (item) { item.open = true; });
-  });
-  window.addEventListener('afterprint', function () {
-    collapsed.forEach(function (item) { item.open = false; });
-    collapsed = [];
-  });
   printBtn.addEventListener('click', function () { window.print(); });
   results.addEventListener('toggle', function (event) {
     if (!event.target.classList.contains('source-more') || !event.target.open) return;
@@ -258,4 +243,5 @@
     if (mark && box) box.scrollTop = Math.max(0, mark.offsetTop - box.offsetTop - 16);
   }, true);
   build();
+  if (matchMedia('(hover: hover)').matches) search.focus();
 })();

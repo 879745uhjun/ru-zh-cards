@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载桌面版 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.16.1">
-<link rel="stylesheet" href="sidebar.css?v=2.16.1">
+<link rel="stylesheet" href="unit.css?v=2.17.0">
+<link rel="stylesheet" href="sidebar.css?v=2.17.0">
 <script>
 /* 只有桌面应用（WebView2 的 app.local / macOS 壳的 app://ruzh）才加载 v3 界面 */
 (function () {
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.16.1'];
+  var files = ['app-v3.css?v=2.17.0'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -65,133 +65,60 @@
     .dl-grid{grid-template-columns:1fr;}
   }
 </style>
-<link rel="stylesheet" href="mobile.css?v=2.16.1">
-<link rel="stylesheet" href="desktop.css?v=2.16.1">
-<link rel="stylesheet" href="tokens.css?v=2.16.1">
-<link rel="stylesheet" href="icons.css?v=2.16.1">
-<link rel="stylesheet" href="design.css?v=2.16.1">
-<link rel="stylesheet" href="emblem.css?v=2.16.1">
-<link rel="stylesheet" href="theme.css?v=2.16.1">
+<link rel="stylesheet" href="mobile.css?v=2.17.0">
+<link rel="stylesheet" href="desktop.css?v=2.17.0">
+<link rel="stylesheet" href="tokens.css?v=2.17.0">
+<link rel="stylesheet" href="icons.css?v=2.17.0">
+<link rel="stylesheet" href="design.css?v=2.17.0">
+<link rel="stylesheet" href="emblem.css?v=2.17.0">
+<link rel="stylesheet" href="theme.css?v=2.17.0">
 </head>
 <body data-page="download">
-<header class="unit-header">
-  <div class="unit-brand">
-    <div class="unit-mark">Я</div>
-    <div>
-      <h1>俄汉记忆卡</h1>
-      <p>СЛОВА · ФРАЗЫ · ПЕРЕВОД · ГРАММАТИКА · 单词词组翻译语法</p>
-    </div>
-  </div>
-  <div class="unit-controls">
-    <a class="unit-btn" id="backLevelLink" href="book.html" title="返回书首页"><span data-icon="arrow-left" aria-hidden="true"></span> 书首页</a>
-    <a class="unit-btn primary" href="index.html?deck=lesson1">开始学习</a>
-  </div>
-</header>
-<style>.page-title-block{max-width:1320px;margin:0 auto;padding:22px 32px 0}.page-title-block h2{margin:0;font:650 24px/1.25 "Noto Serif SC","Songti SC",serif}.page-title-block p{margin:6px 0 0;font-size:12px;color:var(--muted)}.page-title-block{display:none}</style>
-<div class="page-title-block"><h2>下载桌面版</h2><p>Windows / macOS / 手机（开发中）· 离线可用 · 自动更新</p></div>
-
-
-<div class="app-shell">
-  <aside class="app-rail" id="appRail" aria-label="快捷导航"></aside>
-  <main class="dl-main">
-    <div class="dl-head">
-      <span class="unit-eyebrow">DESKTOP APP</span>
-      <h2>下载桌面版</h2>
-      <p>桌面版把全部词库、课文和音频资源打包在一起，不依赖网络；内容和网页版同步更新。Windows 提供安装包，macOS 提供 dmg（Apple 芯片）与 zip（Intel）。手机端可下载 APK 测试包安装，也可把网页版安装到主屏幕（原生应用正在开发中）。</p>
-    </div>
-
-    <div class="dl-grid">
-      <section class="dl-card">
-        <div class="dl-card-top">
-          <span class="dl-os">Windows</span>
-          <span class="dl-badge">可下载</span>
-        </div>
-        <p class="dl-desc">安装向导可选安装位置，装完有桌面与开始菜单快捷方式，可从「设置 → 应用」卸载。启动后会自动检查更新。</p>
-        <div class="dl-meta">
-          <span>Windows 10 / 11 · 64 位</span>
-          <span>约 9.5 MB</span>
-          <span>需要 WebView2 运行时</span>
-        </div>
-        <div class="dl-actions">
-          <a class="dl-btn" id="winDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-Setup.exe" target="_blank" rel="noopener"><span data-icon="download" aria-hidden="true"></span> 下载安装包</a>
-          <a class="dl-btn ghost" href="https://github.com/879745uhjun/ru-zh-cards/releases" target="_blank" rel="noopener">查看所有版本</a>
-        </div>
-      </section>
-
-      <section class="dl-card">
-        <div class="dl-card-top">
-          <span class="dl-os">macOS</span>
-          <span class="dl-badge">可下载</span>
-        </div>
-        <p class="dl-desc">拖进「应用程序」即可使用。第一次打开请右键 →「打开」（暂未签名公证）；若提示「已损坏」，在终端执行一次 <code>xattr -cr &quot;/Applications/俄汉记忆卡.app&quot;</code> 再打开。Apple 芯片请下 dmg，Intel 机器用 zip。</p>
-        <div class="dl-meta">
-          <span>macOS 12+</span>
-          <span>arm64 dmg ≈ 100 MB</span>
-          <span>未签名</span>
-        </div>
-        <div class="dl-actions">
-          <a class="dl-btn" id="macDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac.dmg" target="_blank" rel="noopener"><span data-icon="download" aria-hidden="true"></span> 下载 dmg（Apple 芯片）</a>
-          <a class="dl-btn ghost" id="macZipBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac-intel.zip" target="_blank" rel="noopener">zip（Intel）</a>
-        </div>
-      </section>
-
-      <section class="dl-card">
-        <div class="dl-card-top">
-          <span class="dl-os">Android</span>
-          <span class="dl-badge">可下载</span>
-        </div>
-        <p class="dl-desc">可直接下载 APK 安装包测试（与网页版同一套内容，离线可用）；也可把网页版添加到主屏幕使用（PWA）。正式签名版发布后将替换本测试包。</p>
-        <div class="dl-meta">
-          <span>Android · APK 安装包</span>
-          <span>约 5.5 MB · 测试版</span>
-        </div>
-        <div class="dl-actions">
-          <a class="dl-btn" id="apkDownloadBtn" href="download/RuZhCards-Android.apk"><span data-icon="download" aria-hidden="true"></span> 下载 APK（测试版）</a>
-          <button type="button" class="dl-btn ghost" id="pwaInstallAndroid" data-pwa-install="android">添加到主屏幕</button>
-          <a class="dl-btn ghost" id="apkBrowserBtn" href="https://879745uhjun.github.io/ru-zh-cards/download/RuZhCards-Android.apk" target="_blank" rel="noopener">在浏览器中打开下载</a>
-        </div>
-      </section>
-
-      <section class="dl-card">
-        <div class="dl-card-top">
-          <span class="dl-os">iOS</span>
-          <span class="dl-badge soft">网页版可用</span>
-        </div>
-        <p class="dl-desc">原生 iOS 应用正在开发中。现在可用 Safari 打开本站并添加到主屏幕（分享 → 添加到主屏幕），得到近似应用的体验。</p>
-        <div class="dl-meta">
-          <span>iOS · Safari 添加到主屏幕</span>
-          <span>网页版可用</span>
-        </div>
-        <div class="dl-actions">
-          <button type="button" class="dl-btn" id="pwaInstallIos" data-pwa-install="ios">如何添加到主屏幕</button>
-          <a class="dl-btn ghost" href="home.html?pick=1">先用网页版</a>
-        </div>
-      </section>
-    </div>
-
-    <div class="dl-notes">
-      <h3>说明</h3>
-      <ul>
-        <li>安装包放在 GitHub Releases，下载链接固定指向最新版本，换版不用改链接。</li>
-        <li>桌面版启动后会自动检查更新（读取站点根目录的 <code>update.json</code>），菜单「文件 → 检查更新…」也可以手动查。</li>
-        <li>学习进度保存在本机的应用目录里，换电脑请用「导入内容 → 导出备份」带走。</li>
-        <li>macOS 版发布前，Mac 上可以先用浏览器打开本站，Safari「添加到程序坞」/ Chrome「安装」都能得到一个独立窗口。</li>
-        <li>手机端：安卓可直接下载本页测试 APK 安装（首次安装需允许浏览器安装未知应用）；也可用浏览器「添加到主屏幕」安装网页版（可离线学习）；iPhone 用 Safari「分享 → 添加到主屏幕」。正式版正在开发中，进度保存在本地，请用「导出备份」留存。</li>
-      </ul>
-    </div>
-  </main>
-</div>
-
-<div class="pagefoot">
-  <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
-  <a href="home.html?pick=1">首页</a>
-  <a href="changelog.html">更新日志</a>
-  <a href="sources.html">来源查询</a>
-</div>
-<script src="app-rail.js?v=2.16.1-railfix1"></script>
-<script src="data/versions.js?v=2.16.1"></script>
-<script src="data/deploy.js?v=2.16.1"></script>
-<script src="pwa.js?v=2.16.1"></script>
+<header class="unit-header"></header>
+<main class="dl-main">
+  <section class="dl-os-panel" data-os="mac" data-name="Mac">
+    <a class="dl-btn page-primary" id="macDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac.dmg" target="_blank" rel="noopener">下载 Mac 版</a>
+    <p>macOS 12 以上，Apple 芯片，约 100 MB。Intel 机器用 <a id="macZipBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-mac-intel.zip" target="_blank" rel="noopener">zip 版</a>。</p>
+    <details><summary>第一次打不开？</summary><p>拖进「应用程序」后，右键选「打开」。如果提示「已损坏」，在终端执行一次：</p><p><code>xattr -cr "/Applications/俄汉记忆卡.app"</code></p></details>
+  </section>
+  <section class="dl-os-panel" data-os="win" data-name="Windows">
+    <a class="dl-btn page-primary" id="winDownloadBtn" href="https://github.com/879745uhjun/ru-zh-cards/releases/latest/download/RuZhCards-Setup.exe" target="_blank" rel="noopener">下载 Windows 版</a>
+    <p>Windows 10 或 11，64 位，约 9.5 MB。</p>
+    <details><summary>需要什么？</summary><p>系统要有 WebView2 运行时，Windows 11 自带。装好后可在「设置 → 应用」里卸载。</p></details>
+  </section>
+  <section class="dl-os-panel" data-os="android" data-name="安卓">
+    <a class="dl-btn page-primary" id="apkDownloadBtn" href="download/RuZhCards-Android.apk">下载安卓版</a>
+    <p>APK 安装包，首次安装要允许浏览器安装应用。下载没反应就<a id="apkBrowserBtn" href="https://879745uhjun.github.io/ru-zh-cards/download/RuZhCards-Android.apk" target="_blank" rel="noopener">在浏览器里打开</a>。</p>
+    <p><button type="button" id="pwaInstallAndroid" data-pwa-install="android">也可以添加到主屏幕</button></p>
+  </section>
+  <section class="dl-os-panel" data-os="ios" data-name="iPhone">
+    <button type="button" class="dl-btn page-primary" id="pwaInstallIos" data-pwa-install="ios">添加到主屏幕</button>
+    <p>iPhone 和 iPad 直接用网页版，添加后像应用一样打开，断网也能用。</p>
+  </section>
+  <nav class="dl-others" id="dlOthers" aria-label="其他设备"></nav>
+  <p class="dl-foot">进度保存在本机，换设备前先在词组页「⋯ → 导入内容」里导出备份。<a href="https://github.com/879745uhjun/ru-zh-cards/releases" target="_blank" rel="noopener">所有版本</a></p>
+</main>
+<script src="page-bar.js?v=2.17.0"></script>
+<script>
+/* 只摆这台设备能装的，其他设备一行带过 */
+(function () {
+  'use strict';
+  window.pageBar({ back: 'home.html?pick=1' }).title('下载');
+  var ua = navigator.userAgent, panels = Array.from(document.querySelectorAll('.dl-os-panel')), others = document.getElementById('dlOthers');
+  var mine = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : /Mac/.test(ua) ? 'mac' : 'win';
+  function show(os) {
+    panels.forEach(function (panel) { panel.hidden = panel.dataset.os !== os; });
+    others.innerHTML = panels.filter(function (panel) { return panel.dataset.os !== os; }).map(function (panel) {
+      return '<button type="button" data-os="' + panel.dataset.os + '">' + panel.dataset.name + '</button>';
+    }).join('');
+  }
+  others.addEventListener('click', function (event) { if (event.target.dataset.os) show(event.target.dataset.os); });
+  show(mine);
+})();
+</script>
+<script src="data/versions.js?v=2.17.0"></script>
+<script src="data/deploy.js?v=2.17.0"></script>
+<script src="pwa.js?v=2.17.0"></script>
 <script src="pwa-install.js"></script>
 
 </body>
