@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.18.0",
+  "current": "2.18.1",
   "versions": [
+    {
+      "version": "2.18.1",
+      "label": "Beta v2.18.1",
+      "date": "2026-12-24",
+      "items": [
+        "品牌页的标题和站名不再标重音、不再标红；学习内容里的重音照旧。"
+      ]
+    },
     {
       "version": "2.18.0",
       "label": "Beta v2.18.0",

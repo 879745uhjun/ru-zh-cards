@@ -5,21 +5,16 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function write(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
-  /* 重音元音标红；ё 自带重音 */
-  function stressed(text) {
-    return text.replace(/(.)\u0301/g, '<em>$1\u0301</em>');
-  }
 
   /* ---------- 沿线六站：画面由 scenes/ 里的着色器逐像素算出，里程为距莫斯科的公里数 ---------- */
   var STATIONS = [
-    { ru: 'Москва́', zh: '莫斯科 · 深夜', km: 0, snow: 70, light: .86, steam: '205,190,182' },
-    { ru: 'Екатеринбу́рг', zh: '叶卡捷琳堡 · 乌拉尔的清晨', km: 1814, snow: 16, light: 1.05, steam: '255,226,212' },
-    { ru: 'Новосиби́рск', zh: '新西伯利亚 · 风雪', km: 3336, snow: 150, light: 1.12, steam: '222,230,238' },
-    { ru: 'Ирку́тск', zh: '伊尔库茨克 · 泰加林落日', km: 5185, snow: 0, light: .92, steam: '255,196,140' },
-    { ru: 'Слюдя́нка', zh: '斯柳笺卡 · 贝加尔湖畔', km: 5311, snow: 12, light: .92, steam: '214,200,232' },
-    { ru: 'Владивосто́к', zh: '符拉迪沃斯托克 · 海雾', km: 9288, snow: 0, light: 1.08, steam: '250,238,222' }
+    { ru: 'Москва', zh: '莫斯科 · 深夜', km: 0, snow: 70, light: .86, steam: '205,190,182' },
+    { ru: 'Екатеринбург', zh: '叶卡捷琳堡 · 乌拉尔的清晨', km: 1814, snow: 16, light: 1.05, steam: '255,226,212' },
+    { ru: 'Новосибирск', zh: '新西伯利亚 · 风雪', km: 3336, snow: 150, light: 1.12, steam: '222,230,238' },
+    { ru: 'Иркутск', zh: '伊尔库茨克 · 泰加林落日', km: 5185, snow: 0, light: .92, steam: '255,196,140' },
+    { ru: 'Слюдянка', zh: '斯柳笺卡 · 贝加尔湖畔', km: 5311, snow: 12, light: .92, steam: '214,200,232' },
+    { ru: 'Владивосток', zh: '符拉迪沃斯托克 · 海雾', km: 9288, snow: 0, light: 1.08, steam: '250,238,222' }
   ];
-  function plain(text) { return text.replace(/\u0301/g, ''); }
   function plate(i) { return 'icons/scenes/line-' + i + '.webp'; }
 
   function buildRailway(root) {
@@ -44,9 +39,9 @@
 
     function describe() {
       var station = STATIONS[index], upcoming = STATIONS[(index + 1) % STATIONS.length];
-      sign.innerHTML = '<b lang="ru">' + stressed(station.ru) + '</b><span>' + station.zh + (station.km ? '，距莫斯科 ' + station.km + ' 公里' : '') + '</span>';
-      next.firstChild.innerHTML = '开往 <b lang="ru">' + stressed(upcoming.ru) + '</b>';
-      next.setAttribute('aria-label', '开往下一站 ' + plain(upcoming.ru) + ' ' + upcoming.zh);
+      sign.innerHTML = '<b lang="ru">' + station.ru + '</b><span>' + station.zh + (station.km ? '，距莫斯科 ' + station.km + ' 公里' : '') + '</span>';
+      next.firstChild.innerHTML = '开往 <b lang="ru">' + upcoming.ru + '</b>';
+      next.setAttribute('aria-label', '开往下一站 ' + upcoming.ru + ' ' + upcoming.zh);
       train.setAttribute('aria-label', '发车，开往' + upcoming.zh);
       root.style.setProperty('--light', station.light);
     }
@@ -65,7 +60,7 @@
         picture(now, index);
         describe();
         /* 自动行驶时不打扰读屏 */
-        if (byHand) q('.rail-status').textContent = '到站：' + plain(STATIONS[index].ru) + ' ' + STATIONS[index].zh;
+        if (byHand) q('.rail-status').textContent = '到站：' + STATIONS[index].ru + ' ' + STATIONS[index].zh;
       }
       if (reduced.matches || !root.animate) { arrive(); return; }
       running = true;

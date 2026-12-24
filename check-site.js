@@ -150,15 +150,8 @@ check('首页有随机抽查入口', fs.readFileSync(path.join(base, 'home.html'
 const downloadHtml = fs.readFileSync(path.join(base, 'download.html'), 'utf8');
 check('下载页存在且有 Windows 入口', downloadHtml.includes('id="winDownloadBtn"'));
 check('下载页有 macOS 入口', downloadHtml.includes('id="macDownloadBtn"') && downloadHtml.includes('RuZhCards-mac.dmg'));
-/* 手写的俄语标题按词库标重音（曾把 у́чим 标成 учи́м）；重音落在大写字母上时不标 */
-const brandTitle = (fs.readFileSync(path.join(base, 'brand.html'), 'utf8').match(/<h1 lang="ru">(.*?)<\/h1>/) || [])[1] || '';
-const stressBook = ['data/words-b1-forms.js', 'data/words-b2-forms.js', 'data/word-forms.js'].map(f => fs.readFileSync(path.join(base, f), 'utf8')).join('\n').toLowerCase();
-const wrongStress = brandTitle.replace(/<[^>]+>/g, '').split(/\s+/).filter(word => {
-  if (/[А-ЯЁ]\u0301/.test(word)) return true;
-  const marked = /\u0301/.test(word) ? word : word.replace(/^[А-ЯЁ]/, '$&\u0301');
-  return !new RegExp('(^|[^а-яё\\u0301])' + marked.toLowerCase() + '(?![а-яё\\u0301])').test(stressBook);
-});
-check('品牌页俄语标题重音与词库一致', brandTitle && !wrongStress.length, wrongStress.join());
+/* 品牌页的俄语是招牌，不是教材：不标重音，也不拆字上色 */
+check('品牌页俄语不标重音', ['brand.html', 'railway.js'].every(f => !/\u0301|\\u0301|<em>/.test(fs.readFileSync(path.join(base, f), 'utf8'))));
 const capitalStress = fs.readdirSync(path.join(base, 'data')).filter(f => f.endsWith('.js') && f !== 'korpus-search.js' &&
   /(?<![А-Яа-яЁё\u0301])[А-ЯЁ]\u0301(?![А-ЯЁ])/.test(fs.readFileSync(path.join(base, 'data', f), 'utf8')));
 check('词首大写字母不标重音', !capitalStress.length, capitalStress.join());

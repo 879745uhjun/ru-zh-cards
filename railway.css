@@ -22,7 +22,6 @@
   .rail-route { display: flex; align-items: center; gap: 4px; margin-right: -12px; }
   .rail-footer .rail-next { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; color: var(--ink); background: none; font: 500 16px/1.4 var(--sans); white-space: nowrap; cursor: pointer; transition: opacity 200ms; } .rail-next b { font: 500 18px/1.4 var(--ru); }
   .running .rail-next { opacity: .4; }
-  .rail-footer em { font-style: normal; color: #ff8d78; }
   .rail-footer :is(button, a):focus-visible { outline: 2px solid #ff8d78; outline-offset: 3px; }
   /* 停站时镜头也缓慢推近；用独立的 scale，不和发车的 transform 打架 */
   .rail-plate { transform-origin: 50% 70%; }
