@@ -17,6 +17,13 @@
 
 
   var BOOK = (function () { var b = new URLSearchParams(location.search).get('book'); return (b === 'b1' || b === 'b2' || b === 'b3') ? b : null; })();
+  if (!BOOK) {
+    /* 不再单独停一页选书：直接进上次用的那册，标题里可以换 */
+    var recent = null;
+    try { recent = localStorage.getItem('ru-zh-cards-home-book-v1'); } catch (e) {}
+    location.replace('texts.html?book=' + (/^b[123]$/.test(recent) ? recent : 'b3') + location.hash);
+    return;
+  }
   var map = window.RU_ZH_SOURCES || {};
   var extra = !BOOK || BOOK === 'b3' ? (window.RU_ZH_EXTRA_TEXTS || {}) : {};
   var INDEX = BOOK === 'b2' ? (window.RU_ZH_TEXT_SEARCH_B2 || { sections: [], unitTitles: {} })
@@ -100,28 +107,8 @@
     return textTitle === 'Текст' ? 'Текст' : 'Текст · ' + textTitle;
   }
 
-  function routeLabel(source) {
-    var lessonNo = (String(source.unit || '').match(/(\d+)/) || [])[1] || '';
-    var itemNo = (String(source.number || '').match(/(\d+)/) || [])[1] || '';
-    return source.kind === '对话'
-      ? 'Урок ' + lessonNo + ' · Диалог ' + itemNo
-      : 'Урок ' + lessonNo + ' · Текст ' + itemNo;
-  }
-
   function itemHtml(source) {
-    return '<details class="text-item">' +
-      '<summary>' +
-        '<span class="text-item-copy">' +
-          '<span class="text-item-route">' + escapeHtml(routeLabel(source)) + '</span>' +
-          '<span class="text-item-title">' + escapeHtml(itemTitle(source)) + '</span>' +
-          '<span class="text-item-meta">' + (source.page ? '第 ' + escapeHtml(source.page) + ' 页' : '') + ' · 点击展开全文</span>' +
-        '</span>' +
-        '<span class="text-item-arrow" aria-hidden="true">⌄</span>' +
-      '</summary>' +
-      '<div class="text-body">' + bodyHtml(source) +
-        (source.pdf ? '<div class="text-pdf-row"><a class="unit-btn" target="_blank" rel="noopener" href="' + escapeHtml(pdfHref(source.pdf, source.pdfPage)) + '">查看原 PDF · 第 ' + escapeHtml(source.pdfPage || '1') + ' 页</a></div>' : '') +
-      '</div>' +
-    '</details>';
+    return '<a class="text-item" href="#' + encodeURIComponent(source.id) + '">' + escapeHtml(itemTitle(source)) + '</a>';
   }
 
   var groups = {};
@@ -130,53 +117,47 @@
     (groups[key] = groups[key] || []).push(source);
   });
   var list = document.getElementById('textsList');
-  if (!BOOK) {
-    var _sw = document.querySelector('.text-search');
-    if (_sw) _sw.style.display = 'none';
-    var _counts = { b1: (window.RU_ZH_TEXTS_B1_SECTIONS || []).length, b2: (window.RU_ZH_TEXTS_B2_SECTIONS || []).length, b3: sections.length };
-    var _card = function (b, num, sub) {
-      return '<a class="texts-bookcard" href="texts.html?book=' + b + '"><img alt="" src="icons/scenes/' + { b3: 'moscow', b2: 'neva', b1: 'birches' }[b] + '.webp">' +
-        '<span class="texts-bookcard-body"><span class="texts-bookcard-name">大学俄语 ' + num + '</span>' +
-        '<span class="texts-bookcard-sub">' + sub + '</span>' +
-        '<span class="texts-bookcard-meta">' + _counts[b] + ' 篇对话与课文</span></span><span class="texts-bookcard-arrow" data-icon="arrow-right" aria-hidden="true"></span></a>';
-    };
-    list.innerHTML = '<div class="texts-bookpick">' + _card('b3', '3', '新东方大学俄语 · 第三册') + _card('b2', '2', '新东方大学俄语 · 第二册') + _card('b1', '1', '新东方大学俄语 · 第一册') + '</div>';
-    var _php = document.querySelector('.texts-hero p');
-    if (_php) _php.textContent = '先选一本书，再看对应课本的对话与课文。';
-    var _peb = document.querySelector('.texts-hero .unit-eyebrow');
-    if (_peb) _peb.textContent = 'ТЕКСТЫ · 3 КНИГИ';
-    return;
-  }
-  (function () {
-    var _units = {};
-    sections.forEach(function (s) { _units[s.unit] = 1; });
-    var _uc = Object.keys(_units).length;
-    var _pt = document.querySelector('.page-title-block p');
-    if (_pt) _pt.textContent = _uc + ' 课 · ' + sections.length + ' 篇对话与课文';
-    var _hp = document.querySelector('.texts-hero p');
-    if (_hp) _hp.textContent = _uc + ' 课 · ' + sections.length + ' 篇对话与课文';
-    var _eb = document.querySelector('.texts-hero .unit-eyebrow');
-    if (_eb) _eb.textContent = 'ТЕКСТЫ · ' + _uc + ' УРОКОВ';
-    var _bs = document.getElementById('bookSwitch');
-    if (_bs) { _bs.hidden = false; _bs.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.dataset.b === BOOK); }); }
-  })();
   list.innerHTML = Object.keys(groups).sort(function (a, b) {
     var ma = String(a).match(/(\d+)/), mb = String(b).match(/(\d+)/);
     return (ma ? Number(ma[1]) : 99) - (mb ? Number(mb[1]) : 99);
   }).map(function (unit) {
     var items = groups[unit];
-    var dialogues = items.filter(function (s) { return s.kind === '对话'; }).length;
-    var texts = items.filter(function (s) { return s.kind !== '对话'; }).length;
-    var number = String(unit).match(/(\d+)/);
-    return '<section class="text-unit">' +
-      '<div class="text-unit-head">' +
-        '<span class="text-unit-number">' + (number ? String(number[1]).padStart(2, '0') : '—') + '</span>' +
-        '<div class="text-unit-title"><h3>' + escapeHtml(unit) + (UNIT_TITLES[unit] ? ' · ' + escapeHtml(UNIT_TITLES[unit]) : '') + '</h3>' +
-          '<p>' + items.length + ' 篇 · ' + (dialogues ? '对话 ' + dialogues : '') + (dialogues && texts ? ' · ' : '') + (texts ? '课文 ' + texts : '') + '</p></div>' +
-      '</div>' +
-      '<div class="text-unit-items">' + items.map(itemHtml).join('') + '</div>' +
-    '</section>';
+return '<section class="text-unit"><h2>' + escapeHtml(unit) + (UNIT_TITLES[unit] ? ' · ' + escapeHtml(UNIT_TITLES[unit]) : '') + '</h2>' + items.map(itemHtml).join('') + '</section>';
   }).join('');
+
+  /* 顶栏：标题换课本，右边搜索；打开一篇后，标题是篇名，返回回到目录 */
+  var names = { b1: '大学俄语 1', b2: '大学俄语 2', b3: '大学俄语 3' };
+  var searchBox = document.getElementById('textSearchBox'), reader = document.getElementById('reader');
+  var picker = document.getElementById('bookSwitch');
+  picker.querySelector('[data-b="' + BOOK + '"]').setAttribute('aria-current', 'page');
+  var bar = window.pageBar({ back: 'modules.html?book=' + BOOK, titleSheet: picker, action: { id: 'searchBtn', label: '搜索', icon: 'search', run: function () {
+    searchBox.hidden = !searchBox.hidden;
+    if (searchBox.hidden) { input.value = ''; reset(); } else input.focus();
+  } } });
+  var back = bar.element.querySelector('.bar-back'), readFrom = 0;
+  function route() {
+    var id = decodeURIComponent(location.hash.slice(1)), source = byId.get(id), at = sections.indexOf(source);
+    var reading = !!source;
+    if (reading && !document.body.classList.contains('reading')) readFrom = scrollY;
+    document.body.classList.toggle('reading', reading);
+    reader.hidden = !reading;
+    back.href = reading ? 'texts.html?book=' + BOOK : 'modules.html?book=' + BOOK;
+    bar.title(reading ? itemTitle(source) : names[BOOK]);
+    if (!reading) { reader.innerHTML = ''; scrollTo(0, readFrom); return; }
+    var next = sections[at + 1];
+    reader.innerHTML = bodyHtml(source) +
+      '<p class="reader-end" lang="zh-CN">' + (next ? '<a class="reader-next" href="#' + encodeURIComponent(next.id) + '">下一篇</a>' : '') +
+      (source.pdf ? '<a target="_blank" rel="noopener" href="' + escapeHtml(pdfHref(source.pdf, source.pdfPage)) + '">原书第 ' + escapeHtml(source.page || source.pdfPage || '1') + ' 页</a>' : '') + '</p>';
+    scrollTo(0, 0);
+  }
+  back.addEventListener('click', function (event) {
+    if (!location.hash) return;
+    event.preventDefault();
+    history.pushState(null, '', 'texts.html?book=' + BOOK);
+    route();
+  });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
 
   var input = document.getElementById('textSearch');
   var clearBtn = document.getElementById('textSearchClear');
@@ -208,16 +189,9 @@
 
   function resultHtml(hit) {
     var source = byId.get(hit.id);
-    return '<article class="text-result">' +
-      '<div class="text-result-head">' +
-        '<span class="text-result-kind">' + escapeHtml(hit.kind) + '</span>' +
-        '<span class="text-result-route">' + escapeHtml(source.unit) + ' · ' + escapeHtml(source.kind) + ' ' + escapeHtml(String(source.number || '').replace(/^(课文|对话)\s*/, '')) + (source.page ? ' · 第 ' + escapeHtml(source.page) + ' 页' : '') + '</span>' +
-      '</div>' +
-      '<p class="text-result-title">' + escapeHtml(itemTitle(source)) + '</p>' +
-      '<p class="text-result-snippet">' + escapeHtml(hit.before) + '<mark class="search-hl">' + escapeHtml(hit.match) + '</mark>' + escapeHtml(hit.after) + '</p>' +
-      '<button type="button" class="text-result-toggle" aria-expanded="false">展开全文</button>' +
-      '<div class="text-result-body" hidden>' + bodyHtml(source) + '</div>' +
-    '</article>';
+    return '<a class="text-result" href="#' + encodeURIComponent(source.id) + '">' +
+      '<span class="text-result-title">' + escapeHtml(source.unit) + ' · ' + escapeHtml(itemTitle(source)) + '</span>' +
+      '<span class="text-result-snippet">' + escapeHtml(hit.before) + '<mark class="search-hl">' + escapeHtml(hit.match) + '</mark>' + escapeHtml(hit.after) + '</span></a>';
   }
 
   async function render(query) {
@@ -247,17 +221,6 @@
     hint.textContent = '';
   }
 
-  results.addEventListener('click', function (event) {
-    var btn = event.target.closest('.text-result-toggle');
-    if (!btn) return;
-    var body = btn.parentNode.querySelector('.text-result-body');
-    if (!body) return;
-    var open = body.hidden;
-    body.hidden = !open;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? '收起全文' : '展开全文';
-  });
-
   input.addEventListener('input', function () {
     var value = input.value.trim();
     if (!value) { reset(); return; }
@@ -270,4 +233,5 @@
   });
 
   reset();
+  route();
 })();

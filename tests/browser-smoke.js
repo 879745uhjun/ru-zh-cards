@@ -96,13 +96,14 @@ function watch(target, label) {
     const totals = await page.locator('.book .stat:nth-child(2) b').allTextContents();
     check('分册卡片数量与总数一致', totals.length === 3 && totals.reduce((sum, n) => sum + Number(n), 0) === Number(await page.innerText('#sTotal')));
 
+    check('首页可以接着上次的课学', await page.isVisible('#resume') && (await page.getAttribute('#resume', 'href')) === 'index.html?deck=lesson1' && (await page.innerText('#resumeName')).includes('第 1 课'));
     check('三册课本整卡可进入', await page.locator('#books > a[href*="modules.html?book="]').count() === 3);
-    await page.click('.startup-trigger');
+    await page.click('#moreBtn');
     await page.selectOption('#defaultBook', 'b2');
     await page.click('#startupSw');
     await page.waitForURL('**/modules.html?book=b2');
     await page.goto(base + 'home.html?pick=1');
-    await page.click('.startup-trigger');
+    await page.click('#moreBtn');
     check('默认课本和启动方式跨页保存', await page.inputValue('#defaultBook') === 'b2' && await page.isChecked('#startupSw'));
     await page.selectOption('#defaultBook', '');
     check('清除默认课本时关闭直接启动', !await page.isChecked('#startupSw'));
@@ -165,6 +166,12 @@ function watch(target, label) {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base + 'words.html?book=b1');
+    for (const [url, limit] of [['home.html?pick=1', 5], ['plan.html', 14]]) {
+      await page.goto(base + url);
+      await page.waitForTimeout(400);
+      const count = await page.evaluate(() => { document.querySelector('#versionOk')?.click(); return [...document.querySelectorAll('button, a, select, input')].filter(el => el.checkVisibility({ visibilityProperty: true }) && !el.closest('#versionUpdateModal')).length; });
+      check('首屏控件有限 ' + url, count <= limit, String(count));
+    }
     /* 默认不画线：首屏只允许复选框和填空横线有边 */
     for (const url of ['home.html?pick=1', 'words.html?book=b3', 'index.html?deck=lesson1', 'texts.html?book=b3', 'plan.html', 'unit.html?deck=lesson1']) {
       await page.goto(base + url);
@@ -338,6 +345,7 @@ function watch(target, label) {
       'units=' + expectedTexts.units + ' headings=' + await texts.locator('.text-unit').count());
 
     if (await texts.locator('#versionOk').count()) await texts.click('#versionOk');
+    await texts.click('#searchBtn');
     await texts.fill('#textSearch', '至今');
     check('中文词组命中并高亮', await poll(async () => (await texts.locator('.search-hl').allTextContents()).includes('至今'), 8000));
     await texts.fill('#textSearch', 'шёл');
@@ -346,10 +354,45 @@ function watch(target, label) {
     check('文本库搜索（俄语）', await poll(async () => (await texts.locator('.text-result').count()) > 0, 8000));
     await texts.fill('#textSearch', 'университет');
     check('文本库搜索（俄语第二词）', await poll(async () => (await texts.locator('.text-result').count()) > 0, 8000));
-    await texts.locator('.text-result-toggle').first().click();
-    check('搜索结果可展开全文', await texts.locator('.text-result-body:not([hidden])').count() > 0);
+    check('搜索时目录让开', !await texts.isVisible('#textsList'));
     await texts.fill('#textSearch', '');
     check('清空搜索恢复列表', await poll(async () => (await texts.locator('.text-item').count()) === expectedTexts.total, 8000));
+
+    const firstTitle = (await texts.innerText('.text-item')).trim();
+    await texts.locator('.text-item').first().click();
+    await texts.waitForSelector('#reader:not([hidden])');
+    check('打开课文只剩正文', (await texts.innerText('.bar-title')).trim() === firstTitle && (await texts.innerText('#reader')).length > 80 && !await texts.isVisible('#textsList') && !await texts.isVisible('#searchBtn'));
+    await texts.click('.reader-next');
+    check('读完可接下一篇', (await texts.innerText('.bar-title')).trim() !== firstTitle);
+    await texts.click('.bar-back');
+    check('返回目录', await texts.isVisible('#textsList') && await texts.isHidden('#reader'));
+    await texts.goto(base + 'texts.html');
+    await texts.waitForURL('**/texts.html?book=*');
+    check('课文页直接进入一册', await texts.locator('.text-item').count() > 0);
+    await texts.goto(base + 'texts.html?book=b3');
+    const merged = await texts.evaluate(() => {
+      const all = [...window.RU_ZH_SOURCE_SECTIONS, ...window.RU_ZH_EXTRA_TEXTS.sections];
+      return [new Set(all.map(s => s.id)).size, new Set(all.map(s => s.unit)).size].join();
+    });
+    check('第三册目录与两个数据源一致', [await texts.locator('.text-item').count(), await texts.locator('.text-unit').count()].join() === merged, merged);
+
+    const planPage = await context.newPage();
+    watch(planPage, 'plan');
+    await planPage.goto(base + 'plan.html');
+    if (await planPage.locator('#versionOk').count()) await planPage.click('#versionOk');
+    const fullPlan = await planPage.innerText('#startBtn');
+    await planPage.locator('.unit-check').first().uncheck();
+    check('计划按钮显示所选张数', /开始 · \d+ 张/.test(fullPlan) && await planPage.innerText('#startBtn') !== fullPlan);
+    await planPage.click('.bar-title');
+    await planPage.click('#clearAll');
+    check('清空后不能开始', await planPage.isDisabled('#startBtn'));
+    await planPage.click('[data-mode="custom"]');
+    check('换学习方式后面板收起', (await planPage.innerText('.bar-title')).includes('自选词组') && await planPage.isHidden('#planSheet'));
+    await planPage.locator('.card-check').first().check();
+    await planPage.click('#startBtn');
+    await planPage.waitForURL('**/index.html?plan=1');
+    check('自选一张即可开始', await poll(async () => (await planPage.locator('#jumpTotal').textContent()) === '1', 8000));
+    await planPage.close();
 
     const sourcePage = await context.newPage();
     watch(sourcePage, 'sources');

@@ -19,93 +19,74 @@ try {
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="version-update.css?v=2.15.0">
-<link rel="stylesheet" href="mobile.css?v=2.15.0">
-<link rel="stylesheet" href="desktop.css?v=2.15.0">
-<link rel="stylesheet" href="tokens.css?v=2.15.0">
-<link rel="stylesheet" href="icons.css?v=2.15.0">
-<link rel="stylesheet" href="design.css?v=2.15.0">
-<link rel="stylesheet" href="emblem.css?v=2.15.0">
-<link rel="stylesheet" href="theme.css?v=2.15.0">
+<link rel="stylesheet" href="version-update.css?v=2.16.0">
+<link rel="stylesheet" href="mobile.css?v=2.16.0">
+<link rel="stylesheet" href="desktop.css?v=2.16.0">
+<link rel="stylesheet" href="tokens.css?v=2.16.0">
+<link rel="stylesheet" href="icons.css?v=2.16.0">
+<link rel="stylesheet" href="design.css?v=2.16.0">
+<link rel="stylesheet" href="emblem.css?v=2.16.0">
+<link rel="stylesheet" href="theme.css?v=2.16.0">
 </head>
 <body data-page="home">
-<div class="wrap">
-
-  <div class="brand">
-    <div class="brand-mark">Я</div>
-    <div>
-      <div class="brand-name">俄汉记忆卡 <span class="ver" id="verBadge">BETA</span></div>
-    </div>
-    <a class="dl-btn" href="download.html">桌面版下载</a>
-  </div>
-
-  <section class="hero" aria-labelledby="overviewTitle">
-    <div class="library-options">
-      <h1 id="overviewTitle">我的课本</h1>
-      <button class="startup-trigger" type="button" aria-controls="startupOptions" aria-expanded="false">启动设置 <span data-icon="chevron-down" aria-hidden="true"></span></button>
-    </div>
-    <div class="progress-strip" id="progress" role="group" aria-label="学习进度">
-      <div class="pstat"><b id="sDue">—</b><span>待复习</span></div>
-      <div class="pstat"><b id="sDone">—</b><span>已掌握</span></div>
-      <div class="pstat"><b id="sTotal">—</b><span>全部卡片</span></div>
-    </div>
+<header class="unit-header"></header>
+<main class="wrap">
+  <a class="resume" id="resume" hidden>
+    <img alt="" id="resumeCover">
+    <span class="resume-text"><b id="resumeName"></b><span id="resumeBook"></span></span>
+    <span class="resume-go">继续学习</span>
+  </a>
+  <section aria-labelledby="overviewTitle">
+    <h2 class="shelf-title" id="overviewTitle">选一册</h2>
+    <div class="books-grid" id="books"></div>
   </section>
+</main>
 
-  <div id="startupOptions" hidden>
-    <label>默认课本 <select id="defaultBook"><option value="">未设置</option></select></label>
-    <label><input type="checkbox" role="switch" id="startupSw">启动时直接打开默认课本</label>
-  </div>
-  <div class="books-grid" id="books"></div>
-
-  <nav class="library-tools" aria-label="快捷入口">
-    <a href="texts.html"><span data-icon="book-open-text" aria-hidden="true"></span>对话与课文<small id="textCount"></small></a>
-    <a href="plan.html"><span data-icon="calendar-days" aria-hidden="true"></span>学习计划</a>
-    <a href="index.html?review=1"><span data-icon="bookmark" aria-hidden="true"></span>错题本<small id="reviewCountHome"></small></a>
-    <a href="index.html?quiz=1"><span data-icon="shuffle" aria-hidden="true"></span>随机抽查</a>
-  </nav>
-
-  <div class="pagefoot">
-    <span>俄汉记忆卡 · 新东方《大学俄语》系列</span>
-    <span class="dot">·</span>
-    <span>进度保存在本机</span>
-    <span class="dot">·</span>
-    <a href="changelog.html">更新日志</a>
-    <span class="dot">·</span>
+<div id="homeSheet" role="dialog" aria-label="更多" hidden>
+  <nav class="sheet-list" aria-label="更多入口">
+    <a href="texts.html">对话与课文</a>
+    <a href="plan.html">学习计划</a>
+    <a href="index.html?review=1">错题本</a>
+    <a href="index.html?quiz=1">随机抽查</a>
     <a href="sources.html">来源查询</a>
-    <span class="dot">·</span>
-    <a href="brand.html">关于</a>
+  </nav>
+  <div class="sheet-list" id="startupOptions">
+    <label>默认课本 <select id="defaultBook"><option value="">未设置</option></select></label>
+    <label>启动时直接打开默认课本 <input type="checkbox" role="switch" id="startupSw"></label>
   </div>
-
+  <p class="sheet-facts" id="progress">已掌握 <b id="sDone">0</b>，待复习 <b id="sDue">0</b>，共 <b id="sTotal">0</b> 张</p>
+  <p class="sheet-links"><a class="dl-btn" href="download.html">桌面版下载</a><a href="changelog.html">更新日志</a><a href="brand.html">关于</a><span class="ver" id="verBadge">BETA</span></p>
 </div>
 
-<script src="data/versions.js?v=2.15.0"></script>
-<script src="check-update.js?v=2.15.0"></script>
-<script src="data/lesson1.js?v=2.15.0"></script>
-<script src="data/lesson2.js?v=2.15.0"></script>
-<script src="data/lesson3.js?v=2.15.0"></script>
-<script src="data/deck.js?v=2.15.0"></script>
-<script src="data/lesson5.js?v=2.15.0"></script>
-<script src="data/lesson6.js?v=2.15.0"></script>
-<script src="data/lesson7.js?v=2.15.0"></script>
-<script src="data/lesson8.js?v=2.15.0"></script>
-<script src="data/lesson9.js?v=2.15.0"></script>
-<script src="data/lesson10.js?v=2.15.0"></script>
-<script src="data/b2lesson1.js?v=2.15.0"></script>
-<script src="data/b2lesson2.js?v=2.15.0"></script>
-<script src="data/b2lesson3.js?v=2.15.0"></script>
-<script src="data/b2lesson4.js?v=2.15.0"></script>
-<script src="data/b2lesson5.js?v=2.15.0"></script>
-<script src="data/b2lesson6.js?v=2.15.0"></script>
-<script src="data/b2lesson7.js?v=2.15.0"></script>
-<script src="data/b2lesson8.js?v=2.15.0"></script>
-<script src="data/b2lesson9.js?v=2.15.0"></script>
-<script src="data/b2lesson10.js?v=2.15.0"></script>
-<script src="data/b2lesson11.js?v=2.15.0"></script>
-<script src="data/b2lesson12.js?v=2.15.0"></script>
-<script src="data/decks-source.js?v=2.15.0"></script>
-<script src="data/sources.js?v=2.15.0"></script>
-<script src="data/extra-texts.js?v=2.15.0"></script>
-<script src="data/deploy.js?v=2.15.0"></script>
+<script src="page-bar.js?v=2.16.0"></script>
+<script src="data/versions.js?v=2.16.0"></script>
+<script src="check-update.js?v=2.16.0"></script>
+<script src="data/lesson1.js?v=2.16.0"></script>
+<script src="data/lesson2.js?v=2.16.0"></script>
+<script src="data/lesson3.js?v=2.16.0"></script>
+<script src="data/deck.js?v=2.16.0"></script>
+<script src="data/lesson5.js?v=2.16.0"></script>
+<script src="data/lesson6.js?v=2.16.0"></script>
+<script src="data/lesson7.js?v=2.16.0"></script>
+<script src="data/lesson8.js?v=2.16.0"></script>
+<script src="data/lesson9.js?v=2.16.0"></script>
+<script src="data/lesson10.js?v=2.16.0"></script>
+<script src="data/b2lesson1.js?v=2.16.0"></script>
+<script src="data/b2lesson2.js?v=2.16.0"></script>
+<script src="data/b2lesson3.js?v=2.16.0"></script>
+<script src="data/b2lesson4.js?v=2.16.0"></script>
+<script src="data/b2lesson5.js?v=2.16.0"></script>
+<script src="data/b2lesson6.js?v=2.16.0"></script>
+<script src="data/b2lesson7.js?v=2.16.0"></script>
+<script src="data/b2lesson8.js?v=2.16.0"></script>
+<script src="data/b2lesson9.js?v=2.16.0"></script>
+<script src="data/b2lesson10.js?v=2.16.0"></script>
+<script src="data/b2lesson11.js?v=2.16.0"></script>
+<script src="data/b2lesson12.js?v=2.16.0"></script>
+<script src="data/decks-source.js?v=2.16.0"></script>
+<script src="data/sources.js?v=2.16.0"></script>
+<script src="data/extra-texts.js?v=2.16.0"></script>
+<script src="data/deploy.js?v=2.16.0"></script>
 <script>
 (function () {
   'use strict';
@@ -212,21 +193,35 @@ try {
     }).join('');
   }
   renderBooks();
-  document.getElementById('textCount').textContent = BOOKS.reduce(function (total, book) {
-    return total + book.texts;
-  }, 0) + ' 篇';
+  var bar = window.pageBar({ action: { id: 'moreBtn', label: '更多', icon: 'more', sheet: document.getElementById('homeSheet') } });
+  bar.title('俄汉记忆卡');
 
-  var trigger = document.querySelector('.startup-trigger');
-  var options = document.getElementById('startupOptions');
+  /* 接着上次的地方学；没有记录就直接选册 */
+  var last = null;
+  try {
+    last = JSON.parse(localStorage.getItem('ru-zh-cards-last-v1') || 'null');
+    if (!last) {
+      var pos = JSON.parse(localStorage.getItem('ru-zh-words-pos-v1' + (selectedBook === 'b3' ? '' : '-' + selectedBook)) || 'null');
+      if (pos && pos.lesson) last = { href: 'words.html?book=' + selectedBook, name: '第 ' + pos.lesson + ' 课', book: selectedBook, kind: 'words' };
+    }
+  } catch (e) {}
+  var lastBook = last && BOOKS.filter(function (book) { return book.key === last.book; })[0];
+  if (lastBook) {
+    var kinds = { words: '单词', index: '词组', grammar: '语法', translations: '翻译' };
+    var resume = document.getElementById('resume');
+    resume.href = last.href;
+    document.getElementById('resumeCover').src = 'icons/scenes/' + lastBook.cover + '.webp';
+    document.getElementById('resumeName').textContent = last.name;
+    document.getElementById('resumeBook').textContent = lastBook.title + ' · ' + (kinds[last.kind] || '');
+    document.getElementById('overviewTitle').textContent = '换一册';
+    resume.hidden = false;
+  }
+
   var picker = document.getElementById('defaultBook');
   var direct = document.getElementById('startupSw');
   BOOKS.forEach(function (book) { picker.add(new Option(book.title, book.key)); });
   picker.value = defBook;
   try { direct.checked = !!defBook && localStorage.getItem(MODE_KEY) === 'book'; } catch (e) {}
-  trigger.addEventListener('click', function () {
-    options.hidden = !options.hidden;
-    trigger.setAttribute('aria-expanded', String(!options.hidden));
-  });
   picker.addEventListener('change', function () {
     if (!picker.value) direct.checked = false;
     saveStartup();
@@ -290,7 +285,7 @@ try {
   }catch(e){}
 })();
 </script>
-<script src="version-update.js?v=2.15.0"></script>
-<script src="pwa.js?v=2.15.0"></script>
+<script src="version-update.js?v=2.16.0"></script>
+<script src="pwa.js?v=2.16.0"></script>
 </body>
 </html>

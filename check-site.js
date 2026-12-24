@@ -306,8 +306,8 @@ const mergedTexts = textData.main.concat(textData.extra).filter(function (x) {
 });
 const textUnits = [];
 mergedTexts.forEach(function (x) { if (x.unit && textUnits.indexOf(x.unit) === -1) textUnits.push(x.unit); });
-check('课文库篇数与两个数据源一致', textsSrc.includes(String(mergedTexts.length) + ' 篇'));
-check('课文库课数与两个数据源一致', textsSrc.includes(String(textUnits.length) + ' 课'));
+/* 页面不再写死数量，目录由数据生成；实际条数由 tests/browser-smoke.js 核对 */
+check('课文数据按课齐全且页面不写死数量', mergedTexts.length >= textUnits.length && textUnits.length === 12 && !/\d+ (篇|课)/.test(textsSrc));
 check('文本页按两个数据源统计', textsSrc.includes('data/sources.js') && textsSrc.includes('data/extra-texts.js'));
 check('三本书文本数据齐全', (function () {
   const b2 = load('data/texts-b2-data.js', 'RU_ZH_TEXTS_B2_SECTIONS');

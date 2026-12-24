@@ -114,12 +114,25 @@
   window.addEventListener('load', placeControls);
   new MutationObserver(placeControls).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
+  /* 首页的「继续学习」回到这里 */
+  function remember(name, deck) {
+    var kind = document.body.dataset.page, book = kind === 'index' ? (/^b\d-/.test(deck) ? deck.slice(0, 2) : 'b3') : query.get('book') || 'b3';
+    if (kind === 'index' && !deck) return;
+    try {
+      localStorage.setItem('ru-zh-cards-last-v1', JSON.stringify({
+        href: kind === 'index' ? 'index.html?deck=' + encodeURIComponent(deck) : kind + '.html?book=' + book,
+        name: name, book: book, kind: kind
+      }));
+    } catch (e) {}
+  }
   function updateTitle() {
     var row = lessons.querySelector('.active');
     var name = row ? row.querySelector('.w-lt, .rail-name').textContent.trim() : document.getElementById('deckTag').textContent.trim();
     var more = row && name.indexOf('·') < 0 && row.querySelector('.w-lm');
     var topic = more ? more.textContent.split('·')[0].trim() : '';
-    title.firstElementChild.textContent = name + (topic && !/^\d/.test(topic) ? ' · ' + topic : '');
+    var full = name + (topic && !/^\d/.test(topic) ? ' · ' + topic : '');
+    title.firstElementChild.textContent = full;
+    if (row) remember(full, row.dataset.deck);
   }
   /* 先想，再看答案，再评分：答案没出来时不摆评分，出来后不摆「显示答案」 */
   function updateAnswer() {

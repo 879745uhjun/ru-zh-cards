@@ -18,8 +18,7 @@
   if (window.RU_ZH_LESSON9) BUILTINS.push(Object.assign({ id: 'lesson9' }, window.RU_ZH_LESSON9));
 
   var unitList = document.getElementById('unitList');
-  var planCount = document.getElementById('planCount');
-  var planHint = document.getElementById('planHint');
+  var bar = window.pageBar({ back: 'home.html?pick=1', titleSheet: document.getElementById('planSheet') });
   var startBtn = document.getElementById('startBtn');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.plan-tab'));
 
@@ -143,8 +142,7 @@
           '<label class="plan-unit-check"><input type="checkbox" class="unit-check" data-deck="' + escapeHtml(deck.id) + '">' +
             '<span><span class="plan-unit-title">' + escapeHtml(unitTitle(deck, deckIndex)) + '</span><span class="plan-unit-sub">' + escapeHtml(deck.subtitle || '') + '</span></span>' +
           '</label>' +
-          '<span class="plan-unit-count">' + deck.cards.length + ' 张</span>' +
-          '<span class="review-pill' + (reviewCount ? '' : ' zero') + '">需复习 ' + reviewCount + '</span>' +
+          '<span class="plan-unit-count">' + (mode === 'review' ? reviewCount : deck.cards.length) + '</span>' +
         '</div>' +
         '<div class="plan-cards">' + cards + '</div>' +
       '</section>';
@@ -188,13 +186,8 @@
 
   function updateSummary() {
     var count = countForMode();
-    planCount.textContent = count + ' 张';
+    startBtn.textContent = count ? '开始 · ' + count + ' 张' : mode === 'review' ? '没有要复习的' : '先勾选要背的';
     startBtn.disabled = count === 0;
-    planHint.textContent = mode === 'custom'
-      ? '逐个选择词组，也可以勾选整课。'
-      : mode === 'review'
-        ? '只学习标记为「需复习」或已到期的卡片。'
-        : '按课次顺序学习勾选的内容。';
     updateUnitChecks();
   }
 
@@ -204,7 +197,9 @@
       var active = tab.dataset.mode === mode;
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active) bar.title(tab.textContent);
     });
+    bar.close();
     renderUnits();
   }
 
