@@ -181,16 +181,37 @@
   body[data-page] #cardBody > p:has(> .tts-btn) { order: -1; margin: 0 0 16px !important; }
 
   /* 卡片 */
-  body[data-page] :is(.wrap .book, .texts-bookcard, .text-item, .plan-unit, .source-result, .dl-card, .dl-notes, .log-entry, .unit-card, .text-result, .w-layout > section > .w-panel, .w-layout .w-detail, .app-shell > .app-rail):not(#x) { border: var(--card-edge) !important; border-radius: 12px !important; background: var(--paper); box-shadow: none !important; }
-  body[data-page] :is(.source-result, .dl-card, .dl-notes, .log-entry, .unit-card):not(#x) { padding: var(--card) !important; }
+  body[data-page] :is(.wrap .book, .texts-bookcard, .text-item, .plan-unit, .source-result, .dl-card, .dl-notes, .log-entry, .unit-grid, .text-result, .w-layout > section > .w-panel, .w-layout .w-detail, .app-shell > .app-rail):not(#x) { border: var(--card-edge) !important; border-radius: 12px !important; background: var(--paper); box-shadow: none !important; }
+  body[data-page] :is(.source-result, .dl-card, .dl-notes, .log-entry):not(#x) { padding: var(--card) !important; }
   body[data-page=modules] .wrap .book:not(#x) { padding: var(--card) !important; }
   body[data-page] .wrap .library-tools a:not(#x) { height: 56px; min-height: 0; padding: 0 var(--card) !important; border: var(--card-edge); border-radius: 12px; box-shadow: none; font: 600 15px/1.4 var(--sans); }
   body[data-page] .plan-unit-head { box-sizing: border-box; min-height: 56px; padding: 8px var(--card) !important; }
   body[data-page] :is(.text-item, .text-result) summary { padding: 16px var(--card) !important; }
   body[data-page] .source-pdf { height: auto; padding: 0 !important; border: 0; background: none; color: var(--accent); font: 500 12px/1.6 var(--sans); text-decoration: underline; text-underline-offset: 3px; }
 }
+@media screen {
+  /* 本课全部：一张对照表。序号、俄语、中文三列对齐，行间只有一条细线 */
+  body[data-page=unit] .unit-grid:not(#x) { display: block !important; overflow: hidden; }
+  body[data-page=unit] .unit-card:not(#x) { display: grid; grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 1fr); gap: 4px 16px; align-items: start; min-height: 0 !important; margin: 0; padding: 20px !important; border: 0; border-radius: 0 !important; background: none; box-shadow: none; transform: none; cursor: pointer; }
+  body[data-page=unit] .unit-card + .unit-card:not(#x) { border-top: var(--card-edge); }
+  body[data-page=unit] .unit-card:focus-visible { outline-offset: -2px; }
+  body[data-page=unit] .unit-num:not(#x) { display: block; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: var(--muted); font: 450 13px/32px var(--sans); letter-spacing: 0; text-align: left; font-variant-numeric: tabular-nums; }
+  body[data-page=unit] .unit-ru { gap: 12px 24px; } body[data-page=unit] .unit-token { align-items: flex-start; }
+  body[data-page=unit] :is(.unit-word, .unit-punct):not(#x) { padding: 0; font: 450 24px/32px var(--ru); }
+  body[data-page=unit] .unit-grammar:not(#x) { align-items: flex-start; max-width: 160px; margin: 2px 0 0; font: 450 12px/18px var(--sans); text-align: left; color: var(--muted); }
+  body[data-page=unit] .app-shell :is(.unit-g-case, .unit-g-case-alt):not(#x) { font: inherit; font-size: inherit !important; } body[data-page=unit] .unit-g-case { color: var(--accent); }
+  body[data-page=unit] .unit-zh:not(#x) { display: block; margin: 0; padding: 0; border: 0; } body[data-page=unit] .unit-zh-text:not(#x) { margin: 0; color: var(--ink); font: 500 17px/32px var(--sans); }
+  body[data-page=unit] .app-shell .unit-note:not(#x) { margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--soft); font: 450 13px/20px var(--sans); }
+  body[data-page=unit] .unit-variants { grid-column: 2; margin: 0; }
+
+  /* 同一套去装饰的规矩用到词组卡和课文目录 */
+  body.phrase-page #cardBody .zh-label, .text-unit-number { display: none !important; }
+  body.phrase-page #cardBody .zh-wrap:not(#x) { margin-top: 24px; padding: 0; border: 0; } body.phrase-page #cardBody .zh-wrap:not(#x)::before { display: none; } body.phrase-page #cardBody .zh-text { color: var(--ink) !important; }
+  body.phrase-page #cardBody .note:not(#x) { display: block; margin-top: 8px; padding: 0; border: 0; background: none; text-align: center; } body.phrase-page #cardBody .note-label { display: none; }
+}
 @media (hover: hover) and (pointer: fine) {
   body[data-page] :is(.unit-btn, .back-btn, .dl-btn, .w-btn, #keysHelpBtn, #filterToggle):not(.primary, .ph-reveal, :disabled):hover { background: var(--gray-1); border-color: var(--gray-5) !important; }
+  body[data-page=unit] .unit-card:not(#x):hover { background: var(--gray-1); }
   body[data-page] :is(.wrap .book:not(.mod-disabled), .library-tools a, .texts-bookcard):not(#x):hover { border-color: var(--gray-5) !important; }
 }
 @media screen and (max-width: 760px) {
@@ -205,6 +226,8 @@
   body[data-page] #studyFilters:not([hidden]) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 24px; } body[data-page] #studyFilters > label:first-child { grid-column: 1/3; } #studyFilters #scopeSel { flex: 0 1 180px !important; }
   #studyFilters:not(:has(#randomBtn)) label { grid-column: 1/3; } body[data-page] #studyFilters :is(button, a):not(#x) { width: 100%; margin: 0; }
   body[data-page] .unit-brand { min-height: 44px; }
+  body[data-page=unit] .unit-card:not(#x) { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; padding: 16px !important; } body[data-page=unit] .unit-zh:not(#x) { grid-column: 2; } body[data-page=unit] .unit-zh-text:not(#x) { font: 500 16px/24px var(--sans); }
+  body[data-page=unit] .unit-ru { gap: 12px 20px; } body[data-page=unit] :is(.unit-word, .unit-punct):not(#x) { font-size: 22px; }
   body[data-page] .w-pager .nav-label { display: inline !important; } body[data-page] .w-pager :is(#prevBtn, #nextBtn) { flex: 1 1 0; }
   body[data-page] .reference-picker button { min-height: 48px; font: var(--ctl-font); }
   body[data-page] .w-layout .w-lessons > *:not(#x):not(#y) { border-radius: 12px; }

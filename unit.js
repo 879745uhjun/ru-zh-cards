@@ -130,7 +130,7 @@
 
   function gramHtml(word) {
     var labels = word.grammar || [];
-    if (!labels.length) return '<span class="unit-grammar">—</span>';
+    if (!labels.length) return '<span class="unit-grammar"></span>';
     var html = labels.map(function (label) {
       var parts = String(label).split(/\s*·\s*/).map(function (part) {
         var text = String(part);
@@ -146,9 +146,12 @@
         });
         if (ordinal) safe += '<span class="unit-g-case-alt">（' + escapeHtml(tail ? tail + '；' + ordinal : ordinal) + '）</span>';
         else if (tail) safe += '（' + escapeHtml(tail) + '）';
-        return safe;
+        return { html: safe, isCase: !!ordinal };
       });
-      return '<span class="unit-g-line">' + parts.join(' · ') + '</span>';
+      /* 词类、性数一行，格单独一行，各词的「格」才能横着对齐 */
+      return [parts.filter(function (p) { return !p.isCase; }), parts.filter(function (p) { return p.isCase; })].map(function (group) {
+        return group.length ? '<span class="unit-g-line">' + group.map(function (p) { return p.html; }).join(' ') + '</span>' : '';
+      }).join('');
     }).join('');
     return '<span class="unit-grammar">' + html + '</span>';
   }
@@ -192,11 +195,11 @@
       '</span>';
     }).join('');
     return '<article class="unit-card" data-card-index="' + index + '" tabindex="0" role="link" aria-label="打开 ' + escapeHtml(String(card.ru || '').replace(/\[([А-Яа-яЁё])\]/g, '$1')) + '" data-search="' + escapeHtml((card.ru + ' ' + card.zh + ' ' + card.tag).toLowerCase()) + '">' +
-      '<div class="unit-card-head"><span class="unit-num">' + String(index + 1).padStart(2, '0') + '</span></div>' +
+      '<span class="unit-num">' + (index + 1) + '</span>' +
       '<div class="unit-ru">' + ru + '</div>' +
       (Array.isArray(card.ruVariants) && card.ruVariants.length ? '<div class="unit-variants">' + card.ruVariants.map(function (v) { return '<span>同义：' + escapeHtml(String(v.ru || '').replace(/\[([А-Яа-яЁё])\]/g, '$1')) + '</span>'; }).join('') + '</div>' : '') +
-      '<div class="unit-zh"><span class="unit-zh-label">中</span><p class="unit-zh-text">' + escapeHtml(card.zh) + '</p></div>' +
-      (card.note ? '<div class="unit-note">' + escapeHtml(card.note) + '</div>' : '') +
+      '<div class="unit-zh"><p class="unit-zh-text">' + escapeHtml(card.zh) + '</p>' +
+      (card.note ? '<p class="unit-note">' + escapeHtml(card.note) + '</p>' : '') + '</div>' +
     '</article>';
   }
 

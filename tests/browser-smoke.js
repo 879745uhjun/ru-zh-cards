@@ -162,6 +162,12 @@ function watch(target, label) {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base + 'words.html?book=b1');
+    await page.goto(base + 'unit.html?deck=lesson1');
+    check('本课全部：俄语、语法、中文左边对齐', await page.evaluate(() => [...document.querySelectorAll('.unit-card')].slice(0, 12).every(card => {
+      const left = s => Math.round(card.querySelector(s).getBoundingClientRect().left);
+      return new Set([left('.unit-word'), left('.unit-grammar'), left('.unit-zh-text')]).size === 1;
+    })));
+    await page.goto(base + 'words.html?book=b1');
     check('搜索与全书按钮同一行', await page.evaluate(() => Math.abs(document.querySelector('#searchInput').getBoundingClientRect().top - document.querySelector('.study-tools .global-search-toggle').getBoundingClientRect().top) < 3));
     await page.goto(base + 'modules.html?book=b1');
     check('手机上第一册不出现词组入口', !await page.locator('#modPhrase').isVisible() && await page.locator('#modWords').isVisible());
