@@ -238,10 +238,12 @@ function watch(target, label) {
     await page.waitForURL('**/modules.html?book=b2');
     check('标题里换一册', (await page.innerText('.bar-title')).trim() === '大学俄语 2' && await page.locator('#modPhrase').isVisible());
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(base + 'changelog.html');
+    if (/^http/.test(base)) check('浏览器里不误报成应用端', (await page.innerText('.log-ends')).startsWith('浏览器端'));
     await page.goto(base + 'download.html');
     check('下载页只摆一个主按钮', await page.locator('.page-primary:visible').count() === 1);
-    await page.click('#dlOthers [data-os="win"]');
-    check('下载页可换其他设备', await page.isVisible('#winDownloadBtn') && await page.locator('.page-primary:visible').count() === 1);
+    await page.click('#dlOthers [data-os="android"]');
+    check('下载页可换其他设备', await page.isVisible('#apkDownloadBtn') && await page.locator('.page-primary:visible').count() === 1);
     await page.evaluate(() => scrollTo(0, 1e5));
     check('下载页可以滚到底', await page.evaluate(() => document.querySelector('.dl-foot').getBoundingClientRect().bottom <= innerHeight + 1));
     await page.setViewportSize({ width: 1440, height: 1000 });

@@ -8,7 +8,8 @@
   var main = document.querySelector('.log-main');
   if (!V.current || !main) return;
 
-  var isApp = document.documentElement.classList.contains('app-ui');
+  /* app-ui 类现在每页都有，不能用来判断；网页版在 github.io，应用里是自己的地址 */
+  var isApp = !/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname);
   var app = D.app || V.current;
   var web = D.web || V.current;
 

@@ -42,7 +42,7 @@
   }
   function endsLine() {
     var ends = endVersions();
-    var isApp = document.documentElement.className.indexOf('app-ui') !== -1;
+    var isApp = !/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname);
     var mine = isApp ? ends.app : ends.web;
     var other = isApp ? ends.web : ends.app;
     var mineLabel = isApp ? '应用端' : '浏览器端';

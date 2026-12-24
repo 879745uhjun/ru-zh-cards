@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.17.0",
+  "current": "2.17.1",
   "versions": [
+    {
+      "version": "2.17.1",
+      "label": "Beta v2.17.1",
+      "date": "2026-12-24",
+      "items": [
+        "用浏览器打开更新日志和更新提示时，不再误写成应用端。"
+      ]
+    },
     {
       "version": "2.17.0",
       "label": "Beta v2.17.0",
