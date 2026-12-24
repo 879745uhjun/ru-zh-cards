@@ -119,7 +119,7 @@ button:disabled{cursor:not-allowed;}
 .study-mode .token.has-grammar .word{cursor:pointer;}
 .study-mode .token.has-grammar:hover .word{background:rgba(243,222,217,.42);}
 .study-mode .token.has-grammar:focus-within .word{outline:3px solid rgba(178,58,47,.2);outline-offset:2px;}
-.study-mode .token:not(.is-revealed) .grammar{visibility:hidden;}
+.study-mode .token:not(.is-revealed) .grammar{display:none;}
 .study-mode .token:not(.is-revealed) .grammar-hint{opacity:1;transform:translateX(-50%) translateY(0);}
 .study-mode .token.is-revealed .grammar-hint{opacity:0;}
 .study-mode .token.is-revealed .grammar{visibility:visible;animation:grammarIn .22s ease both;}

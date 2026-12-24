@@ -480,5 +480,12 @@ check('板块页翻译卡顺序与书3入口', (function () {
   const iw = h.indexOf('id="modWords"'), ip = h.indexOf('id="modPhrase"'), it2 = h.indexOf('id="modTrans"'), ig = h.indexOf('id="modGrammar"');
   return iw > -1 && ip > iw && it2 > ip && ig > it2 && h.indexOf('translations.html?book=b3') > -1;
 })());
+check('学习模式未揭开的语法注释不占位，俄语重音字距正常', (function () {
+  const st = fs.readFileSync(path.join(base, 'styles.css'), 'utf8');
+  const tk = fs.readFileSync(path.join(base, 'tokens.css'), 'utf8');
+  const ruLine = (tk.match(/--ru:\s*([^;]+);/) || [])[1] || '';
+  return st.indexOf('.study-mode .token:not(.is-revealed) .grammar{display:none;}') !== -1 &&
+    ruLine.indexOf('Times New Roman') !== -1 && ruLine.indexOf('Georgia') > ruLine.indexOf('Times New Roman');
+})());
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');
 process.exit(failures ? 1 : 0);

@@ -51,7 +51,7 @@
 
     /* Type roles */
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    --ru: Georgia, 'Times New Roman', Cambria, 'Liberation Serif', serif;
+    --ru: 'Times New Roman', Cambria, Georgia, 'Liberation Serif', serif;
     --zh: var(--sans);
     --ru-serif: var(--ru);
     --zh-serif: var(--zh);

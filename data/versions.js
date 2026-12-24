@@ -1,6 +1,15 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.12.1",
+  "current": "2.12.2",
   "versions": [
+    {
+      "version": "2.12.2",
+      "label": "Beta v2.12.2",
+      "date": "2026-12-24",
+      "items": [
+        "学习模式下未点击的单词，语法注释不再占位，单词按自然间距排在同一行，不再被隐形注释撑开成宽列；点击单词后语法仍在该词下方展开。",
+        "俄语字体优先 Times New Roman / Cambria，Georgia 排在后面，组合重音不再把元音和后面字母拉开（Са́ша 不再显示成分裂的「Са ́ ша」）。"
+      ]
+    },
     {
       "version": "2.12.1",
       "label": "Beta v2.12.1",
