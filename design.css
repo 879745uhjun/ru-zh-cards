@@ -870,9 +870,6 @@
   .wrap .book .stat b, .wrap .book .stat span { font: 500 12px/1.5 var(--sans); color: var(--muted); margin: 0; }
   .wrap .book .stat:last-child { margin-left: auto; }
   [data-page=home] .book .stat:last-child :is(b,span) { color: var(--ink); }
-  #modulesSection[data-book=b3] { --sky: var(--sky-moscow); --scene: url(icons/scenes/moscow.webp); }
-  #modulesSection[data-book=b2] { --sky: var(--sky-neva); --scene: url(icons/scenes/neva.webp); }
-  #modulesSection[data-book=b1] { --sky: var(--sky-birches); --scene: url(icons/scenes/birches.webp); }
   body[data-page=modules] #modulesSection {
     margin: var(--space-4) 0 var(--space-5); position: relative; isolation: isolate; overflow: hidden;
     border-radius: var(--radius-panel); padding: var(--space-6); min-height: clamp(175px, 18vw, 244px);

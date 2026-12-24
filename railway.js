@@ -1,4 +1,4 @@
-/* 品牌页页脚列车：自动逐站行驶，也可以点着开。画面由 scenes/ 的着色器渲染，动效用浏览器原生能力，离线可用。 */
+/* 品牌页第二屏的列车：自动逐站行驶，也可以点着开。画面由 scenes/ 的着色器渲染，动效用浏览器原生能力，离线可用。 */
 (function () {
   'use strict';
   var STATION_KEY = 'ru-zh-cards-station-v1';
@@ -22,22 +22,19 @@
   function plain(text) { return text.replace(/\u0301/g, ''); }
   function plate(i) { return 'icons/scenes/line-' + i + '.webp'; }
 
-  function buildFooter(foot) {
+  function buildRailway(root) {
     var index = Number(read(STATION_KEY)) || 0;
     if (!STATIONS[index]) index = 0;
-    var root = document.createElement('footer');
     root.className = 'rail-footer';
     root.innerHTML =
+      '<div class="rail-earth"><div class="rail-sign"></div><div class="rail-route">' +
+      '<button class="rail-next" type="button"><span></span><span data-icon="arrow-right" aria-hidden="true"></span></button>' +
+      '<button class="rail-still" type="button" aria-pressed="false" aria-label="暂停动画"></button><span class="rail-status" role="status"></span></div></div>' +
       '<div class="rail-view">' +
       '<div class="rail-plate"></div><div class="rail-plate next"></div><div class="rail-smear"></div>' +
       '<div class="rail-bed"><div class="rail-track"></div><div class="rail-track-smear"></div></div>' +
       '<button class="rail-train" type="button"><img alt="" src="icons/scenes/train.webp"><img class="rolling" alt="" src="icons/scenes/train-run.webp"><span class="rail-lamp" aria-hidden="true"></span></button>' +
-      '<canvas class="rail-air" aria-hidden="true"></canvas>' +
-      '<div class="rail-sign"></div></div>' +
-      '<div class="rail-earth"><div class="rail-route"><button class="rail-next" type="button"><span></span><span data-icon="arrow-right" aria-hidden="true"></span></button>' +
-      '<ol aria-hidden="true">' + STATIONS.map(function () { return '<li></li>'; }).join('') + '</ol><button class="rail-still" type="button" aria-pressed="false" aria-label="暂停动画"></button><span class="rail-status" role="status"></span></div></div>';
-    foot.replaceWith(root);
-    root.querySelector('.rail-earth').append(foot);
+      '<canvas class="rail-air" aria-hidden="true"></canvas></div>';
 
     var q = function (selector) { return root.querySelector(selector); };
     var now = q('.rail-plate'), later = q('.rail-plate.next'), smear = q('.rail-smear');
@@ -47,14 +44,11 @@
 
     function describe() {
       var station = STATIONS[index], upcoming = STATIONS[(index + 1) % STATIONS.length];
-      sign.innerHTML = '<b lang="ru">' + stressed(station.ru) + '</b><span>' + station.zh + '</span><i>' + station.km + ' км</i>';
+      sign.innerHTML = '<b lang="ru">' + stressed(station.ru) + '</b><span>' + station.zh + (station.km ? '，距莫斯科 ' + station.km + ' 公里' : '') + '</span>';
       next.firstChild.innerHTML = '开往 <b lang="ru">' + stressed(upcoming.ru) + '</b>';
       next.setAttribute('aria-label', '开往下一站 ' + plain(upcoming.ru) + ' ' + upcoming.zh);
       train.setAttribute('aria-label', '发车，开往' + upcoming.zh);
       root.style.setProperty('--light', station.light);
-      root.querySelectorAll('.rail-route li').forEach(function (dot, i) {
-        dot.className = i < index ? 'passed' : i === index ? 'here' : '';
-      });
     }
     function picture(element, i) { element.style.backgroundImage = 'url(' + plate(i) + ')'; }
     picture(now, index);
@@ -180,5 +174,6 @@
     }
   }
 
-  document.querySelectorAll('.pagefoot').forEach(buildFooter);
+  var place = document.getElementById('railway');
+  if (place) buildRailway(place);
 })();

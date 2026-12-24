@@ -1,7 +1,7 @@
-/* 品牌页页脚：西伯利亚铁路。画面来自 scenes/，这里只管构图和镜头。 */
+/* 品牌页第二屏：西伯利亚铁路。站名在暗处，画面不压字。画面来自 scenes/，这里只管构图和镜头。 */
 @media screen {
-  .rail-footer { --light: 1; --m: calc(min(92vw, 1280px) / 46); position: relative; width: 100vw; align-self: center; margin: 64px 0 -28px; color: #f3ece2; background: var(--bg); }
-  .rail-view { position: relative; isolation: isolate; height: clamp(280px, 26vw, 400px); overflow: hidden; background: #15171c; }
+  .rail-footer { --light: 1; --m: calc(min(92vw, 1280px) / 46); position: relative; overflow: hidden; color: #f3ece2; background: var(--bg); }
+  .rail-view { position: relative; isolation: isolate; height: clamp(320px, 31vw, 480px); overflow: hidden; background: #15171c; }
   .rail-view > :is(div, canvas, button) { position: absolute; }
   .rail-plate { inset: 0 -6% calc(var(--m) * .7); background: center 72% / cover no-repeat; }
   .rail-plate.next { opacity: 0; }
@@ -16,61 +16,34 @@
   .rail-train .rolling { opacity: 0; }
   .rail-lamp { position: absolute; left: 98%; top: 25.6%; width: 60%; height: 90%; transform: translateY(-50%); pointer-events: none; background: linear-gradient(90deg, rgb(255 226 170 / 62%), rgb(255 214 150 / 16%) 45%, transparent); clip-path: polygon(0 48.5%, 100% 0, 100% 100%, 0 51.5%); filter: blur(5px); }
   .rail-air { inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .rail-view::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(max(420px, 44vw) 250px at 8% 26%, rgb(18 16 16 / 66%), transparent), radial-gradient(120% 130% at 50% 45%, transparent 55%, rgb(0 0 0 / 42%)), linear-gradient(var(--bg), rgb(18 16 15 / 45%) 18%, transparent 46%); }
-  .rail-sign { z-index: 1; top: clamp(40px, 4.4vw, 64px); left: max(var(--gutter), 50% - 610px + var(--gutter)); display: grid; gap: 2px; text-shadow: 0 1px 14px rgb(0 0 0 / 55%); }
-  .rail-sign b { font: 500 clamp(24px, 2.3vw, 34px)/1.25 var(--ru); letter-spacing: .01em; }
+  .rail-view::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--bg), transparent 42%); }
+  .rail-earth { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 24px max(var(--gutter), (100vw - 1220px) / 2 + var(--gutter)) 8px; }
+  .rail-sign { display: grid; gap: 4px; } .rail-sign b { font: 450 clamp(28px, 3vw, 40px)/1.2 var(--ru); letter-spacing: -.01em; } .rail-sign span { color: var(--soft); font: 450 16px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  .rail-route { display: flex; align-items: center; gap: 4px; margin-right: -12px; }
+  .rail-footer .rail-next { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; color: var(--ink); background: none; font: 500 16px/1.4 var(--sans); white-space: nowrap; cursor: pointer; transition: opacity 200ms; } .rail-next b { font: 500 18px/1.4 var(--ru); }
+  .running .rail-next { opacity: .4; }
   .rail-footer em { font-style: normal; color: #ff8d78; }
-  .rail-sign span { font: 500 14px/1.5 var(--sans); }
-  .rail-sign i { font: 450 13px/1.5 var(--sans); font-variant-numeric: tabular-nums; opacity: .82; }
   .rail-footer :is(button, a):focus-visible { outline: 2px solid #ff8d78; outline-offset: 3px; }
-  .rail-earth { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); max-width: 1220px; margin: 0 auto; padding: var(--space-4) var(--gutter); box-sizing: border-box; }
-  .rail-route { display: flex; align-items: center; gap: var(--space-5); }
-  .rail-footer .rail-next { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-control); color: #fff; background: var(--accent); font: var(--type-control); white-space: nowrap; transition: transform 140ms var(--ease-out), background 140ms ease; }
-  .rail-next b { font: 600 15px/1.3 var(--ru); } .rail-next em { color: inherit; }
-  .rail-next:active { transform: scale(.97); }
-  .rail-route ol { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
-  .rail-route li { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 2px #6d6f78; }
-  .rail-route li + li { margin-left: 18px; position: relative; }
-  .rail-route li + li::before { content: ''; position: absolute; right: 100%; top: 4px; width: 18px; height: 1px; background: #6d6f78; }
-  .rail-route .passed { background: #6d6f78; } .rail-route .here { box-shadow: none; background: #ff8d78; transform: scale(1.35); }
   /* 停站时镜头也缓慢推近；用独立的 scale，不和发车的 transform 打架 */
   .rail-plate { transform-origin: 50% 70%; }
-  .rail-footer .rail-still { position: relative; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; color: #c9c4bc; background: none; cursor: pointer; }
+  .rail-footer .rail-still { position: relative; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #c9c4bc; background: none; cursor: pointer; }
   .rail-still[hidden] { display: none; }
-  .rail-still::before { content: ''; position: absolute; left: 14px; top: 13px; width: 12px; height: 14px; background: linear-gradient(90deg, currentColor 4px, transparent 4px 8px, currentColor 8px); }
-  .rail-still[aria-pressed=true]::before { left: 15px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .rail-still::before { content: ''; position: absolute; left: 16px; top: 15px; width: 12px; height: 14px; background: linear-gradient(90deg, currentColor 4px, transparent 4px 8px, currentColor 8px); }
+  .rail-still[aria-pressed=true]::before { left: 17px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
   .rail-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .rail-footer .pagefoot, body[data-page] .rail-footer .pagefoot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 !important; padding: 0 !important; border: 0; font: var(--type-meta); color: #a4a6ae; }
-  .rail-footer .pagefoot .dot { display: none; }
-  body[data-page] .rail-footer .pagefoot > :is(span, a) { width: auto; margin: 0; }
-  body[data-page] .rail-footer .pagefoot a { padding: 6px 0; color: #f3ece2; text-decoration: none; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .rail-plate { animation: push-in 18s ease-in-out infinite alternate; } @keyframes push-in { to { scale: 1.07; } }
   .still .rail-plate { animation-play-state: paused; }
 }
 @media (hover: hover) and (pointer: fine) {
+  .rail-next:hover { color: var(--stress); }
   .rail-still:hover { color: #fff; background: rgb(255 255 255 / 9%); }
-  .rail-next:hover { background: var(--stress); }
-  body[data-page] .rail-footer .pagefoot a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 @media screen and (max-width: 760px) {
-  .rail-footer { --m: calc(760px / 46); margin-top: 0; }
-  .rail-view { height: 320px; }
+  .rail-footer { --m: calc(760px / 46); }
+  .rail-view { height: 360px; } .rail-earth { display: block; padding-bottom: 0; } .rail-route { justify-content: space-between; margin: 8px -12px 0; }
   .rail-view > .rail-train { left: auto; right: 14px; transform: none; }
   .rail-plate { background-position: 30% 70%; }
-  .rail-sign { top: 76px; }
-  .rail-earth { display: block; padding: 16px var(--gutter) max(20px, env(safe-area-inset-bottom)); }
-  .rail-route { display: grid; grid-template-columns: 1fr auto; gap: 14px 8px; }
-  .rail-footer .rail-next { justify-content: center; min-height: 48px; }
-  .rail-route ol { grid-row: 2; grid-column: 1/3; }
-  .rail-route li { flex: none; } .rail-route li + li { flex: 1; width: auto; margin: 0; height: 9px; border-radius: 0; box-shadow: none; background: none !important; transform: none !important; }
-  .rail-route li + li::before { right: 9px; left: 0; width: auto; }
-  .rail-route li + li::after { content: ''; position: absolute; right: 0; top: 0; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 2px #6d6f78; }
-  .rail-route li + li.passed::after { background: #6d6f78; } .rail-route li + li.here::after { background: #ff8d78; box-shadow: none; transform: scale(1.35); }
-  .rail-footer .rail-still { width: 48px; height: 48px; } .rail-still::before { left: 18px; top: 17px; } .rail-still[aria-pressed=true]::before { left: 19px; }
-  .rail-footer .pagefoot { gap: 0 20px; margin-top: 24px !important; }
-  body[data-page] .rail-footer .pagefoot > span { width: 100%; }
-  body[data-page] .rail-footer .pagefoot a { padding: 12px 0; }
 }
-@media print { .rail-view, .rail-route { display: none; } }
+@media print { .rail-footer { display: none; } }

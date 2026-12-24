@@ -125,6 +125,7 @@ function watch(target, label) {
     await page.click('.rail-train', { force: true });
     await page.waitForFunction(() => document.querySelector('.rail-status').textContent && !document.querySelector('.rail-footer.running'));
     check('行驶中重复点击只前进一站', await page.locator('.rail-sign').count() === 1 && (await page.innerText('.rail-sign')).includes('1814'));
+    check('品牌页只有一个主按钮，站名不压画面', await page.evaluate(() => [...document.querySelectorAll('a, button')].filter(el => getComputedStyle(el).backgroundColor === 'rgb(201, 56, 45)').length === 1 && document.querySelector('.rail-sign').getBoundingClientRect().bottom <= document.querySelector('.rail-view').getBoundingClientRect().top + 1));
     check('到站后换成该站画面', await page.evaluate(() => getComputedStyle(document.querySelector('.rail-plate')).backgroundImage.includes('line-1.webp')));
     const missing = await page.evaluate(async () => {
       const files = ['compartment', 'moscow', 'neva', 'birches', 'train', 'train-run', 'track', ...Array.from({ length: 6 }, (_, i) => 'line-' + i)];
