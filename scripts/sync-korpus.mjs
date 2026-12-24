@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import vm from 'node:vm';
+import { stripCapitalStress } from './capital-stress.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const korpus = path.resolve(process.env.KORPUS_DIR || path.join(root, '..', 'korpus'));
@@ -74,6 +75,7 @@ try {
   if (git('rev-parse', 'HEAD') !== revision || git('status', '--porcelain', '--', 'content', 'mappings', 'rulint')) {
     throw new Error('请使用已提交的 Korpus 版本同步，确保锁文件对应实际数据。');
   }
+  stripCapitalStress(stage);
   if (searchOnly && !isDeepStrictEqual(texts(stage), texts(data))) {
     throw new Error('课文已更新，请运行 npm run korpus:sync 同步全部内容。');
   }

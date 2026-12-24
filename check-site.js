@@ -159,6 +159,9 @@ const wrongStress = brandTitle.replace(/<[^>]+>/g, '').split(/\s+/).filter(word 
   return !new RegExp('(^|[^а-яё\\u0301])' + marked.toLowerCase() + '(?![а-яё\\u0301])').test(stressBook);
 });
 check('品牌页俄语标题重音与词库一致', brandTitle && !wrongStress.length, wrongStress.join());
+const capitalStress = fs.readdirSync(path.join(base, 'data')).filter(f => f.endsWith('.js') && f !== 'korpus-search.js' &&
+  /(?<![А-Яа-яЁё\u0301])[А-ЯЁ]\u0301(?![А-ЯЁ])/.test(fs.readFileSync(path.join(base, 'data', f), 'utf8')));
+check('词首大写字母不标重音', !capitalStress.length, capitalStress.join());
 check('首页有桌面版下载入口', fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('download.html'));
 check('下载页已进 Service Worker 缓存', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes('./download.html'));
 check('抽查走卡片页quiz参数', appJs.includes("params.get('quiz')"));

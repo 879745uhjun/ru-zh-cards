@@ -53,7 +53,8 @@
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function accentize(ru){
     var s = String(ru||'');
-    s = esc(s).replace(/\[([А-Яа-яЁёA-Za-z])\]/g, function(_,ch){ return '<span class="ac">'+ch+'\u0301</span>'; });
+    s = esc(s).replace(/(^|[^А-Яа-яЁё\]])\[([А-ЯЁ])\](?=[а-яё])/g, '$1$2'); /* 词首大写不标重音 */
+    s = s.replace(/\[([А-Яа-яЁёA-Za-z])\]/g, function(_,ch){ return '<span class="ac">'+ch+'\u0301</span>'; });
     s = s.replace(/([А-Яа-яЁёA-Za-z])\u0301/g, '<span class="ac">$1\u0301</span>');
     return s;
   }
