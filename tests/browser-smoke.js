@@ -146,6 +146,22 @@ function watch(target, label) {
       const top = Math.min(...text.map(r => r.top)) - box.top, bottom = box.bottom - Math.max(...text.map(r => r.bottom));
       return Math.abs(left - right) < 4 && Math.abs(top - bottom) < 5;
     })));
+    /* 同一层级只有一种规格：四个学习页的工具栏、翻页、评分必须一模一样 */
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      const shapes = [];
+      for (const url of ['words.html?book=b3', 'index.html?deck=lesson1', 'grammar.html?book=b3', 'translations.html?book=b3']) {
+        await page.goto(base + url);
+        await page.waitForSelector('.segmented button');
+        shapes.push(await page.evaluate(() => ['.module-switch', '#filterToggle', '.segmented', '#searchInput', '.study-tools .global-search-toggle', '#prevBtn', '#nextBtn', '[data-g="1"], [data-grade="1"]', '#cardBody .tts-btn'].map(s => {
+          const el = document.querySelector(s), c = getComputedStyle(el);
+          return s + ' ' + [Math.round(el.getBoundingClientRect().height), c.borderRadius, c.fontSize].join('/');
+        }).join('\n')));
+      }
+      check('四个学习页控件规格一致 ' + width, new Set(shapes).size === 1, shapes.join(' || '));
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + 'words.html?book=b1');
     check('搜索与全书按钮同一行', await page.evaluate(() => Math.abs(document.querySelector('#searchInput').getBoundingClientRect().top - document.querySelector('.study-tools .global-search-toggle').getBoundingClientRect().top) < 3));
     await page.goto(base + 'modules.html?book=b1');
     check('手机上第一册不出现词组入口', !await page.locator('#modPhrase').isVisible() && await page.locator('#modWords').isVisible());
@@ -288,6 +304,7 @@ function watch(target, label) {
     await page.fill('#jumpInput', '9');
     await page.press('#jumpInput', 'Enter');
     await page.waitForTimeout(300);
+    if (await page.locator('#studyFilters').isHidden()) await page.click('#filterToggle');
     await page.click('#gapBtn');
     const chipCount = await page.locator('[data-gap-toggle]').count();
     if (chipCount >= 2) {

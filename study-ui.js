@@ -11,6 +11,51 @@
   var random = document.getElementById('randomBtn');
   var study = document.getElementById('studyToggle');
 
+  /* 四个学习页共用一条工具栏：设置、方向、搜索、全书。方向一律是三段切换，顺序相同。 */
+  var tools = document.querySelector('.study-tools');
+  var direction = document.getElementById('dirSel');
+  var modes = document.getElementById('focusModes');
+  if (direction) {
+    var names = { both: '对照', ru2zh: '俄 → 汉', zh2ru: '汉 → 俄' };
+    modes = document.createElement('div');
+    modes.className = 'focus-modes';
+    modes.setAttribute('role', 'tablist');
+    modes.setAttribute('aria-label', direction.title || '显示方式');
+    Object.keys(names).forEach(function (value) {
+      var tab = document.createElement('button');
+      tab.type = 'button'; tab.dataset.value = value; tab.textContent = names[value];
+      tab.setAttribute('role', 'tab');
+      tab.addEventListener('click', function () {
+        if (direction.value === value) return;
+        direction.value = value;
+        direction.dispatchEvent(new Event('change', { bubbles: true }));
+        syncModes();
+      });
+      modes.appendChild(tab);
+    });
+    direction.hidden = true;
+    new MutationObserver(syncModes).observe(card, { childList: true });
+    syncModes();
+  }
+  function syncModes() {
+    Array.from(modes.children).forEach(function (tab) {
+      tab.setAttribute('aria-selected', String(tab.dataset.value === direction.value));
+    });
+  }
+  modes.classList.add('segmented');
+
+  /* 词组页的方向切换和卡片操作平时在工具栏里；专注模式没有工具栏，回到卡片顶部 */
+  var cardTop = document.querySelector('.card-top');
+  var cardActions = document.querySelector('.card-top-right');
+  function placeControls() {
+    var focused = document.body.classList.contains('mode-focus');
+    if (cardTop && focused) { if (modes.parentNode !== cardTop) cardTop.append(modes, cardActions); return; }
+    if (modes.parentNode !== tools) toggle.after(modes);
+    if (cardActions && cardActions.parentNode !== filters) filters.append(cardActions);
+  }
+  placeControls();
+  new MutationObserver(placeControls).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
   function updateFilterLabel() {
     var active = [];
     if (scope.value && scope.value !== 'lesson') active.push(scope.selectedOptions[0].textContent);
@@ -76,6 +121,7 @@
   document.querySelectorAll('#lessonList, #railList, #wordList, #cardList, #phraseList').forEach(function (list) {
     var current;
     function sync() {
+      list.querySelectorAll('.w-lt, .rail-name').forEach(function (name) { name.title = name.textContent; });
       var row = list.querySelector('.active');
       var id = row && JSON.stringify(row.dataset);
       if (id === current) return;
