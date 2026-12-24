@@ -38,8 +38,7 @@
     });
   }
 
-  var indexMap = {};
-  (INDEX.sections || []).forEach(function (item) { indexMap[item.id] = item; });
+  var byId = new Map(sections.map(function (s) { return [s.id, s]; }));
 
   function unitNumber(source) {
     var m = String(source.unit || '').match(/(\d+)/);
@@ -92,11 +91,7 @@
     return source.kind === '对话' ? dialogueHtml(text) : paragraphs(text);
   }
 
-  var UNIT_TITLES = Object.assign({
-    '第 1 课': '外貌与性格', '第 2 课': '性格与生活', '第 3 课': '运动与爱好', '第 4 课': '旅游与城市',
-    '第 5 课': '图书馆与阅读', '第 6 课': '居住', '第 7 课': '俄语学习', '第 8 课': '传媒',
-    '第 9 课': '节日', '第 10 课': '民族饮食', '第 11 课': '博物馆与展览', '第 12 课': '戏剧与电影'
-  }, INDEX.unitTitles || {});
+  var UNIT_TITLES = INDEX.unitTitles || {};
 
   function itemTitle(source) {
     var itemNo = (String(source.number || '').match(/(\d+)/) || [])[1] || '';
@@ -189,118 +184,59 @@
   var hint = document.getElementById('textSearchHint');
   if (!input || !results) return;
 
-  var SUFFIX = ['иями', 'ями', 'ами', 'ией', 'иях', 'ях', 'ах', 'ов', 'ев', 'ий', 'ый', 'ой', 'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ую', 'юю', 'ем', 'ом', 'ам', 'ям', 'ия', 'ию', 'ии', 'ей', 'а', 'я', 'о', 'е', 'ы', 'и', 'у', 'ю'];
-  function stem(word) {
-    var w = String(word || '').toLowerCase();
-    for (var i = 0; i < SUFFIX.length; i++) {
-      var s = SUFFIX[i];
-      if (w.length - s.length >= 3 && w.slice(-s.length) === s) return w.slice(0, -s.length);
-    }
-    return w;
-  }
-  function isRu(v) { return /[А-Яа-яЁё]/.test(v); }
-  function isZh(v) { return /[\u3400-\u9fff]/.test(v); }
-  function ruWords(v) { return String(v || '').match(/[А-Яа-яЁё-]+/g) || []; }
-  function sentences(text) {
-    return String(text || '').replace(/\s*\n\s*/g, ' ').split(/(?<=[.!?…])\s+/).filter(Boolean);
-  }
-  var RE_SPECIAL = /[.*+?^{}$()|[\]\\]/g;
-  function escapeRe(raw) { return String(raw).replace(RE_SPECIAL, '\\$&'); }
-  function highlight(text, re) {
-    if (!re) return escapeHtml(text);
-    re.lastIndex = 0;
-    var out = '', last = 0, m;
-    while ((m = re.exec(text))) {
-      out += escapeHtml(text.slice(last, m.index)) + '<mark class="search-hl">' + escapeHtml(m[0]) + '</mark>';
-      last = m.index + m[0].length;
-      if (m.index === re.lastIndex) re.lastIndex++;
-    }
-    return out + escapeHtml(text.slice(last));
-  }
-
-  function search(raw) {
-    var query = String(raw || '').trim();
-    if (!query) return [];
-    var ru = isRu(query), zh = isZh(query);
-    var queryLemmas = ru ? ruWords(query).map(stem) : [];
-    var lower = query.toLowerCase();
-    var hits = [];
-
-    sections.forEach(function (source) {
-      var body = sourceText(source);
-      var idx = indexMap[source.id] || {};
-      var bodyLemmas = idx.lemmas || [];
-      var zhList = idx.zh || [];
-      var score = 0, kind = '', snippet = '';
-
-      if (ru) {
-        if (body.toLowerCase().indexOf(lower) !== -1) { score = 5; kind = '词组 / 句子'; }
-        else if (queryLemmas.length && queryLemmas.every(function (l) { return bodyLemmas.indexOf(l) !== -1; })) { score = 4; kind = '词形匹配'; }
-        else if (queryLemmas.some(function (l) { return bodyLemmas.indexOf(l) !== -1; })) { score = 3; kind = '部分匹配'; }
-      }
-      if (!score && zh) {
-        var zhHit = zhList.filter(function (item) { return item.zh && item.zh.indexOf(query) !== -1; });
-        if (zhHit.length) { score = 2; kind = '中文释义'; snippet = zhHit[0].ru + '（' + zhHit[0].zh + '）'; }
-      }
-      if (!score) {
-        var meta = (source.unit || '') + ' ' + (UNIT_TITLES[source.unit] || '') + ' ' + (source.kind || '') + ' ' + (source.number || '') + ' ' + (source.title || '');
-        if (meta.toLowerCase().indexOf(lower) !== -1) { score = 1; kind = '标题'; }
-      }
-      if (!score) return;
-
-      if (!snippet) {
-        var pool = sentences(body);
-        if (ru) {
-          var re = new RegExp(escapeRe(query), 'i');
-          snippet = pool.filter(function (line) { return re.test(line); })[0] || '';
-          if (!snippet) {
-            snippet = pool.filter(function (line) {
-              var ls = ruWords(line).map(stem);
-              return queryLemmas.some(function (l) { return ls.indexOf(l) !== -1; });
-            })[0] || '';
-          }
-        }
-        if (!snippet) snippet = pool[0] || '';
-      }
-      if (snippet.length > 160) snippet = snippet.slice(0, 160) + '…';
-
-      hits.push({ source: source, score: score, kind: kind, snippet: snippet });
+  // The module and book index are local assets, including in file:// builds.
+  async function loadSearch() {
+    var go = new Go();
+    var bytes = Uint8Array.from(atob(window.KORPUS_WASM_GZIP), function (c) { return c.charCodeAt(0); });
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var module = await WebAssembly.instantiate(await new Response(stream).arrayBuffer(), go.importObject);
+    go.run(module.instance);
+    var passages = INDEX.sections.map(function (item) {
+      var source = byId.get(item.id);
+      if (!source) throw new Error('找不到课文 ' + item.id);
+      return Object.assign({}, item, { text: sourceText(source) });
     });
-
-    hits.sort(function (a, b) {
-      if (b.score !== a.score) return b.score - a.score;
-      return unitNumber(a.source) - unitNumber(b.source) || kindOrder(a.source) - kindOrder(b.source);
-    });
-    return hits;
+    if (passages.length !== sections.length || !korpusLoad(JSON.stringify({ sections: passages, forms: INDEX.forms }))) {
+      throw new Error('课文索引和内容不一致');
+    }
   }
 
-  function resultHtml(hit, re) {
-    var source = hit.source;
+  var ready = loadSearch().then(function () { return true; }, function (error) {
+    console.error(error);
+    return false;
+  });
+
+  function resultHtml(hit) {
+    var source = byId.get(hit.id);
     return '<article class="text-result">' +
       '<div class="text-result-head">' +
         '<span class="text-result-kind">' + escapeHtml(hit.kind) + '</span>' +
         '<span class="text-result-route">' + escapeHtml(source.unit) + ' · ' + escapeHtml(source.kind) + ' ' + escapeHtml(String(source.number || '').replace(/^(课文|对话)\s*/, '')) + (source.page ? ' · 第 ' + escapeHtml(source.page) + ' 页' : '') + '</span>' +
       '</div>' +
       '<p class="text-result-title">' + escapeHtml(itemTitle(source)) + '</p>' +
-      '<p class="text-result-snippet">' + highlight(hit.snippet, re) + '</p>' +
+      '<p class="text-result-snippet">' + escapeHtml(hit.before) + '<mark class="search-hl">' + escapeHtml(hit.match) + '</mark>' + escapeHtml(hit.after) + '</p>' +
       '<button type="button" class="text-result-toggle" aria-expanded="false">展开全文</button>' +
       '<div class="text-result-body" hidden>' + bodyHtml(source) + '</div>' +
     '</article>';
   }
 
-  function render(query) {
-    var hits = search(query);
-    var ru = isRu(query);
+  async function render(query) {
+    var loaded = await ready;
+    if (input.value.trim() !== query) return;
+    if (!loaded) {
+      hint.textContent = '搜索索引加载失败，请重新打开课文页。';
+      return;
+    }
+    var hits = JSON.parse(korpusSearch(query));
     results.hidden = false;
     list.hidden = true;
     clearBtn.hidden = false;
-    hint.textContent = '找到 ' + hits.length + ' 篇；俄语按词形还原匹配，中文按卡片释义匹配';
+    hint.textContent = '找到 ' + hits.length + ' 篇；俄语按词形还原匹配，中文按词组和生词释义匹配';
     if (!hits.length) {
       results.innerHTML = '<p class="text-search-empty">没有找到包含“' + escapeHtml(query) + '”的对话或课文。</p>';
       return;
     }
-    var re = ru ? new RegExp(escapeRe(query), 'gi') : (isZh(query) ? new RegExp(escapeRe(query), 'g') : null);
-    results.innerHTML = hits.map(function (hit) { return resultHtml(hit, re); }).join('');
+    results.innerHTML = hits.map(resultHtml).join('');
   }
 
   function reset() {

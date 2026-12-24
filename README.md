@@ -56,6 +56,15 @@
 - 账号测试界面：`account-demo.html`，只演示不上传
 - 版本更新弹窗：版本数据由 `build-version-data.js` 从 `changelog.html` 生成
 
+## 同步 Korpus
+
+使用 Go 1.26+ 和 Node 20+。默认读取同级的 `korpus` 仓库，也可用环境变量 `KORPUS_DIR` 指定路径。
+
+- 运行 `npm run korpus:sync` 同步内容、课文索引和离线搜索模块。
+- 运行 `npm run korpus:sync -- --search-only` 只更新搜索。程序会先核对三册的课文和对话。
+
+`korpus.lock.json` 的 `revision` 记录内容来源，`searchRevision` 记录搜索模块和索引来源。课文页通过 WebAssembly 在本机搜索，浏览器需支持 DecompressionStream。
+
 ## 来源
 
 - 卡片右上角“来源”

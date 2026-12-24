@@ -26,7 +26,6 @@ const SKIP_FILES = new Set([
   'build-version-data.js',
   'build-update-manifest.js',
   'build-sources.js',
-  'build-text-index.js',
   'sweep.js'
 ]);
 const SKIP_PREFIX = ['preview-', '俄汉记忆卡-单文件版'];

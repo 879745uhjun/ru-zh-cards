@@ -15,19 +15,20 @@ function load(file, name) {
   return sandbox.window[name];
 }
 
-// 课程清单：新增课程时只改这张表
-const LESSONS = [
-  { id: 'lesson1', file: 'data/lesson1.js', key: 'RU_ZH_LESSON1', cards: 57 },
-  { id: 'lesson2', file: 'data/lesson2.js', key: 'RU_ZH_LESSON2', cards: 27 },
-  { id: 'lesson3', file: 'data/lesson3.js', key: 'RU_ZH_LESSON3', cards: 51 },
-  { id: 'lesson4', file: 'data/deck.js', key: 'RU_ZH_DECK', cards: 50 },
-  { id: 'lesson5', file: 'data/lesson5.js', key: 'RU_ZH_LESSON5', cards: 41 },
-  { id: 'lesson6', file: 'data/lesson6.js', key: 'RU_ZH_LESSON6', cards: 45 },
-  { id: 'lesson7', file: 'data/lesson7.js', key: 'RU_ZH_LESSON7', cards: 46 },
-  { id: 'lesson8', file: 'data/lesson8.js', key: 'RU_ZH_LESSON8', cards: 43 },
-  { id: 'lesson9', file: 'data/lesson9.js', key: 'RU_ZH_LESSON9', cards: 33 },
-  { id: 'lesson10', file: 'data/lesson10.js', key: 'RU_ZH_LESSON10', cards: 29 }
-];
+// The lock records counts for the content revision independently of search updates.
+const { inventory } = require('./korpus.lock.json');
+const LESSONS = Array.from({ length: 10 }, (_, i) => {
+  const n = i + 1;
+  const file = n === 4 ? 'deck.js' : 'lesson' + n + '.js';
+  const key = n === 4 ? 'RU_ZH_DECK' : 'RU_ZH_LESSON' + n;
+  return { id: 'lesson' + n, file: 'data/' + file, key, cards: inventory.lessonCards[file] };
+});
+for (const [file, count] of Object.entries(inventory.lessonCards)) {
+  const name = file.slice(0, -3).toUpperCase();
+  if (!LESSONS.some(item => item.file === 'data/' + file)) {
+    check(file + ' ' + count + ' 张', load('data/' + file, 'RU_ZH_' + name).cards.length === count);
+  }
+}
 
 const decks = [];
 LESSONS.forEach(function (item) {
@@ -69,7 +70,7 @@ GUARD_HTML.forEach(function (file) {
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
 });
 const GUARD_DATA = ['data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js',
-  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/lesson10.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/words-b2-data.js', 'data/word-forms.js', 'data/grammar-data.js', 'data/grammar-b2-data.js', 'data/grammar-b1-data.js'];
+  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/lesson10.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/text-search-b1.js', 'data/text-search-b2.js', 'data/korpus-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/words-b2-data.js', 'data/word-forms.js', 'data/grammar-data.js', 'data/grammar-b2-data.js', 'data/grammar-b1-data.js'];
 GUARD_DATA.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 200 && source.indexOf('window.') !== -1, source.length + 'B');
@@ -116,13 +117,15 @@ check('原文区块 15 篇', baseSections.length === 15, String(baseSections.len
 check('文本库总篇数 36', baseSections.length + extraSections.length === 36,
   String(baseSections.length + extraSections.length));
 
-const searchSandbox = { window: {} };
-vm.createContext(searchSandbox);
-vm.runInContext(fs.readFileSync(path.join(base, 'data/text-search.js'), 'utf8'), searchSandbox, { filename: 'data/text-search.js' });
-const searchIndex = searchSandbox.window.RU_ZH_TEXT_SEARCH || {};
-check('搜索索引 36 篇', (searchIndex.sections || []).length === 36, String((searchIndex.sections || []).length));
-check('搜索索引含中文条目', (searchIndex.sections || []).some(function (s) { return (s.zh || []).length > 0; }));
-check('搜索索引含词元', (searchIndex.sections || []).every(function (s) { return Array.isArray(s.lemmas); }));
+for (const book of [1, 2, 3]) {
+  const suffix = book === 3 ? '' : '-b' + book;
+  const index = load('data/text-search' + suffix + '.js', 'RU_ZH_TEXT_SEARCH' + (book === 3 ? '' : '_B' + book));
+  const passages = book === 3 ? baseSections.concat(extraSections) : load('data/texts-b' + book + '-data.js', 'RU_ZH_TEXTS_B' + book + '_SECTIONS');
+  const ids = new Set(index.sections.map(s => s.id));
+  check('书' + book + ' 搜索索引覆盖全部课文', ids.size === passages.length && passages.every(s => ids.has(s.id)));
+  check('书' + book + ' 搜索索引含中文释义', index.sections.some(s => s.zh.length > 0));
+  check('书' + book + ' 词形还原', index.forms['шел'].includes('идти.VERB') && index.sections.every(s => Array.isArray(s.lemmas)));
+}
 check('文本页有搜索框', fs.readFileSync(path.join(base, 'texts.html'), 'utf8').includes('id="textSearch"'));
 
 const versionsSandbox = { window: {} };
@@ -339,9 +342,9 @@ check('浏览器端隐藏全局快捷条且课本本课固定主区', msCss.inde
 check('双端统一：词组与辅助页恒定v3', ['index.html', 'unit.html', 'plan.html', 'sources.html', 'texts.html', 'changelog.html', 'download.html'].every(function (f) {
   return fs.readFileSync(path.join(base, f), 'utf8').indexOf('var app = true;') !== -1;
 }));
-check('词组来源映射 467 键', (function () {
+check('词组来源映射与同步版本一致', (function () {
   const m = load('data/phrase-sources.js', 'RU_PHRASE_SOURCES_EXTRA');
-  return !!m && Object.keys(m).length === 467;
+  return !!m && Object.keys(m).length === inventory.phraseSourceKeys;
 })());
 check('背卡页四档评分与统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('data-grade') !== -1 && fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8').indexOf('.grades4') !== -1);
 check('语法页左栏显示语法主题', fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('u.sections.map(function(s){return s.title;})') !== -1);

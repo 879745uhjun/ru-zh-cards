@@ -1,14 +1,27 @@
 {
   "repository": "https://github.com/879745uhjun/korpus",
-  "revision": "dc45dcf546d98828a9b28854480baeaf99f6b1f3",
-  "exporter": "tools/export_ru_zh_cards.py",
+  "revision": "2d5f28080e8e049c593b1bc0d7525aaee4c64608",
+  "exporter": "go -C rulint run ./cmd/rulint export-ru-zh-cards",
   "output": "data",
   "ownedByRuZhCards": [
     "data/versions.js",
     "data/deploy.js",
-    "data/decks-source.js",
-    "data/text-search.js",
-    "data/text-search-b1.js",
-    "data/text-search-b2.js"
-  ]
+    "data/decks-source.js"
+  ],
+  "searchRevision": "a51fe31c479329b52df30a0e7192accc050bce0e",
+  "inventory": {
+    "lessonCards": {
+      "deck.js": 50,
+      "lesson1.js": 57,
+      "lesson10.js": 29,
+      "lesson2.js": 27,
+      "lesson3.js": 51,
+      "lesson5.js": 41,
+      "lesson6.js": 45,
+      "lesson7.js": 46,
+      "lesson8.js": 43,
+      "lesson9.js": 33
+    },
+    "phraseSourceKeys": 467
+  }
 }

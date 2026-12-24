@@ -189,6 +189,10 @@ function watch(target, label) {
       'units=' + expectedTexts.units + ' headings=' + await texts.locator('.text-unit').count());
 
     if (await texts.locator('#versionOk').count()) await texts.click('#versionOk');
+    await texts.fill('#textSearch', '至今');
+    check('中文词组命中并高亮', await poll(async () => (await texts.locator('.search-hl').allTextContents()).includes('至今'), 8000));
+    await texts.fill('#textSearch', 'шёл');
+    check('不规则过去式匹配其他词形', await poll(async () => (await texts.locator('.search-hl').allTextContents()).some(w => /^ид/i.test(w)), 8000));
     await texts.fill('#textSearch', 'квартира');
     check('文本库搜索（俄语）', await poll(async () => (await texts.locator('.text-result').count()) > 0, 8000));
     await texts.fill('#textSearch', 'университет');
