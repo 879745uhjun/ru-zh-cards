@@ -212,6 +212,7 @@ const homeSrc = fs.existsSync(homePath) ? fs.readFileSync(homePath, 'utf8') : ''
 check('整体首页可进入书3 / 书2', homeSrc.includes('modules.html?book=b3') && homeSrc.includes('modules.html?book=b2'));
 check('整体首页列出三本书', ['b1', 'b2', 'b3'].every(key => homeSrc.includes("key: '" + key + "'") && homeSrc.includes('modules.html?book=' + key)));
 check('网页默认进入整体首页', fs.readFileSync(path.join(base, 'index.html'), 'utf8').includes("location.replace('home.html')"));
+check('离线缓存安装时绕过浏览器缓存，且按版本取文件', (function () { const s = fs.readFileSync(path.join(base, 'sw.js'), 'utf8'); return s.includes("cache: 'reload'") && s.includes('=== VERSION'); })());
 check('离线缓存含整体首页', fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes("'./home.html'"));
 
 // ---- 两页式：首页只选书，板块页按 ?book= 选模块 ----

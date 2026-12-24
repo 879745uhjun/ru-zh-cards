@@ -1,4 +1,4 @@
-const CACHE = 'ru-zh-cards-v2.12.3-library';
+const CACHE = 'ru-zh-cards-v2.12.4-library';
 const ASSETS = [
   './', './index.html', './home.html', './brand.html', './modules.html', './words.html', './grammar.html', './translations.html', './book.html', './changelog.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
   './icons.css', './railway.css', './brand.css', './emblem.css', './theme.css', './railway.js', './brand.js', './data/fonts/literata-cyrillic.woff2', './data/fonts/literata-latin.woff2', './tokens.css', './design.css', './styles.css', './cards.css', './mobile.css', './desktop.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
@@ -13,9 +13,14 @@ const ASSETS = [
   './data/extra-texts.js', './data/korpus-search.js', './data/text-search.js', './data/texts-b1-data.js', './data/texts-b2-data.js', './data/text-search-b1.js', './data/text-search-b2.js', './data/words-data.js', './data/words-b1-data.js', './data/words-b2-data.js', './data/words-b1-forms.js', './data/words-b2-forms.js', './data/word-forms.js', './data/grammar-data.js', './data/grammar-b2-data.js', './data/grammar-b1-data.js', './data/translations-b3-data.js', './data/phrase-sources.js'
 ];
 
+const VERSION = CACHE.match(/v([\d.]+)/)[1];
+
 self.addEventListener('install', function (event) {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(ASSETS); }));
+  event.waitUntil(caches.open(CACHE).then(function (cache) { 
+    /* 绕过浏览器自己的缓存（GitHub Pages 给了 10 分钟），否则会把旧文件存进新版 */
+    return cache.addAll(ASSETS.map(function (url) { return new Request(url, { cache: 'reload' }); }));
+  }));
 });
 
 self.addEventListener('message', function (event) {
@@ -23,9 +28,17 @@ self.addEventListener('message', function (event) {
 });
 
 self.addEventListener('activate', function (event) {
+  var legacy = false;
   event.waitUntil(caches.keys().then(function (keys) {
+    legacy = keys.some(function (key) { return /-v2\.(\d|1[01])\.|-v2\.12\.[0-3]-/.test(key); });
     return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); }));
-  }).then(function () { return self.clients.claim(); }));
+  }).then(function () { return self.clients.claim(); }).then(function () {
+    /* 2.12.3 及更早的缓存可能混着新旧文件，换好后把开着的页面刷新一次 */
+    if (!legacy) return;
+    return self.clients.matchAll({ type: 'window' }).then(function (list) {
+      list.forEach(function (client) { client.navigate(client.url).catch(function () {}); });
+    });
+  }));
 });
 
 self.addEventListener('fetch', function (event) {
@@ -46,7 +59,10 @@ self.addEventListener('fetch', function (event) {
     }));
     return;
   }
-  event.respondWith(caches.match(event.request, { ignoreSearch: url.searchParams.has('v') }).then(function (hit) {
+  /* 页面要的版本和本缓存一致才忽略 ?v=；不一致（页面已更新、缓存还没换）就走网络，断网时再退回旧文件 */
+  var wanted = url.searchParams.get('v');
+  var same = wanted !== null && wanted.split('-')[0] === VERSION;
+  event.respondWith(caches.match(event.request, { ignoreSearch: same }).then(function (hit) {
     if (hit) return hit;
     return fetch(event.request).then(function (response) {
       if (response.ok) {
@@ -54,6 +70,8 @@ self.addEventListener('fetch', function (event) {
         caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
       }
       return response;
+    }).catch(function (error) {
+      return caches.match(event.request, { ignoreSearch: true }).then(function (old) { if (old) return old; throw error; });
     });
   }));
 });
