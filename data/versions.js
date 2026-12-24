@@ -1,6 +1,14 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.16.0",
+  "current": "2.16.1",
   "versions": [
+    {
+      "version": "2.16.1",
+      "label": "Beta v2.16.1",
+      "date": "2026-12-24",
+      "items": [
+        "第一、二册没有主题名的课不再重复显示课号；学习计划按钮上的张数与实际一致。"
+      ]
+    },
     {
       "version": "2.16.0",
       "label": "Beta v2.16.0",

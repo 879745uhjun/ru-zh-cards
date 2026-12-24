@@ -130,7 +130,7 @@
     var name = row ? row.querySelector('.w-lt, .rail-name').textContent.trim() : document.getElementById('deckTag').textContent.trim();
     var more = row && name.indexOf('·') < 0 && row.querySelector('.w-lm');
     var topic = more ? more.textContent.split('·')[0].trim() : '';
-    var full = name + (topic && !/^\d/.test(topic) ? ' · ' + topic : '');
+    var full = name + (topic && !/^\d/.test(topic) && topic.replace(/\s/g, '') !== name.replace(/\s/g, '') ? ' · ' + topic : '');
     title.firstElementChild.textContent = full;
     if (row) remember(full, row.dataset.deck);
   }

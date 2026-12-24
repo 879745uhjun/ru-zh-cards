@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 · 俄汉记忆卡</title>
-<link rel="stylesheet" href="unit.css?v=2.16.0">
-<link rel="stylesheet" href="changelog.css?v=2.16.0">
-<link rel="stylesheet" href="sidebar.css?v=2.16.0">
+<link rel="stylesheet" href="unit.css?v=2.16.1">
+<link rel="stylesheet" href="changelog.css?v=2.16.1">
+<link rel="stylesheet" href="sidebar.css?v=2.16.1">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -14,7 +14,7 @@
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.16.0'];
+  var files = ['app-v3.css?v=2.16.1'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -41,13 +41,13 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="mobile.css?v=2.16.0">
-<link rel="stylesheet" href="desktop.css?v=2.16.0">
-<link rel="stylesheet" href="tokens.css?v=2.16.0">
-<link rel="stylesheet" href="icons.css?v=2.16.0">
-<link rel="stylesheet" href="design.css?v=2.16.0">
-<link rel="stylesheet" href="emblem.css?v=2.16.0">
-<link rel="stylesheet" href="theme.css?v=2.16.0">
+<link rel="stylesheet" href="mobile.css?v=2.16.1">
+<link rel="stylesheet" href="desktop.css?v=2.16.1">
+<link rel="stylesheet" href="tokens.css?v=2.16.1">
+<link rel="stylesheet" href="icons.css?v=2.16.1">
+<link rel="stylesheet" href="design.css?v=2.16.1">
+<link rel="stylesheet" href="emblem.css?v=2.16.1">
+<link rel="stylesheet" href="theme.css?v=2.16.1">
 </head>
 <body data-page="changelog">
 <header class="unit-header">
@@ -74,10 +74,21 @@
     <div>
       <span class="unit-eyebrow">CHANGELOG</span>
       <h2>更新日志</h2>
-      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.16.0</b>。</p>
+      <p>记录每个版本的界面、功能和内容变化。当前版本：<b>Beta v2.16.1</b>。</p>
     </div>
-    <div class="log-current">Beta v2.16.0</div>
+    <div class="log-current">Beta v2.16.1</div>
   </div>
+
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.16.1</span>
+      <span class="log-date">2026-12-24</span>
+    </div>
+    <h3 class="log-title">修正课名与计划张数</h3>
+    <ul>
+      <li>第一、二册没有主题名的课不再重复显示课号；学习计划按钮上的张数与实际一致。</li>
+    </ul>
+  </section>
 
   <section class="log-entry">
     <div class="log-entry-head">
@@ -1960,12 +1971,12 @@
   <a href="sources.html">来源查询</a>
   <a href="download.html">桌面版下载</a>
 </div>
-<script src="data/versions.js?v=2.16.0"></script>
-<script src="data/deploy.js?v=2.16.0"></script>
-<script src="changelog-ends.js?v=2.16.0"></script>
-<script src="pwa.js?v=2.16.0"></script>
+<script src="data/versions.js?v=2.16.1"></script>
+<script src="data/deploy.js?v=2.16.1"></script>
+<script src="changelog-ends.js?v=2.16.1"></script>
+<script src="pwa.js?v=2.16.1"></script>
 
-<script src="app-rail.js?v=2.16.0-railfix1"></script>
+<script src="app-rail.js?v=2.16.1-railfix1"></script>
 <script>
 (function(){var es=document.querySelectorAll('.log-entry');if(es.length<=10)return;es.forEach(function(e,i){if(i>=10)e.style.display='none';});var b=document.createElement('button');b.type='button';b.id='logShowAll';b.textContent='显示全部更新记录';b.style.cssText='display:block;margin:18px auto 4px;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--line,#d8ccba);background:#fffdf8;color:var(--accent-deep,#b23a2f);font-size:13px;font-weight:650;cursor:pointer';es[9].after(b);b.addEventListener('click',function(){es.forEach(function(e){e.style.display='';});b.remove();});})();
 </script>

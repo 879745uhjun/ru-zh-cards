@@ -381,6 +381,13 @@ function watch(target, label) {
     await planPage.goto(base + 'plan.html');
     if (await planPage.locator('#versionOk').count()) await planPage.click('#versionOk');
     const fullPlan = await planPage.innerText('#startBtn');
+    await planPage.click('#startBtn');
+    await planPage.waitForURL('**/index.html?plan=1');
+    check('计划张数与实际一致', await poll(async () => fullPlan.includes(' ' + await planPage.locator('#jumpTotal').textContent() + ' 张'), 8000), fullPlan);
+    await planPage.goto(base + 'words.html?book=b2');
+    await planPage.waitForSelector('.w-lesson.active', { state: 'attached' });
+    check('没有主题名的课不重复课号', ((await planPage.locator('.bar-title').textContent()).match(/课/g) || []).length === 1);
+    await planPage.goto(base + 'plan.html');
     await planPage.locator('.unit-check').first().uncheck();
     check('计划按钮显示所选张数', /开始 · \d+ 张/.test(fullPlan) && await planPage.innerText('#startBtn') !== fullPlan);
     await planPage.click('.bar-title');

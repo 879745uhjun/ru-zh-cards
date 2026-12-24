@@ -171,17 +171,22 @@
     return String(value).replace(/["\\]/g, '\\$&');
   }
 
-  function countForMode() {
-    if (mode === 'custom') {
-      return Object.keys(selectedCards).filter(function (key) { return selectedCards[key]; }).length;
-    }
-    var count = 0;
+  function pickedKeys() {
+    var keys = [];
     decks.forEach(function (deck) {
-      if (!selectedUnits[deck.id]) return;
-      if (mode === 'review') count += deck.cards.filter(isReviewCard).length;
-      else count += deck.cards.length;
+      if (mode !== 'custom' && !selectedUnits[deck.id]) return;
+      deck.cards.forEach(function (card) {
+        if (mode === 'custom' && !selectedCards[deckKey(deck.id, card)]) return;
+        if (mode === 'review' && !isReviewCard(card)) return;
+        keys.push(cardKey(card));
+      });
     });
-    return count;
+    return keys;
+  }
+
+  function countForMode() {
+    /* 同一张卡出现在两课里只背一次，按钮上的数要和点开后一致 */
+    return new Set(pickedKeys()).size;
   }
 
   function updateSummary() {
@@ -257,22 +262,7 @@
   });
 
   startBtn.addEventListener('click', function () {
-    var keys = [];
-    if (mode === 'custom') {
-      decks.forEach(function (deck) {
-        deck.cards.forEach(function (card) {
-          if (selectedCards[deckKey(deck.id, card)]) keys.push(cardKey(card));
-        });
-      });
-    } else {
-      decks.forEach(function (deck) {
-        if (!selectedUnits[deck.id]) return;
-        deck.cards.forEach(function (card) {
-          if (mode === 'review' && !isReviewCard(card)) return;
-          keys.push(cardKey(card));
-        });
-      });
-    }
+    var keys = pickedKeys();
     if (!keys.length) {
       window.alert(mode === 'review' ? '所选单元里还没有需复习/到期的卡片。' : '请至少选择一个单元或词组。');
       return;
