@@ -1,9 +1,9 @@
 {
-  "name": "ruzhcards-mac",
-  "productName": "俄汉记忆卡",
+  "name": "yaka-mac",
+  "productName": "Yaka",
   "version": "2.8.5",
   "private": true,
-  "description": "俄汉记忆卡 · macOS 桌面版（Electron 外壳，网页资源与网页版同一份）",
+  "description": "Yaka · macOS 桌面版（Electron 外壳，网页资源与网页版同一份）",
   "main": "main.js",
   "scripts": {
     "prepare:www": "node prepare.mjs",
@@ -15,8 +15,8 @@
     "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "com.apaos.ruzhcards",
-    "productName": "俄汉记忆卡",
+    "appId": "com.apaos.yaka",
+    "productName": "Yaka",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -45,11 +45,11 @@
       ],
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "artifactName": "RuZhCards-mac-${version}-${arch}.${ext}",
+      "artifactName": "Yaka-mac-${version}-${arch}.${ext}",
       "identity": null
     },
     "dmg": {
-      "title": "RuZhCards ${version}"
+      "title": "Yaka ${version}"
     },
     "publish": [
       {

@@ -4,13 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4f1">
-<title>俄汉记忆卡 · 单词、词组、翻译与语法</title>
+<title>Yaka · 单词、词组、翻译与语法</title>
 <script>
 /* 启动行为：若用户选了「直接进入默认课本」，就跳过选书页；?pick=1 强制留在这一页。 */
 try {
+  /* Migrate legacy ru-zh-cards-* / ru-zh-* keys to yaka-* once */
+  if (!localStorage.getItem('yaka-migrated-v1')) {
+    Object.keys(localStorage).forEach(function (k) {
+      var nk = k.indexOf('ru-zh-cards-') === 0 ? 'yaka-' + k.slice(12)
+        : (k.indexOf('ru-zh-') === 0 ? 'yaka-' + k.slice(6) : null);
+      if (nk && localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k));
+    });
+    localStorage.setItem('yaka-migrated-v1', '1');
+  }
   if (!/[?&]pick=1/.test(location.search) &&
-      localStorage.getItem('ru-zh-cards-open-mode-v1') === 'book') {
-    var db = localStorage.getItem('ru-zh-cards-book-default-v1');
+      localStorage.getItem('yaka-open-mode-v1') === 'book') {
+    var db = localStorage.getItem('yaka-book-default-v1');
     if (db === 'b1' || db === 'b2' || db === 'b3') location.replace('modules.html?book=' + db);
   }
 } catch (e) {}
@@ -112,7 +121,7 @@ try {
   var b3 = countBook('b3'), b2 = countBook('b2');
   var defBook = (function () {
     try {
-      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      var v = localStorage.getItem('yaka-book-default-v1');
       return (v === 'b1' || v === 'b2' || v === 'b3') ? v : '';
     } catch (e) { return ''; }
   })();
@@ -141,8 +150,8 @@ try {
   var counts = window.RU_ZH_DEPLOY?.counts?.books;
   var progress = {}, legacy = {};
   try {
-    progress = JSON.parse(localStorage.getItem('ru-zh-unified-progress-v1') || '{}') || {};
-    legacy = JSON.parse(localStorage.getItem('ru-zh-cards-progress-v0.2') || '{}') || {};
+    progress = JSON.parse(localStorage.getItem('yaka-unified-progress-v1') || '{}') || {};
+    legacy = JSON.parse(localStorage.getItem('yaka-progress-v0.2') || '{}') || {};
   } catch (e) {}
   function mastered(key) {
     var record = progress[key];
@@ -167,14 +176,14 @@ try {
     });
   });
 
-  var HOME_BOOK_KEY = 'ru-zh-cards-home-book-v1';
+  var HOME_BOOK_KEY = 'yaka-home-book-v1';
   var selectedBook = (function () {
     if (defBook) return defBook;
     try { var v = localStorage.getItem(HOME_BOOK_KEY); if (v === 'b1' || v === 'b2' || v === 'b3') return v; } catch (e) {}
     return 'b3';
   })();
-  var DEF_KEY = 'ru-zh-cards-book-default-v1';
-  var MODE_KEY = 'ru-zh-cards-open-mode-v1';
+  var DEF_KEY = 'yaka-book-default-v1';
+  var MODE_KEY = 'yaka-open-mode-v1';
   function renderBooks() {
     document.getElementById('books').innerHTML = BOOKS.map(function (book) {
       return '<a class="book" data-book="' + book.key + '" href="' + book.href + '">' +
@@ -194,14 +203,14 @@ try {
   }
   renderBooks();
   var bar = window.pageBar({ action: { id: 'moreBtn', label: '更多', icon: 'more', sheet: document.getElementById('homeSheet') } });
-  bar.title('俄汉记忆卡');
+  bar.title('Yaka');
 
   /* 接着上次的地方学；没有记录就直接选册 */
   var last = null;
   try {
-    last = JSON.parse(localStorage.getItem('ru-zh-cards-last-v1') || 'null');
+    last = JSON.parse(localStorage.getItem('yaka-last-v1') || 'null');
     if (!last) {
-      var pos = JSON.parse(localStorage.getItem('ru-zh-words-pos-v1' + (selectedBook === 'b3' ? '' : '-' + selectedBook)) || 'null');
+      var pos = JSON.parse(localStorage.getItem('yaka-words-pos-v1' + (selectedBook === 'b3' ? '' : '-' + selectedBook)) || 'null');
       if (pos && pos.lesson) last = { href: 'words.html?book=' + selectedBook, name: '第 ' + pos.lesson + ' 课', book: selectedBook, kind: 'words' };
     }
   } catch (e) {}
@@ -265,18 +274,18 @@ try {
     var total=w+p+g+(_counts.translations||0);
     var set=function(id,v){var e=document.getElementById(id); if(e) e.textContent=v;};
     set('sTotal', total||'—');
-    // unified progress (words/grammar/phrases share ru-zh-unified-progress-v1)
+    // unified progress (words/grammar/phrases share yaka-unified-progress-v1)
     // 词组旧进度先镜像进统一键（mastered->记得g3按schedule到期，review->g1到期现在），再统计。
     try{
-      var oldP=JSON.parse(localStorage.getItem('ru-zh-cards-progress-v0.2')||'{}')||{};
-      var oldS=JSON.parse(localStorage.getItem('ru-zh-cards-schedule-v0.3')||'{}')||{};
-      var uni=JSON.parse(localStorage.getItem('ru-zh-unified-progress-v1')||'{}')||{};
+      var oldP=JSON.parse(localStorage.getItem('yaka-progress-v0.2')||'{}')||{};
+      var oldS=JSON.parse(localStorage.getItem('yaka-schedule-v0.3')||'{}')||{};
+      var uni=JSON.parse(localStorage.getItem('yaka-unified-progress-v1')||'{}')||{};
       Object.keys(oldP).forEach(function(k){ var st=oldP[k]; if(st!=='mastered'&&st!=='review') return; var due=Date.now(); if(st==='mastered'){ var sch=oldS[k]; var parts=sch&&sch.due?String(sch.due).split('-'):null; due=(parts&&parts.length===3)?new Date(+parts[0],+parts[1]-1,+parts[2],12).getTime():Date.now()+3*86400000; } if(uni['p:'+k]) return; uni['p:'+k]={g:st==='mastered'?3:1,due:due,seen:1,last:Date.now(),from:'phrase-v0.2'}; });
-      localStorage.setItem('ru-zh-unified-progress-v1',JSON.stringify(uni));
+      localStorage.setItem('yaka-unified-progress-v1',JSON.stringify(uni));
     }catch(e){}
     var due=0, done=0;
     try{
-      var pr=JSON.parse(localStorage.getItem('ru-zh-unified-progress-v1')||'{}')||{};
+      var pr=JSON.parse(localStorage.getItem('yaka-unified-progress-v1')||'{}')||{};
       var now=Date.now();
       Object.keys(pr).forEach(function(k){ var r=pr[k]; if(!r) return; if(r.g>=3 && (!r.due||r.due>now)) done++; else if(r.due&&r.due<=now&&r.g<4) due++; else if(r.g===1) due++; });
     }catch(e){}

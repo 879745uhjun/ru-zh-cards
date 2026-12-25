@@ -6,7 +6,7 @@ const path = require('path');
 
 exports.default = async function afterPack(context) {
   if (context.electronPlatformName !== 'darwin') return;
-  const appName = context.packager.appInfo.productFilename; // 例如 俄汉记忆卡
+  const appName = context.packager.appInfo.productFilename; // 例如 Yaka
   const appPath = path.join(context.appOutDir, appName + '.app');
   console.log('[afterPack] ad-hoc sign:', appPath);
   execFileSync('codesign', ['--force', '--deep', '--sign', '-', appPath], { stdio: 'inherit' });

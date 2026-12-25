@@ -129,8 +129,8 @@ for (let i = 0; i < 20; i++) {
 log('  线上版本：' + (live.includes('"current": "' + local + '"') ? local + ' 已生效' : '还没生效（继续）'));
 
 // 5) Release（已存在就跳过）
-const setup = path.join(ROOT, 'app-desktop', 'dist', 'RuZhCards-Setup-' + local + '.exe');
-const setupStable = path.join(ROOT, 'app-desktop', 'dist', 'RuZhCards-Setup.exe');
+const setup = path.join(ROOT, 'app-desktop', 'dist', 'Yaka-Setup-' + local + '.exe');
+const setupStable = path.join(ROOT, 'app-desktop', 'dist', 'Yaka-Setup.exe');
 try {
   run(process.execPath, ['-e', "require('fs').copyFileSync(process.argv[1], process.argv[2])", setup, setupStable]);
 } catch (err) { log('  固定名副本失败：' + err.message); }
@@ -141,7 +141,7 @@ try {
 } catch (err) {
   try {
     run('gh', ['release', 'create', 'v' + local, '--repo', REPO,
-      '--title', '俄汉记忆卡 Beta v' + local,
+      '--title', 'Yaka Beta v' + local,
       '--notes', '自动发布：Beta v' + local + '（详见 changelog.html）',
       setup, setupStable]);
     log('  Release v' + local + ' 已创建');

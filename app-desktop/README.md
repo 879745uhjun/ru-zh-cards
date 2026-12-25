@@ -1,4 +1,4 @@
-# 俄汉记忆卡 · Windows 桌面版
+# Yaka · Windows 桌面版
 
 这是一个真正的 Windows 桌面应用（原生 exe），不是把网页塞进浏览器窗口：
 
@@ -8,10 +8,10 @@
 
 ## 打开方式
 
-双击桌面上的 **RuZhCards**，或直接运行：
+双击桌面上的 **Yaka**，或直接运行：
 
 ```
-app-desktop\dist\RuZhCards\RuZhCards.exe
+app-desktop\dist\Yaka\Yaka.exe
 ```
 
 ## 快捷键
@@ -34,20 +34,20 @@ app-desktop/
   lib/                WebView2 SDK 运行时 DLL
   app.ico             应用图标
   build.cmd           一键构建
-  dist/RuZhCards/     构建产物（双击这里的 exe 使用）
-    RuZhCards.exe
+  dist/Yaka/     构建产物（双击这里的 exe 使用）
+    Yaka.exe
     www/              打包进去的网页资源
     data/window.txt   窗口状态
-    RuZhCards.exe.WebView2/   应用自己的浏览器数据（学习进度等）
+    Yaka.exe.WebView2/   应用自己的浏览器数据（学习进度等）
 ```
 
 ## 重新构建
 
 双击 `build.cmd`。
 
-它会重新编译 exe，并把项目根目录下的网页资源（html / css / js / data / icons / sources）复制到 `dist/RuZhCards/www`。
+它会重新编译 exe，并把项目根目录下的网页资源（html / css / js / data / icons / sources）复制到 `dist/Yaka/www`。
 
-> 重新构建不会删除 `RuZhCards.exe.WebView2`，所以学习进度不会丢。
+> 重新构建不会删除 `Yaka.exe.WebView2`，所以学习进度不会丢。
 > 但如果整个 `dist` 目录被删掉，进度会一起消失——建议定期用页面里的「备份」功能导出。
 
 ## 环境要求
@@ -67,7 +67,7 @@ https://879745uhjun.github.io/ru-zh-cards/book.html
 ## 安装包（发给别人用）
 
 ```
-app-desktop\installeruild-installer.mjs   → dist\RuZhCards-Setup-<版本>.exe
+app-desktop\installeruild-installer.mjs   → dist\Yaka-Setup-<版本>.exe
 ```
 
 - 安装向导：可选安装位置（浏览）、是否创建桌面快捷方式 / 开始菜单项 / 安装后立即打开，装的时候有进度

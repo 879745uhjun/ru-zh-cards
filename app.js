@@ -1,17 +1,28 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'ru-zh-cards-beta-v0.1';
-  var DECKS_KEY = 'ru-zh-cards-decks-v0.3';
-  var UI_KEY = 'ru-zh-cards-ui-v0.2';
-  var PROGRESS_KEY = 'ru-zh-cards-progress-v0.2';
-  var SCHEDULE_KEY = 'ru-zh-cards-schedule-v0.3';
-  var GAP_KEY = 'ru-zh-cards-gap-v1';
-  var PLAN_KEY = 'ru-zh-cards-plan-v1';
-  var QUIZ_KEY = 'ru-zh-cards-quiz-v1';
-  var DELETED_KEY = 'ru-zh-cards-deleted-v1';
-  var UNIFIED_KEY = 'ru-zh-unified-progress-v1';
-  var GSET_KEY = 'ru-zh-cards-settings-v1';
+  try {
+    if (!localStorage.getItem('yaka-migrated-v1')) {
+      Object.keys(localStorage).forEach(function (k) {
+        var nk = k.indexOf('ru-zh-cards-') === 0 ? 'yaka-' + k.slice(12)
+          : (k.indexOf('ru-zh-') === 0 ? 'yaka-' + k.slice(6) : null);
+        if (nk && localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k));
+      });
+      localStorage.setItem('yaka-migrated-v1', '1');
+    }
+  } catch (e) {}
+
+  var STORAGE_KEY = 'yaka-beta-v0.1';
+  var DECKS_KEY = 'yaka-decks-v0.3';
+  var UI_KEY = 'yaka-ui-v0.2';
+  var PROGRESS_KEY = 'yaka-progress-v0.2';
+  var SCHEDULE_KEY = 'yaka-schedule-v0.3';
+  var GAP_KEY = 'yaka-gap-v1';
+  var PLAN_KEY = 'yaka-plan-v1';
+  var QUIZ_KEY = 'yaka-quiz-v1';
+  var DELETED_KEY = 'yaka-deleted-v1';
+  var UNIFIED_KEY = 'yaka-unified-progress-v1';
+  var GSET_KEY = 'yaka-settings-v1';
   function loadGSet() { try { return JSON.parse(localStorage.getItem(GSET_KEY) || '{}') || {}; } catch (e) { return {}; } }
   function saveGSet(patch) { try { var s = loadGSet(); Object.keys(patch).forEach(function (k) { s[k] = patch[k]; }); localStorage.setItem(GSET_KEY, JSON.stringify(s)); } catch (e) {} }
   var BUILTIN_DECK = window.RU_ZH_DECK;
@@ -832,7 +843,7 @@
   function currentBookKey() {
     if (state.deckId && state.deckId !== 'plan' && state.deckId !== 'review') return deckBook(state.deckId);
     try {
-      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      var v = localStorage.getItem('yaka-book-default-v1');
       if (v === 'b1' || v === 'b2' || v === 'b3') return v;
     } catch (e) {}
     return 'b3';
@@ -2497,7 +2508,7 @@
 
   function exportBackup() {
     var data = {
-      format: 'ru-zh-cards-backup',
+      format: 'yaka-backup',
       version: 1,
       exportedAt: new Date().toISOString(),
       activeDeckId: state.deckId,
@@ -2514,7 +2525,7 @@
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
       throw new Error('不是有效的备份文件：内容不是 JSON 对象。');
     }
-    if (data.format && data.format !== 'ru-zh-cards-backup') {
+    if (data.format && data.format !== 'yaka-backup' && data.format !== 'ru-zh-cards-backup') {
       throw new Error('不是有效的备份文件：format 不匹配。');
     }
     if (!Array.isArray(data.decks) || !data.decks.length) {

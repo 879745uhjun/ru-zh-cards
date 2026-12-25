@@ -1,10 +1,10 @@
 (function () {
   'use strict';
 
-  var PLAN_KEY = 'ru-zh-cards-plan-v1';
-  var DECKS_KEY = 'ru-zh-cards-decks-v0.3';
-  var PROGRESS_KEY = 'ru-zh-cards-progress-v0.2';
-  var SCHEDULE_KEY = 'ru-zh-cards-schedule-v0.3';
+  var PLAN_KEY = 'yaka-plan-v1';
+  var DECKS_KEY = 'yaka-decks-v0.3';
+  var PROGRESS_KEY = 'yaka-progress-v0.2';
+  var SCHEDULE_KEY = 'yaka-schedule-v0.3';
 
   var BUILTINS = [];
   if (window.RU_ZH_LESSON1) BUILTINS.push(Object.assign({ id: 'lesson1' }, window.RU_ZH_LESSON1));

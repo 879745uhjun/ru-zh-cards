@@ -78,7 +78,7 @@ function watch(target, label) {
     await page.goto(base + 'index.html?deck=lesson1', { waitUntil: 'load' });
     await page.waitForSelector('.card .word', { timeout: 15000 });
 
-    check('页面标题', (await page.title()).includes('俄汉记忆卡'));
+    check('页面标题', (await page.title()).includes('Yaka'));
     check('卡片已渲染', await page.locator('.card .word').count() > 0);
 
     const deckInfo = await page.evaluate(() => ({
@@ -88,7 +88,7 @@ function watch(target, label) {
     check('第三册课次列表完整', deckInfo.expected.includes('lesson10') && deckInfo.expected.join() === deckInfo.actual.join(), deckInfo.actual.join());
 
     await page.click('[data-grade="4"]');
-    const progressKey = 'ru-zh-unified-progress-v1';
+    const progressKey = 'yaka-unified-progress-v1';
     const beforeHome = await page.evaluate(key => localStorage.getItem(key), progressKey);
     await page.goto(base + 'home.html?pick=1');
     const afterHome = await page.evaluate(key => localStorage.getItem(key), progressKey);
@@ -518,14 +518,14 @@ function watch(target, label) {
     check('抽查页显示题号', (await quiz.textContent('#quizStep')).includes('/ 3'));
     check('抽查模式隐藏翻页', await quiz.locator('.pager').evaluate(el => getComputedStyle(el).display === 'none'));
     const beforeReview = await quiz.evaluate(() => {
-      const p = JSON.parse(localStorage.getItem('ru-zh-cards-progress-v0.2') || '{}');
+      const p = JSON.parse(localStorage.getItem('yaka-progress-v0.2') || '{}');
       return Object.keys(p).filter(k => p[k] === 'review').length;
     });
     await quiz.keyboard.press('Space');
     check('抽查空格显示答案', await poll(async () => (await quiz.locator('.zh-wrap').count()) > 0, 5000));
     await quiz.keyboard.press('1');
     const afterReview = await quiz.evaluate(() => {
-      const p = JSON.parse(localStorage.getItem('ru-zh-cards-progress-v0.2') || '{}');
+      const p = JSON.parse(localStorage.getItem('yaka-progress-v0.2') || '{}');
       return Object.keys(p).filter(k => p[k] === 'review').length;
     });
     check('抽查答错自动进错题本', afterReview === beforeReview + 1, beforeReview + '->' + afterReview);

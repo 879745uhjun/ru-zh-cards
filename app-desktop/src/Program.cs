@@ -14,11 +14,11 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace RuZhCards
+namespace Yaka
 {
     internal static class Program
     {
-        private const string MutexName = "RuZhCards_SingleInstance_Mutex";
+        private const string MutexName = "Yaka_SingleInstance_Mutex";
 
         [DllImport("user32.dll")]
         private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
@@ -68,7 +68,7 @@ namespace RuZhCards
             }
             catch (Exception ex)
             {
-                MessageBox.Show("启动失败：\r\n\r\n" + ex, "俄汉记忆卡", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("启动失败：\r\n\r\n" + ex, "Yaka", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -81,7 +81,7 @@ namespace RuZhCards
             try
             {
                 int currentId = Process.GetCurrentProcess().Id;
-                foreach (Process process in Process.GetProcessesByName("RuZhCards"))
+                foreach (Process process in Process.GetProcessesByName("Yaka"))
                 {
                     if (process.Id == currentId)
                     {
@@ -164,7 +164,7 @@ namespace RuZhCards
                 Log("dataDir FAILED: " + ex.Message);
             }
 
-            Text = "俄汉记忆卡";
+            Text = "Yaka";
             BackColor = Color.FromArgb(238, 231, 219);
             StartPosition = FormStartPosition.CenterScreen;
             Rectangle area = Screen.PrimaryScreen.WorkingArea;
@@ -264,7 +264,7 @@ namespace RuZhCards
             // 上一次崩溃可能把浏览器数据目录弄坏了，重试前先挪走。
             try
             {
-                string profile = Path.Combine(_baseDir, "RuZhCards.exe.WebView2");
+                string profile = Path.Combine(_baseDir, "Yaka.exe.WebView2");
                 if (!Directory.Exists(profile))
                 {
                     return;
@@ -288,7 +288,7 @@ namespace RuZhCards
             {
                 MessageBox.Show(
                     "找不到 www 文件夹：\r\n" + _wwwDir + "\r\n\r\n请重新运行 build.cmd 生成应用。",
-                    "俄汉记忆卡",
+                    "Yaka",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 Close();
@@ -313,7 +313,7 @@ namespace RuZhCards
                     MessageBox.Show(
                         "界面初始化失败（已自动重试 " + InitAttempts + " 次）。\r\n\r\n" +
                         "请关掉应用后重新打开。如果仍然失败，把应用目录里的 app.log 发给我。",
-                        "俄汉记忆卡",
+                        "Yaka",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     Close();
@@ -343,7 +343,7 @@ namespace RuZhCards
             {
                 MessageBox.Show(
                     "这台电脑缺少 WebView2 运行时。\r\n\r\n请安装 Microsoft Edge WebView2 Runtime 后再打开。",
-                    "俄汉记忆卡",
+                    "Yaka",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 Close();
@@ -353,7 +353,7 @@ namespace RuZhCards
                 Log("init FAILED: " + ex);
                 MessageBox.Show(
                     "界面初始化失败：\r\n\r\n" + ex.Message + "\r\n\r\n应用目录里的 app.log 里有详细记录。",
-                    "俄汉记忆卡",
+                    "Yaka",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 Close();

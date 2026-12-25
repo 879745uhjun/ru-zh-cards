@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4f1">
-<title>俄汉记忆卡 · Beta v2.19.1 · 单文件版</title>
+<title>Yaka · Beta v2.19.1 · 单文件版</title>
 
 <style>
 :root{
@@ -1067,7 +1067,7 @@ html:not(.app-ui) .global-sidebar{display:none}
 
 </style>
 <style>
-/* 俄汉记忆卡 · 手机端专用样式层（≤760px）
+/* Yaka · 手机端专用样式层（≤760px）
    设计原则：不沿用桌面三栏固定布局，全部改为移动端单列自然滚动 + 44px 触控；
    DOM 与 JS 钩子保持不变，只重排呈现。加载顺序置于全站样式最后，
    结构性属性用 !important 压过 JS 注入的 study-v3.css / app-v3.css（运行时追加到 head 末尾）。
@@ -1295,7 +1295,7 @@ html:not(.app-ui) .global-sidebar{display:none}
 
 </style>
 <style>
-/* 俄汉记忆卡 · 电脑端专用字号层（>760px）
+/* Yaka · 电脑端专用字号层（>760px）
    与 mobile.css 完全隔离：本文件所有规则只在宽屏生效，手机端样式与字号一字不改。
    字号整体上调一档（约 +10%，在原版与大字版之间取均衡），结构性覆盖用 !important
    压过 JS 注入的旧样式表。卡面单词下方的语法注释（.grammar）同步跟随调整。 */
@@ -3141,7 +3141,7 @@ SOFTWARE.
   <div class="unit-brand">
     <div class="unit-mark" aria-hidden="true">Я</div>
     <div>
-      <h1>俄汉记忆卡 <span class="ver" id="verBadge">BETA</span></h1>
+      <h1>Yaka <span class="ver" id="verBadge">BETA</span></h1>
       <p>СЛОВА · ФРАЗЫ · ПЕРЕВОД · ГРАММАТИКА · 单词词组翻译语法</p>
     </div>
   </div>
@@ -3759,17 +3759,28 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'ru-zh-cards-beta-v0.1';
-  var DECKS_KEY = 'ru-zh-cards-decks-v0.3';
-  var UI_KEY = 'ru-zh-cards-ui-v0.2';
-  var PROGRESS_KEY = 'ru-zh-cards-progress-v0.2';
-  var SCHEDULE_KEY = 'ru-zh-cards-schedule-v0.3';
-  var GAP_KEY = 'ru-zh-cards-gap-v1';
-  var PLAN_KEY = 'ru-zh-cards-plan-v1';
-  var QUIZ_KEY = 'ru-zh-cards-quiz-v1';
-  var DELETED_KEY = 'ru-zh-cards-deleted-v1';
-  var UNIFIED_KEY = 'ru-zh-unified-progress-v1';
-  var GSET_KEY = 'ru-zh-cards-settings-v1';
+  try {
+    if (!localStorage.getItem('yaka-migrated-v1')) {
+      Object.keys(localStorage).forEach(function (k) {
+        var nk = k.indexOf('ru-zh-cards-') === 0 ? 'yaka-' + k.slice(12)
+          : (k.indexOf('ru-zh-') === 0 ? 'yaka-' + k.slice(6) : null);
+        if (nk && localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k));
+      });
+      localStorage.setItem('yaka-migrated-v1', '1');
+    }
+  } catch (e) {}
+
+  var STORAGE_KEY = 'yaka-beta-v0.1';
+  var DECKS_KEY = 'yaka-decks-v0.3';
+  var UI_KEY = 'yaka-ui-v0.2';
+  var PROGRESS_KEY = 'yaka-progress-v0.2';
+  var SCHEDULE_KEY = 'yaka-schedule-v0.3';
+  var GAP_KEY = 'yaka-gap-v1';
+  var PLAN_KEY = 'yaka-plan-v1';
+  var QUIZ_KEY = 'yaka-quiz-v1';
+  var DELETED_KEY = 'yaka-deleted-v1';
+  var UNIFIED_KEY = 'yaka-unified-progress-v1';
+  var GSET_KEY = 'yaka-settings-v1';
   function loadGSet() { try { return JSON.parse(localStorage.getItem(GSET_KEY) || '{}') || {}; } catch (e) { return {}; } }
   function saveGSet(patch) { try { var s = loadGSet(); Object.keys(patch).forEach(function (k) { s[k] = patch[k]; }); localStorage.setItem(GSET_KEY, JSON.stringify(s)); } catch (e) {} }
   var BUILTIN_DECK = window.RU_ZH_DECK;
@@ -4590,7 +4601,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
   function currentBookKey() {
     if (state.deckId && state.deckId !== 'plan' && state.deckId !== 'review') return deckBook(state.deckId);
     try {
-      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      var v = localStorage.getItem('yaka-book-default-v1');
       if (v === 'b1' || v === 'b2' || v === 'b3') return v;
     } catch (e) {}
     return 'b3';
@@ -6255,7 +6266,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 
   function exportBackup() {
     var data = {
-      format: 'ru-zh-cards-backup',
+      format: 'yaka-backup',
       version: 1,
       exportedAt: new Date().toISOString(),
       activeDeckId: state.deckId,
@@ -6272,7 +6283,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
       throw new Error('不是有效的备份文件：内容不是 JSON 对象。');
     }
-    if (data.format && data.format !== 'ru-zh-cards-backup') {
+    if (data.format && data.format !== 'yaka-backup' && data.format !== 'ru-zh-cards-backup') {
       throw new Error('不是有效的备份文件：format 不匹配。');
     }
     if (!Array.isArray(data.decks) || !data.decks.length) {
@@ -7626,7 +7637,7 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
     if (m) return m[1];
     if (currentDeck) return bookOf(currentDeck);
     try {
-      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      var v = localStorage.getItem('yaka-book-default-v1');
       if (v === 'b1' || v === 'b2' || v === 'b3') return v;
     } catch (e) {}
     return 'b3';
@@ -9418,9 +9429,9 @@ window.RU_ZH_VERSIONS = {
    更新日志页面据此标注「本端是否有这条更新」。 */
 window.RU_ZH_DEPLOY = {
   "app": "2.19.1",
-  "web": "2.19.0",
+  "web": "2.19.1",
   "appAt": "2026-12-25",
-  "webAt": "2026-12-24",
+  "webAt": "2026-12-25",
   "counts": {
     "words": 2588,
     "grammar": 593,
@@ -9581,7 +9592,7 @@ window.RU_ZH_DEPLOY = {
     var kind = document.body.dataset.page, book = kind === 'index' ? (/^b\d-/.test(deck) ? deck.slice(0, 2) : 'b3') : query.get('book') || 'b3';
     if (kind === 'index' && !deck) return;
     try {
-      localStorage.setItem('ru-zh-cards-last-v1', JSON.stringify({
+      localStorage.setItem('yaka-last-v1', JSON.stringify({
         href: kind === 'index' ? 'index.html?deck=' + encodeURIComponent(deck) : kind + '.html?book=' + book,
         name: name, book: book, kind: kind
       }));

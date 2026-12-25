@@ -1,17 +1,17 @@
 (function(){
-  var GSET_KEY='ru-zh-cards-settings-v1';
+  var GSET_KEY='yaka-settings-v1';
   function loadGSet(){ try{ return JSON.parse(localStorage.getItem(GSET_KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveGSet(patch){ try{ var s=loadGSet(); Object.keys(patch).forEach(function(k){ s[k]=patch[k]; }); localStorage.setItem(GSET_KEY, JSON.stringify(s)); }catch(e){} }
   var _bp0 = new URLSearchParams(location.search).get('book');
   var BOOK_PARAM = (_bp0==='b1'||_bp0==='b2') ? _bp0 : 'b3';
   var GPRE = BOOK_PARAM==='b2' ? 'g2:' : (BOOK_PARAM==='b1' ? 'g1:' : 'g:');
   var UNITS = BOOK_PARAM==='b2' ? ((window.GRAMMAR_B2_BOOK && window.GRAMMAR_B2_BOOK.units) || []) : (BOOK_PARAM==='b1' ? ((window.GRAMMAR_B1_BOOK && window.GRAMMAR_B1_BOOK.units) || []) : ((window.GRAMMAR_BOOK && window.GRAMMAR_BOOK.units) || []));
-  var KEY = 'ru-zh-unified-progress-v1';
+  var KEY = 'yaka-unified-progress-v1';
   function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
   var progress = loadP();
   var state = { lesson:(UNITS[0]&&UNITS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, dir:'both', queue:[], _sig:'', q:'' };
-  var POS_KEY = BOOK_PARAM==='b2' ? 'ru-zh-grammar-pos-v1-b2' : (BOOK_PARAM==='b1' ? 'ru-zh-grammar-pos-v1-b1' : 'ru-zh-grammar-pos-v1');
+  var POS_KEY = BOOK_PARAM==='b2' ? 'yaka-grammar-pos-v1-b2' : (BOOK_PARAM==='b1' ? 'yaka-grammar-pos-v1-b1' : 'yaka-grammar-pos-v1');
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope})); }catch(e){} }
   (function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(UNITS.some(function(u){return u.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} })();
   var gs = loadGSet();

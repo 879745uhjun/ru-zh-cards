@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace RuZhCardsSetup
+namespace YakaSetup
 {
     // 卸载窗口：显示安装位置与影响范围，确认后带进度执行
     internal sealed class UninstallForm : Form

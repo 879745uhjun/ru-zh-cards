@@ -20,7 +20,7 @@
   if (!BOOK) {
     /* 不再单独停一页选书：直接进上次用的那册，标题里可以换 */
     var recent = null;
-    try { recent = localStorage.getItem('ru-zh-cards-home-book-v1'); } catch (e) {}
+    try { recent = localStorage.getItem('yaka-home-book-v1'); } catch (e) {}
     location.replace('texts.html?book=' + (/^b[123]$/.test(recent) ? recent : 'b3') + location.hash);
     return;
   }
