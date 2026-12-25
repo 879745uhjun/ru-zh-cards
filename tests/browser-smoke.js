@@ -628,7 +628,23 @@ function watch(target, label) {
       await qp.goto(base + 'download.html', { waitUntil: 'load' }); await qp.waitForTimeout(250);
       const dl = await qp.evaluate(() => ['winDownloadBtn', 'macDownloadBtn', 'macZipBtn'].map(id => document.getElementById(id)?.getAttribute('href') || ''));
       check('下载页资源名与 Yaka 发布一致', dl[0].includes('Yaka-Setup.exe') && dl[1].includes('Yaka-mac.dmg') && dl[2].includes('Yaka-mac-intel.zip'), dl.join(' | '));
+
       await qa.close();
+      {
+        const qa3 = await browser.newContext({ viewport: { width: 1400, height: 900 } }); await qaSeed(qa3);
+        const qp3 = await qa3.newPage(); watch(qp3, 'qa-lemma');
+        await qp3.goto(base + 'index.html?deck=lesson2&card=23&mode=both', { waitUntil: 'load' }); await qp3.waitForTimeout(650);
+        await qp3.locator('.reference-picker button').filter({ hasText: '词形原型' }).click(); await qp3.waitForTimeout(180);
+        const lemmaText = await qp3.locator('#lemmaList').innerText();
+        check('词组侧栏显示词形原型', /скро́мный/.test(lemmaText) && /засте́нчивость/.test(lemmaText) && /страда́ть/.test(lemmaText), lemmaText.slice(0, 120));
+        check('词组侧栏动词显示未完成体与完成体', /未完成体/.test(lemmaText) && /完成体/.test(lemmaText) && /пострада́ть/.test(lemmaText), lemmaText.slice(0, 180));
+        await qp3.goto(base + 'index.html?deck=lesson2&card=23&mode=zh', { waitUntil: 'load' }); await qp3.waitForTimeout(550);
+        await qp3.locator('.reference-picker button').filter({ hasText: '词形原型' }).click(); await qp3.waitForTimeout(150);
+        check('词组侧栏未显示答案前不泄露原型', (await qp3.locator('#lemmaList').innerText()).includes('显示答案后'));
+        await qp3.click('#revealBtn'); await qp3.waitForTimeout(300);
+        check('词组侧栏显示答案后出现原型与体对', await qp3.locator('#lemmaList .lemma-item').count() >= 4 && /未完成体/.test(await qp3.locator('#lemmaList').innerText()));
+        await qa3.close();
+      }
 
       const qa2 = await browser.newContext({ viewport: { width: 1400, height: 900 } });
       await qa2.addInitScript(() => {

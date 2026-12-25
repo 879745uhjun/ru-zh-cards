@@ -1108,6 +1108,102 @@
   }
 
   var RU_LEMMAS = window.RU_ZH_LEMMAS || {};
+  var USAGE_FORMS = (window.RU_ZH_USAGE_FORMS && window.RU_ZH_USAGE_FORMS.forms) || {};
+  var USAGE_POS_LABEL = { NOUN: '名词', ADJ: '形容词', VERB: '动词', PRON: '代词', NUM: '数词', PROPN: '专有名词', DET: '限定词' };
+  var USAGE_POS_HINT = { '名词': 'NOUN', '形容词': 'ADJ', '动词': 'VERB', '代词': 'PRON', '数词': 'NUM', '专有名词': 'PROPN' };
+
+  function usageKey(text) {
+    return String(text == null ? '' : text)
+      .replace(/\[([^\]]+)\]/g, '$1')
+      .replace(/[\u0300\u0301]/g, '')
+      .toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  }
+  function accentedRu(text) {
+    return escapeHtml(String(text || '')).replace(/([А-Яа-яЁёA-Za-z])\u0301/g, '<span class="lemma-accent">$1\u0301</span>');
+  }
+  function usagePosHint(word) {
+    var gs = (word && word.grammar) || [];
+    for (var i = 0; i < gs.length; i++) {
+      var first = String(gs[i] || '').split('·')[0].trim();
+      if (first.indexOf('代词') !== -1) return 'PRON';
+      if (first.indexOf('数词') !== -1) return 'NUM';
+      if (first.indexOf('形容词') !== -1) return 'ADJ';
+      if (first.indexOf('名词') !== -1) return 'NOUN';
+      if (first.indexOf('动词') !== -1 || first.indexOf('分词') !== -1) return 'VERB';
+    }
+    return '';
+  }
+  function isInflectableWord(word) {
+    if (!word || word.punctOnly) return false;
+    if (!/[А-Яа-яЁё]/.test(word.text || '') || /^\d+$/.test(String(word.text).trim())) return false;
+    var gs = word.grammar || [];
+    for (var i = 0; i < gs.length; i++) {
+      if (/(名词|形容词|动词|代词|数词|形动词|分词)/.test(String(gs[i] || '').trim())) return true;
+    }
+    return false;
+  }
+  function usageEntryFor(word) {
+    var key = usageKey(word.text);
+    var list = key && USAGE_FORMS[key];
+    if (!list || !list.length) return null;
+    var hint = usagePosHint(word);
+    if (hint) {
+      for (var i = 0; i < list.length; i++) if (list[i].pos === hint) return list[i];
+      if (hint === 'PROPN') for (i = 0; i < list.length; i++) if (list[i].pos === 'NOUN') return list[i];
+    }
+    return list[0];
+  }
+  function renderLemmaPanel(card) {
+    var box = document.getElementById('lemmaList');
+    if (!box) return;
+    var visible = !!card && (state.mode === 'both' || state.revealed || (state.quiz && state.quiz.revealed));
+    if (!visible) {
+      box.innerHTML = '<p class="lemma-empty">显示答案后查看本词组会变形的词的原型。</p>';
+      return;
+    }
+    var words = Array.isArray(card.words) ? card.words : [];
+    var seen = {};
+    var rows = [];
+    words.forEach(function (word) {
+      if (!isInflectableWord(word)) return;
+      var key = usageKey(word.text);
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      var entry = usageEntryFor(word) || { lemma: word.text, pos: usagePosHint(word) || 'NOUN' };
+      rows.push({ token: word.text, entry: entry, labels: (word.grammar || []).join(' ') });
+    });
+    if (!rows.length) {
+      box.innerHTML = '<p class="lemma-empty">本词组没有会变形的词。</p>';
+      return;
+    }
+    box.innerHTML = '<div class="lemma-list">' + rows.map(function (row) {
+      var e = row.entry;
+      var pos = USAGE_POS_LABEL[e.pos] || '';
+      var html = '<div class="lemma-item">' +
+        '<div class="lemma-top">' +
+          '<span class="lemma-form" lang="ru">' + escapeHtml(row.token) + '</span>' +
+          '<span class="lemma-arrow" aria-hidden="true">→</span>' +
+          '<span class="lemma-lemma" lang="ru">' + accentedRu(e.lemma) + '</span>' +
+          (pos ? '<span class="lemma-pos">' + escapeHtml(pos) + '</span>' : '') +
+        '</div>' +
+        (e.zh ? '<div class="lemma-zh">' + escapeHtml(e.zh) + '</div>' : '');
+      if (e.pos === 'VERB') {
+        var aspect = e.aspect || '';
+        if (!aspect) {
+          if (/完成体/.test(row.labels) && !/未完成体/.test(row.labels)) aspect = 'pf';
+          else if (/未完成体/.test(row.labels)) aspect = 'ipf';
+        }
+        var ipf = aspect === 'ipf' ? e.lemma : (aspect === 'pf' ? e.partner : '');
+        var pf = aspect === 'pf' ? e.lemma : (aspect === 'ipf' ? e.partner : '');
+        var none = '<span class="lemma-none" title="词典未收录对应体">—</span>';
+        html += '<div class="lemma-aspects">' +
+          '<span class="lemma-aspect' + (aspect === 'ipf' ? ' is-current' : '') + '"><b>未完成体</b><span class="ru" lang="ru">' + (ipf ? accentedRu(ipf) : none) + '</span></span>' +
+          '<span class="lemma-aspect' + (aspect === 'pf' ? ' is-current' : '') + '"><b>完成体</b><span class="ru" lang="ru">' + (pf ? accentedRu(pf) : none) + '</span></span>' +
+        '</div>';
+      }
+      return html + '</div>';
+    }).join('') + '</div>';
+  }
   var RU_SUFFIXES = ['иями', 'ями', 'ами', 'ией', 'иях', 'ях', 'ах', 'ов', 'ев', 'ий', 'ый', 'ой', 'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ую', 'юю', 'ем', 'ом', 'ам', 'ям', 'ия', 'ию', 'ии', 'ей', 'а', 'я', 'о', 'е', 'ы', 'и', 'у', 'ю'];
   function russianWords(value) {
     return String(value || '').match(/[А-Яа-яЁё-]+/g) || [];
@@ -1401,6 +1497,7 @@
       if (_pn) _pn.textContent = _fresh;
     }
     renderPhraseList(card);
+    renderLemmaPanel(card);
     if (actions) actions.innerHTML = '';
   }
 
@@ -1831,7 +1928,7 @@
   }
 
   function render() {
-    if (state.quiz) { renderRail(); renderCardSide(null); renderQuiz(); var _qc = state.quiz && state.quiz.items && state.quiz.items[state.quiz.index]; renderSourcePanel(_qc ? _qc.card : null); var _grQ = $('#gradeRow'); if (_grQ) _grQ.innerHTML = ''; return; }
+    if (state.quiz) { renderRail(); renderCardSide(null); var _ql = state.quiz && state.quiz.items && state.quiz.items[state.quiz.index]; renderLemmaPanel(_ql ? _ql.card : null); renderQuiz(); var _qc = _ql; renderSourcePanel(_qc ? _qc.card : null); var _grQ = $('#gradeRow'); if (_grQ) _grQ.innerHTML = ''; return; }
     var deck = state.deck;
     var total = state.visible.length;
     var card = total ? state.visible[state.index] : null;

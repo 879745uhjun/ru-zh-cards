@@ -1,6 +1,6 @@
 {
   "name": "yaka",
-  "version": "2.19.2",
+  "version": "2.19.3",
   "private": true,
   "description": "Yaka — 大学俄语单词、词组、翻译、语法与课文",
   "scripts": {
@@ -9,7 +9,8 @@
     "android:prepare": "node scripts/prepare-android.mjs",
     "android:sync": "node scripts/prepare-android.mjs && npx cap sync android",
     "android:debug": "node scripts/prepare-android.mjs && npx cap sync android && cd android && gradlew.bat assembleDebug",
-    "korpus:sync": "node scripts/sync-korpus.mjs"
+    "korpus:sync": "node scripts/sync-korpus.mjs",
+    "usage-forms:build": "node scripts/build-usage-forms.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",

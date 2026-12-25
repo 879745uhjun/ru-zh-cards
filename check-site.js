@@ -70,7 +70,7 @@ GUARD_HTML.forEach(function (file) {
   check(file + ' 未被写坏', source.length > 400 && /<!doctype html>/i.test(source), source.length + 'B');
 });
 const GUARD_DATA = ['data/deck.js', 'data/lesson1.js', 'data/lesson2.js', 'data/lesson3.js', 'data/lesson5.js',
-  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/lesson10.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/text-search-b1.js', 'data/text-search-b2.js', 'data/korpus-search.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/words-b2-data.js', 'data/word-forms.js', 'data/grammar-data.js', 'data/grammar-b2-data.js', 'data/grammar-b1-data.js'];
+  'data/lesson6.js', 'data/lesson7.js', 'data/lesson8.js', 'data/lesson9.js', 'data/lesson10.js', 'data/sources.js', 'data/lemmas.js', 'data/versions.js', 'data/extra-texts.js', 'data/text-search.js', 'data/text-search-b1.js', 'data/text-search-b2.js', 'data/korpus-search.js', 'data/usage-forms.js', 'data/decks-source.js', 'data/words-data.js', 'data/words-b1-data.js', 'data/words-b2-data.js', 'data/word-forms.js', 'data/grammar-data.js', 'data/grammar-b2-data.js', 'data/grammar-b1-data.js'];
 GUARD_DATA.forEach(function (file) {
   const source = fs.readFileSync(path.join(base, file), 'utf8');
   check(file + ' 未被写坏', source.length > 200 && source.indexOf('window.') !== -1, source.length + 'B');
@@ -199,6 +199,14 @@ check('书2 词组卡只保留词组表内容（308 条）', b2Total === 308);
 check('书2 卡片 ru 字段无残留组合重音符', B2.every((f) => fs.readFileSync(path.join(base, f), 'utf8').split(String.fromCharCode(10)).filter((l) => l.indexOf('"ru":') !== -1).every((l) => l.indexOf(String.fromCharCode(769)) === -1)));
 
 const decksSrc = fs.readFileSync(path.join(base, 'data/decks-source.js'), 'utf8');
+check('词形原型数据含动词体对和词形', (function () {
+  const w = {}; try { vm.runInNewContext(fs.readFileSync(path.join(base, 'data/usage-forms.js'), 'utf8'), { window: w }); } catch (e) { return false; }
+  const F = w.RU_ZH_USAGE_FORMS && w.RU_ZH_USAGE_FORMS.forms;
+  if (!F) return false;
+  const hasVerb = Object.values(F).some(list => list.some(x => x.pos === 'VERB' && x.lemma && x.aspect && x.partner));
+  return Object.keys(F).length > 500 && !!F['заниматься'] && !!F['страдает'] && hasVerb && (w.RU_ZH_USAGE_FORMS.meta.phraseCards >= 700);
+})());
+check('词组页侧栏含词形原型面板并引用数据', fs.readFileSync(path.join(base, 'index.html'), 'utf8').includes('id="lemmaPanel"') && fs.readFileSync(path.join(base, 'index.html'), 'utf8').includes('data/usage-forms.js') && fs.readFileSync(path.join(base, 'sw.js'), 'utf8').includes('./data/usage-forms.js'));
 check('decks-source 注册了书2 的 11 个 deck', Array.from({ length: 12 }, (_, i) => `'b2-${i + 1}'`).every((id) => decksSrc.includes(id)));
 check('decks-source 使用 yaka 存储键并兼容旧键', decksSrc.includes("'yaka-decks-v0.3'") && decksSrc.includes("'yaka-deleted-v1'") && decksSrc.includes('ru-zh-cards-deleted-v1'));
 const _migrateFiles = ['app.js','home.html','page-bar.js','words-page.js','grammar-page.js','translations-page.js'];

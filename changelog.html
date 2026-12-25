@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 · Yaka</title>
-<link rel="stylesheet" href="unit.css?v=2.19.2">
-<link rel="stylesheet" href="changelog.css?v=2.19.2">
-<link rel="stylesheet" href="sidebar.css?v=2.19.2">
+<link rel="stylesheet" href="unit.css?v=2.19.3">
+<link rel="stylesheet" href="changelog.css?v=2.19.3">
+<link rel="stylesheet" href="sidebar.css?v=2.19.3">
 <script>
 /* 只有桌面应用（WebView2 里的 app.local）才加载 v3 界面；浏览器端保持原样式。
    调试用：任意地址后加 ?ui=v3 也能预览 app 端样式。 */
@@ -14,7 +14,7 @@
   var app = true; // 双端统一：浏览器端与桌面端加载同一套 v3 界面
   if (!app) return;
   document.documentElement.className += ' app-ui';
-  var files = ['app-v3.css?v=2.19.2'];
+  var files = ['app-v3.css?v=2.19.3'];
   files.forEach(function (href) {
     var link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -41,17 +41,30 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="mobile.css?v=2.19.2">
-<link rel="stylesheet" href="desktop.css?v=2.19.2">
-<link rel="stylesheet" href="tokens.css?v=2.19.2">
-<link rel="stylesheet" href="icons.css?v=2.19.2">
-<link rel="stylesheet" href="design.css?v=2.19.2">
-<link rel="stylesheet" href="emblem.css?v=2.19.2">
-<link rel="stylesheet" href="theme.css?v=2.19.2">
+<link rel="stylesheet" href="mobile.css?v=2.19.3">
+<link rel="stylesheet" href="desktop.css?v=2.19.3">
+<link rel="stylesheet" href="tokens.css?v=2.19.3">
+<link rel="stylesheet" href="icons.css?v=2.19.3">
+<link rel="stylesheet" href="design.css?v=2.19.3">
+<link rel="stylesheet" href="emblem.css?v=2.19.3">
+<link rel="stylesheet" href="theme.css?v=2.19.3">
 </head>
 <body data-page="changelog">
 <header class="unit-header"></header>
 <main class="log-main">
+  <section class="log-entry">
+    <div class="log-entry-head">
+      <span class="log-version">Beta v2.19.3</span>
+      <span class="log-date">2026-12-25</span>
+    </div>
+    <h3 class="log-title">词组卡侧栏新增词形原型与动词体对</h3>
+    <ul>
+      <li>词组背卡右侧栏新增「词形原型」页：列出当前词组内所有会变形的词（名词、形容词、动词、代词、数词等），显示当前词形 → 原形、词性及简短释义。</li>
+      <li>动词同时列出未完成体与完成体，并标出当前词形属于哪一体；词典未收对应体时以破折号提示。未显示答案前只显示提示，不提前泄露答案原型。</li>
+      <li>新增 data/usage-forms.js（由 scripts/build-usage-forms.mjs 从 korpus 词库生成，覆盖全部词组卡词形 1417 个），并补上静态检查、离线缓存与回归测试；单文件版同步重建。</li>
+    </ul>
+  </section>
+
   <section class="log-entry">
     <div class="log-entry-head">
       <span class="log-version">Beta v2.19.2</span>
@@ -2027,12 +2040,12 @@
     </ul>
   </section>
 </main>
-<script src="page-bar.js?v=2.19.2"></script>
+<script src="page-bar.js?v=2.19.3"></script>
 <script>window.pageBar({ back: 'home.html?pick=1' }).title('更新日志');</script>
-<script src="data/versions.js?v=2.19.2"></script>
-<script src="data/deploy.js?v=2.19.2"></script>
-<script src="changelog-ends.js?v=2.19.2"></script>
-<script src="pwa.js?v=2.19.2"></script>
+<script src="data/versions.js?v=2.19.3"></script>
+<script src="data/deploy.js?v=2.19.3"></script>
+<script src="changelog-ends.js?v=2.19.3"></script>
+<script src="pwa.js?v=2.19.3"></script>
 
 <script>
 (function(){var es=document.querySelectorAll('.log-entry');if(es.length<=10)return;es.forEach(function(e,i){if(i>=10)e.style.display='none';});var b=document.createElement('button');b.type='button';b.id='logShowAll';b.textContent='显示全部更新记录';es[9].after(b);b.addEventListener('click',function(){es.forEach(function(e){e.style.display='';});b.remove();});})();
