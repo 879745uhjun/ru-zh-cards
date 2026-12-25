@@ -208,7 +208,7 @@ function createWindow() {
     minWidth: 900,
     minHeight: 640,
     backgroundColor: '#eee7db',
-    title: '俄汉记忆卡',
+    title: 'Yaka',
     titleBarStyle: 'hiddenInset',
     webPreferences: {
       contextIsolation: true,

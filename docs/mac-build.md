@@ -27,7 +27,7 @@ npm run dist       # 产出 dist/*.dmg 和 dist/*.zip
 - 手动：Actions → **build-mac** → Run workflow
 - 自动：推一个 `v*` 标签，构建产物会自动附到同名 Release 上
 
-产物在 Actions 的 Artifacts 里（`ruzhcards-mac`），里面有 `*.dmg` 与 `*.zip`。
+产物在 Actions 的 Artifacts 里（`yaka-mac`），里面有 `*.dmg` 与 `*.zip`。
 
 ## 签名与公证（决定：暂不做）
 
@@ -40,7 +40,7 @@ npm run dist       # 产出 dist/*.dmg 和 dist/*.zip
 - 构建时给 `.app` 做 **ad-hoc 签名**（`codesign --force --deep --sign -`，见 `mac/afterPack.js`），
   并关闭 `hardenedRuntime`（未签名的 hardened 包会被 macOS 直接判「已损坏」）。
 - 用户第一次打开：**右键点 App →「打开」→ 再点「打开」**；如果仍提示「已损坏」，在终端执行一次：
-  `xattr -cr /Applications/俄汉记忆卡.app`
+  `xattr -cr /Applications/Yaka.app`
 - 也可以先执行 `xattr -dr com.apple.quarantine <下载的 .dmg 或 .app>` 再去打开。
 - Mac 版**默认关闭 electron-updater**（`main.js` 里由 `RUZH_UPDATER=1` 才启用）：未签名包自更新会破坏签名，
   下次启动就「已损坏」；换版走「下载新 dmg 覆盖安装」。

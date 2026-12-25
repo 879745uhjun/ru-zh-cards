@@ -10,13 +10,13 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace RuZhCardsSetup
+namespace YakaSetup
 {
     internal static class Program
     {
-        internal const string AppName = "俄汉记忆卡";
-        internal const string ExeName = "RuZhCards.exe";
-        internal const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\RuZhCards";
+        internal const string AppName = "Yaka";
+        internal const string ExeName = "Yaka.exe";
+        internal const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Yaka";
 
         private static string[] GlobalArgs = new string[0];
 
@@ -155,7 +155,7 @@ namespace RuZhCardsSetup
     {
         private static string LogPath
         {
-            get { return Path.Combine(Path.GetTempPath(), "ruzhcards-setup.log"); }
+            get { return Path.Combine(Path.GetTempPath(), "yaka-setup.log"); }
         }
 
         internal static void Log(string message)
@@ -170,7 +170,7 @@ namespace RuZhCardsSetup
         internal static string DefaultDir()
         {
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            return Path.Combine(Path.Combine(local, "Programs"), "RuZhCards");
+            return Path.Combine(Path.Combine(local, "Programs"), "Yaka");
         }
 
         internal static string ReadVersion(string dir)
@@ -193,7 +193,7 @@ namespace RuZhCardsSetup
                 using (Stream res = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
                 {
                     if (res == null) return "";
-                    string temp = Path.Combine(Path.GetTempPath(), "ruzhcards-ver-" + Guid.NewGuid().ToString("N") + ".zip");
+                    string temp = Path.Combine(Path.GetTempPath(), "yaka-ver-" + Guid.NewGuid().ToString("N") + ".zip");
                     using (FileStream fs = File.Create(temp)) res.CopyTo(fs);
                     try
                     {
@@ -222,7 +222,7 @@ namespace RuZhCardsSetup
 
         internal static void KillRunning(string installDir)
         {
-            foreach (Process p in Process.GetProcessesByName("RuZhCards"))
+            foreach (Process p in Process.GetProcessesByName("Yaka"))
             {
                 try { p.Kill(); p.WaitForExit(4000); } catch (Exception) { }
             }
@@ -260,7 +260,7 @@ namespace RuZhCardsSetup
             KillRunning(dir);
             Directory.CreateDirectory(dir);
 
-            string zipPath = Path.Combine(Path.GetTempPath(), "ruzhcards-payload-" + Guid.NewGuid().ToString("N") + ".zip");
+            string zipPath = Path.Combine(Path.GetTempPath(), "yaka-payload-" + Guid.NewGuid().ToString("N") + ".zip");
             Report(progress, "正在解开安装包…");
             using (Stream res = Assembly.GetExecutingAssembly().GetManifestResourceStream("payload.zip"))
             {
@@ -270,7 +270,7 @@ namespace RuZhCardsSetup
 
             try
             {
-                string staging = Path.Combine(Path.GetTempPath(), "ruzhcards-stage-" + Guid.NewGuid().ToString("N"));
+                string staging = Path.Combine(Path.GetTempPath(), "yaka-stage-" + Guid.NewGuid().ToString("N"));
                 ZipFile.ExtractToDirectory(zipPath, staging);
 
                 Report(progress, "正在写入文件…");
@@ -371,7 +371,7 @@ namespace RuZhCardsSetup
 
             if (!fromTemp && string.Equals(selfDir, installDir, StringComparison.OrdinalIgnoreCase))
             {
-                string tempExe = Path.Combine(Path.GetTempPath(), "ruzhcards-uninstall-" + Guid.NewGuid().ToString("N") + ".exe");
+                string tempExe = Path.Combine(Path.GetTempPath(), "yaka-uninstall-" + Guid.NewGuid().ToString("N") + ".exe");
                 File.Copy(self, tempExe, true);
                 Process.Start(new ProcessStartInfo
                 {
@@ -603,7 +603,7 @@ namespace RuZhCardsSetup
                 if (dialog.ShowDialog(this) == DialogResult.OK)
                 {
                     // 选的是父目录时，自动补一层程序目录
-                    _pathBox.Text = Path.Combine(dialog.SelectedPath, "RuZhCards");
+                    _pathBox.Text = Path.Combine(dialog.SelectedPath, "Yaka");
                 }
             }
         }

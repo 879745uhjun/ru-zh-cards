@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* 打包桌面应用安装程序：RuZhCards-Setup-<版本>.exe
+/* 打包桌面应用安装程序：Yaka-Setup-<版本>.exe
    1) 生成 update.json（自动更新清单）
-   2) 把 app-desktop/dist/RuZhCards 压成 payload.zip
+   2) 把 app-desktop/dist/Yaka 压成 payload.zip
    3) 用 csc.exe 把 installer/Setup.cs + payload.zip 编成单一 exe
 
    用法：node app-desktop/installer/build-installer.mjs
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '..');
 const root = path.resolve(app, '..');
-const dist = path.join(app, 'dist', 'RuZhCards');
+const dist = path.join(app, 'dist', 'Yaka');
 const outDir = path.join(app, 'dist');
 const payload = path.join(here, 'payload.zip');
 const setupSrc = path.join(here, 'Setup.cs');
@@ -24,8 +24,8 @@ const csc = 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe';
 
 function step(text) { console.log(text); }
 
-if (!fs.existsSync(path.join(dist, 'RuZhCards.exe'))) {
-  console.error('[ERROR] 找不到 app-desktop/dist/RuZhCards/RuZhCards.exe，请先跑 app-desktop\\build.cmd');
+if (!fs.existsSync(path.join(dist, 'Yaka.exe'))) {
+  console.error('[ERROR] 找不到 app-desktop/dist/Yaka/Yaka.exe，请先跑 app-desktop\\build.cmd');
   process.exit(1);
 }
 
@@ -71,7 +71,7 @@ const version = versionMatch ? versionMatch[1] : '0.0.0';
 console.log('    version = ' + version);
 
 step('[4/4] 编译安装程序 …');
-const setupExe = path.join(outDir, 'RuZhCards-Setup-' + version + '.exe');
+const setupExe = path.join(outDir, 'Yaka-Setup-' + version + '.exe');
 execFileSync(csc, [
   '/nologo', '/target:winexe', '/platform:anycpu', '/optimize+',
   '/out:' + setupExe,
@@ -91,6 +91,6 @@ console.log('  大小     : ' + (size / 1024 / 1024).toFixed(1) + ' MB');
 console.log('');
 console.log('  用法：');
 console.log('    "' + setupExe + '"                  安装（问是否立即打开）');
-console.log('    "' + setupExe + '" --silent         静默安装到 %LOCALAPPDATA%\\Programs\\RuZhCards');
+console.log('    "' + setupExe + '" --silent         静默安装到 %LOCALAPPDATA%\\Programs\\Yaka');
 console.log('    "' + setupExe + '" --dir=D:\\SomeDir  装到指定目录');
 console.log('    "' + setupExe + '" --uninstall      卸载');

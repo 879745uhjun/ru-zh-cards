@@ -1,7 +1,7 @@
 {
-  "name": "俄汉记忆卡",
-  "short_name": "俄汉记忆卡",
-  "description": "俄汉对照记忆卡 · 重音与逐词语法",
+  "name": "Yaka",
+  "short_name": "Yaka",
+  "description": "Yaka — 跟着《大学俄语》学单词、词组、语法与课文",
   "start_url": "./home.html",
   "scope": "./",
   "display": "standalone",

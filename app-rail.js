@@ -68,7 +68,7 @@
     if (m) return m[1];
     if (currentDeck) return bookOf(currentDeck);
     try {
-      var v = localStorage.getItem('ru-zh-cards-book-default-v1');
+      var v = localStorage.getItem('yaka-book-default-v1');
       if (v === 'b1' || v === 'b2' || v === 'b3') return v;
     } catch (e) {}
     return 'b3';

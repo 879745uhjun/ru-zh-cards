@@ -11,7 +11,7 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Web.Script.Serialization;
 
-namespace RuZhCards
+namespace Yaka
 {
     // 主窗口的「菜单 + 自动更新」部分（与 Program.cs 里的 MainForm 是同一个类）
     internal sealed partial class MainForm
@@ -66,7 +66,7 @@ namespace RuZhCards
             {
                 MessageBox.Show(
                     this,
-                    "俄汉记忆卡 " + ReadLocalVersion() + "\r\n\r\n" +
+                    "Yaka " + ReadLocalVersion() + "\r\n\r\n" +
                     "应用目录：" + _baseDir + "\r\n" +
                     "网页资源：" + _wwwDir + "\r\n" +
                     "数据目录：" + _dataDir + "\r\n\r\n" +
@@ -166,7 +166,7 @@ namespace RuZhCards
         private void Info(string message, bool silent)
         {
             if (silent) return;
-            MessageBox.Show(this, message, "俄汉记忆卡", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, message, "Yaka", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private async System.Threading.Tasks.Task CheckUpdateAsync(bool silent)

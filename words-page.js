@@ -38,15 +38,15 @@
     });
     return _formsPromise;
   }
-  var KEY = 'ru-zh-unified-progress-v1';
+  var KEY = 'yaka-unified-progress-v1';
   function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
-  var GSET_KEY='ru-zh-cards-settings-v1';
+  var GSET_KEY='yaka-settings-v1';
   function loadGSet(){ try{ return JSON.parse(localStorage.getItem(GSET_KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveGSet(patch){ try{ var s=loadGSet(); Object.keys(patch).forEach(function(k){ s[k]=patch[k]; }); localStorage.setItem(GSET_KEY, JSON.stringify(s)); }catch(e){} }
   var progress = loadP();
   var state = { lesson: (LESSONS[0]&&LESSONS[0].n)||1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'', dir:'ru2zh' };
-  var POS_KEY = BOOK_PARAM==='b1' ? 'ru-zh-words-pos-v1-b1' : (BOOK_PARAM==='b2' ? 'ru-zh-words-pos-v1-b2' : 'ru-zh-words-pos-v1');
+  var POS_KEY = BOOK_PARAM==='b1' ? 'yaka-words-pos-v1-b1' : (BOOK_PARAM==='b2' ? 'yaka-words-pos-v1-b2' : 'yaka-words-pos-v1');
   function savePos(){ try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope,dir:state.dir})); }catch(e){} }
   function restorePos(){ try{ var p=JSON.parse(localStorage.getItem(POS_KEY)||'null'); if(!p) return; if(LESSONS.some(function(l){return l.n===p.lesson;})) state.lesson=p.lesson; if(['lesson','due','new','dueAll'].indexOf(p.scope)!==-1) state.scope=p.scope; if(['both','ru2zh','zh2ru'].includes(p.dir)) state.dir=p.dir; if(typeof p.index==='number'&&p.index>=0) state.index=p.index; }catch(e){} }
   var gs = loadGSet();

@@ -10,8 +10,8 @@
   var VERSIONS = Array.isArray(DATA.versions) ? DATA.versions : [];
   if (!CURRENT || !VERSIONS.length) return;
 
-  var SEEN_KEY = 'ru-zh-cards-version-seen-v1';
-  var MUTE_KEY = 'ru-zh-cards-version-muted-v1';
+  var SEEN_KEY = 'yaka-version-seen-v1';
+  var MUTE_KEY = 'yaka-version-muted-v1';
   var DEFAULT_SEEN = VERSIONS[1] ? VERSIONS[1].version : '0';
 
   function read(key) { try { return localStorage.getItem(key); } catch (err) { return null; } }

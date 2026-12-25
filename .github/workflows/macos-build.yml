@@ -58,17 +58,17 @@ jobs:
         run: |
           ls -lh dist || true
           arm_dmg=$(ls dist/*arm64*.dmg 2>/dev/null | head -1 || true)
-          if [ -n "$arm_dmg" ]; then cp "$arm_dmg" dist/RuZhCards-mac.dmg; fi
+          if [ -n "$arm_dmg" ]; then cp "$arm_dmg" dist/Yaka-mac.dmg; fi
           arm_zip=$(ls dist/*arm64*.zip 2>/dev/null | head -1 || true)
-          if [ -n "$arm_zip" ]; then cp "$arm_zip" dist/RuZhCards-mac.zip; fi
+          if [ -n "$arm_zip" ]; then cp "$arm_zip" dist/Yaka-mac.zip; fi
           x64_zip=$(ls dist/*x64*.zip 2>/dev/null | head -1 || true)
-          if [ -n "$x64_zip" ]; then cp "$x64_zip" dist/RuZhCards-mac-intel.zip; fi
+          if [ -n "$x64_zip" ]; then cp "$x64_zip" dist/Yaka-mac-intel.zip; fi
           ls -lh dist/*.dmg dist/*.zip 2>/dev/null || true
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ruzhcards-mac
+          name: yaka-mac
           path: |
             mac/dist/*.dmg
             mac/dist/*.zip

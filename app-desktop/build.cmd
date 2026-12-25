@@ -10,7 +10,7 @@ if not exist "%CSC%" (
 )
 
 set "ROOT=%~dp0.."
-set "OUT=%~dp0dist\RuZhCards"
+set "OUT=%~dp0dist\Yaka"
 set "WWW=%OUT%\www"
 if not exist "%OUT%" mkdir "%OUT%"
 
@@ -22,7 +22,7 @@ copy /Y "%~dp0app.ico" "%OUT%\" >nul
 
 echo [2/4] compile exe...
 "%CSC%" /nologo /target:winexe /platform:x64 /optimize+ ^
-  /out:"%OUT%\RuZhCards.exe" ^
+  /out:"%OUT%\Yaka.exe" ^
   /win32icon:"%~dp0app.ico" ^
   /win32manifest:"%~dp0src\app.manifest" ^
   /r:"%OUT%\Microsoft.Web.WebView2.Core.dll" ^
@@ -57,6 +57,6 @@ xcopy "%ROOT%\icons" "%WWW%\icons\" /E /I /Y /Q >nul
 echo [4/4] done.
 echo.
 echo   App folder : %OUT%
-echo   Executable : %OUT%\RuZhCards.exe
+echo   Executable : %OUT%\Yaka.exe
 echo.
 pause

@@ -28,7 +28,7 @@ const SKIP_FILES = new Set([
   'build-sources.js',
   'sweep.js'
 ]);
-const SKIP_PREFIX = ['preview-', '俄汉记忆卡-单文件版'];
+const SKIP_PREFIX = ['preview-', '俄汉记忆卡-单文件版', 'Yaka-单文件版'];
 
 function shouldSkip(name) {
   if (SKIP_FILES.has(name)) return true;

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>书首页 · 俄汉记忆卡</title>
+<title>书首页 · Yaka</title>
 <script>
 /* 旧书页已退出主流程：直开时按所选书重定向到模块选择页 */
 try {
   var _bp = new URLSearchParams(location.search).get('book');
   if (['b1', 'b2', 'b3'].indexOf(_bp) === -1) {
-    var _d = localStorage.getItem('ru-zh-cards-book-default-v1');
+    var _d = localStorage.getItem('yaka-book-default-v1');
     _bp = (['b1', 'b2', 'b3'].indexOf(_d) > -1) ? _d : 'b3';
   }
   location.replace('modules.html?book=' + _bp);

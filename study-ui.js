@@ -119,7 +119,7 @@
     var kind = document.body.dataset.page, book = kind === 'index' ? (/^b\d-/.test(deck) ? deck.slice(0, 2) : 'b3') : query.get('book') || 'b3';
     if (kind === 'index' && !deck) return;
     try {
-      localStorage.setItem('ru-zh-cards-last-v1', JSON.stringify({
+      localStorage.setItem('yaka-last-v1', JSON.stringify({
         href: kind === 'index' ? 'index.html?deck=' + encodeURIComponent(deck) : kind + '.html?book=' + book,
         name: name, book: book, kind: kind
       }));

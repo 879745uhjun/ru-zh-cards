@@ -1,4 +1,4 @@
-# 俄汉记忆卡 · Beta v2.8.3
+# Yaka · Beta v2.19.0
 
 离线可用的俄汉对照记忆卡。按“书 → 单元 → 卡片”组织，逐词标重音和语法，并支持查原课文/对话来源。
 
@@ -85,7 +85,7 @@
 ## 目录
 
 \`\`\`text
-ru-zh-cards/
+yaka/
 ├─ index.html
 ├─ book.html
 ├─ unit.html / unit.css / unit.js
@@ -131,4 +131,4 @@ JSON 支持 \`cards\`、\`ru\`、\`zh\`、\`tag\`、\`note\`、\`grammar\`，也
 
 ## 版本
 
-当前 **Beta v2.3**。更新记录见 `changelog.html`。
+当前 **Beta v2.19.0**。更新记录见 `changelog.html`。

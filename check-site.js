@@ -166,7 +166,7 @@ check('下载页已进 Service Worker 缓存', fs.readFileSync(path.join(base, '
 check('抽查走卡片页quiz参数', appJs.includes("params.get('quiz')"));
 check('卡片页有抽查进度容器', indexHtml.includes('id="quizHud"') && indexHtml.includes('id="quizStep"'));
 check('app.js 支持 quiz 参数', appJs.includes('params.get(\'quiz\')') && appJs.includes('startQuiz'));
-check('删除状态键存在', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('ru-zh-cards-deleted-v1'));
+check('删除状态键存在', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('yaka-deleted-v1'));
 check('备份包含 deleted', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('deleted: loadDeleted()'));
 check('每课数据都挂在页面上', GUARD_HTML.filter(function (f) { return f !== 'single.html' && f !== 'download.html'; }).every(function (f) {
   if (f === 'texts.html' || f === 'changelog.html' || f === 'modules.html' || f === 'home.html' || f === 'words.html' || f === 'grammar.html' || f === 'book.html') return true;
@@ -274,8 +274,8 @@ check('书1语法数据 162 题', grammarB1Total === 162, String(grammarB1Total)
 check('书1语法按 book 参数切换', fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').indexOf('data/grammar-b1-data.js') !== -1 && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('GRAMMAR_B1_BOOK') !== -1 && modulesSrc.indexOf('grammar.html?book=b1') !== -1);
 check('书2语法按 book 参数切换', fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-b2-data.js') && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').includes('GRAMMAR_B2_BOOK'));
 check('单词/语法页挂载各自数据', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('data/words-data.js') && fs.readFileSync(path.join(base, 'grammar.html'), 'utf8').includes('data/grammar-data.js'));
-check('词组进度镜像统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('syncUnifiedPhraseProgress') && fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('ru-zh-cards-progress-v0.2'));
-check('单词/语法页保存位置', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('ru-zh-words-pos-v1') && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').includes('ru-zh-grammar-pos-v1'));
+check('词组进度镜像统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').includes('syncUnifiedPhraseProgress') && fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('yaka-progress-v0.2'));
+check('单词/语法页保存位置', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').includes('yaka-words-pos-v1') && fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').includes('yaka-grammar-pos-v1'));
 
 const winSrc = fs.readFileSync(path.join(base, 'app-desktop/src/Program.cs'), 'utf8');
 check('Windows 桌面端启动页为 home.html', winSrc.indexOf('/home.html"') !== -1 && winSrc.indexOf('/book.html"') === -1);
@@ -339,8 +339,8 @@ check('学习页左栏按课本过滤', appSrc.indexOf('function bookDecks') !==
 // ---- 默认课本（默认打开本书）----
 const homeDefault = fs.readFileSync(path.join(base, 'home.html'), 'utf8');
 check('选书页可设默认课本', homeDefault.includes('id="defaultBook"') && homeDefault.includes('localStorage.setItem(DEF_KEY, picker.value)') &&
-  homeDefault.indexOf('ru-zh-cards-book-default-v1') !== -1);
-check('选书页有启动模式开关', homeDefault.indexOf('ru-zh-cards-open-mode-v1') !== -1 &&
+  homeDefault.indexOf('yaka-book-default-v1') !== -1);
+check('选书页有启动模式开关', homeDefault.indexOf('yaka-open-mode-v1') !== -1 &&
   homeDefault.indexOf('startupSw') !== -1);
 check('设了默认课本会直接跳转', homeDefault.indexOf("location.replace('modules.html?book='") !== -1);
 check('默认书覆盖 b1/b2/b3 直达板块页', homeDefault.indexOf("db === 'b1' || db === 'b2' || db === 'b3'") !== -1);
@@ -361,7 +361,7 @@ check('词组来源映射与同步版本一致', (function () {
 check('背卡页四档评分与统一键', fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('data-grade') !== -1 && fs.readFileSync(path.join(base, 'module-switch.css'), 'utf8').indexOf('.grades4') !== -1);
 check('语法页左栏显示语法主题', fs.readFileSync(path.join(base, 'grammar-page.js'), 'utf8').indexOf('u.sections.map(function(s){return s.title;})') !== -1);
 check('全局设置三页共用同一键', ['words-page.js', 'grammar-page.js', 'app.js'].every(function (f) {
-  return fs.readFileSync(path.join(base, f), 'utf8').indexOf('ru-zh-cards-settings-v1') !== -1;
+  return fs.readFileSync(path.join(base, f), 'utf8').indexOf('yaka-settings-v1') !== -1;
 }));
 check('背卡页范围下拉与四档评分', fs.readFileSync(path.join(base, 'index.html'), 'utf8').indexOf('id="scopeSel"') !== -1 && fs.readFileSync(path.join(base, 'app.js'), 'utf8').indexOf('gradePhrase') !== -1);
 check('书1书2单词变形表', (function () {

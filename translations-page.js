@@ -26,15 +26,15 @@
     });
     return _bookPromise;
   }
-  var KEY = 'ru-zh-unified-progress-v1';
+  var KEY = 'yaka-unified-progress-v1';
   function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(KEY, JSON.stringify(p)); }catch(e){} }
-  var GSET_KEY='ru-zh-cards-settings-v1';
+  var GSET_KEY='yaka-settings-v1';
   function loadGSet(){ try{ return JSON.parse(localStorage.getItem(GSET_KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveGSet(patch){ try{ var s=loadGSet(); Object.keys(patch).forEach(function(k){ s[k]=patch[k]; }); localStorage.setItem(GSET_KEY, JSON.stringify(s)); }catch(e){} }
   var progress = loadP();
   var state = { lesson:1, index:0, show:false, scope:'lesson', shuffle:false, queue:[], _sig:'', q:'', dir:'zh2ru' };
-  var POS_KEY = 'ru-zh-translations-pos-v1'; // 仅 b3 使用
+  var POS_KEY = 'yaka-translations-pos-v1'; // 仅 b3 使用
   function savePos(){ if(!IS_B3) return; try{ localStorage.setItem(POS_KEY, JSON.stringify({lesson:state.lesson,index:state.index,scope:state.scope,dir:state.dir})); }catch(e){} }
   function restorePos(){
     if(!IS_B3) return;

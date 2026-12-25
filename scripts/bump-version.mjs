@@ -64,7 +64,7 @@ for (const name of fs.readdirSync(ROOT)) {
 {
   const p = path.join(ROOT, 'sw.js');
   let t = fs.readFileSync(p, 'utf8');
-  t = t.replace('ru-zh-cards-v' + CUR, 'ru-zh-cards-v' + VER);
+  t = t.replace('yaka-v' + CUR, 'yaka-v' + VER);
   put('sw.js', t);
 }
 {
