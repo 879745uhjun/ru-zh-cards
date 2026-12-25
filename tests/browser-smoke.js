@@ -160,6 +160,51 @@ function watch(target, label) {
       }
       check('四个学习页控件规格一致 ' + width, new Set(shapes).size === 1, shapes.join(' || '));
     }
+    /* 词组卡学习模式：未点击的语法注释不占位，同一行单词与标点对齐，组合重音不撑开字距 */
+    const layoutCtx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+    const lp = await layoutCtx.newPage();
+    watch(lp, 'phrase-layout');
+    await lp.goto(base + 'index.html?deck=lesson2&card=23&mode=zh&study=1&reveal=1', { waitUntil: 'load' });
+    await lp.evaluate(() => document.querySelector('#versionOk')?.click());
+    await lp.waitForSelector('#cardBody .ru-block .token .word', { timeout: 15000 });
+    const phraseLayout = await lp.evaluate(() => {
+      const tokens = [...document.querySelectorAll('#cardBody .ru-block > .token')];
+      const rows = tokens.map(token => {
+        const wordLine = token.querySelector('.word-line');
+        const word = token.querySelector('.word');
+        const grammar = token.querySelector('.grammar');
+        const wrap = token.querySelector('.grammar-wrap');
+        const box = token.getBoundingClientRect(), line = wordLine.getBoundingClientRect(), wr = word.getBoundingClientRect();
+        return {
+          tokenTop: box.top, tokenRight: box.right, left: box.left, width: box.width,
+          wordTop: wr.top, lineWidth: line.width,
+          wrapWidth: wrap ? wrap.getBoundingClientRect().width : 0,
+          grammarDisplay: grammar ? getComputedStyle(grammar).display : null
+        };
+      });
+      let sameRowGap = 0;
+      for (let i = 1; i < rows.length; i++) {
+        if (Math.abs(rows[i].tokenTop - rows[i - 1].tokenTop) < 2) sameRowGap = Math.max(sameRowGap, rows[i].left - rows[i - 1].tokenRight);
+      }
+      const word = document.querySelector('#cardBody .ru-block .word');
+      const canvas = document.createElement('canvas').getContext('2d');
+      canvas.font = getComputedStyle(word).font;
+      const stressGap = canvas.measureText('Са́ша').width - canvas.measureText('Саша').width;
+      return { rows, sameRowGap, stressGap, scroll: document.documentElement.scrollWidth, inner: innerWidth };
+    });
+    check('学习模式未揭开的语法不占位', phraseLayout.rows.length >= 4 && phraseLayout.rows.every(r => r.grammarDisplay === 'none' && r.wrapWidth <= 1),
+      JSON.stringify(phraseLayout.rows.slice(0, 2)));
+    check('词组单词与标点同行对齐（无基线偏移）', phraseLayout.rows.every(r => Math.abs(r.wordTop - r.tokenTop) <= 1 && r.width <= r.lineWidth + 1),
+      JSON.stringify(phraseLayout.rows.map(r => [Math.round(r.wordTop - r.tokenTop), Math.round(r.width - r.lineWidth)])));
+    check('词组同一行单词间距为自然间隙', phraseLayout.sameRowGap > 0 && phraseLayout.sameRowGap <= 22, String(phraseLayout.sameRowGap));
+    check('组合重音不撑开俄语字距', Math.abs(phraseLayout.stressGap) <= 1, String(phraseLayout.stressGap));
+    await lp.click('#cardBody .ru-block .token[data-word-index="0"]');
+    check('点击单词后语法在该词下方展开', await lp.evaluate(() => {
+      const t = document.querySelector('#cardBody .ru-block .token.is-revealed');
+      const g = t && t.querySelector('.grammar');
+      return !!(g && getComputedStyle(g).display !== 'none' && g.getBoundingClientRect().width > 0 && g.getBoundingClientRect().height > 0);
+    }));
+    await layoutCtx.close();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(base + 'words.html?book=b1');
     for (const [url, limit] of [['home.html?pick=1', 5], ['plan.html', 14]]) {

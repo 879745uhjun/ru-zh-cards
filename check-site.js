@@ -485,6 +485,7 @@ check('学习模式未揭开的语法注释不占位，俄语重音字距正常'
   const tk = fs.readFileSync(path.join(base, 'tokens.css'), 'utf8');
   const ruLine = (tk.match(/--ru:\s*([^;]+);/) || [])[1] || '';
   return st.indexOf('.study-mode .token:not(.is-revealed) .grammar{display:none;}') !== -1 &&
+    st.indexOf('.word-line .punct,.word-line .lead{line-height:1.05;}') !== -1 &&
     ruLine.indexOf('Times New Roman') !== -1 && ruLine.indexOf('Georgia') > ruLine.indexOf('Times New Roman');
 })());
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');
