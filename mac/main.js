@@ -85,8 +85,8 @@ function getUpdater() {
 // 未签名包不能自己替换自己（会破坏签名、下次启动被判「已损坏」），
 // 所以默认走「只检测 + 提示去下载页」这条路。
 // 用站点根目录的 update.json 判版本：和 Windows 端同一份，不依赖 github.com 下载域
-const VERSION_FEED = 'https://879745uhjun.github.io/ru-zh-cards/update.json';
-const DOWNLOAD_PAGE = 'https://879745uhjun.github.io/ru-zh-cards/download.html';
+const VERSION_FEED = 'https://879745uhjun.github.io/yaka/update.json';
+const DOWNLOAD_PAGE = 'https://879745uhjun.github.io/yaka/download.html';
 
 function fetchText(url, redirects) {
   const left = redirects === undefined ? 3 : redirects;

@@ -16,7 +16,7 @@ namespace Yaka
     // 主窗口的「菜单 + 自动更新」部分（与 Program.cs 里的 MainForm 是同一个类）
     internal sealed partial class MainForm
     {
-        private const string UpdateManifestUrl = "https://879745uhjun.github.io/ru-zh-cards/update.json";
+        private const string UpdateManifestUrl = "https://879745uhjun.github.io/yaka/update.json";
 
         // GitHub Pages 只支持 TLS 1.2+，.NET 4.x 的 WebClient 默认还是 TLS 1.0，这里显式抬上去
         static MainForm()
@@ -203,7 +203,7 @@ namespace Yaka
 
                 string baseUrl = manifest.ContainsKey("base")
                     ? Convert.ToString(manifest["base"])
-                    : "https://879745uhjun.github.io/ru-zh-cards/";
+                    : "https://879745uhjun.github.io/yaka/";
                 if (!baseUrl.EndsWith("/")) baseUrl += "/";
 
                 object[] files = manifest.ContainsKey("files") ? (object[])manifest["files"] : new object[0];

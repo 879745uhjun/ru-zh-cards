@@ -60,7 +60,7 @@ npm run dist       # 产出 dist/*.dmg 和 dist/*.zip
 ## 自动更新（已接 electron-updater）
 
 - 应用启动 4 秒后静默检查一次，菜单「文件 → 检查更新…」可手动检查
-- 走 GitHub Releases：`mac/package.json` 里 `build.publish` 指向 `879745uhjun/ru-zh-cards`
+- 走 GitHub Releases：`mac/package.json` 里 `build.publish` 指向 `879745uhjun/yaka`
 - **Release 里必须有 `latest-mac.yml`**（electron-updater 靠它比对版本），以及 `*.zip` 和 `*.blockmap`
 - 流程：发现新版本 → 弹窗问是否下载 → 下载中窗口进度条 → 下完问是否重启安装
 - 注意：`latest-mac.yml` 里的版本号来自 `mac/package.json`，而它由 `prepare.mjs` 从 `data/versions.js` 同步，所以**每次发版必须先跑 `prepare.mjs` 再打包**

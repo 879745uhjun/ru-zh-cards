@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = '879745uhjun/ru-zh-cards';
+const REPO = '879745uhjun/yaka';
 const args = new Set(process.argv.slice(2));
 const CHECK_ONLY = args.has('--check');
 const DRY = args.has('--dry');
@@ -122,7 +122,7 @@ let live = '';
 for (let i = 0; i < 20; i++) {
   await sleep(15000);
   try {
-    live = run('curl', ['-s', 'https://879745uhjun.github.io/ru-zh-cards/data/versions.js']);
+    live = run('curl', ['-s', 'https://879745uhjun.github.io/yaka/data/versions.js']);
     if (live.includes('"current": "' + local + '"')) break;
   } catch (e) { /* 网络抖动，继续等 */ }
 }
