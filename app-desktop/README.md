@@ -60,7 +60,7 @@ app-desktop/
 
 网页版完全不受影响，仍然发布在 GitHub Pages：
 
-https://879745uhjun.github.io/yaka/book.html
+https://foliata.github.io/yaka/book.html
 
 两份是同一套源码，`build.cmd` 只是把网页资源复制一份进应用。
 
