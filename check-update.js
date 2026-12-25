@@ -1,6 +1,6 @@
 /* 版本号旁「检查更新」按钮：联网比对线上最新版本并提示（自包含，样式由本脚本注入） */
 (function () {
-  var ONLINE = 'https://879745uhjun.github.io/ru-zh-cards/data/versions.js';
+  var ONLINE = 'https://879745uhjun.github.io/yaka/data/versions.js';
   function cmp(a, b) {
     var pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
     for (var i = 0; i < Math.max(pa.length, pb.length); i++) {

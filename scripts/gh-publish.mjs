@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OWNER = '879745uhjun';
-const REPO = 'ru-zh-cards';
+const REPO = 'yaka';
 const BRANCH = 'main';
 const message = process.argv[2] || 'release: update';
 const dry = process.argv.includes('--dry');

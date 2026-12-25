@@ -5,14 +5,14 @@
    - version 取 data/versions.js 的 current
 
    用法：node build-update-manifest.js [base]
-   base 默认 https://879745uhjun.github.io/ru-zh-cards/
+   base 默认 https://879745uhjun.github.io/yaka/
 */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
 const base = path.resolve(__dirname);
-const baseUrl = (process.argv[2] || 'https://879745uhjun.github.io/ru-zh-cards/').replace(/\/?$/, '/');
+const baseUrl = (process.argv[2] || 'https://879745uhjun.github.io/yaka/').replace(/\/?$/, '/');
 
 const INCLUDE_DIRS = ['data', 'icons'];   // sources/ 里的 PDF 走线上，不进应用包/更新清单
 const INCLUDE_EXT = ['.html', '.css', '.js', '.webmanifest', '.ico', '.svg', '.png', '.webp', '.woff2', '.pdf', '.json'];

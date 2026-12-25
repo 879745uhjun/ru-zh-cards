@@ -90,8 +90,8 @@ log('APK v' + ver + ' 大小 ' + (fs.statSync(stableDest).size / 1024 / 1024).to
 
 run(`node scripts/gh-publish.mjs "release: 安卓签名APK v${ver}"`);
 try {
-  run(`gh release view v${ver} --repo 879745uhjun/ru-zh-cards`);
-  run(`gh release upload v${ver} "${stableDest}" "${verDest}" --repo 879745uhjun/ru-zh-cards --clobber`);
+  run(`gh release view v${ver} --repo 879745uhjun/yaka`);
+  run(`gh release upload v${ver} "${stableDest}" "${verDest}" --repo 879745uhjun/yaka --clobber`);
   log('Release v' + ver + ' 附件已更新');
 } catch {
   log('Release v' + ver + ' 不存在，跳过附件上传（同源 download/ 已更新）');
