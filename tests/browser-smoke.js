@@ -552,12 +552,26 @@ function watch(target, label) {
     await mp.waitForSelector('.wrow.active', { state: 'attached' });
     await mp.click('#revealBtn');
     check('默认只显示例句', await mp.isVisible('#exBox') && !await mp.isVisible('#wordList'));
+    const recording = await mp.evaluate(() => {
+      const button = document.querySelector('#cardBody .tts-btn');
+      const audio = button.getAttribute('data-audio') || '';
+      const original = window.tangoSpeak;
+      const calls = [];
+      window.tangoSpeak = (url, text, lang) => { calls.push([url, text, lang]); return true; };
+      const engineReady = typeof original === 'function' && typeof window.tangoAudioSeq === 'number';
+      button.click();
+      window.tangoSpeak = original;
+      return { audio, engineReady, calls };
+    });
+    check('单词朗读优先使用上行录音', recording.engineReady && /^https:\/\/upload\.wikimedia\.org\//.test(recording.audio) &&
+      recording.calls.length === 1 && recording.calls[0][0] === recording.audio && recording.calls[0][1] === 'мама' && recording.calls[0][2] === 'ru-RU', JSON.stringify(recording));
     const playback = await mp.evaluate(() => {
       const spoken = [];
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
         cancel() {}, getVoices() { return []; }, speak(utterance) { spoken.push(utterance); }
       } });
       const button = document.querySelector('#cardBody .tts-btn');
+      button.removeAttribute('data-audio');
       const icon = button.querySelector('[data-icon]');
       const loaded = getComputedStyle(icon).maskImage.includes('data:image/svg+xml');
       button.click();

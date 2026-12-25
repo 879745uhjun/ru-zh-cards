@@ -1,9 +1,9 @@
-const CACHE = 'yaka-v2.19.3-library';
+const CACHE = 'yaka-v2.20.0-library';
 const ASSETS = [
   './', './index.html', './home.html', './brand.html', './modules.html', './words.html', './grammar.html', './translations.html', './book.html', './changelog.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
   './icons.css', './brand.css', './emblem.css', './theme.css', './brand.js', './data/fonts/literata-cyrillic.woff2', './data/fonts/literata-latin.woff2', './tokens.css', './design.css', './styles.css', './cards.css', './mobile.css', './desktop.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',
   './sidebar.css', './module-switch.css', './global-search.css', './version-update.css', './study-v3.css', './app-v3.css',
-  './app.js', './check-update.js', './app-rail.js', './unit.js', './plan.js', './sources.js', './texts.js', './global-search.js', './study-ui.js', './page-bar.js', './keys-help.js', './tts.js', './version-update.js', './words-page.js', './grammar-page.js', './translations-page.js',
+  './app.js', './check-update.js', './app-rail.js', './unit.js', './plan.js', './sources.js', './texts.js', './global-search.js', './study-ui.js', './page-bar.js', './keys-help.js', './tango-audio.js', './tts.js', './version-update.js', './words-page.js', './grammar-page.js', './translations-page.js',
   './pwa.js', './pwa-install.js', './manifest.webmanifest', './favicon.svg', './favicon.ico',
   './icons/icon-maskable.png', './icons/film/first-wide.webp', './icons/film/first-tall.webp', './icons/film/table-wide.webp', './icons/film/table-tall.webp', './icons/scenes/birches.webp', './icons/scenes/neva.webp', './icons/scenes/moscow.webp',
   './icons/icon-192.png', './icons/icon-512.png',

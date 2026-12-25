@@ -229,7 +229,7 @@
       ? '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" style="font-family:var(--ru);font-size:52px" title="'+(state.show?'':'点击显示俄语')+'">'+accentize(it.ru)+'</p>'
       : '<p class="w-meaning '+((state.show||state.dir==='both')?'':'hidden')+'" id="meaning" title="'+(state.show?'':'点击显示释义')+'">'+esc(it.zh||'')+'</p>';
     document.getElementById('cardBody').innerHTML =
-      '<p style="margin:0 0 2px">' + window.speechButton(it.ru, '朗读单词', '朗读') + '</p>'+
+      '<p style="margin:0 0 2px">' + window.speechButton(it.ru, '朗读单词', '朗读', it.audio) + '</p>'+
       frontHtml+
       '<div class="w-pos">'+chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('')+'</div>'+
       backHtml+

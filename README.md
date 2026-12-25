@@ -1,4 +1,4 @@
-# Yaka · Beta v2.19.3
+# Yaka · Beta v2.20.0
 
 离线可用的俄汉对照记忆卡。按“书 → 单元 → 卡片”组织，逐词标重音和语法，并支持查原课文/对话来源。
 
@@ -64,6 +64,11 @@
 - 运行 `npm run korpus:sync -- --search-only` 只更新搜索。程序会先核对三册的课文和对话。
 
 `korpus.lock.json` 的 `revision` 记录内容来源，`searchRevision` 记录搜索模块和索引来源。课文页通过 WebAssembly 在本机搜索，浏览器需支持 DecompressionStream。
+
+## 音频
+
+- 词条真人录音来自 Tango 的同源词库地址（Wikimedia Commons），由 `korpus` 导出到单词数据；没有录音或加载失败时回退浏览器语音。
+- `npm run tango:sync` 把 `foliata/tango` 的网页播放器同步为 `tango-audio.js`（版本记在 `tango.lock.json`），`npm run tango:check` 校验是否与上游一致。
 
 ## 来源
 

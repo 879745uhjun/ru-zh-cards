@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/foliata/tango",
+  "revision": "ce487da31e7c4e116d40f9099d0df22b0ffc667f",
+  "source": "web/static/boot.js",
+  "sha256": "f0d8968849bfd5aec5c30fb66e5309613cfbab101c6b93db2b9d99287c7f978d",
+  "bytes": 12174,
+  "generated": "tango-audio.js"
+}

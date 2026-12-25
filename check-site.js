@@ -58,7 +58,7 @@ check('同义卡已合并', decks.reduce(function (n, deck) {
 // 脏写守卫：任何源码文件被写成极小内容都直接失败
 const GUARD_JS = ['app.js', 'unit.js', 'plan.js', 'sources.js', 'texts.js', 'global-search.js',
   'version-update.js', 'pwa.js', 'sw.js', 'check-site.js', 'build-sources.js', 'build-single.js', 'build-version-data.js',
-  'app-rail.js', 'words-page.js', 'grammar-page.js'];
+  'app-rail.js', 'words-page.js', 'grammar-page.js', 'tango-audio.js'];
 GUARD_JS.forEach(function (file) {
   const size = fs.statSync(path.join(base, file)).size;
   check(file + ' 未被写坏', size > 200, size + 'B');
@@ -499,5 +499,33 @@ check('学习模式未揭开的语法注释不占位，俄语重音字距正常'
     st.indexOf('.word-line .punct,.word-line .lead{line-height:1.05;}') !== -1 &&
     ruLine.indexOf('Times New Roman') !== -1 && ruLine.indexOf('Georgia') > ruLine.indexOf('Times New Roman');
 })());
+check('tango 音频上游已同步', (function () {
+  const lock = JSON.parse(fs.readFileSync(path.join(base, 'tango.lock.json'), 'utf8'));
+  const file = fs.readFileSync(path.join(base, 'tango-audio.js'), 'utf8');
+  return lock.repository === 'https://github.com/foliata/tango' && /^[0-9a-f]{40}$/.test(lock.revision) &&
+    file.indexOf('@ ' + lock.revision) !== -1 && file.indexOf('globalThis.tangoSpeak') !== -1 &&
+    file.indexOf('audioSession') !== -1 && file.indexOf('emitAudio') !== -1;
+})());
+check('朗读页先加载 tango 播放器再加载点读逻辑', ['index.html', 'words.html', 'grammar.html', 'translations.html'].every(function (f) {
+  const h = fs.readFileSync(path.join(base, f), 'utf8');
+  const a = h.indexOf('tango-audio.js'), b = h.indexOf('tts.js');
+  return a !== -1 && b !== -1 && a < b;
+}) && fs.readFileSync(path.join(base, 'sw.js'), 'utf8').indexOf('./tango-audio.js') !== -1 &&
+  fs.readFileSync(path.join(base, 'tts.js'), 'utf8').indexOf('window.tangoSpeak') !== -1);
+check('单词数据带真人录音地址', (function () {
+  let total = 0, withAudio = 0, bad = 0;
+  [['data/words-data.js', 'RU_WORDS_BOOK'], ['data/words-b1-data.js', 'RU_WORDS_B1_BOOK'], ['data/words-b2-data.js', 'RU_WORDS_B2_BOOK']].forEach(function (pair) {
+    const b = load(pair[0], pair[1]);
+    b.items.forEach(function (it) {
+      total++;
+      if (it.audio) {
+        withAudio++;
+        if (!/^https:\/\/upload\.wikimedia\.org\//.test(it.audio)) bad++;
+      }
+    });
+  });
+  return withAudio >= 2000 && withAudio < total && bad === 0;
+})());
+check('单词页朗读按钮使用词条录音', fs.readFileSync(path.join(base, 'words-page.js'), 'utf8').indexOf("window.speechButton(it.ru, '朗读单词', '朗读', it.audio)") !== -1);
 console.log(failures ? ('FAILED: ' + failures) : 'ALL PASS');
 process.exit(failures ? 1 : 0);

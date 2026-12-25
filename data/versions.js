@@ -1,6 +1,16 @@
 window.RU_ZH_VERSIONS = {
-  "current": "2.19.3",
+  "current": "2.20.0",
   "versions": [
+    {
+      "version": "2.20.0",
+      "label": "Beta v2.20.0",
+      "date": "2026-12-25",
+      "items": [
+        "以 foliata/tango 的网页播放器为上游（scripts/sync-tango-audio.mjs + tango.lock.json 锁定 ce487da3），生成 tango-audio.js：优先播放词条真人录音，录音缺失、加载失败或超过 4.5 秒未开始时自动回退浏览器语音；同时带上 iOS playback 音频会话和首次点击静音解锁。",
+        "korpus 导出的三册单词数据现在附 Wikimedia Commons 录音地址（书 1/2/3 共 2063 个单词有录音），单词页朗读按钮直接绑定当前词条录音。",
+        "新增 npm run tango:sync / tango:check 维护上游；tango-audio.js 已加入 Service Worker 缓存、单文件版和回归测试。"
+      ]
+    },
     {
       "version": "2.19.3",
       "label": "Beta v2.19.3",
