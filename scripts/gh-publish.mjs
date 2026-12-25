@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OWNER = '879745uhjun';
+const OWNER = 'foliata';
 const REPO = 'yaka';
 const BRANCH = 'main';
 const message = process.argv[2] || 'release: update';

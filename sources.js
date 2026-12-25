@@ -11,7 +11,7 @@
 
   function pdfHref(pdf, page) {
     var href = String(pdf || '') + '#page=' + encodeURIComponent(String(page || '1'));
-    if (isAppShell()) href = 'https://879745uhjun.github.io/yaka/' + href;
+    if (isAppShell()) href = 'https://foliata.github.io/yaka/' + href;
     return href;
   }
 

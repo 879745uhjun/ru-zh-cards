@@ -54,7 +54,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "879745uhjun",
+        "owner": "foliata",
         "repo": "yaka",
         "releaseType": "release"
       }
