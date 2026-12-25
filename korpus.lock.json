@@ -1,5 +1,5 @@
 {
-  "repository": "https://github.com/879745uhjun/korpus",
+  "repository": "https://github.com/foliata/korpus",
   "revision": "2d5f28080e8e049c593b1bc0d7525aaee4c64608",
   "exporter": "go -C rulint run ./cmd/rulint export-ru-zh-cards",
   "output": "data",
