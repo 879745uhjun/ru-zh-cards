@@ -235,6 +235,7 @@
       if (mod === 'phrase') a.href = 'index.html?deck=' + encodeURIComponent(deck.id);
       if (mod === 'words' || mod === 'grammar' || mod === 'trans') {
         a.href = (mod === 'trans' ? 'translations' : mod) + '.html?book=' + book;
+        if (mod === 'trans') a.style.display = book === 'b3' ? '' : 'none';
       }
     });
     if (backLevelLink) {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4f1">
-<title>Yaka · Beta v2.19.1 · 单文件版</title>
+<title>Yaka · Beta v2.19.2 · 单文件版</title>
 
 <style>
 :root{
@@ -3404,7 +3404,7 @@ SOFTWARE.
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.19.1">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.19.2">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -3527,7 +3527,14 @@ window.RU_ZH_B2_LESSON12 = {"title":"第 12 课 · 气候与天气","subtitle":"
 (function () {
   'use strict';
 
-  var DECKS_KEY = 'ru-zh-cards-decks-v0.3';
+  var DECKS_KEY = 'yaka-decks-v0.3';
+  var LEGACY_DECKS_KEY = 'ru-zh-cards-decks-v0.3';
+
+  function readDeleted() {
+    try {
+      return JSON.parse(localStorage.getItem('yaka-deleted-v1') || localStorage.getItem('ru-zh-cards-deleted-v1') || '{}') || {};
+    } catch (err) { return {}; }
+  }
 
   function cleanRu(text) {
     return String(text == null ? '' : text).replace(/\[([А-Яа-яЁё])\]/g, '$1');
@@ -3567,7 +3574,7 @@ window.RU_ZH_B2_LESSON12 = {"title":"第 12 课 · 气候与天气","subtitle":"
 
   function readSaved() {
     try {
-      var raw = localStorage.getItem(DECKS_KEY);
+      var raw = localStorage.getItem(DECKS_KEY) || localStorage.getItem(LEGACY_DECKS_KEY);
       var parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch (err) {
@@ -3592,10 +3599,7 @@ window.RU_ZH_B2_LESSON12 = {"title":"第 12 课 · 气候与天气","subtitle":"
   }
 
   function load() {
-    var deleted = {};
-    try {
-      deleted = JSON.parse(localStorage.getItem('ru-zh-cards-deleted-v1') || '{}') || {};
-    } catch (err) { deleted = {}; }
+    var deleted = readDeleted();
     var builtins = builtinList().filter(function (deck) { return !deleted[deck.id]; });
     var saved = readSaved();
     var savedById = {};
@@ -3635,10 +3639,7 @@ window.RU_ZH_B2_LESSON12 = {"title":"第 12 课 · 气候与天气","subtitle":"
 
   // 左栏只需要「课程名 + 张数」，不用解析每张卡（load() 会解析全部卡片，慢）
   function titles() {
-    var deleted = {};
-    try {
-      deleted = JSON.parse(localStorage.getItem('ru-zh-cards-deleted-v1') || '{}') || {};
-    } catch (err) { deleted = {}; }
+    var deleted = readDeleted();
 
     var saved = readSaved();
     var savedById = {};
@@ -3909,9 +3910,12 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
         resolve(result);
       }
       function onKey(event) {
-        if (event.key === 'Escape') { event.preventDefault(); close(kind === 'prompt' ? null : false); return; }
+        if (event.key === 'Escape') {
+          event.preventDefault(); event.stopImmediatePropagation();
+          close(kind === 'prompt' ? null : false); return;
+        }
         if (event.key === 'Enter') {
-          event.preventDefault();
+          event.preventDefault(); event.stopImmediatePropagation();
           close(kind === 'prompt' ? (input ? input.value : '') : true);
         }
       }
@@ -7850,8 +7854,21 @@ window.RU_ZH_LEMMAS = {"августа":"август","автобус":"авт�
 </script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.19.1",
+  "current": "2.19.2",
   "versions": [
+    {
+      "version": "2.19.2",
+      "label": "Beta v2.19.2",
+      "date": "2026-12-25",
+      "items": [
+        "修复删除或导入课程后首页、本课全部、学习计划、查出处、全书搜索不同步的问题：decks-source 改读写 yaka-decks-v0.3 / yaka-deleted-v1，并保留旧键只读兼容。",
+        "直接打开单词、语法、翻译、整课等页面也会把旧 ru-zh-* 进度和设置迁移到 yaka-* 键，不再只在首页与词组页触发。",
+        "确认/输入类嵌套弹窗按 Esc 不再同时关闭下层的导入或编辑弹窗。",
+        "统一模块导航：语法页 b3 的单词/语法链接补上 book 参数；书 1、书 2 在本课全部、单词、语法、翻译、词组页隐藏无内容的翻译入口。",
+        "下载页桌面安装包链接改为 Yaka-Setup.exe / Yaka-mac.dmg / Yaka-mac-intel.zip，与 Yaka 发布产物一致；README 同步。",
+        "重新生成离线单文件版，并补上删除课程跨页、旧键迁移、嵌套弹窗 Esc、模块链接与下载链接的回归断言。"
+      ]
+    },
     {
       "version": "2.19.1",
       "label": "Beta v2.19.1",
@@ -9428,7 +9445,7 @@ window.RU_ZH_VERSIONS = {
    app 由 build-version-data.js 自动同步成当前版本；web 只在真正上线后手动或由发布方改。
    更新日志页面据此标注「本端是否有这条更新」。 */
 window.RU_ZH_DEPLOY = {
-  "app": "2.19.1",
+  "app": "2.19.2",
   "web": "2.19.1",
   "appAt": "2026-12-25",
   "webAt": "2026-12-25",
@@ -9466,7 +9483,7 @@ window.RU_ZH_DEPLOY = {
   var w=q.querySelector('[data-mod="words"]'), ph=q.querySelector('[data-mod="phrase"]'), tr=q.querySelector('[data-mod="trans"]'), g=q.querySelector('[data-mod="grammar"]');
   if(w) w.setAttribute('href','words.html?book='+bk);
   if(ph) ph.setAttribute('href','index.html?deck='+(bk==='b2'?'b2-1':'lesson1'));
-  if(tr) tr.setAttribute('href','translations.html?book='+bk);
+  if(tr){ tr.setAttribute('href','translations.html?book='+bk); if(bk!=='b3') tr.style.display='none'; }
   if(g) g.setAttribute('href','grammar.html?book='+bk);
 })();
 </script>

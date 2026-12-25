@@ -1,7 +1,14 @@
 (function () {
   'use strict';
 
-  var DECKS_KEY = 'ru-zh-cards-decks-v0.3';
+  var DECKS_KEY = 'yaka-decks-v0.3';
+  var LEGACY_DECKS_KEY = 'ru-zh-cards-decks-v0.3';
+
+  function readDeleted() {
+    try {
+      return JSON.parse(localStorage.getItem('yaka-deleted-v1') || localStorage.getItem('ru-zh-cards-deleted-v1') || '{}') || {};
+    } catch (err) { return {}; }
+  }
 
   function cleanRu(text) {
     return String(text == null ? '' : text).replace(/\[([А-Яа-яЁё])\]/g, '$1');
@@ -41,7 +48,7 @@
 
   function readSaved() {
     try {
-      var raw = localStorage.getItem(DECKS_KEY);
+      var raw = localStorage.getItem(DECKS_KEY) || localStorage.getItem(LEGACY_DECKS_KEY);
       var parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch (err) {
@@ -66,10 +73,7 @@
   }
 
   function load() {
-    var deleted = {};
-    try {
-      deleted = JSON.parse(localStorage.getItem('ru-zh-cards-deleted-v1') || '{}') || {};
-    } catch (err) { deleted = {}; }
+    var deleted = readDeleted();
     var builtins = builtinList().filter(function (deck) { return !deleted[deck.id]; });
     var saved = readSaved();
     var savedById = {};
@@ -109,10 +113,7 @@
 
   // 左栏只需要「课程名 + 张数」，不用解析每张卡（load() 会解析全部卡片，慢）
   function titles() {
-    var deleted = {};
-    try {
-      deleted = JSON.parse(localStorage.getItem('ru-zh-cards-deleted-v1') || '{}') || {};
-    } catch (err) { deleted = {}; }
+    var deleted = readDeleted();
 
     var saved = readSaved();
     var savedById = {};

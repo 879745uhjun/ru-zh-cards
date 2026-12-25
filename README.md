@@ -1,4 +1,4 @@
-# Yaka · Beta v2.19.0
+# Yaka · Beta v2.19.2
 
 离线可用的俄汉对照记忆卡。按“书 → 单元 → 卡片”组织，逐词标重音和语法，并支持查原课文/对话来源。
 
@@ -10,8 +10,8 @@
 
 | 平台 | 获取方式 | 说明 |
 |---|---|---|
-| Windows | 下载页 / Releases 里的 RuZhCards-Setup.exe | 安装向导可选安装位置，装完有桌面与开始菜单快捷方式，启动后自动检查更新 |
-| macOS | Releases 里的 RuZhCards-mac.dmg（Apple 芯片）/ RuZhCards-mac-intel.zip（Intel） | 未签名，首次打开需右键「打开」 |
+| Windows | 下载页 / Releases 里的 Yaka-Setup.exe | 安装向导可选安装位置，装完有桌面与开始菜单快捷方式，启动后自动检查更新 |
+| macOS | Releases 里的 Yaka-mac.dmg（Apple 芯片）/ Yaka-mac-intel.zip（Intel） | 未签名，首次打开需右键「打开」 |
 
 桌面端源码：Windows 在 app-desktop/（WinForms + WebView2），macOS 在 mac/（Electron，说明见 docs/mac-build.md）。
 

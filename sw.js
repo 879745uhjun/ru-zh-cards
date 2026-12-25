@@ -1,4 +1,4 @@
-const CACHE = 'yaka-v2.19.1-library';
+const CACHE = 'yaka-v2.19.2-library';
 const ASSETS = [
   './', './index.html', './home.html', './brand.html', './modules.html', './words.html', './grammar.html', './translations.html', './book.html', './changelog.html', './download.html', './unit.html', './plan.html', './sources.html', './texts.html',
   './icons.css', './brand.css', './emblem.css', './theme.css', './brand.js', './data/fonts/literata-cyrillic.woff2', './data/fonts/literata-latin.woff2', './tokens.css', './design.css', './styles.css', './cards.css', './mobile.css', './desktop.css', './unit.css', './plan.css', './sources.css', './texts.css', './changelog.css',

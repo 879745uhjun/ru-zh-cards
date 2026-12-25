@@ -149,7 +149,7 @@ const appJs = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
 check('首页有随机抽查入口', fs.readFileSync(path.join(base, 'home.html'), 'utf8').includes('index.html?quiz=1'));
 const downloadHtml = fs.readFileSync(path.join(base, 'download.html'), 'utf8');
 check('下载页存在且有 Windows 入口', downloadHtml.includes('id="winDownloadBtn"'));
-check('下载页有 macOS 入口', downloadHtml.includes('id="macDownloadBtn"') && downloadHtml.includes('RuZhCards-mac.dmg'));
+check('下载页有 macOS/Windows 入口且资源名与发布一致', downloadHtml.includes('id="macDownloadBtn"') && downloadHtml.includes('Yaka-mac.dmg') && downloadHtml.includes('Yaka-mac-intel.zip') && downloadHtml.includes('Yaka-Setup.exe'));
 /* 品牌页的俄语是招牌，不是教材：不标重音，也不拆字上色 */
 { /* 品牌页写的数量要跟词库一致 */
   const brand = fs.readFileSync(path.join(base, 'brand.html'), 'utf8'), counts = fs.readFileSync(path.join(base, 'data/deploy.js'), 'utf8');
@@ -200,6 +200,9 @@ check('书2 卡片 ru 字段无残留组合重音符', B2.every((f) => fs.readFi
 
 const decksSrc = fs.readFileSync(path.join(base, 'data/decks-source.js'), 'utf8');
 check('decks-source 注册了书2 的 11 个 deck', Array.from({ length: 12 }, (_, i) => `'b2-${i + 1}'`).every((id) => decksSrc.includes(id)));
+check('decks-source 使用 yaka 存储键并兼容旧键', decksSrc.includes("'yaka-decks-v0.3'") && decksSrc.includes("'yaka-deleted-v1'") && decksSrc.includes('ru-zh-cards-deleted-v1'));
+const _migrateFiles = ['app.js','home.html','page-bar.js','words-page.js','grammar-page.js','translations-page.js'];
+check('各入口脚本都含旧存储键迁移', _migrateFiles.every(f => fs.readFileSync(path.join(base, f), 'utf8').includes('yaka-migrated-v1')));
 
 const bookHtmlB2 = fs.readFileSync(path.join(base, 'book.html'), 'utf8');
 check('书页存根无旧弹层与旧视图', bookHtmlB2.indexOf('id="quizBtn"') === -1 && bookHtmlB2.indexOf('BOOK_META') === -1);

@@ -2,6 +2,16 @@
    标题或按钮可以带一个面板（手机从底部升起，电脑是浮层），面板里放这一页的其他选项。 */
 (function () {
   'use strict';
+  try {
+    if (!localStorage.getItem('yaka-migrated-v1')) {
+      Object.keys(localStorage).forEach(function (k) {
+        var nk = k.indexOf('ru-zh-cards-') === 0 ? 'yaka-' + k.slice(12)
+          : (k.indexOf('ru-zh-') === 0 ? 'yaka-' + k.slice(6) : null);
+        if (nk && localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k));
+      });
+      localStorage.setItem('yaka-migrated-v1', '1');
+    }
+  } catch (e) {}
   window.pageBar = function (options) {
     var header = document.querySelector('.unit-header');
     var bar = document.createElement('div');

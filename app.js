@@ -151,9 +151,12 @@
         resolve(result);
       }
       function onKey(event) {
-        if (event.key === 'Escape') { event.preventDefault(); close(kind === 'prompt' ? null : false); return; }
+        if (event.key === 'Escape') {
+          event.preventDefault(); event.stopImmediatePropagation();
+          close(kind === 'prompt' ? null : false); return;
+        }
         if (event.key === 'Enter') {
-          event.preventDefault();
+          event.preventDefault(); event.stopImmediatePropagation();
           close(kind === 'prompt' ? (input ? input.value : '') : true);
         }
       }

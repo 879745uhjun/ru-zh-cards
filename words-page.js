@@ -1,4 +1,14 @@
 (function(){
+  try {
+    if (!localStorage.getItem('yaka-migrated-v1')) {
+      Object.keys(localStorage).forEach(function (k) {
+        var nk = k.indexOf('ru-zh-cards-') === 0 ? 'yaka-' + k.slice(12)
+          : (k.indexOf('ru-zh-') === 0 ? 'yaka-' + k.slice(6) : null);
+        if (nk && localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k));
+      });
+      localStorage.setItem('yaka-migrated-v1', '1');
+    }
+  } catch (e) {}
   var BOOK_PARAM = (new URLSearchParams(location.search).get('book')==='b1') ? 'b1' : ((new URLSearchParams(location.search).get('book')==='b2') ? 'b2' : 'b3');
   var BOOK = { lessons: [], items: [], bank: [] };
   var LESSONS = [];
@@ -262,7 +272,10 @@
       else a.href = 'index.html?deck=' + (BOOK_PARAM === 'b2' ? 'b2-1' : 'lesson1');
     }
     if (a.dataset.mod === 'words' || a.dataset.mod === 'grammar') a.href = a.dataset.mod + '.html?book=' + BOOK_PARAM;
-    if (a.dataset.mod === 'trans') a.href = 'translations.html?book=' + BOOK_PARAM;
+    if (a.dataset.mod === 'trans') {
+      a.href = 'translations.html?book=' + BOOK_PARAM;
+      if (BOOK_PARAM !== 'b3') a.style.display = 'none';
+    }
   });
   loadBookData().then(loadFormsForBook).then(function(){
     initBookData();

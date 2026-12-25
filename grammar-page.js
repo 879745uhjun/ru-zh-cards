@@ -1,4 +1,14 @@
 (function(){
+  try {
+    if (!localStorage.getItem('yaka-migrated-v1')) {
+      Object.keys(localStorage).forEach(function (k) {
+        var nk = k.indexOf('ru-zh-cards-') === 0 ? 'yaka-' + k.slice(12)
+          : (k.indexOf('ru-zh-') === 0 ? 'yaka-' + k.slice(6) : null);
+        if (nk && localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k));
+      });
+      localStorage.setItem('yaka-migrated-v1', '1');
+    }
+  } catch (e) {}
   var GSET_KEY='yaka-settings-v1';
   function loadGSet(){ try{ return JSON.parse(localStorage.getItem(GSET_KEY)||'{}')||{}; }catch(e){ return {}; } }
   function saveGSet(patch){ try{ var s=loadGSet(); Object.keys(patch).forEach(function(k){ s[k]=patch[k]; }); localStorage.setItem(GSET_KEY, JSON.stringify(s)); }catch(e){} }
@@ -188,15 +198,23 @@
     else if(e.key>='1'&&e.key<='4'){ grade(Number(e.key)); }
   });
   try{ var _ss=document.getElementById('scopeSel'); if(_ss) _ss.value=state.scope; var _shInit=document.getElementById('shuffleChk'); if(_shInit) _shInit.checked=state.shuffle; var _dirInit=document.getElementById('dirSel'); if(_dirInit) _dirInit.value=state.dir; var _railInit=document.getElementById('railChk'); if(_railInit) _railInit.checked=(gs.showRail!==false); document.body.classList.remove('hide-lesson-rail'); }catch(e){}
-  document.querySelector('[data-mod="trans"]').href = 'translations.html?book=' + BOOK_PARAM;
   if(BOOK_PARAM==='b2'){
     var _gsub=document.querySelector('.w-sub'); if(_gsub) _gsub.textContent='大学俄语 2 语法挖空：先填空，再看规则与例句出处。按四档间隔复习。';
-    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(h.indexOf('words.html')!==-1) a.setAttribute('href','words.html?book=b2'); if(a.dataset.mod==='phrase') a.setAttribute('href','index.html?deck=b2-1'); if(h==='grammar.html') a.setAttribute('href','grammar.html?book=b2'); });
   }
   if(BOOK_PARAM==='b1'){
     var _gsub1=document.querySelector('.w-sub'); if(_gsub1) _gsub1.textContent='大学俄语 1 语法挖空：先填空，再看规则与例句出处。按四档间隔复习。';
-    document.querySelectorAll('.module-switch a').forEach(function(a){ var h=a.getAttribute('href')||''; if(a.dataset.mod==='phrase') a.style.display='none'; if(h.indexOf('words.html')!==-1) a.setAttribute('href','words.html?book=b1'); if(h==='grammar.html') a.setAttribute('href','grammar.html?book=b1'); });
   }
-  if(BOOK_PARAM==='b3'){ document.querySelectorAll('.module-switch a').forEach(function(a){ if(a.dataset.mod==='phrase') a.setAttribute('href','index.html?deck=lesson1'); }); }
+  document.querySelectorAll('.module-switch a').forEach(function(a){
+    if(a.dataset.mod==='words') a.setAttribute('href','words.html?book='+BOOK_PARAM);
+    if(a.dataset.mod==='grammar') a.setAttribute('href','grammar.html?book='+BOOK_PARAM);
+    if(a.dataset.mod==='phrase'){
+      if(BOOK_PARAM==='b1') a.style.display='none';
+      else a.setAttribute('href','index.html?deck='+(BOOK_PARAM==='b2'?'b2-1':'lesson1'));
+    }
+    if(a.dataset.mod==='trans'){
+      if(BOOK_PARAM==='b3') a.setAttribute('href','translations.html?book=b3');
+      else a.style.display='none';
+    }
+  });
   renderStats(); buildQueue(); render();
 })();

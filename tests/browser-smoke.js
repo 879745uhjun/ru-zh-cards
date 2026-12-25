@@ -596,6 +596,56 @@ function watch(target, label) {
     check('带重音搜索后跳转到乱序中的目标单词', targetId === await mp.getAttribute('.wrow.active', 'data-id'));
     await mp.goto(base + 'grammar.html?book=b3&lesson=2&idx=3');
     check('乱序下语法链接定位到指定题目', await mp.getAttribute('.grow.active', 'data-i') === '3');
+    /* 回归：旧键迁移、删除课程跨页、嵌套弹窗 Esc、模块链接与下载链接 */
+    {
+      const qaSeed = async (ctx) => ctx.addInitScript(() => { try { if (!localStorage.getItem('yaka-version-seen-v1')) localStorage.setItem('yaka-version-seen-v1', '2.19.1'); } catch (e) {} });
+      const qa = await browser.newContext({ viewport: { width: 1400, height: 900 } }); await qaSeed(qa);
+      const qp = await qa.newPage(); watch(qp, 'qa');
+      await qp.goto(base + 'index.html?deck=lesson1&study=1', { waitUntil: 'load' }); await qp.waitForTimeout(500);
+      if (!(await qp.isVisible('#studySheet'))) await qp.click('#filterToggle');
+      await qp.click('#importBtn'); await qp.waitForTimeout(180);
+      await qp.click('#renameDeckBtn'); await qp.waitForTimeout(150);
+      await qp.keyboard.press('Escape'); await qp.waitForTimeout(200);
+      check('取消嵌套弹窗不关闭底层导入窗', await qp.locator('.ui-dialog').count() === 0 && await qp.isVisible('#importModal'));
+      await qp.click('#closeModal'); await qp.waitForTimeout(150);
+
+      await qp.goto(base + 'index.html?deck=lesson2&study=1', { waitUntil: 'load' }); await qp.waitForTimeout(450);
+      if (!(await qp.isVisible('#studySheet'))) await qp.click('#filterToggle');
+      await qp.click('#importBtn'); await qp.waitForTimeout(180);
+      await qp.click('#deleteDeckBtn'); await qp.waitForTimeout(180);
+      if (await qp.locator('.ui-dialog-panel [data-ui-ok]').count()) { await qp.click('.ui-dialog-panel [data-ui-ok]'); await qp.waitForTimeout(250); }
+      await qp.reload(); await qp.waitForTimeout(450);
+      check('删除内置课后刷新不复活', await qp.locator('#railList [data-deck="lesson2"]').count() === 0);
+      await qp.goto(base + 'unit.html?deck=lesson2', { waitUntil: 'load' }); await qp.waitForTimeout(400);
+      check('删除内置课后本课全部不再显示该课', !(await qp.innerText('.bar-title')).includes('第 2 课'), await qp.innerText('.bar-title'));
+
+      await qp.goto(base + 'grammar.html?book=b3', { waitUntil: 'load' }); await qp.waitForTimeout(400);
+      const nav = await qp.evaluate(() => [...document.querySelectorAll('.module-switch a')].map(a => ({ mod: a.dataset.mod, href: a.getAttribute('href') })));
+      check('语法页 b3 模块链接带 book', nav.find(x => x.mod === 'words')?.href === 'words.html?book=b3' && nav.find(x => x.mod === 'grammar')?.href === 'grammar.html?book=b3', JSON.stringify(nav));
+      await qp.goto(base + 'grammar.html?book=b2', { waitUntil: 'load' }); await qp.waitForTimeout(400);
+      check('语法页 b2 隐藏翻译入口', await qp.locator('.module-switch [data-mod="trans"]').evaluate(el => !el.checkVisibility()));
+
+      await qp.goto(base + 'download.html', { waitUntil: 'load' }); await qp.waitForTimeout(250);
+      const dl = await qp.evaluate(() => ['winDownloadBtn', 'macDownloadBtn', 'macZipBtn'].map(id => document.getElementById(id)?.getAttribute('href') || ''));
+      check('下载页资源名与 Yaka 发布一致', dl[0].includes('Yaka-Setup.exe') && dl[1].includes('Yaka-mac.dmg') && dl[2].includes('Yaka-mac-intel.zip'), dl.join(' | '));
+      await qa.close();
+
+      const qa2 = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+      await qa2.addInitScript(() => {
+        try {
+          if (!localStorage.getItem('__qa_seed')) {
+            localStorage.setItem('ru-zh-unified-progress-v1', JSON.stringify({ 'w:dx3-01-001': { g: 3, due: Date.now() + 86400000, seen: 1, last: Date.now() } }));
+            localStorage.setItem('__qa_seed', '1');
+          }
+          if (!localStorage.getItem('yaka-version-seen-v1')) localStorage.setItem('yaka-version-seen-v1', '2.19.1');
+        } catch (e) {}
+      });
+      const qp2 = await qa2.newPage(); watch(qp2, 'qa-migrate');
+      await qp2.goto(base + 'words.html?book=b3', { waitUntil: 'load' }); await qp2.waitForTimeout(550);
+      const mig = await qp2.evaluate(() => ({ y: localStorage.getItem('yaka-unified-progress-v1') || '', m: localStorage.getItem('yaka-migrated-v1') || '' }));
+      check('直接打开学习页也会迁移旧进度键', mig.y.includes('dx3-01-001') && mig.m === '1', JSON.stringify(mig));
+      await qa2.close();
+    }
     await mobile.close();
     await context.close();
   } finally {
