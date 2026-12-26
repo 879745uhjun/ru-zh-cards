@@ -1,6 +1,6 @@
 {
   "version": "2.20.1",
-  "generatedAt": "2026-12-26T08:25:17.571Z",
+  "generatedAt": "2026-12-26T08:29:36.395Z",
   "base": "https://foliata.github.io/yaka/",
   "fileCount": 127,
   "totalSize": 10569072,
@@ -143,7 +143,7 @@
     {
       "path": "data/deploy.js",
       "size": 720,
-      "sha1": "e9e84151b32c80a76fe69d1b0bccbf30d1e93c3f"
+      "sha1": "667e965f52cdd9980d28a6e617afaff3e3ade933"
     },
     {
       "path": "data/extra-texts.js",
