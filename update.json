@@ -1,9 +1,9 @@
 {
-  "version": "2.20.0",
-  "generatedAt": "2026-12-25T06:12:21.239Z",
+  "version": "2.20.1",
+  "generatedAt": "2026-12-26T08:25:17.571Z",
   "base": "https://foliata.github.io/yaka/",
   "fileCount": 127,
-  "totalSize": 11011669,
+  "totalSize": 10569072,
   "files": [
     {
       "path": "app-rail.js",
@@ -33,7 +33,7 @@
     {
       "path": "brand.html",
       "size": 3480,
-      "sha1": "ff9d617b4ab7cb7ac1b9e16a13a4da174e70f1d0"
+      "sha1": "a454064d59ac51d63222456ec5a6334cca784dfc"
     },
     {
       "path": "brand.js",
@@ -62,8 +62,8 @@
     },
     {
       "path": "changelog.html",
-      "size": 125479,
-      "sha1": "a7b8afa0d94fe02ded353c1b2fc415ee0497866e"
+      "size": 126353,
+      "sha1": "ca8291f24c673fd35028a0f11fc480cc812ce3e3"
     },
     {
       "path": "check-update.js",
@@ -143,7 +143,7 @@
     {
       "path": "data/deploy.js",
       "size": 720,
-      "sha1": "86315845a6f06da7f538e2c9eed22ed641f361a4"
+      "sha1": "e9e84151b32c80a76fe69d1b0bccbf30d1e93c3f"
     },
     {
       "path": "data/extra-texts.js",
@@ -282,8 +282,8 @@
     },
     {
       "path": "data/versions.js",
-      "size": 94408,
-      "sha1": "e9526e058faf8652ce671123e43566428724f205"
+      "size": 95095,
+      "sha1": "46a4eb2e064901ab6cac838518e082a113dcb78a"
     },
     {
       "path": "data/word-forms.js",
@@ -328,7 +328,7 @@
     {
       "path": "download.html",
       "size": 7396,
-      "sha1": "b3116c142fee70bf41a8c12e6ca71ea5c184e231"
+      "sha1": "df99549544b7793e939b69d9e79a2f639a23352d"
     },
     {
       "path": "emblem.css",
@@ -363,12 +363,12 @@
     {
       "path": "grammar.html",
       "size": 11766,
-      "sha1": "e2a90fd0dcca05c48964afa1fec5e7644b423d19"
+      "sha1": "b0cf5a3c0c574a6dd549643be969080f760600e6"
     },
     {
       "path": "home.html",
-      "size": 14648,
-      "sha1": "915adf6dba5c84713f84b9fd0fdfc9d343ee774a"
+      "size": 14920,
+      "sha1": "1935cc403784f4bad65f2ed8dbae212a9eb12d05"
     },
     {
       "path": "hub.html",
@@ -417,18 +417,18 @@
     },
     {
       "path": "icons/scenes/birches.webp",
-      "size": 251052,
-      "sha1": "e61423ab4aabf853903047436f1b83562f57bcd0"
+      "size": 37814,
+      "sha1": "a73a30004f34d4d9ae4a76c76e5ade3fb4435eff"
     },
     {
       "path": "icons/scenes/moscow.webp",
-      "size": 144936,
-      "sha1": "73ee47bd6eabd5f12a2db9628e55560599b5787e"
+      "size": 19412,
+      "sha1": "15a252fd30c07c4b1f05bc89a61213aa4c82ae26"
     },
     {
       "path": "icons/scenes/neva.webp",
-      "size": 119696,
-      "sha1": "c1bb221565dff2972c80eec1903ddc70edafbc66"
+      "size": 14028,
+      "sha1": "00285dc6c6b07091ebd4eea2391b79a8998825ec"
     },
     {
       "path": "icons/shot-home.png",
@@ -443,7 +443,7 @@
     {
       "path": "index.html",
       "size": 20176,
-      "sha1": "781e4a8e9ac0186fbf2764998921834c41a691dc"
+      "sha1": "d59cfb02698338acea16dab897c20812ee71b696"
     },
     {
       "path": "keys-help.js",
@@ -473,7 +473,7 @@
     {
       "path": "modules.html",
       "size": 3811,
-      "sha1": "3066c1c0a11bb0b92306a3edbf940353160e0ef4"
+      "sha1": "3d71bb41ded1e355c76c096f5a611654338708f8"
     },
     {
       "path": "package-lock.json",
@@ -483,7 +483,7 @@
     {
       "path": "package.json",
       "size": 940,
-      "sha1": "96b05c1645dc973e55a22569fe70b206f15b1161"
+      "sha1": "2e4758d0e5193d816afea04942b6adc6e867aa13"
     },
     {
       "path": "page-bar.js",
@@ -498,7 +498,7 @@
     {
       "path": "plan.html",
       "size": 3105,
-      "sha1": "585d0aa408a614e9a432a0f926a0c4a7255bb6e6"
+      "sha1": "3164717982f4f875a9683124786850833f63141e"
     },
     {
       "path": "plan.js",
@@ -528,7 +528,7 @@
     {
       "path": "sources.html",
       "size": 2927,
-      "sha1": "25c26c2e285f2bbbccf0dfd7f425e562e30e4f91"
+      "sha1": "e761245885c6bd4c37e3031f385df4010b2b39d2"
     },
     {
       "path": "sources.js",
@@ -553,7 +553,7 @@
     {
       "path": "sw.js",
       "size": 5632,
-      "sha1": "1cc0ee143fcc96ff5f0fd3c1adad5e6a7f2b4b63"
+      "sha1": "55234a6ce5b932942c096b3bff79f531a9527d76"
     },
     {
       "path": "tango-audio.js",
@@ -573,7 +573,7 @@
     {
       "path": "texts.html",
       "size": 3307,
-      "sha1": "9464c55992b29244ae7214d39f0540df2883e1f3"
+      "sha1": "4045350629c221106c8250c4f0881c1cc0ed7033"
     },
     {
       "path": "texts.js",
@@ -598,7 +598,7 @@
     {
       "path": "translations.html",
       "size": 14742,
-      "sha1": "d3ca2869d614c773345e7c2386e51d9569b0903f"
+      "sha1": "a663dc55ba00f4662101fcd6109f9db205cc2805"
     },
     {
       "path": "tts.js",
@@ -613,7 +613,7 @@
     {
       "path": "unit.html",
       "size": 4017,
-      "sha1": "72d4eb526775d20acec73093e83bd41d571ba3a8"
+      "sha1": "3281bd4d16147753cd38b2d63f3ddac3070750be"
     },
     {
       "path": "unit.js",
@@ -638,7 +638,7 @@
     {
       "path": "words.html",
       "size": 14178,
-      "sha1": "92bb4f94173fc4f3b99ed2d1bcd86bf9426dcc64"
+      "sha1": "b0168501a7f2836edbf22727db08c00684cf1495"
     }
   ]
 }

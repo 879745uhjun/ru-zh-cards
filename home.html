@@ -28,14 +28,14 @@ try {
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="version-update.css?v=2.20.0">
-<link rel="stylesheet" href="mobile.css?v=2.20.0">
-<link rel="stylesheet" href="desktop.css?v=2.20.0">
-<link rel="stylesheet" href="tokens.css?v=2.20.0">
-<link rel="stylesheet" href="icons.css?v=2.20.0">
-<link rel="stylesheet" href="design.css?v=2.20.0">
-<link rel="stylesheet" href="emblem.css?v=2.20.0">
-<link rel="stylesheet" href="theme.css?v=2.20.0">
+<link rel="stylesheet" href="version-update.css?v=2.20.1">
+<link rel="stylesheet" href="mobile.css?v=2.20.1">
+<link rel="stylesheet" href="desktop.css?v=2.20.1">
+<link rel="stylesheet" href="tokens.css?v=2.20.1">
+<link rel="stylesheet" href="icons.css?v=2.20.1">
+<link rel="stylesheet" href="design.css?v=2.20.1">
+<link rel="stylesheet" href="emblem.css?v=2.20.1">
+<link rel="stylesheet" href="theme.css?v=2.20.1">
 </head>
 <body data-page="home">
 <header class="unit-header"></header>
@@ -67,37 +67,37 @@ try {
   <p class="sheet-links"><a class="dl-btn" href="download.html">桌面版下载</a><a href="changelog.html">更新日志</a><a href="brand.html">关于</a><span class="ver" id="verBadge">BETA</span></p>
 </div>
 
-<script src="page-bar.js?v=2.20.0"></script>
-<script src="data/versions.js?v=2.20.0"></script>
-<script src="check-update.js?v=2.20.0"></script>
-<script src="data/lesson1.js?v=2.20.0"></script>
-<script src="data/lesson2.js?v=2.20.0"></script>
-<script src="data/lesson3.js?v=2.20.0"></script>
-<script src="data/deck.js?v=2.20.0"></script>
-<script src="data/lesson5.js?v=2.20.0"></script>
-<script src="data/lesson6.js?v=2.20.0"></script>
-<script src="data/lesson7.js?v=2.20.0"></script>
-<script src="data/lesson8.js?v=2.20.0"></script>
-<script src="data/lesson9.js?v=2.20.0"></script>
-<script src="data/lesson10.js?v=2.20.0"></script>
-<script src="data/b2lesson1.js?v=2.20.0"></script>
-<script src="data/b2lesson2.js?v=2.20.0"></script>
-<script src="data/b2lesson3.js?v=2.20.0"></script>
-<script src="data/b2lesson4.js?v=2.20.0"></script>
-<script src="data/b2lesson5.js?v=2.20.0"></script>
-<script src="data/b2lesson6.js?v=2.20.0"></script>
-<script src="data/b2lesson7.js?v=2.20.0"></script>
-<script src="data/b2lesson8.js?v=2.20.0"></script>
-<script src="data/b2lesson9.js?v=2.20.0"></script>
-<script src="data/b2lesson10.js?v=2.20.0"></script>
-<script src="data/b2lesson11.js?v=2.20.0"></script>
-<script src="data/b2lesson12.js?v=2.20.0"></script>
-<script src="data/decks-source.js?v=2.20.0"></script>
-<script src="data/sources.js?v=2.20.0"></script>
-<script src="data/extra-texts.js?v=2.20.0"></script>
-<script src="data/deploy.js?v=2.20.0"></script>
+<script defer src="page-bar.js?v=2.20.1"></script>
+<script defer src="data/versions.js?v=2.20.1"></script>
+<script defer src="check-update.js?v=2.20.1"></script>
+<script defer src="data/lesson1.js?v=2.20.1"></script>
+<script defer src="data/lesson2.js?v=2.20.1"></script>
+<script defer src="data/lesson3.js?v=2.20.1"></script>
+<script defer src="data/deck.js?v=2.20.1"></script>
+<script defer src="data/lesson5.js?v=2.20.1"></script>
+<script defer src="data/lesson6.js?v=2.20.1"></script>
+<script defer src="data/lesson7.js?v=2.20.1"></script>
+<script defer src="data/lesson8.js?v=2.20.1"></script>
+<script defer src="data/lesson9.js?v=2.20.1"></script>
+<script defer src="data/lesson10.js?v=2.20.1"></script>
+<script defer src="data/b2lesson1.js?v=2.20.1"></script>
+<script defer src="data/b2lesson2.js?v=2.20.1"></script>
+<script defer src="data/b2lesson3.js?v=2.20.1"></script>
+<script defer src="data/b2lesson4.js?v=2.20.1"></script>
+<script defer src="data/b2lesson5.js?v=2.20.1"></script>
+<script defer src="data/b2lesson6.js?v=2.20.1"></script>
+<script defer src="data/b2lesson7.js?v=2.20.1"></script>
+<script defer src="data/b2lesson8.js?v=2.20.1"></script>
+<script defer src="data/b2lesson9.js?v=2.20.1"></script>
+<script defer src="data/b2lesson10.js?v=2.20.1"></script>
+<script defer src="data/b2lesson11.js?v=2.20.1"></script>
+<script defer src="data/b2lesson12.js?v=2.20.1"></script>
+<script defer src="data/decks-source.js?v=2.20.1"></script>
+<script defer src="data/sources.js?v=2.20.1"></script>
+<script defer src="data/extra-texts.js?v=2.20.1"></script>
+<script defer src="data/deploy.js?v=2.20.1"></script>
 <script>
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var DECKS = (window.RU_ZH_DECKS_SOURCE ? window.RU_ZH_DECKS_SOURCE.load() : []);
   function countBook(key) {
@@ -252,10 +252,10 @@ try {
   var cur = V.current || (V.versions && V.versions[0] && V.versions[0].version) || '';
   var badge = document.getElementById('verBadge');
   if (badge && cur) badge.textContent = 'BETA v' + cur;
-})();
+});
 </script>
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded', function(){
   try{
     var _counts=(window.RU_ZH_DEPLOY&&window.RU_ZH_DEPLOY.counts)||{};
     var w=_counts.words||((window.RU_WORDS_BOOK&&window.RU_WORDS_BOOK.items||[]).length + ((window.RU_WORDS_B1_BOOK&&window.RU_WORDS_B1_BOOK.items)||[]).length + ((window.RU_WORDS_B2_BOOK&&window.RU_WORDS_B2_BOOK.items)||[]).length);
@@ -292,9 +292,9 @@ try {
     try{ var _rc=Object.keys(oldP||{}).filter(function(k){return oldP[k]==='review';}).length; var _e=document.getElementById('reviewCountHome'); if(_e&&_rc) _e.textContent='('+_rc+')'; }catch(e){}
     set('sDue', due); set('sDone', done);
   }catch(e){}
-})();
+});
 </script>
-<script src="version-update.js?v=2.20.0"></script>
-<script src="pwa.js?v=2.20.0"></script>
+<script defer src="version-update.js?v=2.20.1"></script>
+<script defer src="pwa.js?v=2.20.1"></script>
 </body>
 </html>

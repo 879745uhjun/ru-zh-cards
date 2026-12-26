@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4f1">
-<title>Yaka · Beta v2.20.0 · 单文件版</title>
+<title>Yaka · Beta v2.20.1 · 单文件版</title>
 
 <style>
 :root{
@@ -3427,7 +3427,7 @@ SOFTWARE.
     </header>
     <div class="source-list" id="sourceList"></div>
     <footer class="modal-foot">
-      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.20.0">全局来源查询</a></div>
+      <div class="foot-left"><a class="text-btn" href="sources.html?v=2.20.1">全局来源查询</a></div>
       <div class="foot-right"><button type="button" class="btn ghost" data-close-source>关闭</button></div>
     </footer>
   </section>
@@ -8141,8 +8141,18 @@ window.RU_ZH_USAGE_FORMS = {"meta":{"generatedAt":"2026-12-25","source":"korpus 
 </script>
 <script>
 window.RU_ZH_VERSIONS = {
-  "current": "2.20.0",
+  "current": "2.20.1",
   "versions": [
+    {
+      "version": "2.20.1",
+      "label": "Beta v2.20.1",
+      "date": "2026-12-26",
+      "items": [
+        "首页的三十多个数据脚本改为并行 defer 加载，并把两段内联初始化移到 DOMContentLoaded 后执行；不再按顺序一个个等脚本返回，首页可以先渲染出来。",
+        "首页三张封面图由约 500KB 压到约 70KB（720px WebP），减少慢网络下的首屏等待。",
+        "站点服务本身正常（2.20.0 时 HTTP 200、页面可渲染、无 JS 报错）；如果仍显示「无法访问此网站 / 连接超时」，那是到 GitHub Pages 的网络连接问题，可稍后重试或先用桌面版。"
+      ]
+    },
     {
       "version": "2.20.0",
       "label": "Beta v2.20.0",
@@ -9752,9 +9762,9 @@ window.RU_ZH_VERSIONS = {
    app 由 build-version-data.js 自动同步成当前版本；web 只在真正上线后手动或由发布方改。
    更新日志页面据此标注「本端是否有这条更新」。 */
 window.RU_ZH_DEPLOY = {
-  "app": "2.20.0",
-  "web": "2.19.3",
-  "appAt": "2026-12-25",
+  "app": "2.20.1",
+  "web": "2.20.0",
+  "appAt": "2026-12-26",
   "webAt": "2026-12-25",
   "counts": {
     "words": 2588,
